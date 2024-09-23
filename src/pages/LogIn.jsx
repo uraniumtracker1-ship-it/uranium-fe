@@ -1,13 +1,13 @@
 // import { useState } from "react";
-// import { FaUser, FaLock } from "react-icons/fa"; // Changed to FaUser for username
+// import { FaUser, FaLock } from "react-icons/fa"; // Changed to FaUser for email
 // import { NavLink, useNavigate } from "react-router-dom";
 // import axios from "axios";
 
 // const Login = () => {
-//   const [username, setUsername] = useState("");
+//   const [email, setEmail] = useState("");
 //   const [password, setPassword] = useState("");
 //   const [errors, setErrors] = useState({
-//     username: "",
+//     email: "",
 //     password: "",
 //     apiError: "",
 //   });
@@ -16,11 +16,11 @@
 //   // Validation function
 //   const validate = () => {
 //     let valid = true;
-//     let usernameError = "";
+//     let emailError = "";
 //     let passwordError = "";
 
-//     if (!username) {
-//       usernameError = "Username is required";
+//     if (!email) {
+//       emailError = "email is required";
 //       valid = false;
 //     }
 
@@ -32,7 +32,7 @@
 //       valid = false;
 //     }
 
-//     setErrors({ username: usernameError, password: passwordError });
+//     setErrors({ email: emailError, password: passwordError });
 //     return valid;
 //   };
 
@@ -44,7 +44,7 @@
 //         const response = await axios.post(
 //           "https://web-production-d96b.up.railway.app/login/",
 //           {
-//             username, // Changed to username
+//             email, // Changed to email
 //             password,
 //           }
 //         );
@@ -91,22 +91,22 @@
 //           <h2 className="text-2xl font-semibold text-center mb-6">Log In</h2>
 
 //           <form onSubmit={handleSubmit}>
-//             {/* Username Field */}
+//             {/* email Field */}
 //             <div className="mb-6">
 //               <label className="text-zinc-300 flex items-center mb-1 text-[15px]">
-//                 <FaUser className="mr-2 mt-[2px]" /> Username
+//                 <FaUser className="mr-2 mt-[2px]" /> email
 //               </label>
 //               <input
 //                 type="text"
 //                 className={`w-full px-4 py-2 text-white bg-zinc-800/50 placeholder ${
-//                   errors.username ? "border-red-500" : "border-gray-300"
+//                   errors.email ? "border-red-500" : "border-gray-300"
 //                 } rounded focus:outline-none focus:ring-1 focus:ring-green-500`}
-//                 value={username}
-//                 onChange={(e) => setUsername(e.target.value)}
-//                 placeholder="Enter your username"
+//                 value={email}
+//                 onChange={(e) => setEmail(e.target.value)}
+//                 placeholder="Enter your email"
 //               />
-//               {errors.username && (
-//                 <small className="text-red-500">{errors.username}</small>
+//               {errors.email && (
+//                 <small className="text-red-500">{errors.email}</small>
 //               )}
 //             </div>
 
@@ -162,31 +162,40 @@
 
 import { useState } from "react";
 import { FaUser, FaLock } from "react-icons/fa";
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate, useLocation } from "react-router-dom";
 import axios from "axios";
 import { toast, ToastContainer } from "react-toastify"; // Import toast functions
 import "react-toastify/dist/ReactToastify.css"; // Import toast CSS
 import { useAuth } from "../hooks/useAuth"; // Import AuthContext
 
+
 const Login = () => {
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({
-    username: "",
+    email: "",
     password: "",
     apiError: "",
   });
   const navigate = useNavigate();
-  const response = useAuth(); // Use login function from AuthContext
+  const location = useLocation();
+
+  const {setAuth } = useAuth(); // Use login function from AuthContext
+
+
+
+ // to redirect user back to the page they were trying to access before being redirected to login
+ const from = location.state?.from?.pathname || "/";  
+
 
   // Validation function
   const validate = () => {
-    let valid = true;
-    let usernameError = "";
+    let valid = true; 
+    let emailError = "";
     let passwordError = "";
 
-    if (!username) {
-      usernameError = "Username is required";
+    if (!email) {
+      emailError = "email is required";
       valid = false;
     }
 
@@ -198,7 +207,7 @@ const Login = () => {
       valid = false;
     }
 
-    setErrors({ username: usernameError, password: passwordError });
+    setErrors({ email: emailError, password: passwordError });
     return valid;
   };
 
@@ -209,15 +218,22 @@ const Login = () => {
         const response = await axios.post(
           "https://web-production-d96b.up.railway.app/auth/login/",
           {
-            email: username,
+            email,
             password,
+          },
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+            withCredentials: true,
           }
         );
 
-        const token = response.data.token;
+        console.log("login-response", response.data);
 
-        // // Store token and update AuthContext
-        // login(token);
+        const accessToken = response.data.access;
+        const user = response.data.user;
+        setAuth({ accessToken, user }); // stored user details and access token in global context
 
         // Show success toast
         toast.success("Login successful!", {
@@ -225,9 +241,11 @@ const Login = () => {
           autoClose: 3000,
         });
 
-        // Redirect to a protected route
-        navigate("/");
+        // to redirect user back to the page they were trying to access before being redirected to login
+        //navigate(from, { replace: true });
       } catch (error) {
+
+        console.log("login-error", error)
         setErrors({
           ...errors,
           apiError: error.response?.data?.detail || "Failed to log in",
@@ -261,22 +279,22 @@ const Login = () => {
           <h2 className="text-2xl font-semibold text-center mb-6">Log In</h2>
 
           <form onSubmit={handleSubmit}>
-            {/* Username Field */}
+            {/* email Field */}
             <div className="mb-6">
               <label className="text-zinc-300 flex items-center mb-1 text-[15px]">
-                <FaUser className="mr-2 mt-[2px]" /> Username
+                <FaUser className="mr-2 mt-[2px]" /> Email
               </label>
               <input
                 type="text"
                 className={`w-full px-4 py-2 text-white bg-zinc-800/50 placeholder ${
-                  errors.username ? "border-red-500" : "border-gray-300"
+                  errors.email ? "border-red-500" : "border-gray-300"
                 } rounded focus:outline-none focus:ring-1 focus:ring-green-500`}
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="Enter your username"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email"
               />
-              {errors.username && (
-                <small className="text-red-500">{errors.username}</small>
+              {errors.email && (
+                <small className="text-red-500">{errors.email}</small>
               )}
             </div>
 
@@ -321,6 +339,7 @@ const Login = () => {
             >
               Log In
             </button>
+          
           </form>
         </div>
       </div>

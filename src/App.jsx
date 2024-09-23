@@ -25,6 +25,7 @@ import { InvestmentProvider } from "./context/InvestmentContext";
 import { NuclearProvider } from "./context/NuclearContext";
 import { CalendarProvider } from "./context/CalendarContext";
 import { GlossaryProvider } from "./context/GlossaryContext";
+import RequireAuth from "./components/RequireAuth";
 
 const App = () => {
   return (
@@ -127,6 +128,11 @@ const App = () => {
               </div>
             }
           />
+        </Route>
+
+        
+        <Route element={<RequireAuth />}>
+            {/* put protected routes in here and implement role based access in require auth if any */}
         </Route>
       </Routes>
     </div>
