@@ -3,7 +3,8 @@ import { FaEnvelope, FaLock, FaUser } from "react-icons/fa";
 import { NavLink, useNavigate } from "react-router-dom";
 import API from "../api/auth"; // Axios instance
 import { useAuth } from "../hooks/useAuth";
-
+import axiosInstance from "../api/axios";
+import { toast } from "react-toastify";
 
 const SignUp = () => {
   const [name, setName] = useState("");
@@ -12,7 +13,7 @@ const SignUp = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [errors, setErrors] = useState({});
   const navigate = useNavigate();
-  const { auth , setAuth } = useAuth(); // Use AuthContext
+  const { auth, setAuth } = useAuth(); // Use AuthContext
 
   const validate = () => {
     let valid = true;
@@ -52,17 +53,26 @@ const SignUp = () => {
     e.preventDefault();
     if (validate()) {
       try {
-        const response = await API.post("/register/", {
-          username: name,
+        const response = await axiosInstance.post("/auth/signup/", {
           email,
+          name,
           password,
         });
-        const { token } = response.data;
-        //login(token); // Save token and update auth state
+
+        // Show success toast
+        toast.success("Signup successful!", {
+          position: "top-right",
+          autoClose: 3000,
+        });
+
         navigate("/login");
       } catch (error) {
         console.error("Error signing up:", error);
-        setErrors({ form: "Failed to sign up. Please try again." });
+        setErrors({
+          form:
+            error?.response?.data?.email[0] ??
+            "Failed to sign up. Please try again.",
+        });
       }
     }
   };
