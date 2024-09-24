@@ -183,7 +183,6 @@ const Login = () => {
   const {setAuth } = useAuth(); // Use login function from AuthContext
 
 
-
  // to redirect user back to the page they were trying to access before being redirected to login
  const from = location.state?.from?.pathname || "/";  
 
@@ -242,7 +241,7 @@ const Login = () => {
         });
 
         // to redirect user back to the page they were trying to access before being redirected to login
-        //navigate(from, { replace: true });
+        navigate(from, { replace: true });
       } catch (error) {
 
         console.log("login-error", error)
@@ -339,7 +338,6 @@ const Login = () => {
             >
               Log In
             </button>
-          
           </form>
         </div>
       </div>
