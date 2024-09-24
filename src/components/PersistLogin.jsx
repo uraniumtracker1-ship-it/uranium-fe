@@ -10,13 +10,14 @@ function PersistLogin() {
   const { auth } = useAuth();
 
   useEffect(() => {
+    let isMounted = false;
     const verifyRefreshToken = async () => {
       try {
         await refresh();
       } catch (err) {
         console.error(err);
       } finally {
-        setIsLoading(false);
+        isMounted && setIsLoading(false);
       }
     };
 
@@ -26,12 +27,13 @@ function PersistLogin() {
     } else {
       setIsLoading(false);
     }
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
-  useEffect(() => {
-    console.log("isLoading: ", isLoading);
-    console.log("auth: ", auth?.accessToken);
-  }, [isLoading]);
+
 
   return <>{isLoading ? <Loader /> : <Outlet />}</>;
 }
