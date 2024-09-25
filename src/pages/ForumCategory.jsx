@@ -1,5 +1,5 @@
 import Navbar from "../components/Navbar";
-import CateogryCreatePost from "../components/CateogryCreatePost";
+import CateogryCreatePost from "../components/CateogryCreatePostCateogryCreatePost";
 import CategoryPost from "../components/CategoryPost";
 import CategoryMemberTagSection from "../components/CategoryMemberTagSection";
 import Footer from "../components/Footer";
