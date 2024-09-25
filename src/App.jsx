@@ -25,6 +25,8 @@ import { InvestmentProvider } from "./context/InvestmentContext";
 import { NuclearProvider } from "./context/NuclearContext";
 import { CalendarProvider } from "./context/CalendarContext";
 import { GlossaryProvider } from "./context/GlossaryContext";
+import RequireAuth from "./components/RequireAuth";
+import PersistLogin from "./components/PersistLogin";
 
 const App = () => {
   return (
@@ -79,14 +81,7 @@ const App = () => {
               </GlossaryProvider>
             }
           />
-          <Route
-            path="/forum"
-            element={
-              <div>
-                <Forum />
-              </div>
-            }
-          />
+
           <Route
             path="/nuclear"
             element={
@@ -127,6 +122,15 @@ const App = () => {
               </div>
             }
           />
+        </Route>
+
+        {/* to persist login when user hard refreshes */}
+        <Route element={<PersistLogin />}>
+          {/* to protect routes that need authentication */}
+          <Route element={<RequireAuth />}>
+            {/* put protected routes in here and implement role based access in require auth if any */}
+            <Route path="/forum" element={<Forum />} />
+          </Route>
         </Route>
       </Routes>
     </div>

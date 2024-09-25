@@ -2,13 +2,15 @@ import { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import useLogout from "../hooks/useLogout";
 // Import AuthContext
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const menuToggleRef = useRef(null);
-  const { auth, setAuth } = useAuth(); 
+  const { auth } = useAuth();
+  const logout = useLogout();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -77,8 +79,8 @@ const Navbar = () => {
     };
   }, [isMenuOpen]);
 
-  const handleLogout = () => {
-    //logout();
+  const handleLogout = async () => {
+    await logout();
     navigate("/login");
   };
 
@@ -150,7 +152,7 @@ const Navbar = () => {
           </NavLink>
         </ul>
 
-        {auth ? (
+        {auth?.accessToken ? (
           <button
             onClick={handleLogout}
             className="bg-lime1 text-[15px] text-black font-semibold ml-14 md:ml-0 px-3 py-1 hover:bg-lime2 hover:text-white transition-all duration-300 lato"
