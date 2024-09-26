@@ -114,51 +114,51 @@ const Navbar = () => {
           >
             Home
           </NavLink>
-          <NavLink
+          {/* <NavLink
             to="/news"
             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
             News
-          </NavLink>
-          <NavLink
+          </NavLink> */}
+          {/* <NavLink
             to="/investments"
             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
             Uranium Investments
-          </NavLink>
-          <NavLink
+          </NavLink> */}
+          {/* <NavLink
             to="/essentials"
             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
             Uranium Essentials
-          </NavLink>
-          <NavLink
+          </NavLink> */}
+          {/* <NavLink
             to="/forum"
             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
             Forum
-          </NavLink>
+          </NavLink> */}
           <NavLink
             to="/videos"
             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
             Videos
           </NavLink>
-          <NavLink
+          {/* <NavLink
             to="/nuclear"
             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
             Nuclear
-          </NavLink>
-          <NavLink
+          </NavLink> */}
+          {/* <NavLink
             to="/calender"
             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
             Calendar
-          </NavLink>
+          </NavLink> */}
         </ul>
 
-        {auth?.accessToken ? (
+        {/* {auth?.accessToken ? (
           <button
             onClick={handleLogout}
             className="bg-lime1 text-[15px] text-black font-semibold ml-14 md:ml-0 px-3 py-1 hover:bg-lime2 hover:text-white transition-all duration-300 lato"
@@ -172,7 +172,7 @@ const Navbar = () => {
           >
             Sign Up
           </NavLink>
-        )}
+        )} */}
       </div>
     </nav>
   );
