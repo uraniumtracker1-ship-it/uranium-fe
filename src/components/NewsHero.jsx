@@ -41,6 +41,8 @@ const NewsHero = ({ newsData }) => {
     return <Loader />;
   }
 
+  console.log(newsData);
+
   return (
     <div className="py-16 px-0 md:px-0 md:py-20">
       <div className="container mx-auto w-full">
@@ -48,10 +50,11 @@ const NewsHero = ({ newsData }) => {
           {/* Left Section - Large Image */}
           <div className="lg:col-span-2 h-full">
             <Link
+              target="_blank"
               to={`${
-                newsData?.featured_news?.link
-                  ? newsData?.featured_news?.link
-                  : "https://www.mining-technology.com/news/putin-calls-for-export-limits-on-russian-nickel-uranium-and-titanium/"
+                newsData[0]?.news_link
+                  ? newsData[0]?.news_link
+                  : "https://www.mining-{newsData[1]?.category}.com/news/putin-calls-for-export-limits-on-russian-nickel-uranium-and-titanium/"
               } `}
               className="block h-full"
             >
@@ -59,34 +62,32 @@ const NewsHero = ({ newsData }) => {
               {/* Link to individual news page */}
               <div className="relative h-[559px] group overflow-hidden animate-large-img">
                 <img
-                  src={newsData?.featured_news?.image_url}
+                  src={newsData[0]?.image_url}
                   alt="Oculus Quest X Headset"
                   className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500 object-bottom"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/40 to-transparent"></div>
                 <div className="absolute bottom-6 left-5 text-white z-10">
                   <span className="bg-lime1 text-black font-semibold text-xs px-2 py-1 uppercase">
-                    {newsData?.featured_news?.publisher}
+                    {newsData[0]?.category}
                   </span>
                   <h2 className="text-2xl font-semibold pr-6 mt-4 leading-[35px]">
-                    {newsData?.featured_news?.title}
+                    {newsData[0]?.title}
                   </h2>
                   <div className="flex gap-x-3 items-center">
                     <p className="text-[13.5px] lato text-white/80 mt-5">
-                      {newsData?.featured_news?.author} –{" "}
+                      {newsData[0]?.publisher} –{" "}
                     </p>
 
                     <p className="text-[13.5px] lato text-white/80 mt-5">
-                      {new Date(
-                        newsData?.featured_news?.published_date
-                          .split("-")
-                          .reverse()
-                          .join("-")
-                      ).toLocaleDateString("en-US", {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric",
-                      })}
+                      {new Date(newsData[0]?.publish_date).toLocaleDateString(
+                        "en-US",
+                        {
+                          year: "numeric",
+                          month: "short",
+                          day: "numeric",
+                        }
+                      )}
                     </p>
                   </div>
                 </div>
@@ -100,21 +101,34 @@ const NewsHero = ({ newsData }) => {
             <Link to="/news/2">
               <div className="relative w-full h-[277px] group overflow-hidden">
                 <img
-                  src="https://www.mining.com/wp-content/uploads/2024/01/Uranium_Energy_Corp_Uranium_Energy_Corp_Completes_Restart_Progra-300x207.jpg"
-                  alt="Uranium Energy"
+                  src={newsData[1]?.image_url}
+                  alt="Not Available"
                   className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/40 to-transparent"></div>
                 <div className="absolute bottom-6 left-5 text-white z-10">
                   <span className="bg-lime1 text-black font-semibold text-[11px] px-2 py-1 uppercase">
-                    Technology
+                    {newsData[1]?.category}
                   </span>
                   <h3 className="text-[20px] leading-[25px] font-semibold mt-2 pr-4">
-                    Uranium Energy restarts uranium production in Wyoming
+                    {newsData[1]?.title}
                   </h3>
-                  <p className="text-xs mt-3 text-white/80 lato">
-                    Mining.com Doe – Aug 21, 2024
-                  </p>
+                  <div className="flex gap-x-3 items-center">
+                    <p className="text-[13.5px] lato text-white/80 mt-5">
+                      {newsData[1]?.publisher} –{" "}
+                    </p>
+
+                    <p className="text-[13.5px] lato text-white/80 mt-5">
+                      {new Date(newsData[1]?.publish_date).toLocaleDateString(
+                        "en-US",
+                        {
+                          year: "numeric",
+                          month: "short",
+                          day: "numeric",
+                        }
+                      )}
+                    </p>
+                  </div>
                 </div>
               </div>
             </Link>
@@ -123,21 +137,34 @@ const NewsHero = ({ newsData }) => {
             <Link to="/news/3">
               <div className="relative w-full h-[277px] group overflow-hidden">
                 <img
-                  src="https://images.unsplash.com/photo-1567665202038-6c5e97837696?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8dXJhbml1bXxlbnwwfHwwfHx8MA%3D%3D"
-                  alt="Fujifilm’s 102-Megapixel Camera"
+                  src={newsData[2]?.image_url}
+                  alt="Not Available"
                   className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/40 to-transparent"></div>
                 <div className="absolute bottom-6 left-5 text-white z-10">
                   <span className="bg-lime1 text-black font-semibold text-[11px] px-2 py-1 uppercase">
-                    Technology
+                    {newsData[2]?.category}
                   </span>
                   <h3 className="text-[20px] leading-[25px] font-semibold mt-2 pr-4">
-                    ERA scores win in battle to keep Jabikula uranium lease
+                    {newsData[2]?.title}
                   </h3>
-                  <p className="text-xs mt-3 text-white/80 lato">
-                    Mining.com Doe – Aug 21, 2024
-                  </p>
+                  <div className="flex gap-x-3 items-center">
+                    <p className="text-[13.5px] lato text-white/80 mt-5">
+                      {newsData[2]?.publisher} –{" "}
+                    </p>
+
+                    <p className="text-[13.5px] lato text-white/80 mt-5">
+                      {new Date(newsData[2]?.publish_date).toLocaleDateString(
+                        "en-US",
+                        {
+                          year: "numeric",
+                          month: "short",
+                          day: "numeric",
+                        }
+                      )}
+                    </p>
+                  </div>
                 </div>
               </div>
             </Link>
