@@ -8,15 +8,25 @@ import HomePriceChart from "../components/HomePriceChart";
 import HomeTableNews from "../components/HomeTableNews";
 // import HomeUraniumBlogs from "../components/HomeUraniumBlogs";
 import UraniumElementOfOpp from "../components/HomeUrElmOfOpportunity";
-import HomeVideoSec from "../components/HomeVideoSec";
+// import HomeVideoSec from "../components/HomeVideoSec";
 import Marquee from "../components/Marquee";
 import Navbar from "../components/Navbar";
 import { HomeContext } from "../context/HomeContext";
 import Loader from "../components/Loader";
-import { VideoProvider } from "../context/VideoContext";
+import HomeUraniumStocksLatest from "../components/HomeUraniumStocksLatest";
+// import { VideoProvider } from "../context/VideoContext";
 
 const Home = () => {
-  const { data, loading, error } = useContext(HomeContext); // Changed homeData to data
+  const {
+    pricesData,
+    gainersLosersData,
+    marqueeData,
+    latestCompanyNewsData,
+    newsArticlesData,
+    uraniumStocksLatestData,
+    loading,
+    error,
+  } = useContext(HomeContext); // Changed homeData to data
 
   if (loading) {
     return <Loader />;
@@ -29,18 +39,28 @@ const Home = () => {
   return (
     <div>
       <Navbar />
-      <HomeHero homeData={data} />
-      <Marquee homeData={data} />
-      <HomePriceChart homeData={data} />
-      <HomeTableNews homeData={data} />
-      <HomeLosarsTableSec homeData={data} />
+      <HomeHero homeData={pricesData} />
+      <Marquee homeData={marqueeData} />
+      <HomePriceChart homeData={pricesData} />
+      <HomeTableNews
+        gainersLosersData={gainersLosersData}
+        latestCompanyNewsData={latestCompanyNewsData}
+      />
+      <HomeLosarsTableSec gainersLosersData={gainersLosersData} />
+
+      <HomeUraniumStocksLatest
+        uraniumStocksLatestData={uraniumStocksLatestData}
+      />
       <UraniumElementOfOpp />
       <DidYouKnow />
-      <HomeFeaturedNewsTweets homeData={data} />
+      <HomeFeaturedNewsTweets
+        newsArticlesData={newsArticlesData}
+        homeData={newsArticlesData} // change this to tweet data
+      />
       {/* <HomeUraniumBlogs /> */}
-      <VideoProvider>
+      {/* <VideoProvider>
         <HomeVideoSec />
-      </VideoProvider>
+      </VideoProvider> */}
 
       <Footer />
     </div>

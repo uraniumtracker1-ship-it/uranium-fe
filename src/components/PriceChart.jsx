@@ -29,7 +29,7 @@ const PriceChart = ({ homeData }) => {
           <table className="w-full text-left text-white border-separate border-spacing-y-0 uranium-table">
             <thead className="text-xs font-light text-white/30 uppercase tracking-wider py-1">
               <tr>
-                {homeData?.uranium_data?.headers?.map((h, i) => (
+                {homeData?.headers?.map((h, i) => (
                   <th
                     key={i}
                     className="px-1 sm:px-3 py-2 sm:py-4 border-b border-white/5"
@@ -40,20 +40,18 @@ const PriceChart = ({ homeData }) => {
               </tr>
             </thead>
             <tbody className="text-[12px] sm:text-[13px] text-white/90">
-              {homeData?.uranium_data?.data
-                ?.slice(0, 5)
-                .map((row, rowIndex) => (
-                  <tr key={rowIndex} className="hover:bg-[#161616]">
-                    {row.map((cellData, cellIndex) => (
-                      <td
-                        key={cellIndex}
-                        className="px-2 sm:px-3 py-2 sm:py-4 border-b border-white/5"
-                      >
-                        {cellData}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
+              {homeData?.data?.slice(0, 5).map((row, rowIndex) => (
+                <tr key={rowIndex} className="hover:bg-[#161616]">
+                  {row.map((cellData, cellIndex) => (
+                    <td
+                      key={cellIndex}
+                      className="px-2 sm:px-3 py-2 sm:py-4 border-b border-white/5"
+                    >
+                      {cellData}
+                    </td>
+                  ))}
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
