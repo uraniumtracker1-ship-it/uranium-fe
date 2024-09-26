@@ -35,14 +35,18 @@ const NewsTrending = ({ newsData }) => {
         Trending News
       </h2>
 
-      <div className="flex justify-between flex-wrap">
-        {newsData.latest_news.map((newsItem) => (
+      <div className="flex justify-between gap-4 flex-wrap">
+        {newsData.map((newsItem) => (
           <div
             key={newsItem.id}
             className="trending-block w-full sm:w-[48%] lg:w-[31%] mb-6"
           >
             <div className="w-full h-[210px] overflow-hidden">
-              <a href={newsItem.link} target="_blank" rel="noopener noreferrer">
+              <a
+                href={newsItem.news_link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <img
                   className="w-full h-full object-cover hover:scale-105 hover:opacity-95 transition-all duration-300"
                   src={newsItem.image_url}
@@ -52,13 +56,17 @@ const NewsTrending = ({ newsData }) => {
             </div>
 
             <div className="py-2">
-              <a href={newsItem.link} target="_blank" rel="noopener noreferrer">
+              <a
+                href={newsItem.news_link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <h1 className="text-[16px] md:text-xl leading-[25px] capitalize text-white/90 font-semibold frank hover:text-white">
                   {newsItem.title}
                 </h1>
               </a>
               <p className="text-[11px] md:text-[12px] lato font-medium text-white/40 mt-2">
-                <span>{formatDate(newsItem.published_date)}</span>
+                <span>{formatDate(newsItem.publish_date)}</span>
                 &nbsp; | &nbsp;<span>{newsItem.publisher}</span>
               </p>
             </div>

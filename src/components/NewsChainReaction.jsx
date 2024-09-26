@@ -43,13 +43,17 @@ const NewsChainReaction = ({ newsData }) => {
       </h2>
 
       <div className="flex justify-between flex-wrap">
-        {newsData?.global_uranium_news?.map((newsItem) => (
+        {newsData.map((newsItem) => (
           <div
             key={newsItem.id}
             className="trending-block w-full sm:w-[48%] lg:w-[22%] mb-6"
           >
             <div className="w-full h-[170px] overflow-hidden">
-              <a href={newsItem.link} target="_blank" rel="noopener noreferrer">
+              <a
+                href={newsItem.news_link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <img
                   className="w-full h-full object-cover hover:scale-105 hover:opacity-95 transition-all duration-300"
                   src={newsItem.image_url}
@@ -60,7 +64,7 @@ const NewsChainReaction = ({ newsData }) => {
 
             <div className="py-2">
               <a
-                href={newsItem.link}
+                href={newsItem.news_link}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block group"
@@ -69,7 +73,7 @@ const NewsChainReaction = ({ newsData }) => {
                   {newsItem.title}
                 </h1>
                 <span className="text-[11px] md:text-[12px] lato font-medium text-white/40 mt-1">
-                  <span>{formatDate(newsItem.published_date)}</span>
+                  <span>{formatDate(newsItem.publish_date)}</span>
                   &nbsp; | &nbsp; <span>{newsItem.publisher}</span>
                 </span>
               </a>
