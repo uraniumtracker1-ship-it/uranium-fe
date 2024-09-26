@@ -5,12 +5,15 @@ import { BrowserRouter } from "react-router-dom";
 import { Provider } from "react-redux";
 import store from "./store";
 import { AuthProvider } from "./context/AuthContext.jsx";
+import { LoaderProvider } from "./context/LoaderContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
     <Provider store={store}>
       <AuthProvider>
-        <App />
+        <LoaderProvider>
+          <App />
+        </LoaderProvider>
       </AuthProvider>
     </Provider>
   </BrowserRouter>

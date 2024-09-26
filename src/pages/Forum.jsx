@@ -1,10 +1,15 @@
+
 import Footer from "../components/Footer";
 import ForumLeft from "../components/ForumLeft";
 import ForumRightScientists from "../components/ForumRightScientists";
 import ForumRightTags from "../components/ForumRightTags";
 import Navbar from "../components/Navbar";
 
+
 const Forum = () => {
+
+
+
   return (
     <div>
       <Navbar />

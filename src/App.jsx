@@ -27,8 +27,17 @@ import { CalendarProvider } from "./context/CalendarContext";
 import { GlossaryProvider } from "./context/GlossaryContext";
 import RequireAuth from "./components/RequireAuth";
 import PersistLogin from "./components/PersistLogin";
+import { useLoader } from "./hooks/useLoader";
+import Loader from "./components/Loader";
+import ForumCategory from "./pages/ForumCategory";
 
 const App = () => {
+  const { loading } = useLoader();
+
+  if (loading) {
+    return <Loader />;
+  }
+
   return (
     <div>
       <Routes>
@@ -130,6 +139,7 @@ const App = () => {
           <Route element={<RequireAuth />}>
             {/* put protected routes in here and implement role based access in require auth if any */}
             <Route path="/forum" element={<Forum />} />
+            <Route path="/category/:id" element={<ForumCategory />} />
           </Route>
         </Route>
       </Routes>

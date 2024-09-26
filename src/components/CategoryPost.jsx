@@ -1,55 +1,19 @@
-import React from "react";
 
-// Array of posts
-const posts = [
-  {
-    id: 1,
-    user: {
-      name: "Ethan Blake",
-      profileImage:
-        "https://cdn.pixabay.com/photo/2016/11/23/00/57/adult-1851571_640.jpg",
-      username: "@ethanblake",
-      timeAgo: "2 hours ago",
-      visibility: "Public",
-    },
-    content:
-      "Dhaka is wonderful no matter what! Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis officia maxime voluptatibus perspiciatis vitae aliquam voluptatum at, minima deleniti nobis. Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deleniti voluptatum molestias incidunt fugit amet obcaecati, magnam ex, cumque nihil, doloribus nisi eos? Est, quam? Eligendi molestiae accusantium dolores animi sed excepturi commodi doloremque recusandae, eos dolorem! Nam nisi quas dolorem. 😊",
-    image: "https://cdn.pixabay.com/photo/2022/12/31/14/32/cat-7688749_640.jpg",
-    stats: {
-      likes: 20,
-      comments: 12,
-      shares: 5,
-    },
-  },
-  {
-    id: 2,
-    user: {
-      name: "Michelle Jones",
-      profileImage:
-        "https://cdn.pixabay.com/photo/2022/10/24/17/22/girl-7543957_640.jpg",
-      username: "@michellejones",
-      timeAgo: "2 minutes ago",
-      visibility: "Public",
-    },
-    content:
-      "Dhaka is wonderful no matter what! Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis officia maxime voluptatibus perspiciatis vitae aliquam voluptatum at, minima deleniti nobis. Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deleniti voluptatum molestias incidunt fugit amet obcaecati, magnam ex, cumque nihil, doloribus nisi eos? Est, quam? Eligendi molestiae accusantium dolores animi sed excepturi commodi doloremque recusandae, eos dolorem! Nam nisi quas dolorem. 😊",
-    image: null, // No image for this post
-    stats: {
-      likes: 20,
-      comments: 9,
-      shares: 5,
-    },
-  },
-];
 
-const CategoryPost = () => {
+
+const CategoryPost = ({ categoryPosts }) => {
+
+
+  if (!categoryPosts) return <>Loading...</>;
+
+
   return (
     <div>
-      {posts.map((post, index) => (
+      {categoryPosts?.map((post, index) => (
         <div
           key={post.id}
           className={`bg-zinc-800/30 rounded-md shadow-md p-4 ${
-            index < posts.length - 1 ? "mb-4" : ""
+            index < categoryPosts?.length - 1 ? "mb-4" : ""
           }`}
         >
           {/* User Profile and Post Header */}

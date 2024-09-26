@@ -1,4 +1,5 @@
 const ForumRightScientists = () => {
+  
   // Scientist data stored in an array of objects
   const scientists = [
     {
