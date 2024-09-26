@@ -81,7 +81,7 @@ const HomeHero = ({ homeData }) => {
             Spot Uranium:
           </h1>
           <h2 className="text-[13px] mt-[-7px] sm:mt-0 sm:text-[14px] md:text-[16px] lg:text-[17.5px] text-white/90 font-medium lato">
-            {homeData?.uranium_data?.spot_price || "Loading..."}
+            {homeData?.spot_price || "Loading..."}
           </h2>
         </div>
         <NavLink
