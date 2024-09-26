@@ -112,7 +112,6 @@ html {
   height: fit-content;
 }
 
-
 /* atom animation style  */
 @keyframes orbit {
   0% {
@@ -201,8 +200,6 @@ html {
   animation: electron-move 2s ease-in-out infinite;
 }
 
-
-
 /* periodic table  */
 .periodic-table-container {
   transform: scale(0.7);
@@ -233,4 +230,34 @@ html {
   position: absolute;
   top: 42px;
   left: 16%;
+}
+
+/* ------------------------------------------------------  */
+/* Style for default checkbox */
+input[type="checkbox"] {
+  appearance: none; /* Removes default checkbox style */
+  width: 15px;
+  height: 15px;
+  background-color: white; /* Red background when unchecked */
+  border: 2px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* Style when checkbox is checked */
+input[type="checkbox"]:checked {
+  background-color: #27ecab; /* Green background when checked */
+}
+
+/* Adding the checkmark */
+input[type="checkbox"]:checked::before {
+  content: "✓";
+  color: black;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
 }

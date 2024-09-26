@@ -27,6 +27,7 @@ import { CalendarProvider } from "./context/CalendarContext";
 import { GlossaryProvider } from "./context/GlossaryContext";
 import RequireAuth from "./components/RequireAuth";
 import PersistLogin from "./components/PersistLogin";
+import NewsVideo from "./pages/NewsVideo";
 
 const App = () => {
   return (
@@ -119,6 +120,14 @@ const App = () => {
             element={
               <div>
                 <ForgotPassword />
+              </div>
+            }
+          />
+          <Route
+            path="/videos"
+            element={
+              <div>
+                <NewsVideo />
               </div>
             }
           />
