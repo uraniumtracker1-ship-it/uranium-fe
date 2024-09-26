@@ -8,22 +8,22 @@ const InvestmentsAtomicPortfolio = ({ stocksData }) => {
 
   // Extract labels and data from stocksData.most_followed_stocks
   const extractTopGainers = (topGainersData) => {
-    const labels = topGainersData.map((item) => item[0]); // Extract stock symbols
-    const data = topGainersData.map((item) => item[1].current_price); // Extract current prices
+    const labels = topGainersData.map((item) => item.ticker_name); // Extract stock symbols
+    const data = topGainersData.map((item) => item.current_price); // Extract current prices
     return { labels, data };
   };
 
   // Extract labels and data from stocksData.top_losers
   const extractTopLosers = (topLosersData) => {
-    const labels = topLosersData.map((item) => item[0]); // Extract stock symbols
-    const data = topLosersData.map((item) => item[1].current_price); // Extract current prices
+    const labels = topLosersData.map((item) => item.ticker_name); // Extract stock symbols
+    const data = topLosersData.map((item) => item.current_price); // Extract current prices
     return { labels, data };
   };
 
   // Extract labels and data from stocksData.top_performing_stocks
   const extractMostFollowed = (mostFollowedData) => {
-    const labels = mostFollowedData.map((item) => item[0]); // Extract stock symbols
-    const data = mostFollowedData.map((item) => item[1].current_price); // Extract current prices
+    const labels = mostFollowedData.map((item) => item.ticker_name); // Extract stock symbols
+    const data = mostFollowedData.map((item) => item.current_price); // Extract current prices
     return { labels, data };
   };
 
