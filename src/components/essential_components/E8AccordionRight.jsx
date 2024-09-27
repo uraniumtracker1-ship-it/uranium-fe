@@ -51,20 +51,17 @@ const AccordionItemRight = ({ title, content }) => {
 
 // AccordionRight Component to map over glossary terms
 const AccordionRight = ({ glossaryData }) => {
-  // Get glossary terms from API data
-  const glossaryTerms = glossaryData.glossary_terms || [];
-
-  // Calculate the second half of the array length
-  const halfLength = Math.ceil(glossaryTerms.length / 2);
-  const secondHalfTerms = glossaryTerms.slice(halfLength);
+  // The data is an array, so directly slice it
+  const halfLength = Math.ceil(glossaryData.length / 2);
+  const secondHalfTerms = glossaryData.slice(halfLength);
 
   return (
     <div className="accordion-container">
       {secondHalfTerms.map((termData, index) => (
         <AccordionItemRight
           key={index}
-          title={termData.term}
-          content={termData.definition}
+          title={termData.title} // Access title correctly from the glossary data
+          content={termData.content} // Access content correctly from the glossary data
         />
       ))}
     </div>
