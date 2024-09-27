@@ -4,7 +4,7 @@ import { useState } from "react";
 const AccordionItemLeft = ({ title, content }) => {
   // State to track whether the accordion is open
   const [isOpen, setIsOpen] = useState(false);
-
+  // console.log(glossaryData);
   // Function to handle click event
   const toggleAccordion = () => {
     setIsOpen(!isOpen);
@@ -51,19 +51,16 @@ const AccordionItemLeft = ({ title, content }) => {
 
 // Accordion Component to map over glossary terms
 const AccordionLeft = ({ glossaryData }) => {
-  // Get glossary terms from API data
-  const glossaryTerms = glossaryData.glossary_terms || [];
-
   // Calculate half of the array length
-  const halfLength = Math.ceil(glossaryTerms.length / 2);
+  const halfLength = Math.ceil(glossaryData.length / 2);
 
   return (
     <div className="accordion-container">
-      {glossaryTerms.slice(0, halfLength).map((termData, index) => (
+      {glossaryData.slice(0, halfLength).map((termData, index) => (
         <AccordionItemLeft
           key={index}
-          title={termData.term}
-          content={termData.definition}
+          title={termData.title}
+          content={termData.content}
         />
       ))}
     </div>
