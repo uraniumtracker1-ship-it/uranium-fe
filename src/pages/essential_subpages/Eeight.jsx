@@ -3,22 +3,9 @@ import EssentialSubHero from "../../components/essential_components/EssentialSub
 import Footer from "../../components/Footer";
 import AccordionItemLeft from "../../components/essential_components/E8AccordionLeft";
 import AccordionItemRight from "../../components/essential_components/E8AccordionRight";
-import { GlossaryContext } from "../../context/GlossaryContext";
-import Loader from "../../components/Loader";
-
-import { useContext } from "react";
+import glossaryData from "../../glossaryData.js";
 
 const Eeight = () => {
-  const { data, loading, error } = useContext(GlossaryContext); // Changed homeData to data
-
-  if (loading) {
-    return <Loader />;
-  }
-
-  if (error) {
-    return <div>Error: {error.message}</div>;
-  }
-
   document.querySelectorAll(".accordion").forEach((accordion) => {
     accordion.addEventListener("click", function () {
       this.querySelector("svg").classList.toggle("rotate-180");
@@ -45,22 +32,20 @@ const Eeight = () => {
             {/*  left  */}
             <div className="w-full md:w-[47%] px-5">
               <div className="max-w-2xl mx-auto space-y-4 md:pb-10 pt-4">
-                <AccordionItemLeft glossaryData={data} />
+                <AccordionItemLeft glossaryData={glossaryData} />
               </div>
             </div>
 
             {/* right  */}
             <div className="w-full md:w-[47%] px-5">
               <div className="max-w-2xl mx-auto space-y-4 md:pb-10 pt-4">
-                <AccordionItemRight glossaryData={data}/>
+                <AccordionItemRight glossaryData={glossaryData} />
               </div>
             </div>
           </div>
         </div>
       </div>
-
       {/* accordion  */}
-
       <Footer />
     </div>
   );
