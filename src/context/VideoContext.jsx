@@ -10,12 +10,12 @@ export const VideoProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const apiUrl = "https://web-production-d96b.up.railway.app";
+  const apiUrl = "https://web-production-d96b.up.railway.app/api";
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get(`${apiUrl}/youtube-videos`);
+        const response = await axios.get(`${apiUrl}/youtube-videos/`);
         console.log(response.data); // Debugging to check API response
         setData(response.data);
         setLoading(false);

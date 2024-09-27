@@ -8,13 +8,13 @@ import HomePriceChart from "../components/HomePriceChart";
 import HomeTableNews from "../components/HomeTableNews";
 // import HomeUraniumBlogs from "../components/HomeUraniumBlogs";
 import UraniumElementOfOpp from "../components/HomeUrElmOfOpportunity";
-// import HomeVideoSec from "../components/HomeVideoSec";
+import HomeVideoSec from "../components/HomeVideoSec";
 import Marquee from "../components/Marquee";
 import Navbar from "../components/Navbar";
 import { HomeContext } from "../context/HomeContext";
 import Loader from "../components/Loader";
 import HomeUraniumStocksLatest from "../components/HomeUraniumStocksLatest";
-// import { VideoProvider } from "../context/VideoContext";
+import { VideoProvider } from "../context/VideoContext";
 
 const Home = () => {
   const {
@@ -58,9 +58,9 @@ const Home = () => {
         homeData={newsArticlesData} // change this to tweet data
       />
       {/* <HomeUraniumBlogs /> */}
-      {/* <VideoProvider>
+      <VideoProvider>
         <HomeVideoSec />
-      </VideoProvider> */}
+      </VideoProvider>
 
       <Footer />
     </div>
