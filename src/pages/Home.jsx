@@ -15,6 +15,7 @@ import { HomeContext } from "../context/HomeContext";
 import Loader from "../components/Loader";
 import HomeUraniumStocksLatest from "../components/HomeUraniumStocksLatest";
 import { VideoProvider } from "../context/VideoContext";
+import HomeInsiderTransactions from "../components/HomeInsiderTransactions";
 
 const Home = () => {
   const {
@@ -24,6 +25,7 @@ const Home = () => {
     latestCompanyNewsData,
     newsArticlesData,
     uraniumStocksLatestData,
+    insiderTransactionsData,
     loading,
     error,
   } = useContext(HomeContext); // Changed homeData to data
@@ -48,8 +50,11 @@ const Home = () => {
       />
       <HomeLosarsTableSec gainersLosersData={gainersLosersData} />
 
-      <HomeUraniumStocksLatest
+      {/* <HomeUraniumStocksLatest
         uraniumStocksLatestData={uraniumStocksLatestData}
+      /> */}
+      <HomeInsiderTransactions
+        insiderTransactionsData={insiderTransactionsData}
       />
       <UraniumElementOfOpp />
       <DidYouKnow />

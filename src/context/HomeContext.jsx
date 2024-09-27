@@ -12,6 +12,7 @@ export const HomeProvider = ({ children }) => {
   const [newsArticlesData, setNewsArticlesData] = useState(null);
   const [uraniumStocksLatestData, setUraniumStocksLatestData] = useState(null);
   const [marqueeData, setmarqueeData] = useState(null);
+  const [insiderTransactionsData, setInsiderTransactionsData] = useState(null);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -55,6 +56,12 @@ export const HomeProvider = ({ children }) => {
         );
         setmarqueeData(marqueeResponse.data);
 
+        // Fetch marquee data
+        const insiderTransactionResponse = await axios.get(
+          `${apiUrl}/insider-transactions/`
+        );
+        setInsiderTransactionsData(insiderTransactionResponse.data);
+
         setLoading(false);
       } catch (err) {
         setError(err);
@@ -74,6 +81,7 @@ export const HomeProvider = ({ children }) => {
         latestCompanyNewsData,
         newsArticlesData,
         uraniumStocksLatestData,
+        insiderTransactionsData,
         loading,
         error,
       }}
