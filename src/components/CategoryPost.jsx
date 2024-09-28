@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 // Fake user data for the commenter
 const fakeUser = {
@@ -65,10 +65,17 @@ const posts = [
   },
 ];
 
-const CategoryPost = () => {
+const CategoryPost = ({categoryPosts}) => {
+
+  console.log("categoryPosts -------", categoryPosts)
+
   const [commentVisibility, setCommentVisibility] = useState({});
-  const [postsState, setPostsState] = useState(posts);
+  const [postsState, setPostsState] = useState([]);
   const [commentText, setCommentText] = useState({}); // Store individual comment text for each post
+
+  useEffect(()=>{
+    setPostsState(categoryPosts);
+  },[categoryPosts])
 
   // Toggle comment box visibility for a specific post
   const handleCommentClick = (postId) => {
@@ -95,7 +102,7 @@ const CategoryPost = () => {
             ? {
                 ...post,
                 comments: [
-                  ...post.comments,
+                  ...(post.comments || []),
                   {
                     user: fakeUser,
                     text: commentText[postId],
@@ -180,7 +187,7 @@ const CategoryPost = () => {
             <div className="flex gap-2">
               <span>❤️ {post.stats.likes}</span>
             </div>
-            <div className="flex gap-3 font-normal text-white/50 lato items-center">
+            <div className="flex gap-3 font-normal text-white/50 items-center">
               <span>{post.stats.comments} Comments</span>
               <span className="mx-2">•</span>
               <span>{post.stats.shares} Share</span>
@@ -227,7 +234,7 @@ const CategoryPost = () => {
               {/* Display Comments */}
 
               <div className="mt-4 space-y-3">
-                {post.comments.map((comment, commentIndex) => (
+                {post.comments && post.comments.map((comment, commentIndex) => (
                   <div
                     key={commentIndex}
                     className="bg-black1 p-3 rounded-md shadow-md"
