@@ -1,29 +1,17 @@
 import Loader from "./Loader";
 
+// Function to standardize date format
+const formatDate = (dateString) => {
+  const date = new Date(dateString);
+  // Format the date to "Sep 26, 2024"
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+};
+
 const NewsTrending = ({ newsData }) => {
-  // Function to standardize date format
-  const formatDate = (dateString) => {
-    let date;
-    if (dateString.includes("T")) {
-      // Handle ISO format: "2024-09-12T00:00:00"
-      date = new Date(dateString);
-    } else if (dateString.includes(",")) {
-      // Handle format: "Friday, 6 September 2024"
-      date = new Date(dateString);
-    } else {
-      // Handle format: "12-09-2024"
-      const [day, month, year] = dateString.split("-");
-      date = new Date(`${year}-${month}-${day}`);
-    }
-
-    // Format the date to "Sep 6, 2024"
-    return date.toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
-  };
-
   if (!newsData) {
     return <Loader />;
   }
@@ -62,12 +50,12 @@ const NewsTrending = ({ newsData }) => {
                 rel="noopener noreferrer"
               >
                 <h1 className="text-[16px] md:text-xl leading-[25px] capitalize text-white/90 font-semibold frank hover:text-white">
-                  {newsItem.title}
+                  {newsItem.title || "N/A"}
                 </h1>
               </a>
               <p className="text-[11px] md:text-[12px] lato font-medium text-white/40 mt-2">
-                <span>{formatDate(newsItem.publish_date)}</span>
-                &nbsp; | &nbsp;<span>{newsItem.publisher}</span>
+                <span>{formatDate(newsItem.publish_date) || "N/A"}</span>
+                &nbsp; | &nbsp;<span>{newsItem.publisher || "N/A"}</span>
               </p>
             </div>
           </div>
