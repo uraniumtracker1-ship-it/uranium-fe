@@ -23,7 +23,7 @@ const YouTubeVideos = () => {
   };
 
   return (
-    <div className="py-12 mt-7 sm:py-16 md:py-24 px-4 sm:px-6 md:px-8 lg:px-20 overflow-x-hidden">
+    <div className="py-12 -mt-8 sm:py-16 md:py-18 px-4 sm:px-6 md:px-8 lg:px-20 overflow-x-hidden">
       <div className="mb-8 py-4 lg:py-10 trending-section">
         {/* Title Section */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-5 sm:mb-10 title-section">
