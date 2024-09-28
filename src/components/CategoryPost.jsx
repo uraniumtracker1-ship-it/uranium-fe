@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import axiosInstance, { axiosPrivate } from "../api/axios";
 
 // Fake user data for the commenter
 const fakeUser = {
@@ -65,17 +66,16 @@ const posts = [
   },
 ];
 
-const CategoryPost = ({categoryPosts}) => {
-
-  console.log("categoryPosts -------", categoryPosts)
+const CategoryPost = ({ categoryPosts }) => {
+  console.log("categoryPosts -------", categoryPosts);
 
   const [commentVisibility, setCommentVisibility] = useState({});
   const [postsState, setPostsState] = useState([]);
   const [commentText, setCommentText] = useState({}); // Store individual comment text for each post
 
-  useEffect(()=>{
+  useEffect(() => {
     setPostsState(categoryPosts);
-  },[categoryPosts])
+  }, [categoryPosts]);
 
   // Toggle comment box visibility for a specific post
   const handleCommentClick = (postId) => {
@@ -93,8 +93,34 @@ const CategoryPost = ({categoryPosts}) => {
     }));
   };
 
+  async function addComment(postId) {
+    try {
+      const response = await axiosPrivate.post("api/forum/comments/", {
+        post_id: postId,
+        post: postId,
+        content: commentText[postId],
+      });
+      return response;
+    } catch (error) {
+      console.log(error);
+      return null;
+    }
+  }
+
+  async function deleteComment(commentIndex) {
+    try {
+      const response = await axiosInstance.delete(
+        `api/forum/comments/${commentIndex}/`
+      );
+      return response;
+    } catch (error) {
+      console.log(error);
+      return null;
+    }
+  }
+
   // Handle adding a new comment
-  const handleAddComment = (postId) => {
+  const handleAddComment = async (postId) => {
     if (commentText[postId]) {
       setPostsState((prevPosts) =>
         prevPosts.map((post) =>
@@ -114,6 +140,11 @@ const CategoryPost = ({categoryPosts}) => {
             : post
         )
       );
+
+      const response = await addComment(postId);
+
+      console.log("addComment response ", response);
+
       // Clear the input field after adding a comment
       setCommentText((prevComments) => ({
         ...prevComments,
@@ -123,7 +154,7 @@ const CategoryPost = ({categoryPosts}) => {
   };
 
   // Handle deleting a comment
-  const handleDeleteComment = (postId, commentIndex) => {
+  const handleDeleteComment = async (postId, commentIndex) => {
     setPostsState((prevPosts) =>
       prevPosts.map((post) =>
         post.id === postId
@@ -136,6 +167,8 @@ const CategoryPost = ({categoryPosts}) => {
           : post
       )
     );
+
+    await deleteComment(commentIndex);
   };
 
   return (
@@ -234,39 +267,40 @@ const CategoryPost = ({categoryPosts}) => {
               {/* Display Comments */}
 
               <div className="mt-4 space-y-3">
-                {post.comments && post.comments.map((comment, commentIndex) => (
-                  <div
-                    key={commentIndex}
-                    className="bg-black1 p-3 rounded-md shadow-md"
-                  >
-                    <div className="flex items-start">
-                      <img
-                        src={comment.user.avatar}
-                        alt="User Avatar"
-                        className="w-8 h-8 rounded-full mr-3 object-cover"
-                      />
-                      <div className="text-white">
-                        <div className="flex items-center mb-1">
-                          <h3 className="font-semibold text-base text-white/95 mr-2">
-                            {comment.user.name}
-                          </h3>
-                          <span className="text-xs text-white/50">
-                            {getRelativeTime(comment.timestamp)}
-                          </span>
+                {post.comments &&
+                  post.comments.map((comment, commentIndex) => (
+                    <div
+                      key={commentIndex}
+                      className="bg-black1 p-3 rounded-md shadow-md"
+                    >
+                      <div className="flex items-start">
+                        <img
+                          src={comment.user.avatar}
+                          alt="User Avatar"
+                          className="w-8 h-8 rounded-full mr-3 object-cover"
+                        />
+                        <div className="text-white">
+                          <div className="flex items-center mb-1">
+                            <h3 className="font-semibold text-base text-white/95 mr-2">
+                              {comment.user.name}
+                            </h3>
+                            <span className="text-xs text-white/50">
+                              {getRelativeTime(comment.timestamp)}
+                            </span>
+                          </div>
+                          <p className="text-white/70 mb-2">{comment.text}</p>
                         </div>
-                        <p className="text-white/70 mb-2">{comment.text}</p>
+                        <button
+                          className="ml-auto text-white/40 hover:text-red-400"
+                          onClick={() =>
+                            handleDeleteComment(post.id, commentIndex)
+                          }
+                        >
+                          <i className="ri-delete-bin-line"></i>
+                        </button>
                       </div>
-                      <button
-                        className="ml-auto text-white/40 hover:text-red-400"
-                        onClick={() =>
-                          handleDeleteComment(post.id, commentIndex)
-                        }
-                      >
-                        <i className="ri-delete-bin-line"></i>
-                      </button>
                     </div>
-                  </div>
-                ))}
+                  ))}
               </div>
             </div>
           )}
