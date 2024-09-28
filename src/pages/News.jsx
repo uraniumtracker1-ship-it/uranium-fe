@@ -9,7 +9,15 @@ import Loader from "../components/Loader";
 import { useContext } from "react";
 
 const News = () => {
-  const { data, loading, error } = useContext(NewsContext); // Correct context usage
+  const {
+    iaeaData,
+    nucnetData,
+    worldNuclearData,
+    miningComData,
+    northernMinerData,
+    loading,
+    error,
+  } = useContext(NewsContext); // Correct context usage
 
   if (loading) {
     return <Loader />;
@@ -22,10 +30,13 @@ const News = () => {
   return (
     <div>
       <Navbar />
-      <NewsHero newsData={data} />
-      <NewsTrending newsData={data} />
-      <NewsFissionFresh newsData={data} />
-      <NewsChainReaction newsData={data} />
+      <NewsHero newsData={iaeaData} />
+      <NewsTrending newsData={nucnetData} />
+      <NewsFissionFresh
+        newsData={miningComData}
+        northernMinerData={northernMinerData}
+      />
+      <NewsChainReaction newsData={worldNuclearData} />
       <Footer />
     </div>
   );

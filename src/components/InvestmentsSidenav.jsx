@@ -1,25 +1,7 @@
 import { useEffect } from "react";
-// import { gsap } from "gsap";
-// import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-// gsap.registerPlugin(ScrollTrigger);
 
 const InvestmentsSidenav = () => {
   useEffect(() => {
-    // GSAP animation for side navigation
-    // gsap.from(".sidenav-animation", {
-    //   y: -100,
-    //   opacity: 0,
-    //   duration: 1,
-    //   ease: "power2.out",
-    //   scrollTrigger: {
-    //     trigger: ".sidenav-animation",
-    //     start: "top 80%",
-    //     end: "top 60%",
-    //     // toggleActions: "play none none reverse",
-    //   },
-    // });
-
     // Smooth scrolling logic for sidenav links
     const anchors = document.querySelectorAll(".sidenav a");
     anchors.forEach((anchor) => {
@@ -33,7 +15,7 @@ const InvestmentsSidenav = () => {
         // Scroll to the target element with an offset for fixed headers
         if (targetElement) {
           window.scrollTo({
-            top: targetElement.offsetTop - 1, // Adjust based on header height
+            top: targetElement.offsetTop - 105, // Adjust based on header height
             behavior: "smooth",
           });
         }

@@ -4,7 +4,6 @@ import axiosInstance from "../api/axios";
 
 // Create the context for Home page
 export const GlossaryContext = createContext();
-
 // Create a provider component for Home
 export const GlossaryProvider = ({ children }) => {
   const [data, setData] = useState(null);
@@ -23,10 +22,8 @@ export const GlossaryProvider = ({ children }) => {
         setLoading(false);
       }
     };
-
     fetchData();
   }, []);
-
   return (
     <GlossaryContext.Provider value={{ data, loading, error }}>
       {children}

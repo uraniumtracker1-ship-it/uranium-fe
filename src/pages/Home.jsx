@@ -13,10 +13,22 @@ import Marquee from "../components/Marquee";
 import Navbar from "../components/Navbar";
 import { HomeContext } from "../context/HomeContext";
 import Loader from "../components/Loader";
+import HomeUraniumStocksLatest from "../components/HomeUraniumStocksLatest";
 import { VideoProvider } from "../context/VideoContext";
+import HomeInsiderTransactions from "../components/HomeInsiderTransactions";
 
 const Home = () => {
-  const { data, loading, error } = useContext(HomeContext); // Changed homeData to data
+  const {
+    pricesData,
+    gainersLosersData,
+    marqueeData,
+    latestCompanyNewsData,
+    newsArticlesData,
+    uraniumStocksLatestData,
+    insiderTransactionsData,
+    loading,
+    error,
+  } = useContext(HomeContext); // Changed homeData to data
 
   if (loading) {
     return <Loader />;
@@ -29,14 +41,27 @@ const Home = () => {
   return (
     <div>
       <Navbar />
-      <HomeHero homeData={data} />
-      <Marquee homeData={data} />
-      <HomePriceChart homeData={data} />
-      <HomeTableNews homeData={data} />
-      <HomeLosarsTableSec homeData={data} />
+      <HomeHero homeData={pricesData} />
+      <Marquee homeData={marqueeData} />
+      <HomePriceChart homeData={pricesData} />
+      <HomeTableNews
+        gainersLosersData={gainersLosersData}
+        latestCompanyNewsData={latestCompanyNewsData}
+      />
+      <HomeLosarsTableSec gainersLosersData={gainersLosersData} />
+
+      {/* <HomeUraniumStocksLatest
+        uraniumStocksLatestData={uraniumStocksLatestData}
+      /> */}
+      <HomeInsiderTransactions
+        insiderTransactionsData={insiderTransactionsData}
+      />
       <UraniumElementOfOpp />
       <DidYouKnow />
-      <HomeFeaturedNewsTweets homeData={data} />
+      <HomeFeaturedNewsTweets
+        newsArticlesData={newsArticlesData}
+        homeData={newsArticlesData} // change this to tweet data
+      />
       {/* <HomeUraniumBlogs /> */}
       <VideoProvider>
         <HomeVideoSec />

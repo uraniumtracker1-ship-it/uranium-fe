@@ -16,8 +16,6 @@ const LatestUraniumCompNews = ({ homeData }) => {
     });
   }, []);
 
-  const { stock_news = [] } = homeData; // Destructure stock_news from homeData
-
   const timeAgo = (dateString) => {
     const publishedDate = new Date(dateString);
     const currentDate = new Date();
@@ -46,13 +44,13 @@ const LatestUraniumCompNews = ({ homeData }) => {
       </h2>
 
       {/* Dynamically render each news item */}
-      {stock_news.length > 0 ? (
-        stock_news.map((news) => (
+      {homeData.length > 0 ? (
+        homeData.map((news) => (
           <div key={news.id} className="border-b border-white/10 pb-5">
             <p className="text-[10.5px] mt-7 font-extrabold lato bg-lime1 pt-[3px] py-[2px] px-2 text-[#161616] w-fit uppercase">
-              {news.ticker}
+              {news.category}
             </p>
-            <a href={news.link} target="_blank" rel="noopener noreferrer">
+            <a href={news.news_link} target="_blank" rel="noopener noreferrer">
               <h2 className="mt-3 text-[15px] md:text-[17px] font-semibold leading-5 md:leading-6 text-white/70 hover:text-lime1">
                 {news.title}
               </h2>
@@ -60,7 +58,7 @@ const LatestUraniumCompNews = ({ homeData }) => {
             <p className="text-[11px] md:text-[12px] roboto mt-2 font-normal text-white/35">
               <span>
                 <i className="ri-time-line mr-1"></i>{" "}
-                {timeAgo(news.published_date)}
+                {timeAgo(news.publish_date)}
               </span>{" "}
               &nbsp; | &nbsp; <span>{news.publisher}</span>
             </p>

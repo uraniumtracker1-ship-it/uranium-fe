@@ -12,7 +12,6 @@ export const InvestmentProvider = ({ children }) => {
   const [error, setError] = useState(null);
 
 
-
   useEffect(() => {
     const fetchData = async () => {
       try {

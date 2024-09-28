@@ -30,6 +30,7 @@ import PersistLogin from "./components/PersistLogin";
 import { useLoader } from "./hooks/useLoader";
 import Loader from "./components/Loader";
 import ForumCategory from "./pages/ForumCategory";
+import NewsVideo from "./pages/NewsVideo";
 
 const App = () => {
   const { loading } = useLoader();
@@ -86,6 +87,7 @@ const App = () => {
             path="/essentials/e8"
             element={
               <GlossaryProvider>
+                {" "}
                 <Eeight />
               </GlossaryProvider>
             }
@@ -128,6 +130,14 @@ const App = () => {
             element={
               <div>
                 <ForgotPassword />
+              </div>
+            }
+          />
+          <Route
+            path="/videos"
+            element={
+              <div>
+                <NewsVideo />
               </div>
             }
           />

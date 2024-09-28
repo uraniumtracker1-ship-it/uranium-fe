@@ -5,20 +5,16 @@ import AccordionItemLeft from "../../components/essential_components/E8Accordion
 import AccordionItemRight from "../../components/essential_components/E8AccordionRight";
 import { GlossaryContext } from "../../context/GlossaryContext";
 import Loader from "../../components/Loader";
-
 import { useContext } from "react";
 
 const Eeight = () => {
   const { data, loading, error } = useContext(GlossaryContext); // Changed homeData to data
-
   if (loading) {
     return <Loader />;
   }
-
   if (error) {
     return <div>Error: {error.message}</div>;
   }
-
   document.querySelectorAll(".accordion").forEach((accordion) => {
     accordion.addEventListener("click", function () {
       this.querySelector("svg").classList.toggle("rotate-180");
@@ -52,15 +48,13 @@ const Eeight = () => {
             {/* right  */}
             <div className="w-full md:w-[47%] px-5">
               <div className="max-w-2xl mx-auto space-y-4 md:pb-10 pt-4">
-                <AccordionItemRight glossaryData={data}/>
+                <AccordionItemRight glossaryData={data} />
               </div>
             </div>
           </div>
         </div>
       </div>
-
       {/* accordion  */}
-
       <Footer />
     </div>
   );

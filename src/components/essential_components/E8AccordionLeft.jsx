@@ -49,7 +49,7 @@ const AccordionItemLeft = ({ title, content }) => {
   );
 };
 
-// Accordion Component to map over glossary terms
+// AccordionLeft Component to map over glossary terms
 const AccordionLeft = ({ glossaryData }) => {
   // Get glossary terms from API data
   const glossaryTerms = glossaryData.glossary_terms || [];
