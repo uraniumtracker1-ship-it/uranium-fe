@@ -24,7 +24,7 @@ import { NewsProvider } from "./context/NewsContext";
 import { InvestmentProvider } from "./context/InvestmentContext";
 import { NuclearProvider } from "./context/NuclearContext";
 import { CalendarProvider } from "./context/CalendarContext";
-// import { GlossaryProvider } from "./context/GlossaryContext";
+import { GlossaryProvider } from "./context/GlossaryContext";
 import RequireAuth from "./components/RequireAuth";
 import PersistLogin from "./components/PersistLogin";
 import NewsVideo from "./pages/NewsVideo";
@@ -74,7 +74,15 @@ const App = () => {
           <Route path="/essentials/e5" element={<Efive />} />
           <Route path="/essentials/e6" element={<Esix />} />
           <Route path="/essentials/e7" element={<Eseven />} />
-          <Route path="/essentials/e8" element={<Eeight />} />
+          <Route
+            path="/essentials/e8"
+            element={
+              <GlossaryProvider>
+                {" "}
+                <Eeight />
+              </GlossaryProvider>
+            }
+          />
 
           <Route
             path="/nuclear"
