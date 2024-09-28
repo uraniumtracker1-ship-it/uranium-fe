@@ -1,6 +1,45 @@
-import React from "react";
+import { useState } from "react";
+import axiosInstance from "../api/axios";
+import useAxiosPrivate from "../hooks/useAxiosPrivate";
+import { toast } from "react-toastify";
 
-const CateogryCreatePost = () => {
+const CateogryCreatePost = ({ id }) => {
+  const [loading, setLoading] = useState(false);
+  const axiosPrivate = useAxiosPrivate();
+
+  const [post, setPost] = useState({
+    title: "",
+    content: "",
+    image: null,
+  });
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      setLoading(true);
+      await axiosPrivate.post("/api/forum/posts/", {
+        category: id,
+        title: post.title,
+        content: post.content,
+        image: post.image,
+      });
+
+      setPost({
+        content: "",
+        image: null,
+        title: "",
+      });
+
+      toast.success("Post created successfully");
+    } catch (error) {
+      console.log(error);
+      toast.error("Failed to create post");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="bg-zinc-800/30 p-6 rounded-md shadow-md">
       <div className="flex flex-col">
@@ -13,6 +52,8 @@ const CateogryCreatePost = () => {
           />
           <textarea
             rows="5"
+            value={post.title}
+            onChange={(e) => setPost({ ...post, title: e.target.value })}
             placeholder="Share what are you thinking here..."
             className="bg-black1 text-white w-full p-4 border-none focus:outline-none resize-y rounded-md placeholder-white/20"
           ></textarea>
@@ -27,11 +68,16 @@ const CateogryCreatePost = () => {
               htmlFor="galleryInput"
               className="cursor-pointer text-white/30"
             >
-              <i className="ri-image-fill text-xl hover:text-lime2"></i>
+              <i
+                className={`ri-image-fill text-xl hover:text-lime2 ${
+                  post.image ? "text-lime2" : "text-white/30"
+                }`}
+              ></i>
             </label>
             <input
               type="file"
               id="galleryInput"
+              onChange={(e) => setPost({ ...post, image: e.target.files[0] })}
               accept="image/*"
               className="hidden"
             />
@@ -42,7 +88,11 @@ const CateogryCreatePost = () => {
             <input type="file" id="pinInput" className="hidden" />
           </div>
 
-          <button className="bg-lime1 flex items-center px-3 pr-[14px] py-[3px] font-medium rounded-sm text-black hover:bg-lime2 cursor-pointer">
+          <button
+            onClick={handleSubmit}
+            disabled={loading}
+            className="bg-lime1 flex items-center px-3 pr-[14px] py-[3px] font-medium rounded-sm text-black hover:bg-lime2 cursor-pointer"
+          >
             <i className="ri-send-plane-fill text-[18px] mt-1 mr-2"></i>
             Post
           </button>

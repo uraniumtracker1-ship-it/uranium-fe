@@ -1,5 +1,5 @@
 import Navbar from "../components/Navbar";
-import CateogryCreatePost from "../components/CateogryCreatePostCateogryCreatePost";
+import CateogryCreatePost from "../components/CateogryCreatePost";
 import CategoryPost from "../components/CategoryPost";
 import CategoryMemberTagSection from "../components/CategoryMemberTagSection";
 import Footer from "../components/Footer";
@@ -67,7 +67,7 @@ const ForumCategory = () => {
           {/**Left side */}
           <div className="flex-1 space-y-6 md:mb-24 mt-5">
             {/*original post section */}
-            <CateogryCreatePost />
+            <CateogryCreatePost id={id} />
             <CategoryPost categoryPosts={posts} />
           </div>
           {/*right side part */}

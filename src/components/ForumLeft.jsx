@@ -14,9 +14,9 @@ const ForumLeft = () => {
     const response = await axiosPrivate.get("/api/forum/categories/");
     setCategories([]);
     response.data.forEach((category) => {
-      console.log("category ", category);
       console.log(`${BASE_URL}${category.category_image}`);
       const categoryData = {
+        id: category.id,
         title: category.category_name,
         description: category.category_desc,
         posts: category.total_posts,
@@ -87,7 +87,7 @@ const ForumLeft = () => {
                   />
                   <div className="max-w-xs">
                     <div className="font-medium md:font-semibold text-lg mb-1 frank hover:text-lime2 transition-all duration-200">
-                      <Link to={`/forum/category/${category.id}`}>{category.title}</Link>
+                      <Link to={`/category/${category.id}`}>{category.title}</Link>
                     </div>
                     <div className="text-white/40 text-[12.5px] md:text-sm leading-[16px] md:leading-[19px]">
                       {category.description}
