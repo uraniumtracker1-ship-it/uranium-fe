@@ -1,5 +1,4 @@
 import { useState } from "react";
-import axiosInstance from "../api/axios";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import { toast } from "react-toastify";
 

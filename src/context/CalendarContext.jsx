@@ -1,6 +1,5 @@
 import { createContext, useState, useEffect } from "react";
 import axios from "axios";
-import axiosInstance from "../api/axios";
 
 // Create the context for Home page
 export const CalendarContext = createContext();
@@ -11,11 +10,12 @@ export const CalendarProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  const apiUrl = "https://web-production-d96b.up.railway.app/api";
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axiosInstance.get(`calendar`);
+        const response = await axios.get(`${apiUrl}/calendar-events`);
         setData(response.data);
         setLoading(false);
       } catch (err) {
