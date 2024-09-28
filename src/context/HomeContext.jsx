@@ -1,4 +1,5 @@
 import { createContext, useState, useEffect } from "react";
+import axiosInstance from "../api/axios";
 import axios from "axios";
 
 // Create the context for Home page

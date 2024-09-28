@@ -167,6 +167,7 @@ import axios from "axios";
 import { toast, ToastContainer } from "react-toastify"; // Import toast functions
 import "react-toastify/dist/ReactToastify.css"; // Import toast CSS
 import { useAuth } from "../hooks/useAuth"; // Import AuthContext
+import axiosInstance from "../api/axios";
 
 
 const Login = () => {
@@ -214,8 +215,8 @@ const Login = () => {
     e.preventDefault();
     if (validate()) {
       try {
-        const response = await axios.post(
-          "https://web-production-d96b.up.railway.app/auth/login/",
+        const response = await axiosInstance.post(
+          "auth/login/",
           {
             email,
             password,

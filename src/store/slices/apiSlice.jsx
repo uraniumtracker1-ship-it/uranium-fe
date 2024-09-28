@@ -6,7 +6,7 @@ import axiosInstance from "../../api/axios";
 export const fetchVideoData = createAsyncThunk(
   "api/fetchVideoData",
   async () => {
-    const response = await axiosInstance.get("/youtube-videos");
+    const response = await axiosInstance.get("youtube-videos");
     return response.data;
   }
 );

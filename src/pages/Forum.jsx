@@ -6,7 +6,10 @@ import ForumRightTags from "../components/ForumRightTags";
 import Navbar from "../components/Navbar";
 import CategoryForm from "../components/CategoryForm"; // Import the form component
 
+
 const Forum = () => {
+
+
   const [categories, setCategories] = useState([
     {
       title: "Recent News",

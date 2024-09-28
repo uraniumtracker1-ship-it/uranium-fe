@@ -1,5 +1,6 @@
 import { createContext, useState, useEffect } from "react";
 import axios from "axios";
+import axiosInstance from "../api/axios";
 
 // Create the context for News page
 export const NewsContext = createContext();
@@ -17,12 +18,14 @@ export const NewsProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+
   const apiUrl =
     "https://web-production-d96b.up.railway.app/api/news-articles/?limit=4&site_name=";
 
   useEffect(() => {
     const fetchData = async () => {
       try {
+
         // Fetch IAEA news
         const iaeaResponse = await axios.get(`${apiUrl}IAEA`);
         setIaeaData(iaeaResponse.data);

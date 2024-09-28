@@ -9,7 +9,7 @@ const useRefreshToken = () => {
     // `send a get request to the refresh endpoint with the
     //  refresh token stored in httpOnly cookie`
     const response = await axiosInstance.post(
-      "/auth/token/refresh/",
+      "auth/token/refresh/",
       {},
       {
         withCredentials: true,

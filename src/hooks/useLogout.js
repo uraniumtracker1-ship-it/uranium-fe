@@ -9,7 +9,7 @@ const useLogout = () => {
     setAuth({});
     try {
         // clear httpOnly cookie
-      await axiosInstance.post("/auth/logout");   
+      await axiosInstance.post("auth/logout");   
     } catch (err) {
       //console.log("Failed to clear refresh token");
       console.error(err);

@@ -2,7 +2,7 @@ import axios from "axios";
 
 
 
-export const BASE_URL = "https://web-production-d96b.up.railway.app/";
+export const BASE_URL = "https://web-production-d96b.up.railway.app";
 
 
 
