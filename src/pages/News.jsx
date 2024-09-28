@@ -7,6 +7,7 @@ import Footer from "../components/Footer";
 import { NewsContext } from "../context/NewsContext";
 import Loader from "../components/Loader";
 import { useContext } from "react";
+import NewsPressRelease from "../components/NewsPressRelease";
 
 const News = () => {
   const {
@@ -15,6 +16,7 @@ const News = () => {
     worldNuclearData,
     miningComData,
     northernMinerData,
+    pressReleaseData,
     loading,
     error,
   } = useContext(NewsContext); // Correct context usage
@@ -32,6 +34,7 @@ const News = () => {
       <Navbar />
       <NewsHero newsData={iaeaData} />
       <NewsTrending newsData={nucnetData} />
+      <NewsPressRelease newsData={pressReleaseData} />
       <NewsFissionFresh
         newsData={miningComData}
         northernMinerData={northernMinerData}
