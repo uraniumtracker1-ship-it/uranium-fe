@@ -13,6 +13,7 @@ export const NewsProvider = ({ children }) => {
   const [worldNuclearData, setWorldNuclearData] = useState(null);
   const [informKzData, setInformKzData] = useState(null);
   const [northernMinerData, setNorthernMinerData] = useState(null);
+  const [pressReleaseData, setPressReleaseData] = useState(null);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -53,6 +54,12 @@ export const NewsProvider = ({ children }) => {
         );
         setNorthernMinerData(northernMinerResponse.data);
 
+        // Fetch NORTHERN_MINER news
+        const pressReleaseResponse = await axios.get(
+          `https://web-production-d96b.up.railway.app/api/press-release/`
+        );
+        setPressReleaseData(pressReleaseResponse.data);
+
         setLoading(false);
       } catch (err) {
         setError(err);
@@ -73,6 +80,7 @@ export const NewsProvider = ({ children }) => {
         worldNuclearData,
         informKzData,
         northernMinerData,
+        pressReleaseData,
         loading,
         error,
       }}
