@@ -1,8 +1,16 @@
 import Data2NuclearElectricity from "./Data2NuclearElectricity";
+import Data2OtherDemandFactors from "./Data2OtherDemandFactors";
 import Data2Reactors from "./Data2Reactors";
 import Data2UpcomingReactors from "./Data2UpcomingReactors";
 
-const DataDemandDatabase = ({ reactorNuclearData, reactorOperableData }) => {
+const DataDemandDatabase = ({
+  reactorNuclearData,
+  reactorOperableData,
+  electricityDemandData,
+  nationsCommittingData,
+  globalPolicyData,
+  aiDataCenterData,
+}) => {
   return (
     <div
       id="demanddatabase"
@@ -18,6 +26,12 @@ const DataDemandDatabase = ({ reactorNuclearData, reactorOperableData }) => {
         <Data2NuclearElectricity />
         <Data2Reactors reactorOperableData={reactorOperableData} />
         <Data2UpcomingReactors reactorNuclearData={reactorNuclearData} />
+        <Data2OtherDemandFactors
+          electricityDemandData={electricityDemandData}
+          nationsCommittingData={nationsCommittingData}
+          globalPolicyData={globalPolicyData}
+          aiDataCenterData={aiDataCenterData}
+        />
       </div>
     </div>
   );

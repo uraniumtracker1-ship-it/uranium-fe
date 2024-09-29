@@ -14,6 +14,10 @@ export const DataProvider = ({ children }) => {
   const [nuclearElectricityData, setNuclearElectricityData] = useState(null);
   const [reactorNuclearData, setReactorNuclearData] = useState(null);
   const [reactorOperableData, setReactorOperableData] = useState(null);
+  const [electricityDemandData, setElectricityDemandData] = useState(null);
+  const [nationsCommittingData, setNationsCommittingData] = useState(null);
+  const [globalPolicyData, setGlobalPolicyData] = useState(null);
+  const [aiDataCenterData, setAiDataCenterData] = useState(null);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -57,6 +61,30 @@ export const DataProvider = ({ children }) => {
         );
         setReactorOperableData(reactorOperableResponse.data);
 
+        // Fetch other demand factor - electricity demand
+        const electricityDemandResponse = await axios.get(
+          `https://web-production-d96b.up.railway.app/other-demand/future-estimated-electricity/`
+        );
+        setElectricityDemandData(electricityDemandResponse.data);
+
+        // Fetch other demand factor - nations committing
+        const nationsCommittingResponse = await axios.get(
+          `https://web-production-d96b.up.railway.app/other-demand/nations-committing/`
+        );
+        setNationsCommittingData(nationsCommittingResponse.data);
+
+        // Fetch other demand factor - global policy
+        const globalPolicyResponse = await axios.get(
+          `https://web-production-d96b.up.railway.app/other-demand/global-policy/`
+        );
+        setGlobalPolicyData(globalPolicyResponse.data);
+
+        // Fetch other demand factor - ai data center
+        const aiDataCenterResponse = await axios.get(
+          `https://web-production-d96b.up.railway.app/other-demand/ai-data-center/`
+        );
+        setAiDataCenterData(aiDataCenterResponse.data);
+
         setLoading(false);
       } catch (err) {
         setError(err);
@@ -77,6 +105,10 @@ export const DataProvider = ({ children }) => {
         nuclearElectricityData,
         reactorNuclearData,
         reactorOperableData,
+        electricityDemandData,
+        nationsCommittingData,
+        globalPolicyData,
+        aiDataCenterData,
         loading,
         error,
       }}

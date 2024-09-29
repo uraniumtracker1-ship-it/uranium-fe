@@ -17,6 +17,10 @@ const Data = () => {
     nuclearElectricityData,
     reactorNuclearData,
     reactorOperableData,
+    electricityDemandData,
+    nationsCommittingData,
+    globalPolicyData,
+    aiDataCenterData,
     loading,
     error,
   } = useContext(DataContext); // Changed homeData to data
@@ -46,6 +50,10 @@ const Data = () => {
         <DataDemandDatabase
           reactorNuclearData={reactorNuclearData}
           reactorOperableData={reactorOperableData}
+          electricityDemandData={electricityDemandData}
+          nationsCommittingData={nationsCommittingData}
+          globalPolicyData={globalPolicyData}
+          aiDataCenterData={aiDataCenterData}
         />
       </div>
 
