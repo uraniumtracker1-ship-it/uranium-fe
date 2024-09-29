@@ -1,8 +1,14 @@
 import Data1BullMarket from "./Data1BullMarket";
+import Data1PJMResource from "./Data1PJMResource";
 import Data1SWUOver from "./Data1SWUOver";
 import Data1UraniumSpotPrice from "./Data1UraniumSpotPrice";
 
-const DataPricePremiums = ({ pricesData, bullMarketData, swuData }) => {
+const DataPricePremiums = ({
+  pricesData,
+  bullMarketData,
+  swuData,
+  pjmData,
+}) => {
   console.log(swuData);
   return (
     <div className="bg-zinc-800/30 p-8 mt-5 mb-8 rounded-md">
@@ -16,6 +22,7 @@ const DataPricePremiums = ({ pricesData, bullMarketData, swuData }) => {
         <Data1UraniumSpotPrice data={pricesData} />
         <Data1BullMarket data={bullMarketData} />
         <Data1SWUOver data={swuData} />
+        <Data1PJMResource data={pjmData} />
       </div>
     </div>
   );

@@ -7,7 +7,7 @@ import { DataContext } from "../context/DataContext";
 import Loader from "../components/Loader";
 
 const Data = () => {
-  const { pricesData, bullMarketData, swuData, loading, error } =
+  const { pricesData, bullMarketData, swuData, pjmData, loading, error } =
     useContext(DataContext); // Changed homeData to data
 
   if (loading) {
@@ -28,6 +28,7 @@ const Data = () => {
           pricesData={pricesData}
           bullMarketData={bullMarketData}
           swuData={swuData}
+          pjmData={pjmData}
         />
       </div>
     </div>

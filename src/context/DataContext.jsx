@@ -10,6 +10,7 @@ export const DataProvider = ({ children }) => {
   const [pricesData, setPricesData] = useState(null);
   const [bullMarketData, setBullMarketData] = useState(null);
   const [swuData, setSWUData] = useState(null);
+  const [pjmData, setPJMData] = useState(null);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -31,6 +32,10 @@ export const DataProvider = ({ children }) => {
         const swuResponse = await axios.get(`${apiUrl}/swu-over/`);
         setSWUData(swuResponse.data);
 
+        // Fetch PJM Data
+        const pjmResponse = await axios.get(`${apiUrl}/pjm-resource-cleaning/`);
+        setPJMData(pjmResponse.data);
+
         setLoading(false);
       } catch (err) {
         setError(err);
@@ -47,6 +52,7 @@ export const DataProvider = ({ children }) => {
         pricesData,
         bullMarketData,
         swuData,
+        pjmData,
         loading,
         error,
       }}
