@@ -8,6 +8,7 @@ export const DataContext = createContext();
 // Create a provider component for Home
 export const DataProvider = ({ children }) => {
   const [pricesData, setPricesData] = useState(null);
+  const [bullMarketData, setBullMarketData] = useState(null);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -21,7 +22,9 @@ export const DataProvider = ({ children }) => {
         const pricesResponse = await axios.get(`${apiUrl}/daily-spot/`);
         setPricesData(pricesResponse.data);
 
-        
+        // Fetch Uranium Spot Prices
+        const bullMarketResponse = await axios.get(`${apiUrl}/bull-market/`);
+        setBullMarketData(bullMarketResponse.data);
 
         setLoading(false);
       } catch (err) {
@@ -37,6 +40,7 @@ export const DataProvider = ({ children }) => {
     <DataContext.Provider
       value={{
         pricesData,
+        bullMarketData,
         loading,
         error,
       }}

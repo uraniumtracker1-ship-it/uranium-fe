@@ -7,7 +7,8 @@ import { DataContext } from "../context/DataContext";
 import Loader from "../components/Loader";
 
 const Data = () => {
-  const { pricesData, loading, error } = useContext(DataContext); // Changed homeData to data
+  const { pricesData, bullMarketData, loading, error } =
+    useContext(DataContext); // Changed homeData to data
 
   if (loading) {
     return <Loader />;
@@ -23,7 +24,10 @@ const Data = () => {
       <DataNavbar />
 
       <div className="py-16 px-6 md:px-20 md:pb-28 md:pt-7">
-        <DataPricePremiums data={pricesData} />
+        <DataPricePremiums
+          pricesData={pricesData}
+          bullMarketData={bullMarketData}
+        />
       </div>
     </div>
   );

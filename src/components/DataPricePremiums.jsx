@@ -1,6 +1,8 @@
+import Data1BullMarket from "./Data1BullMarket";
 import Data1UraniumSpotPrice from "./Data1UraniumSpotPrice";
 
-const DataPricePremiums = ({ data }) => {
+const DataPricePremiums = ({ pricesData, bullMarketData }) => {
+  //   console.log(bullMarketData);
   return (
     <div className="bg-zinc-800/30 p-8 mt-5 mb-8 rounded-md">
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] ml-[-7px] frank mb-6 lg:mb-12 font-medium text-white capitalize">
@@ -9,8 +11,9 @@ const DataPricePremiums = ({ data }) => {
       </h2>
 
       {/* charts */}
-      <div className="grid grid-cols-1 sm:grid-cols-2">
-        <Data1UraniumSpotPrice data={data} />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-7">
+        <Data1UraniumSpotPrice data={pricesData} />
+        <Data1BullMarket data={bullMarketData} />
       </div>
     </div>
   );
