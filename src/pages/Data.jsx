@@ -6,6 +6,7 @@ import { useContext } from "react";
 import { DataContext } from "../context/DataContext";
 import Loader from "../components/Loader";
 import Footer from "../components/Footer";
+import DataDemandDatabase from "../components/DataDemandDatabase";
 
 const Data = () => {
   const {
@@ -39,6 +40,8 @@ const Data = () => {
           pjmData={pjmData}
           nuclearElectricityData={nuclearElectricityData}
         />
+
+        <DataDemandDatabase/>
       </div>
 
       <Footer />
