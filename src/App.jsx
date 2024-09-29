@@ -31,6 +31,7 @@ import { useLoader } from "./hooks/useLoader";
 import Loader from "./components/Loader";
 import ForumCategory from "./pages/ForumCategory";
 import NewsVideo from "./pages/NewsVideo";
+import Data from "./pages/Data";
 
 const App = () => {
   const { loading } = useLoader();
@@ -93,14 +94,7 @@ const App = () => {
             }
           />
 
-          <Route
-            path="/nuclear"
-            element={
-              <NuclearProvider>
-                <Nuclear />
-              </NuclearProvider>
-            }
-          />
+          <Route path="/data" element={<Data />} />
           <Route
             path="/calender"
             element={
