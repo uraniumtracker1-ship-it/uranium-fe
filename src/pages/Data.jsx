@@ -5,6 +5,7 @@ import DataPricePremiums from "../components/DataPricePremiums";
 import { useContext } from "react";
 import { DataContext } from "../context/DataContext";
 import Loader from "../components/Loader";
+import Footer from "../components/Footer";
 
 const Data = () => {
   const { pricesData, bullMarketData, swuData, pjmData, loading, error } =
@@ -31,6 +32,8 @@ const Data = () => {
           pjmData={pjmData}
         />
       </div>
+
+      <Footer />
     </div>
   );
 };
