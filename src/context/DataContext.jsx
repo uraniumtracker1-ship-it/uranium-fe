@@ -12,6 +12,7 @@ export const DataProvider = ({ children }) => {
   const [swuData, setSWUData] = useState(null);
   const [pjmData, setPJMData] = useState(null);
   const [nuclearElectricityData, setNuclearElectricityData] = useState(null);
+  const [reactorNuclearData, setReactorNuclearData] = useState(null);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -43,6 +44,12 @@ export const DataProvider = ({ children }) => {
         );
         setNuclearElectricityData(nuclearElectricityResponse.data);
 
+        // Fetch reactor nuclear
+        const reactorNuclearResponse = await axios.get(
+          `https://web-production-d96b.up.railway.app/reactor/nuclear/`
+        );
+        setReactorNuclearData(reactorNuclearResponse.data);
+
         setLoading(false);
       } catch (err) {
         setError(err);
@@ -61,6 +68,7 @@ export const DataProvider = ({ children }) => {
         swuData,
         pjmData,
         nuclearElectricityData,
+        reactorNuclearData,
         loading,
         error,
       }}

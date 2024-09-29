@@ -149,6 +149,14 @@ const Data2NuclearElectricity = () => {
       {" "}
       {/* Make div full width */}
       <h1 className="font-bold text-white frank">Nuclear Electricity</h1>
+      <p className="text-white/30 text-[14px] mt-2">
+        Nuclear reactors generated a total of 2602 TWh of electricity in 2023,
+        up 58 TWh from 2544 TWh in 2022, but still down 51 TWh on the 2653 TWh
+        generated in 2021. A key contributor to the recovery in 2023 was the 42
+        TWh increase in generation in France, recovering around half of the
+        reduction in output that was caused by extended outages the previous
+        year.
+      </p>
       <div className="py-3 mt-5" style={{ height: "500px", width: "100%" }}>
         {" "}
         {/* Control height and full width */}
