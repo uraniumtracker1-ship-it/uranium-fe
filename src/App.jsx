@@ -14,7 +14,7 @@ import Efive from "./pages/essential_subpages/Efive";
 import Esix from "./pages/essential_subpages/Esix";
 import Eseven from "./pages/essential_subpages/Eseven";
 import Eeight from "./pages/essential_subpages/Eeight";
-import Nuclear from "./pages/Nuclear";
+import Data from "./pages/Data";
 import Calender from "./pages/Calender";
 import SignUp from "./pages/SignUp";
 import LogIn from "./pages/LogIn";
@@ -22,7 +22,7 @@ import ForgotPassword from "./pages/ForgetPassword";
 import { HomeProvider } from "./context/HomeContext";
 import { NewsProvider } from "./context/NewsContext";
 import { InvestmentProvider } from "./context/InvestmentContext";
-import { NuclearProvider } from "./context/NuclearContext";
+import { DataProvider } from "./context/DataContext";
 import { CalendarProvider } from "./context/CalendarContext";
 import { GlossaryProvider } from "./context/GlossaryContext";
 import RequireAuth from "./components/RequireAuth";
@@ -31,7 +31,6 @@ import { useLoader } from "./hooks/useLoader";
 import Loader from "./components/Loader";
 import ForumCategory from "./pages/ForumCategory";
 import NewsVideo from "./pages/NewsVideo";
-import Data from "./pages/Data";
 
 const App = () => {
   const { loading } = useLoader();
@@ -94,7 +93,14 @@ const App = () => {
             }
           />
 
-          <Route path="/data" element={<Data />} />
+          <Route
+            path="/data"
+            element={
+              <DataProvider>
+                <Data />
+              </DataProvider>
+            }
+          />
           <Route
             path="/calender"
             element={

@@ -1,0 +1,47 @@
+import { createContext, useState, useEffect } from "react";
+// import axiosInstance from "../api/axios";
+import axios from "axios";
+
+// Create the context for Home page
+export const DataContext = createContext();
+
+// Create a provider component for Home
+export const DataProvider = ({ children }) => {
+  const [pricesData, setPricesData] = useState(null);
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const apiUrl = "https://web-production-d96b.up.railway.app/price-and-premium";
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        // Fetch Uranium Spot Prices
+        const pricesResponse = await axios.get(`${apiUrl}/daily-spot/`);
+        setPricesData(pricesResponse.data);
+
+        
+
+        setLoading(false);
+      } catch (err) {
+        setError(err);
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  return (
+    <DataContext.Provider
+      value={{
+        pricesData,
+        loading,
+        error,
+      }}
+    >
+      {children}
+    </DataContext.Provider>
+  );
+};

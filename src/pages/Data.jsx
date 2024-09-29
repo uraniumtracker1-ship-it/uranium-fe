@@ -1,13 +1,30 @@
 import DataNavbar from "../components/DataNavbar";
 import Navbar from "../components/Navbar";
 import DataHero from "../components/DataHero";
+import DataPricePremiums from "../components/DataPricePremiums";
+import { useContext } from "react";
+import { DataContext } from "../context/DataContext";
+import Loader from "../components/Loader";
 
 const Data = () => {
+  const { pricesData, loading, error } = useContext(DataContext); // Changed homeData to data
+
+  if (loading) {
+    return <Loader />;
+  }
+
+  if (error) {
+    return <div>Error: {error.message}</div>;
+  }
   return (
     <div>
       <Navbar />
       <DataHero />
       <DataNavbar />
+
+      <div className="py-16 px-6 md:px-20 md:pb-28 md:pt-7">
+        <DataPricePremiums data={pricesData} />
+      </div>
     </div>
   );
 };
