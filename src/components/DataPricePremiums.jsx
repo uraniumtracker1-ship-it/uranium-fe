@@ -1,8 +1,9 @@
 import Data1BullMarket from "./Data1BullMarket";
+import Data1SWUOver from "./Data1SWUOver";
 import Data1UraniumSpotPrice from "./Data1UraniumSpotPrice";
 
-const DataPricePremiums = ({ pricesData, bullMarketData }) => {
-  //   console.log(bullMarketData);
+const DataPricePremiums = ({ pricesData, bullMarketData, swuData }) => {
+  console.log(swuData);
   return (
     <div className="bg-zinc-800/30 p-8 mt-5 mb-8 rounded-md">
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] ml-[-7px] frank mb-6 lg:mb-12 font-medium text-white capitalize">
@@ -11,9 +12,10 @@ const DataPricePremiums = ({ pricesData, bullMarketData }) => {
       </h2>
 
       {/* charts */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-7">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
         <Data1UraniumSpotPrice data={pricesData} />
         <Data1BullMarket data={bullMarketData} />
+        <Data1SWUOver data={swuData} />
       </div>
     </div>
   );
