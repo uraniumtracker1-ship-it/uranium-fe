@@ -1,5 +1,6 @@
 import Data2NuclearElectricity from "./Data2NuclearElectricity";
 import Data2Reactors from "./Data2Reactors";
+import Data2UpcomingReactors from "./Data2UpcomingReactors";
 
 const DataDemandDatabase = ({ reactorNuclearData, reactorOperableData }) => {
   return (
@@ -15,10 +16,8 @@ const DataDemandDatabase = ({ reactorNuclearData, reactorOperableData }) => {
       {/* charts */}
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-7">
         <Data2NuclearElectricity />
-        <Data2Reactors
-          reactorNuclearData={reactorNuclearData}
-          reactorOperableData={reactorOperableData}
-        />
+        <Data2Reactors reactorOperableData={reactorOperableData} />
+        <Data2UpcomingReactors reactorNuclearData={reactorNuclearData} />
       </div>
     </div>
   );
