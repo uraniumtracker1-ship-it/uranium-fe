@@ -16,6 +16,7 @@ const Data = () => {
     pjmData,
     nuclearElectricityData,
     reactorNuclearData,
+    reactorOperableData,
     loading,
     error,
   } = useContext(DataContext); // Changed homeData to data
@@ -42,7 +43,10 @@ const Data = () => {
           nuclearElectricityData={nuclearElectricityData}
         />
 
-        <DataDemandDatabase reactorNuclearData={reactorNuclearData} />
+        <DataDemandDatabase
+          reactorNuclearData={reactorNuclearData}
+          reactorOperableData={reactorOperableData}
+        />
       </div>
 
       <Footer />
