@@ -8,8 +8,15 @@ import Loader from "../components/Loader";
 import Footer from "../components/Footer";
 
 const Data = () => {
-  const { pricesData, bullMarketData, swuData, pjmData, loading, error } =
-    useContext(DataContext); // Changed homeData to data
+  const {
+    pricesData,
+    bullMarketData,
+    swuData,
+    pjmData,
+    nuclearElectricityData,
+    loading,
+    error,
+  } = useContext(DataContext); // Changed homeData to data
 
   if (loading) {
     return <Loader />;
@@ -30,6 +37,7 @@ const Data = () => {
           bullMarketData={bullMarketData}
           swuData={swuData}
           pjmData={pjmData}
+          nuclearElectricityData={nuclearElectricityData}
         />
       </div>
 

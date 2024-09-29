@@ -11,6 +11,7 @@ export const DataProvider = ({ children }) => {
   const [bullMarketData, setBullMarketData] = useState(null);
   const [swuData, setSWUData] = useState(null);
   const [pjmData, setPJMData] = useState(null);
+  const [nuclearElectricityData, setNuclearElectricityData] = useState(null);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -36,6 +37,12 @@ export const DataProvider = ({ children }) => {
         const pjmResponse = await axios.get(`${apiUrl}/pjm-resource-cleaning/`);
         setPJMData(pjmResponse.data);
 
+        // Fetch nuclear electricity
+        const nuclearElectricityResponse = await axios.get(
+          `${apiUrl}/nuclear-electricity/`
+        );
+        setNuclearElectricityData(nuclearElectricityResponse.data);
+
         setLoading(false);
       } catch (err) {
         setError(err);
@@ -53,6 +60,7 @@ export const DataProvider = ({ children }) => {
         bullMarketData,
         swuData,
         pjmData,
+        nuclearElectricityData,
         loading,
         error,
       }}

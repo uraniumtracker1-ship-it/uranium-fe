@@ -1,4 +1,5 @@
 import Data1BullMarket from "./Data1BullMarket";
+import Data1NuclearElectricity from "./Data1NuclearElectricity";
 import Data1PJMResource from "./Data1PJMResource";
 import Data1SWUOver from "./Data1SWUOver";
 import Data1UraniumSpotPrice from "./Data1UraniumSpotPrice";
@@ -8,6 +9,7 @@ const DataPricePremiums = ({
   bullMarketData,
   swuData,
   pjmData,
+  nuclearElectricityData,
 }) => {
   console.log(swuData);
   return (
@@ -23,6 +25,7 @@ const DataPricePremiums = ({
         <Data1BullMarket data={bullMarketData} />
         <Data1SWUOver data={swuData} />
         <Data1PJMResource data={pjmData} />
+        <Data1NuclearElectricity data={nuclearElectricityData} />
       </div>
     </div>
   );
