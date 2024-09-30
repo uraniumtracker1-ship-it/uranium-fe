@@ -3,13 +3,15 @@ import InvestmentsSidenav from "../components/InvestmentsSidenav";
 import InvestmentsTopPerformers from "../components/InvestmentsTopPerformers";
 import InvestmentsAtomicPortfolio from "../components/InvestmentsAtomicPortfolio";
 import InvestmentUraniumTable from "../components/InvestmentsUraniumTable";
+import InvestmentsStocksList from "../components/InvestmentsStocksList";
 import Footer from "../components/Footer";
 import Loader from "../components/Loader";
 import { InvestmentContext } from "../context/InvestmentContext";
 import { useContext } from "react";
 
 const Investments = () => {
-  const { data, loading, error } = useContext(InvestmentContext);
+  const { data, stocksInvestmentsTable, loading, error } =
+    useContext(InvestmentContext);
 
   if (loading) {
     return <Loader />;
@@ -28,6 +30,9 @@ const Investments = () => {
         <div className="sidenav-animation w-full md:w-[78%] mt-[6.6rem] md:ml-[24%] overflow-y-auto -mb-3">
           <InvestmentsTopPerformers stocksData={data} />
           <InvestmentsAtomicPortfolio stocksData={data} />
+          <InvestmentsStocksList
+            stocksInvestmentsTable={stocksInvestmentsTable}
+          />
           <InvestmentUraniumTable stocksData={data} />
         </div>
       </div>
