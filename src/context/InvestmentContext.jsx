@@ -7,17 +7,22 @@ export const InvestmentContext = createContext();
 // Create a provider component for Investments
 export const InvestmentProvider = ({ children }) => {
   const [data, setData] = useState(null);
+  const [stocksInvestmentsTable, setStocksInvestmentsTable] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   const apiUrl = "https://web-production-d96b.up.railway.app/api";
-
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         const response = await axios.get(`${apiUrl}/investment-page/`);
         setData(response.data);
+
+        const stocksTableListResponse = await axios.get(
+          `${apiUrl}/investment-uranium-stocks/`
+        );
+        setStocksInvestmentsTable(stocksTableListResponse.data);
         setLoading(false);
       } catch (err) {
         setError(err);
@@ -29,7 +34,9 @@ export const InvestmentProvider = ({ children }) => {
   }, []);
 
   return (
-    <InvestmentContext.Provider value={{ data, loading, error }}>
+    <InvestmentContext.Provider
+      value={{ data, stocksInvestmentsTable, loading, error }}
+    >
       {children}
     </InvestmentContext.Provider>
   );

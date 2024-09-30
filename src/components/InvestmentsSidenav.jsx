@@ -53,6 +53,15 @@ const InvestmentsSidenav = () => {
         </li>
         <li>
           <a
+            href="#investment"
+            className="text-white frank hover:bg-black1 flex items-center py-2 px-4 rounded"
+          >
+            <i className="text-lime1 ri-money-dollar-circle-line text-[18px] mr-4"></i>
+            Investment Stocks
+          </a>
+        </li>
+        <li>
+          <a
             href="#stocks"
             className="text-white frank hover:bg-black1 flex items-center py-2 px-4 rounded"
           >
