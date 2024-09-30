@@ -1,3 +1,4 @@
+import Data2AgeOfReactors from "./Data2AgeOfReactors";
 import Data2NuclearElectricity from "./Data2NuclearElectricity";
 import Data2NuclearReactor from "./Data2NuclearReactor";
 import Data2OtherDemandFactors from "./Data2OtherDemandFactors";
@@ -36,6 +37,7 @@ const DataDemandDatabase = ({
           globalPolicyData={globalPolicyData}
           aiDataCenterData={aiDataCenterData}
         />
+        <Data2AgeOfReactors/>
       </div>
     </div>
   );
