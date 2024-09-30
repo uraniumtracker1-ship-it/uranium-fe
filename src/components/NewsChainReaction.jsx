@@ -1,5 +1,5 @@
 import Loader from "./Loader"; // Import your loader component
-
+import { Link } from "react-router-dom";
 // Function to format dates consistently
 const formatDate = (dateString) => {
   // Handle date strings with day and without day
@@ -49,26 +49,17 @@ const NewsChainReaction = ({ newsData }) => {
             className="trending-block w-full sm:w-[48%] lg:w-[22%] mb-6"
           >
             <div className="w-full h-[170px] overflow-hidden">
-              <a
-                href={newsItem.news_link}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <Link to={`/news/${newsItem.site_name}/${newsItem.id}`}>
                 <img
                   className="w-full h-full object-cover hover:scale-105 hover:opacity-95 transition-all duration-300"
                   src={newsItem.image_url}
                   alt={newsItem.title}
                 />
-              </a>
+              </Link>
             </div>
 
             <div className="py-2">
-              <a
-                href={newsItem.news_link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block group"
-              >
+              <Link to={`/news/${newsItem.site_name}/${newsItem.id}`}>
                 <h1 className="text-[15px] md:text-lg leading-[20px] text-white/90 font-semibold truncate-2-lines group-hover:text-lime1">
                   {newsItem.title}
                 </h1>
@@ -76,7 +67,7 @@ const NewsChainReaction = ({ newsData }) => {
                   <span>{formatDate(newsItem.publish_date)}</span>
                   &nbsp; | &nbsp; <span>{newsItem.publisher}</span>
                 </span>
-              </a>
+              </Link>
             </div>
           </div>
         ))}

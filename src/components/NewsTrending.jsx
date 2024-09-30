@@ -1,4 +1,5 @@
 import Loader from "./Loader";
+import { Link } from "react-router-dom";
 
 // Function to standardize date format
 const formatDate = (dateString) => {
@@ -30,29 +31,21 @@ const NewsTrending = ({ newsData }) => {
             className="trending-block w-full sm:w-[48%] lg:w-[31%] mb-6"
           >
             <div className="w-full h-[210px] overflow-hidden">
-              <a
-                href={newsItem.news_link}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <Link to={`/news/${newsItem.site_name}/${newsItem.id}`}>
                 <img
                   className="w-full h-full object-cover hover:scale-105 hover:opacity-95 transition-all duration-300"
                   src={newsItem.image_url}
                   alt={newsItem.title}
                 />
-              </a>
+              </Link>
             </div>
 
             <div className="py-2">
-              <a
-                href={newsItem.news_link}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <Link to={`/news/${newsItem.site_name}/${newsItem.id}`}>
                 <h1 className="text-[16px] md:text-xl leading-[25px] capitalize text-white/90 font-semibold frank hover:text-white">
                   {newsItem.title || "N/A"}
                 </h1>
-              </a>
+              </Link>
               <p className="text-[11px] md:text-[12px] lato font-medium text-white/40 mt-2">
                 <span>{formatDate(newsItem.publish_date) || "N/A"}</span>
                 &nbsp; | &nbsp;<span>{newsItem.publisher || "N/A"}</span>
