@@ -8,6 +8,7 @@ import Loader from "../components/Loader";
 import Footer from "../components/Footer";
 import DataDemandDatabase from "../components/DataDemandDatabase";
 import DataMiscelaneous from "../components/DataMiscelaneous";
+import DataETF from "../components/DataETF";
 
 const Data = () => {
   const {
@@ -23,6 +24,7 @@ const Data = () => {
     globalPolicyData,
     aiDataCenterData,
     nucleaReactorData,
+    etfData,
     loading,
     error,
   } = useContext(DataContext); // Changed homeData to data
@@ -58,6 +60,8 @@ const Data = () => {
           aiDataCenterData={aiDataCenterData}
           nucleaReactorData={nucleaReactorData}
         />
+
+        <DataETF etfData={etfData} />
 
         <DataMiscelaneous nationsCommittingData={nationsCommittingData} />
       </div>

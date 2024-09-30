@@ -19,6 +19,7 @@ export const DataProvider = ({ children }) => {
   const [globalPolicyData, setGlobalPolicyData] = useState(null);
   const [aiDataCenterData, setAiDataCenterData] = useState(null);
   const [nucleaReactorData, setNucleaReactorData] = useState(null);
+  const [etfData, setEtfData] = useState(null);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -92,6 +93,12 @@ export const DataProvider = ({ children }) => {
         );
         setNucleaReactorData(nucleaReactorResponse.data);
 
+        // Fetch ETF Holdings
+        const etfResponse = await axios.get(
+          `https://web-production-d96b.up.railway.app/api/etfdata/`
+        );
+        setEtfData(etfResponse.data);
+
         setLoading(false);
       } catch (err) {
         setError(err);
@@ -117,6 +124,7 @@ export const DataProvider = ({ children }) => {
         globalPolicyData,
         aiDataCenterData,
         nucleaReactorData,
+        etfData,
         loading,
         error,
       }}
