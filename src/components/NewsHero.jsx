@@ -40,7 +40,7 @@ const NewsHero = ({ newsData }) => {
   if (!newsData) {
     return <Loader />;
   }
-
+  console.log("Hello HERE WE ARE CHECKING NEWSDATA");
   console.log(newsData);
 
   return (
@@ -50,20 +50,13 @@ const NewsHero = ({ newsData }) => {
           {/* Left Section - Large Image */}
           <div className="lg:col-span-2 h-full">
             <Link
-              target="_blank"
-              to={`${
-                newsData[0]?.news_link
-                  ? newsData[0]?.news_link
-                  : "https://www.mining-{newsData[1]?.category}.com/news/putin-calls-for-export-limits-on-russian-nickel-uranium-and-titanium/"
-              } `}
+              to={`/news/${newsData[0].site_name}/${newsData[0].id}`} // Include the news ID in the URL
               className="block h-full"
             >
-              {" "}
-              {/* Link to individual news page */}
               <div className="relative h-[559px] group overflow-hidden animate-large-img">
                 <img
                   src={newsData[0]?.image_url}
-                  alt="Oculus Quest X Headset"
+                  alt={newsData[0]?.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500 object-bottom"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/40 to-transparent"></div>
@@ -78,7 +71,6 @@ const NewsHero = ({ newsData }) => {
                     <p className="text-[13.5px] lato text-white/80 mt-5">
                       {newsData[0]?.publisher} –{" "}
                     </p>
-
                     <p className="text-[13.5px] lato text-white/80 mt-5">
                       {new Date(newsData[0]?.publish_date).toLocaleDateString(
                         "en-US",
@@ -98,7 +90,7 @@ const NewsHero = ({ newsData }) => {
           {/* Right Section - Stacked Smaller Images */}
           <div className="flex flex-col space-y-1 animate-small-imgs">
             {/* Top Small Image */}
-            <Link to="/news/2">
+            <Link to={`/news/${newsData[1].site_name}/${newsData[1].id}`}>
               <div className="relative w-full h-[277px] group overflow-hidden">
                 <img
                   src={newsData[1]?.image_url}
@@ -134,7 +126,7 @@ const NewsHero = ({ newsData }) => {
             </Link>
 
             {/* Bottom Small Image */}
-            <Link to="/news/3">
+            <Link to={`/news/${newsData[2].site_name}/${newsData[2].id}`}>
               <div className="relative w-full h-[277px] group overflow-hidden">
                 <img
                   src={newsData[2]?.image_url}

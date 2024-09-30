@@ -1,5 +1,5 @@
 import Loader from "./Loader";
-
+import { Link } from "react-router-dom";
 const NewsFissionFresh = ({ newsData, northernMinerData }) => {
   // Show the loader while loading is true
   if (!newsData) {
@@ -43,7 +43,7 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
         {/* First News Item */}
         <div className="uranium-news-background relative w-full md:w-[58%] h-[400px] md:h-auto overflow-hidden group">
           {firstNews && (
-            <a href={firstNews.news_link}>
+            <Link to={`/news/${firstNews.site_name}/${firstNews.id}`}>
               <img
                 src={firstNews.image_url}
                 alt="Background"
@@ -63,7 +63,7 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
                   {firstNews.publisher}
                 </p>
               </div>
-            </a>
+            </Link>
           )}
         </div>
 
@@ -88,15 +88,11 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
                       <span className="text-[10.5px] mt-7 font-extrabold lato bg-lime1 pt-[3px] py-[2px] px-2 text-[#161616] w-fit uppercase">
                         {news.category}
                       </span>
-                      <a
-                        href={news.news_link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
+                      <Link to={`/news/${news.site_name}/${news.id}`}>
                         <h2 className="text-lg md:text-[17px] font-semibold mt-2 leading-[23px] truncate-2-lines hover:text-lime1 text-white/90 transition-all duration-200">
                           {news.title}
                         </h2>
-                      </a>
+                      </Link>
                     </div>
                     <p className="text-xs mt-4 md:mb-[18px] md:text-[12px] roboto font-medium text-white/50 pb-3 md:pb-0">
                       <i className="ri-time-line mr-1"></i>
@@ -130,15 +126,11 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
                 <span className="text-[10.5px] font-extrabold lato bg-lime1  pt-[3px] py-[2px] px-2 text-[#161616] w-fit uppercase">
                   {news.category}
                 </span>
-                <a
-                  href={news.news_link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <Link to={`/news/${news.site_name}/${news.id}`}>
                   <h2 className="text-lg font-semibold mt-1 leading-[25px] truncate-2-lines hover:text-lime1 text-white/90 transition-all duration-200">
                     {news.title}
                   </h2>
-                </a>
+                </Link>
                 <p className="text-xs mt-2 roboto font-medium text-white/50 mb-5 md:mb-0">
                   <i className="ri-time-line mr-1"></i>
                   {timeAgo(news.publish_date)} &nbsp;|&nbsp; {news.publisher}
