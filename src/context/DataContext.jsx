@@ -18,6 +18,7 @@ export const DataProvider = ({ children }) => {
   const [nationsCommittingData, setNationsCommittingData] = useState(null);
   const [globalPolicyData, setGlobalPolicyData] = useState(null);
   const [aiDataCenterData, setAiDataCenterData] = useState(null);
+  const [nucleaReactorData, setNucleaReactorData] = useState(null);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -85,6 +86,12 @@ export const DataProvider = ({ children }) => {
         );
         setAiDataCenterData(aiDataCenterResponse.data);
 
+        // Fetch nuclear reactor (/other-demand/nuclear-reactor)
+        const nucleaReactorResponse = await axios.get(
+          `https://web-production-d96b.up.railway.app/other-demand/nuclear-reactor/`
+        );
+        setNucleaReactorData(nucleaReactorResponse.data);
+
         setLoading(false);
       } catch (err) {
         setError(err);
@@ -109,6 +116,7 @@ export const DataProvider = ({ children }) => {
         nationsCommittingData,
         globalPolicyData,
         aiDataCenterData,
+        nucleaReactorData,
         loading,
         error,
       }}

@@ -21,6 +21,7 @@ const Data = () => {
     nationsCommittingData,
     globalPolicyData,
     aiDataCenterData,
+    nucleaReactorData,
     loading,
     error,
   } = useContext(DataContext); // Changed homeData to data
@@ -54,6 +55,7 @@ const Data = () => {
           nationsCommittingData={nationsCommittingData}
           globalPolicyData={globalPolicyData}
           aiDataCenterData={aiDataCenterData}
+          nucleaReactorData={nucleaReactorData}
         />
       </div>
 

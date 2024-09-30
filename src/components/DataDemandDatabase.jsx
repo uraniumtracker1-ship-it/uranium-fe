@@ -1,4 +1,5 @@
 import Data2NuclearElectricity from "./Data2NuclearElectricity";
+import Data2NuclearReactor from "./Data2NuclearReactor";
 import Data2OtherDemandFactors from "./Data2OtherDemandFactors";
 import Data2Reactors from "./Data2Reactors";
 import Data2UpcomingReactors from "./Data2UpcomingReactors";
@@ -10,7 +11,9 @@ const DataDemandDatabase = ({
   nationsCommittingData,
   globalPolicyData,
   aiDataCenterData,
+  nucleaReactorData,
 }) => {
+  console.log(aiDataCenterData);
   return (
     <div
       id="demanddatabase"
@@ -24,6 +27,7 @@ const DataDemandDatabase = ({
       {/* charts */}
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-7">
         <Data2NuclearElectricity />
+        <Data2NuclearReactor data={nucleaReactorData} />
         <Data2Reactors reactorOperableData={reactorOperableData} />
         <Data2UpcomingReactors reactorNuclearData={reactorNuclearData} />
         <Data2OtherDemandFactors
