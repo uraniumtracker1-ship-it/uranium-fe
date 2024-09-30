@@ -42,7 +42,7 @@ const Data = () => {
       <DataHero />
       <DataNavbar />
 
-      <div className="py-16 px-6 md:px-20 md:pb-28 md:pt-7">
+      <div className="py-16 px-1 md:px-20 md:pb-28 md:pt-7">
         <DataPricePremiums
           pricesData={pricesData}
           bullMarketData={bullMarketData}

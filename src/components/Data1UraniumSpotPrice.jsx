@@ -67,6 +67,7 @@ const Data1UraniumSpotPrice = ({ data }) => {
 
   const chartOptions = {
     responsive: true,
+    maintainAspectRatio: false, // Ensure the aspect ratio is maintained
     scales: {
       y: {
         title: {
@@ -97,11 +98,10 @@ const Data1UraniumSpotPrice = ({ data }) => {
   return (
     <div>
       <div className="bg-black1 p-6 px-8 rounded-sm">
-        <h1 className="font-bold text-white frank"> Uranium Spot Prices</h1>
+        <h1 className="font-bold text-white frank">Uranium Spot Prices</h1>
         <p className="font-medium text-white/35 lato mt-2 text-[14px]">
-          {" "}
           A long-term time series of the gold price in a range of currencies
-          from 1978. <br />{" "}
+          from 1978. <br />
           <span className="text-[13px]">
             {data.x_axis.date_range.start_date} -{" "}
             {data.x_axis.date_range.end_date}
@@ -109,7 +109,7 @@ const Data1UraniumSpotPrice = ({ data }) => {
         </p>
 
         {/* Chart */}
-        <div className="py-6 mt-3">
+        <div className="py-6 mt-3 h-[300px]"> {/* Set a height for the chart */}
           <Line data={chartData} options={chartOptions} />
         </div>
       </div>
