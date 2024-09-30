@@ -1,13 +1,14 @@
 import React, { useState } from "react";
+import { toast } from "react-toastify";
 
 const CategoryForm = ({ onAddCategory }) => {
   const [categoryName, setCategoryName] = useState("");
   const [description, setDescription] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async(e) => {
     e.preventDefault();
     if (categoryName && description) {
-      onAddCategory({ title: categoryName, description });
+      await onAddCategory({ title: categoryName, description });
       setCategoryName("");
       setDescription("");
     }

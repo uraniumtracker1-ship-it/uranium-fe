@@ -163,8 +163,7 @@
 import { useState } from "react";
 import { FaUser, FaLock } from "react-icons/fa";
 import { NavLink, useNavigate, useLocation } from "react-router-dom";
-import axios from "axios";
-import { toast, ToastContainer } from "react-toastify"; // Import toast functions
+import { toast } from "react-toastify"; // Import toast functions
 import "react-toastify/dist/ReactToastify.css"; // Import toast CSS
 import { useAuth } from "../hooks/useAuth"; // Import AuthContext
 import axiosInstance from "../api/axios";
@@ -257,7 +256,6 @@ const Login = () => {
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
       <div className="bg-zinc-800/20 w-full max-w-[90%] md:max-w-[60%] rounded-lg shadow-lg p-8 md:flex">
-        <ToastContainer /> {/* Add ToastContainer to display toasts */}
         {/* Left Side */}
         <div className="hidden md:flex flex-col justify-center w-full md:w-1/2 bg-green-500 rounded-l-lg p-8 text-white">
           <h2 className="text-[24px] md:text-[28px] font-bold">

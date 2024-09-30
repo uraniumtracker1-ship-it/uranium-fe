@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import { toast } from "react-toastify";
 
-const CateogryCreatePost = ({ id }) => {
+const CateogryCreatePost = ({ id, fetchCategoryPosts }) => {
   const [loading, setLoading] = useState(false);
   const axiosPrivate = useAxiosPrivate();
+  const imageRef = useRef();
 
   const [post, setPost] = useState({
     title: "",
@@ -17,19 +18,26 @@ const CateogryCreatePost = ({ id }) => {
 
     try {
       setLoading(true);
-      await axiosPrivate.post("/api/forum/posts/", {
-        category: id,
-        title: post.title,
-        content: post.content,
-        image: post.image,
+
+      console.log("post -----------", post);
+      const formData = new FormData();
+
+      formData.append("category", id);
+      formData.append("post_title", post.title);
+      formData.append("post_content", post.title);
+      formData.append("post_image", post.image);
+
+      await axiosPrivate.post("/api/forum/posts/", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
       });
 
+      await fetchCategoryPosts(id);
       setPost({
         content: "",
         image: null,
         title: "",
       });
-
+      imageRef.current.value = null;
       toast.success("Post created successfully");
     } catch (error) {
       console.log(error);
@@ -75,8 +83,12 @@ const CateogryCreatePost = ({ id }) => {
             </label>
             <input
               type="file"
+              ref={imageRef}
               id="galleryInput"
-              onChange={(e) => setPost({ ...post, image: e.target.files[0] })}
+              onChange={(e) => {
+                console.log("e.target.files[0] ---------", e.target.files[0]);
+                setPost({ ...post, image: e.target.files[0] });
+              }}
               accept="image/*"
               className="hidden"
             />
