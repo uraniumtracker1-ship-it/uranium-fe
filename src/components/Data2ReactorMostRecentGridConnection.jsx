@@ -10,14 +10,8 @@ import {
   Legend,
 } from "chart.js";
 
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend
-);
+// Register necessary components for Chart.js
+ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
 const Data2ReactorMostRecentGridConnection = ({ data }) => {
   // Prepare chart data
@@ -41,6 +35,7 @@ const Data2ReactorMostRecentGridConnection = ({ data }) => {
   // Chart options
   const chartOptions = {
     responsive: true,
+    maintainAspectRatio: false, // Allow chart to resize dynamically
     plugins: {
       legend: {
         display: true,
@@ -54,9 +49,10 @@ const Data2ReactorMostRecentGridConnection = ({ data }) => {
   };
 
   return (
-    <div className="bg-zinc-800/20 p-6 w-full">
+    <div className="bg-zinc-800/20 p-4 sm:p-6 w-full">
       <h1 className="font-bold text-white frank">{data.First_Text_Content}</h1>
-      <div className="py-3 mt-10 w-full" style={{width:"100%"}} >
+      <div className="py-3 mt-10 h-auto sm:h-[400px]  w-full">
+        {/* Bar Chart */}
         <Bar data={chartData} options={chartOptions} />
       </div>
     </div>

@@ -10,14 +10,8 @@ import {
   Legend,
 } from "chart.js";
 
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend
-);
+// Register required Chart.js components
+ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
 const Data2ReactorTopGeneration = ({ data }) => {
   // Prepare the generation data
@@ -39,9 +33,10 @@ const Data2ReactorTopGeneration = ({ data }) => {
     ],
   };
 
-  // Chart options
+  // Chart options for responsiveness
   const chartOptions = {
     responsive: true,
+    maintainAspectRatio: false, // Allows chart to adjust dynamically
     plugins: {
       legend: {
         display: true,
@@ -70,9 +65,10 @@ const Data2ReactorTopGeneration = ({ data }) => {
   };
 
   return (
-    <div className="bg-zinc-800/20 p-6 w-full">
+    <div className="bg-zinc-800/20 p-4 sm:p-6 w-full">
       <h1 className="font-bold text-white frank">Top Generation 2023</h1>
-      <div className="py-3 mt-10 w-full" style={{ width: "100%" }}>
+      {/* Responsive chart container */}
+      <div className="py-3 mt-10 h-auto sm:h-[400px] w-full">
         <Bar data={chartData} options={chartOptions} />
       </div>
     </div>

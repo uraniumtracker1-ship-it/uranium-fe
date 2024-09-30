@@ -1,6 +1,14 @@
 import React from "react";
 import { Bar } from "react-chartjs-2";
-import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend } from "chart.js";
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend,
+} from "chart.js";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
@@ -26,8 +34,9 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
 
   // Chart options
   const chartOptions = {
-    indexAxis: 'y', // This makes it a horizontal bar chart
+    indexAxis: "y", // This makes it a horizontal bar chart
     responsive: true,
+    maintainAspectRatio: false, // Ensures chart will resize dynamically
     plugins: {
       legend: {
         display: true,
@@ -46,9 +55,10 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
   };
 
   return (
-    <div className="bg-zinc-800/20 p-6 w-full">
+    <div className="bg-zinc-800/20 p-4 sm:p-6 w-full">
       <h1 className="font-bold text-white frank">{data.Second_Text_Content}</h1>
-      <div className="py-3 mt-10 w-full" style={{ width: "100%" }}>
+      {/* Flexible chart container for responsiveness */}
+      <div className="py-3 mt-10 w-full h-auto sm:h-[400px]">
         <Bar data={chartData} options={chartOptions} />
       </div>
     </div>
