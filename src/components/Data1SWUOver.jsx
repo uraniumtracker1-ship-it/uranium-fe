@@ -65,6 +65,7 @@ const Data1SWUOver = ({ data }) => {
   // Chart options setup
   const chartOptions = {
     responsive: true,
+    maintainAspectRatio: false, // Allow the chart to fill its container
     scales: {
       y: {
         type: "linear",
@@ -99,14 +100,14 @@ const Data1SWUOver = ({ data }) => {
 
   return (
     <div>
-      <div className="bg-black1 p-6 px-8 rounded-sm">
+      <div className="bg-black1 p-4 sm:p-6 sm:px-8 rounded-sm">
         <h1 className="font-bold text-white frank">{data.graphTitle}</h1>
         <p className="font-medium text-white/35 lato mt-2 text-[14px]">
           {data.dataSource}
         </p>
 
         {/* Chart */}
-        <div className="py-7 mt-4">
+        <div className="py-7 mt-4 h-[340px]"> {/* Set a specific height for the chart */}
           <Line data={chartData} options={chartOptions} />
         </div>
 

@@ -49,6 +49,7 @@ const Data1BullMarket = ({ data }) => {
   // Chart options setup
   const chartOptions = {
     responsive: true,
+    maintainAspectRatio: false, // Ensure the aspect ratio is maintained
     scales: {
       y: {
         title: {
@@ -76,13 +77,13 @@ const Data1BullMarket = ({ data }) => {
 
   return (
     <div>
-      <div className="bg-black1 p-6 px-8 rounded-sm">
+      <div className="bg-black1 p-4 sm:p-6 sm:px-8 rounded-sm">
         <h1 className="font-bold text-white frank">
           New Uranium Bull Market is Underway, Potentially with Room to Run
         </h1>
 
         {/* Chart */}
-        <div className="py-9 mt-9">
+        <div className="py-6 mt-9 h-[300px] sm:h-[325px]"> {/* Set a specific height for the chart */}
           <Line data={chartData} options={chartOptions} />
         </div>
 
