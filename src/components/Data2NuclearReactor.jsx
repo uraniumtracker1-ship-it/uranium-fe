@@ -51,6 +51,7 @@ const Data2NuclearReactor = ({ data }) => {
   // Chart options
   const chartOptions = {
     responsive: true,
+    maintainAspectRatio: false, // Disable aspect ratio to allow dynamic resizing
     plugins: {
       legend: {
         position: "top",
@@ -80,10 +81,10 @@ const Data2NuclearReactor = ({ data }) => {
   };
 
   return (
-    <div className="bg-black1 p-6 px-8 rounded-sm w-full">
+    <div className="bg-black1 p-4 sm:p-6 sm:px-8 rounded-sm w-full">
       <h1 className="font-bold text-white frank">Nuclear Reactor</h1>
       <p className="text-white/30 text-[14px] mt-2">{data.title}</p>
-      <div className="py-3 mt-5" style={{ height: "500px", width: "100%" }}>
+      <div className="py-3 mt-5 h-auto sm:h-[400px] md:h-[500px] lg:h-[600px] w-full">
         {/* Bar Chart */}
         <Bar data={chartData} options={chartOptions} />
       </div>
