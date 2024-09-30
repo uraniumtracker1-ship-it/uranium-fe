@@ -29,6 +29,7 @@
     "react-router-dom": "^6.26.2",
     "react-simple-maps": "^3.0.0",
     "react-toastify": "^10.0.5",
+    "recharts": "^2.12.7",
     "redux": "^5.0.1",
     "yup": "^1.4.0"
   },

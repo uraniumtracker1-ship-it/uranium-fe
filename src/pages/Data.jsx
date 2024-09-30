@@ -7,6 +7,7 @@ import { DataContext } from "../context/DataContext";
 import Loader from "../components/Loader";
 import Footer from "../components/Footer";
 import DataDemandDatabase from "../components/DataDemandDatabase";
+import DataMiscelaneous from "../components/DataMiscelaneous";
 
 const Data = () => {
   const {
@@ -57,6 +58,8 @@ const Data = () => {
           aiDataCenterData={aiDataCenterData}
           nucleaReactorData={nucleaReactorData}
         />
+
+        <DataMiscelaneous nationsCommittingData={nationsCommittingData} />
       </div>
 
       <Footer />
