@@ -66,7 +66,7 @@ const Data2ReactorNuclear = ({ data }) => {
     <div className="mt-2 w-full">
       <h1 className="text-white/35 text-[14px]">{data.title}</h1>
       {/* Chart */}
-      <div className="py-3 mt-10" style={{ height: "550px", width: "100%" }}>
+      <div className="py-3 mt-10" style={{  width: "100%" }}>
         <Bar data={chartData} options={chartOptions} />
       </div>
     </div>
