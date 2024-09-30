@@ -7,31 +7,32 @@ import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import GeneralHelpers from "../utils/general-helpers";
-import { useLoader } from "../hooks/useLoader";
+import Loader from "../components/Loader";
 
 const ForumCategory = () => {
   const { id } = useParams();
   const axiosPrivate = useAxiosPrivate();
-  const { setLoading } = useLoader();
+  const [loading, setLoading] = useState(false);
   const [categoryPosts, setCategoryPosts] = useState([]);
 
   console.log("id ", id);
 
-  async function fetchCategoryPosts(id) {
-    const response = await axiosPrivate.get(`/categories/${id}/posts/`);
-    console.log("response ", response.data);
-    setCategoryPosts(response.data);
-  }
-
-  useEffect(() => {
+  async function fetchCategoryPosts(postId) {
+    setLoading(false);
     try {
       setLoading(true);
-      fetchCategoryPosts(id);
+      const response = await axiosPrivate.get(`/categories/${postId}/posts/`);
+      console.log("response ", response.data);
+      setCategoryPosts(response.data)
     } catch (error) {
       console.log(error);
     } finally {
       setLoading(false);
     }
+  }
+
+  useEffect(() => {
+    fetchCategoryPosts(id);
   }, []);
 
   const posts = categoryPosts.map((post) => {
@@ -58,6 +59,9 @@ const ForumCategory = () => {
     };
   });
 
+  if (loading) {
+    <Loader />;
+  }
 
   return (
     <div>
@@ -67,7 +71,7 @@ const ForumCategory = () => {
           {/**Left side */}
           <div className="flex-1 space-y-6 md:mb-24 mt-5">
             {/*original post section */}
-            <CateogryCreatePost id={id} />
+            <CateogryCreatePost id={id}   fetchCategoryPosts={fetchCategoryPosts} />
             <CategoryPost categoryPosts={posts} />
           </div>
           {/*right side part */}

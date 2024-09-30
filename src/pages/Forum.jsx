@@ -1,141 +1,75 @@
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 import Footer from "../components/Footer";
 import ForumLeft from "../components/ForumLeft";
 // import ForumRightScientists from "../components/CategoryForm";
 import ForumRightTags from "../components/ForumRightTags";
 import Navbar from "../components/Navbar";
 import CategoryForm from "../components/CategoryForm"; // Import the form component
-
+import useAxiosPrivate from "../hooks/useAxiosPrivate";
+import GeneralHelpers from "../utils/general-helpers";
+import Loader from "../components/Loader";
+import { toast } from "react-toastify";
 
 const Forum = () => {
+  const [categories, setCategories] = useState([]);
+  const axiosPrivate = useAxiosPrivate();
+  const [loading, setLoading] = useState(false);
 
+  async function getCategories() {
+    try {
+      setLoading(true);
+      const response = await axiosPrivate.get("/api/forum/categories/");
+      setCategories([]);
 
-  const [categories, setCategories] = useState([
-    {
-      title: "Recent News",
-      description:
-        "A place to talk about anything related to uranium and more. Open to all general topics.",
-      posts: 120,
-      lastPostUser: "Ethan Blake",
-      lastPostTime: "2 hours ago",
-      categoryImage:
-        "https://cdn.pixabay.com/photo/2014/05/21/22/28/old-newspaper-350376_960_720.jpg",
-      userAvatar:
-        "https://cdn.pixabay.com/photo/2016/11/23/00/57/adult-1851571_640.jpg",
-    },
-    {
-      title: "New Uranium Projects",
-      description:
-        "A place to talk about anything related to uranium and more. Open to all general topics.",
-      posts: 90,
-      lastPostUser: "Ava Sullivan",
-      lastPostTime: "8 hours ago",
-      categoryImage:
-        "https://cdn.pixabay.com/photo/2021/11/15/13/51/nuclear-power-plant-6798207_640.jpg",
-      userAvatar:
-        "https://cdn.pixabay.com/photo/2018/12/29/16/06/girl-3901714_640.jpg",
-    },
-    {
-      title: "Geopolitical News",
-      description:
-        "A place to talk about anything related to uranium and more. Open to all general topics.",
-      posts: 40,
-      lastPostUser: "Liam Carter",
-      lastPostTime: "10 hours ago",
-      categoryImage:
-        "https://media.gettyimages.com/id/2156553205/photo/an-illustration-is-depicting-china-us-relations-in-shanghai-china-on-june-11-2024.jpg?s=612x612&w=0&k=20&c=_WD_xvPc20lxHbXXnl5r_iD-gO7JkaJ-fKNjm6cs-yE=",
-      userAvatar:
-        "https://cdn.pixabay.com/photo/2023/06/29/01/09/portrait-8095464_640.jpg",
-    },
-    {
-      title: "Uranium Price",
-      description:
-        "A place to talk about anything related to uranium and more. Open to all general topics.",
-      posts: 98,
-      lastPostUser: "Mason Brooks",
-      lastPostTime: "14 hours ago",
-      categoryImage:
-        "https://cdn.pixabay.com/photo/2015/05/15/02/05/money-767778_640.jpg",
-      userAvatar:
-        "https://cdn.pixabay.com/photo/2024/06/13/05/31/men-8826710_640.jpg",
-    },
-    {
-      title: "Nuclear Energy and Uranium Demand",
-      description:
-        "A place to talk about anything related to uranium and more. Open to all general topics.",
-      posts: 98,
-      lastPostUser: "Liam Carter",
-      lastPostTime: "14 hours ago",
-      categoryImage:
-        "https://cdn.pixabay.com/photo/2017/10/29/14/30/power-plant-2899861_640.jpg",
-      userAvatar:
-        "https://cdn.pixabay.com/photo/2024/06/13/05/31/men-8826710_640.jpg",
-    },
-    {
-      title: "Uranium exploration companies",
-      description:
-        "A place to talk about anything related to uranium and more. Open to all general topics.",
-      posts: 98,
-      lastPostUser: "Noah Reed",
-      lastPostTime: "2 hours ago",
-      categoryImage:
-        "https://cdn.pixabay.com/photo/2021/03/29/12/16/stairs-6133971_640.jpg",
-      userAvatar:
-        "https://cdn.pixabay.com/photo/2024/06/13/05/31/men-8826710_640.jpg",
-    },
-    {
-      title: "Uranium industry events",
-      description:
-        "A place to talk about anything related to uranium and more. Open to all general topics.",
-      posts: 98,
-      lastPostUser: "Noah Reed",
-      lastPostTime: "2 hours ago",
-      categoryImage:
-        "https://cdn.pixabay.com/photo/2016/08/16/09/53/international-conference-1597531_960_720.jpg",
-      userAvatar:
-        "https://cdn.pixabay.com/photo/2024/06/13/05/31/men-8826710_640.jpg",
-    },
-    {
-      title: "Kazakhstan",
-      description:
-        "A place to talk about anything related to uranium and more. Open to all general topics.",
-      posts: 98,
-      lastPostUser: "Noah Reed",
-      lastPostTime: "2 hours ago",
-      categoryImage:
-        "https://plus.unsplash.com/premium_photo-1697730150003-26a1d469adb4?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8a2F6YWtoc3RhbnxlbnwwfHwwfHx8MA%3D%3D",
-      userAvatar:
-        "https://cdn.pixabay.com/photo/2024/06/13/05/31/men-8826710_640.jpg",
-    },
-    {
-      title: "Other",
-      description:
-        "A place to talk about anything related to uranium and more. Open to all general topics.",
-      posts: 98,
-      lastPostUser: "Noah Reed",
-      lastPostTime: "2 hours ago",
-      categoryImage:
-        "https://cdn.pixabay.com/photo/2015/01/09/11/08/startup-594090_640.jpg",
-      userAvatar:
-        "https://cdn.pixabay.com/photo/2024/06/13/05/31/men-8826710_640.jpg",
-    },
-  ]);
+      console.log("response.data --", response.data);
+      response.data.forEach((category) => {
+        const categoryData = {
+          id: category.id,
+          title: category.category_name,
+          description: category.category_desc,
+          posts: category.total_posts,
+          lastPostUser: category.last_post_author,
+          lastPostTime: category.last_post_created_at ? GeneralHelpers.getTimeAgo(
+            category.last_post_created_at
+          ) : "--",
+          categoryImage: GeneralHelpers.getImageUrl(category.category_image),
+          userAvatar: category.user_avatar
+            ? GeneralHelpers.getImageUrl(category.user_avatar)
+            : GeneralHelpers.getAvatarPlaceholderUrl(),
+        };
+
+        console.log("categoryData ", categoryData);
+
+        setCategories((prevCategories) => [...prevCategories, categoryData]);
+      });
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    getCategories();
+  }, []);
+
+  if (loading) {
+    <Loader />;
+  }
 
   // Function to add a new category
-  const handleAddCategory = (newCategory) => {
-    setCategories([
-      ...categories,
-      {
-        ...newCategory,
-        posts: 0,
-        lastPostUser: "New User",
-        lastPostTime: "Just now",
-        categoryImage:
-          "https://cdn.pixabay.com/photo/2015/01/09/11/08/startup-594090_640.jpg",
-        userAvatar:
-          "https://cdn.pixabay.com/photo/2024/06/13/05/31/men-8826710_640.jpg",
-      },
-    ]);
+  const handleAddCategory = async (newCategory) => {
+    try {
+      await axiosPrivate.post("/api/forum/categories/", {
+        category_name: newCategory.title,
+        category_desc: newCategory.description,
+      });
+      toast.success("Category created successfully");
+      getCategories();
+    } catch (error) {
+      console.log(error);
+      toast.error("Failed to create category");
+    }
   };
 
   return (
