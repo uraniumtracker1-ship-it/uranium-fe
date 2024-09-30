@@ -53,7 +53,7 @@ const DataNavbar = () => {
   }, []);
 
   return (
-    <div className="sticky top-20 z-50 w-full py-3 bg-zinc-800/2 bg-lime2 text-black1 flex flex-col lg:flex-row justify-between items-center px-6 lg:px-20">
+    <div className="sticky top-20 z-[10000] w-full py-3 bg-zinc-800/2 bg-lime2 text-black1 flex flex-col lg:flex-row justify-between items-center px-6 lg:px-20">
       <ul className="flex justify-between min-w-[65%] mx-auto border-white/10 flex-wrap items-center text-[13.9px] font-bold uppercase">
         <li>
           <a
