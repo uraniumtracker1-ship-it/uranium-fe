@@ -31,6 +31,7 @@ import { useLoader } from "./hooks/useLoader";
 import Loader from "./components/Loader";
 import ForumCategory from "./pages/ForumCategory";
 import NewsVideo from "./pages/NewsVideo";
+import PressReleasePage from "./pages/PressReleasePage";
 
 const App = () => {
   const { loading } = useLoader();
@@ -59,7 +60,9 @@ const App = () => {
               </NewsProvider>
             }
           />
-          <Route path="/news/:id" element={<NewsPage />} />
+          <Route path="/news/:siteName/:id" element={<NewsPage />} />
+          {/* <Route path="/press-release/:id" element={<NewsPage />} /> */}
+          <Route path="/press-release/:id" element={<PressReleasePage />} />
           <Route
             path="/investments"
             element={

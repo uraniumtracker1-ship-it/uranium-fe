@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from "react";
+import React, { useRef } from "react";
 import { Line } from "react-chartjs-2";
 import {
   Chart as ChartJS,
@@ -127,10 +127,10 @@ const Data1NuclearElectricity = ({ data }) => {
   };
 
   return (
-    <div className="bg-black1 p-6 px-8 rounded-sm">
+    <div className="bg-black1 p-4 sm:p-6 sm:px-8 rounded-sm">
       <h1 className="font-bold text-white frank">{data.title}</h1>
-      <div className="py-3 mt-4">
-        <div style={{ height: "400px" }}>
+      <div className="py-3 mt-4" style={{ width: "100%", height: "100%" }}>
+        <div style={{ position: "relative", width: "100%", height: "400px" }}>
           <Line ref={chartRef} data={chartData} options={options} />
         </div>
       </div>

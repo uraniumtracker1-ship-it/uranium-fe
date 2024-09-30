@@ -97,7 +97,7 @@ const Data1UraniumSpotPrice = ({ data }) => {
 
   return (
     <div>
-      <div className="bg-black1 p-6 px-8 rounded-sm">
+      <div className="bg-black1 p-4 sm:p-6 sm:px-8 rounded-sm">
         <h1 className="font-bold text-white frank">Uranium Spot Prices</h1>
         <p className="font-medium text-white/35 lato mt-2 text-[14px]">
           A long-term time series of the gold price in a range of currencies
