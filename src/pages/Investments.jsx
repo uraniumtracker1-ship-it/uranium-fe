@@ -26,51 +26,38 @@ const Investments = () => {
       <Navbar />
       <div className="w-full mx-auto px-6 md:px-20">
         {/* Tabs Navigation */}
-        <div className="flex flex-col md:flex-row justify-around bg-zinc-800/30 mb-6 rounded-md mt-24">
+        <div className="flex flex-col md:flex-row justify-start gap-x-3 py-8 border-white/10 flex-wrap items-center text-[13.9px] font-light uppercase  mb-6 rounded-md mt-24">
           {[
             {
               id: "performers",
-              label: "Top Performers",
-              icon: "ri-bar-chart-fill",
+              label: "TOP PERFORMERS",
             },
             {
               id: "portfolio",
-              label: "Atomic Portfolio",
-              icon: "ri-pie-chart-line",
+              label: "ATOMIC PORTFOLIO",
             },
             {
               id: "investment",
-              label: "Investment Stocks",
-              icon: "ri-money-dollar-circle-line",
+              label: "INVESTMENT STOCKS",
             },
             {
               id: "uranium",
-              label: "Uranium Stocks",
-              icon: "ri-funds-line",
+              label: "URANIUM STOCKS",
             },
           ].map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`${
+              className={`border border-white/45 rounded-full px-5 py-2 text-[13.4px] lato flex-grow md:flex-grow-0 text-center ${
                 activeTab === tab.id
-                  ? "bg-lime1 text-black1"
-                  : "hover:bg-lime2 hover:text-black1"
-              } flex-grow md:flex-grow-0 py-4 px-4 text-white flex items-center justify-center text-sm transition-all group`}
+                  ? "bg-lime2 text-black1 font-semibold"
+                  : "text-white/90 hover:bg-zinc-800/50 "
+              } flex items-center justify-center text-sm transition-all`}
             >
-              <i
-                className={`${
-                  activeTab === tab.id
-                    ? "text-black1"
-                    : "text-lime1 group-hover:text-black1"
-                } ${tab.icon} text-[18px] mr-2`}
-              ></i>
               <span
                 className={`${
-                  activeTab === tab.id
-                    ? "text-black1"
-                    : "group-hover:text-black1"
-                } frank`}
+                  activeTab === tab.id ? "text-black1 " : ""
+                } frank text-[13.4px]`}
               >
                 {tab.label}
               </span>
