@@ -36,13 +36,13 @@ const InvestmentsSidenav = () => {
         <li>
           <a
             href="#performers"
-            className="text-white frank hover:bg-black1 flex items-center py-2 px-4 rounded"
+            className="border border-white/45 rounded-full px-5 lato py-2 text-[13.4px]"
           >
-            <i className="text-lime1 ri-bar-chart-fill text-[18px] mr-4"></i>
+            {/* <i className="text-lime1 ri-bar-chart-fill text-[18px] mr-4"></i> */}
             Top Performers
           </a>
         </li>
-        <li>
+        {/* <li>
           <a
             href="#portfolio"
             className="text-white frank hover:bg-black1 flex items-center py-2 px-4 rounded"
@@ -50,7 +50,7 @@ const InvestmentsSidenav = () => {
             <i className="text-lime1 ri-pie-chart-line text-[18px] mr-4"></i>
             Atomic Portfolio
           </a>
-        </li>
+        </li> */}
         <li>
           <a
             href="#investment"

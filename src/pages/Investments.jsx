@@ -32,10 +32,10 @@ const Investments = () => {
               id: "performers",
               label: "TOP PERFORMERS",
             },
-            {
-              id: "portfolio",
-              label: "ATOMIC PORTFOLIO",
-            },
+            // {
+            //   id: "portfolio",
+            //   label: "ATOMIC PORTFOLIO",
+            // },
             {
               id: "investment",
               label: "INVESTMENT STOCKS",
@@ -70,9 +70,9 @@ const Investments = () => {
           {activeTab === "performers" && (
             <InvestmentsTopPerformers stocksData={data} />
           )}
-          {activeTab === "portfolio" && (
+          {/* {activeTab === "portfolio" && (
             <InvestmentsAtomicPortfolio stocksData={data} />
-          )}
+          )} */}
           {activeTab === "investment" && (
             <InvestmentsStocksList
               stocksInvestmentsTable={stocksInvestmentsTable}
