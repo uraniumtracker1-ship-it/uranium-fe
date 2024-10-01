@@ -10,7 +10,7 @@ const Data2OtherDemandFactors = ({
   aiDataCenterData,
 }) => {
   return (
-    <div className="bg-black1 p-6 px-8 rounded-sm w-full">
+    <div className="bg-black1 p-4 sm:p-6 sm:px-8 rounded-sm w-full">
       <h1 className="font-bold text-white frank">Other Demand Factors</h1>
       {/* <Data2ReactorOperable data={reactorOperableData} /> */}
       <Data2ODFElectricityDemand data={electricityDemandData} />

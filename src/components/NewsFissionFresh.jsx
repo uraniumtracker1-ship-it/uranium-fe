@@ -33,7 +33,7 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
   console.log(northernMinerData);
 
   return (
-    <div className="py-16 px-6 md:px-20 md:pb-32 md:pt-10 ">
+    <div className="py-16 px-6 md:px-20 md:py-24 bg-zinc-800/20">
       <h2 className="uranium-news-headline flex items-center ml-[-2px] text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-9 font-semibold text-white capitalize">
         <i className="ri-menu-4-fill text-lime2 text-bold text-xl mr-2"></i>
         Fission Fresh Uranium News
@@ -108,7 +108,7 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
       </div>
 
       {/* Remaining News Items in a Single Row */}
-      <div className="mt-12">
+      {/* <div className="mt-12">
         <div className="flex flex-col md:justify-between sm:flex-row sm:flex-wrap gap-8">
           {remainingNews.map((news) => (
             <div
@@ -139,7 +139,7 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
             </div>
           ))}
         </div>
-      </div>
+      </div> */}
     </div>
   );
 };

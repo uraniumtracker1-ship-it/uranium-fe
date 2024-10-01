@@ -53,7 +53,7 @@ const NewsHero = ({ newsData }) => {
               to={`/news/${newsData[0].site_name}/${newsData[0].id}`} // Include the news ID in the URL
               className="block h-full"
             >
-              <div className="relative h-[559px] group overflow-hidden animate-large-img">
+              <div className="relative h-[580px] group overflow-hidden animate-large-img">
                 <img
                   src={newsData[0]?.image_url}
                   alt={newsData[0]?.title}
@@ -91,7 +91,7 @@ const NewsHero = ({ newsData }) => {
           <div className="flex flex-col space-y-1 animate-small-imgs">
             {/* Top Small Image */}
             <Link to={`/news/${newsData[1].site_name}/${newsData[1].id}`}>
-              <div className="relative w-full h-[277px] group overflow-hidden">
+              <div className="relative w-full h-[288px] group overflow-hidden">
                 <img
                   src={newsData[1]?.image_url}
                   alt="Not Available"
@@ -127,7 +127,7 @@ const NewsHero = ({ newsData }) => {
 
             {/* Bottom Small Image */}
             <Link to={`/news/${newsData[2].site_name}/${newsData[2].id}`}>
-              <div className="relative w-full h-[277px] group overflow-hidden">
+              <div className="relative w-full h-[288px] group overflow-hidden">
                 <img
                   src={newsData[2]?.image_url}
                   alt="Not Available"

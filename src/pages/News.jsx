@@ -33,13 +33,25 @@ const News = () => {
     <div>
       <Navbar />
       <NewsHero newsData={iaeaData} />
-      <NewsTrending newsData={nucnetData} />
-      <NewsPressRelease newsData={pressReleaseData} />
+      {/* sec 1  */}
+      <div className="flex flex-wrap justify-between px-6 md:px-20 mt-10">
+        <div className="w-full md:w-[31%] sticky top-24 h-[calc(100vh-10px)]">
+          <NewsTrending newsData={nucnetData} />
+        </div>
+        <div className="w-full md:w-[64%] overflow-auto">
+          <NewsPressRelease newsData={pressReleaseData} />
+        </div>
+      </div>
+
       <NewsFissionFresh
         newsData={miningComData}
         northernMinerData={northernMinerData}
       />
-      <NewsChainReaction newsData={worldNuclearData} />
+
+      <NewsChainReaction
+        newsData={worldNuclearData}
+        northernMinerData={northernMinerData}
+      />
       <Footer />
     </div>
   );

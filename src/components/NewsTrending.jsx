@@ -18,39 +18,42 @@ const NewsTrending = ({ newsData }) => {
   }
 
   return (
-    <div className="py-16 px-6 md:px-20 md:py-28 mt-5">
-      <h2 className="flex items-center ml-[-2px] text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-9 font-semibold text-white capitalize">
+    <div className="pb-28 mt-5 w-full">
+      <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-9 font-semibold text-white capitalize">
         <i className="ri-menu-4-fill text-lime2 text-bold text-xl mr-2"></i>
         Trending News
       </h2>
 
-      <div className="flex justify-between gap-4 flex-wrap">
+      <div className="flex flex-col space-y-12">
         {newsData.map((newsItem) => (
           <div
             key={newsItem.id}
-            className="trending-block w-full sm:w-[48%] lg:w-[31%] mb-6"
+            className="trending-block group flex gap-x-4 items-start  transition-all duration-300"
           >
-            <div className="w-full h-[210px] overflow-hidden">
-              <Link to={`/news/${newsItem.site_name}/${newsItem.id}`}>
+            <Link
+              to={`/news/${newsItem.site_name}/${newsItem.id}`}
+              className="flex gap-x-4 items-start"
+            >
+              {/* Image Section */}
+              <div className="w-[30%] md:w-[25%] flex-shrink-0">
                 <img
-                  className="w-full h-full object-cover hover:scale-105 hover:opacity-95 transition-all duration-300"
+                  className="w-full h-full object-cover  transition-all duration-300 scale-105 group-hover:opacity-90"
                   src={newsItem.image_url}
                   alt={newsItem.title}
                 />
-              </Link>
-            </div>
+              </div>
 
-            <div className="py-2">
-              <Link to={`/news/${newsItem.site_name}/${newsItem.id}`}>
-                <h1 className="text-[16px] md:text-xl leading-[25px] capitalize text-white/90 font-semibold frank hover:text-white">
+              {/* Text Section */}
+              <div className="w-[70%] md:w-[75%]">
+                <h1 className="text-[14px] md:text-[17px] -mt-1 leading-snug capitalize text-white/90 font-semibold  hover:text-lime2 transition-colors duration-200">
                   {newsItem.title || "N/A"}
                 </h1>
-              </Link>
-              <p className="text-[11px] md:text-[12px] lato font-medium text-white/40 mt-2">
-                <span>{formatDate(newsItem.publish_date) || "N/A"}</span>
-                &nbsp; | &nbsp;<span>{newsItem.publisher || "N/A"}</span>
-              </p>
-            </div>
+                <p className="text-[11px] md:text-[12px] lato font-medium text-white/40 mt-2">
+                  <span>{formatDate(newsItem.publish_date) || "N/A"}</span>
+                  &nbsp; | &nbsp;<span>{newsItem.publisher || "N/A"}</span>
+                </p>
+              </div>
+            </Link>
           </div>
         ))}
       </div>
