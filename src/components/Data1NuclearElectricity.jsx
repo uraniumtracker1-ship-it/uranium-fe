@@ -1,44 +1,31 @@
 import React, { useRef } from "react";
-import { Line } from "react-chartjs-2";
+import { Bar } from "react-chartjs-2";
 import {
   Chart as ChartJS,
   CategoryScale,
   LinearScale,
-  PointElement,
-  LineElement,
+  BarElement,
   Title,
   Tooltip,
   Legend,
-  Filler,
 } from "chart.js";
 
 ChartJS.register(
   CategoryScale,
   LinearScale,
-  PointElement,
-  LineElement,
+  BarElement,
   Title,
   Tooltip,
-  Legend,
-  Filler
+  Legend
 );
 
 const Data1NuclearElectricity = ({ data }) => {
   const chartRef = useRef(null);
 
-  // Prepare chart data
+  // Prepare chart data for Bar chart
   const chartData = {
     labels: data.data.map((item) => item.year), // X-axis: Years
-    datasets: data.reactorAges.map((reactor, index) => {
-      const colorGradient = chartRef.current
-        ? chartRef.current.ctx.createLinearGradient(0, 0, 0, 400)
-        : null;
-
-      if (colorGradient) {
-        colorGradient.addColorStop(0, reactor.color); // Top color
-        colorGradient.addColorStop(1, "rgba(0,0,0,0)"); // Bottom color (transparent for fade effect)
-      }
-
+    datasets: data.reactorAges.map((reactor) => {
       return {
         label: `Age: ${reactor.age}`,
         data: data.data.map((item) => {
@@ -47,12 +34,9 @@ const Data1NuclearElectricity = ({ data }) => {
           );
           return breakdown ? breakdown.value : 0;
         }),
+        backgroundColor: reactor.color, // Bar color based on the reactor
         borderColor: reactor.color,
-        backgroundColor: colorGradient || reactor.color,
-        fill: true, // Fill the area under the line
-        tension: 0.4, // Smooth curves
-        borderWidth: 2,
-        pointRadius: 0, // No points for a cleaner look
+        borderWidth: 1, // Border width for each bar
       };
     }),
   };
@@ -64,10 +48,10 @@ const Data1NuclearElectricity = ({ data }) => {
         display: true,
         text: data.title,
         font: {
-          size: 20,
-          weight: "bold",
+          size: 12,
+          weight: "normal",
         },
-        color: "#ffffff",
+        color: "#ffffff77",
         padding: { top: 10, bottom: 20 },
       },
       legend: {
@@ -75,15 +59,12 @@ const Data1NuclearElectricity = ({ data }) => {
         position: "bottom",
         labels: {
           color: "white",
-          usePointStyle: true, // Use dots instead of line legend
         },
       },
       tooltip: {
         backgroundColor: "#000000",
         titleColor: "#ffffff",
         bodyColor: "#ffffff",
-        mode: "index",
-        intersect: false,
       },
     },
     scales: {
@@ -93,7 +74,7 @@ const Data1NuclearElectricity = ({ data }) => {
           text: data.xAxis.label,
           color: "#ffffff",
           font: {
-            size: 14,
+            size: 10,
           },
         },
         ticks: {
@@ -109,7 +90,7 @@ const Data1NuclearElectricity = ({ data }) => {
           text: `${data.yAxis.label} (${data.yAxis.unit})`,
           color: "#ffffff",
           font: {
-            size: 14,
+            size: 10,
           },
         },
         ticks: {
@@ -127,12 +108,12 @@ const Data1NuclearElectricity = ({ data }) => {
   };
 
   return (
-    <div className="bg-black1 p-4 sm:p-6 sm:px-8 rounded-sm">
-      <h1 className="font-bold text-white frank">{data.title}</h1>
-      <div className="py-3 mt-4" style={{ width: "100%", height: "100%" }}>
-        <div style={{ position: "relative", width: "100%", height: "400px" }}>
-          <Line ref={chartRef} data={chartData} options={options} />
+    <div className="bg-black1 rounded-sm">
+      <div className="py-3 mt-3" style={{ width: "100%", height: "100%" }}>
+        <div style={{ position: "relative", width: "100%", height: "300px" }}>
+          <Bar ref={chartRef} data={chartData} options={options} />
         </div>
+        <h1 className="font-bold mt-3 text-white text-xl">{data.title}</h1>
       </div>
     </div>
   );
