@@ -25,7 +25,9 @@ const CateogryCreatePost = ({ id, fetchCategoryPosts }) => {
       formData.append("category", id);
       formData.append("post_title", post.title);
       formData.append("post_content", post.title);
-      formData.append("post_image", post.image);
+      if(post.image){
+        formData.append("post_image", post.image);
+      }
 
       await axiosPrivate.post("/api/forum/posts/", formData, {
         headers: { "Content-Type": "multipart/form-data" },

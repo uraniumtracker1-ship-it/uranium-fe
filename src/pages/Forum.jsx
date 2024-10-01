@@ -39,7 +39,7 @@ const Forum = () => {
         };
 
         console.log("categoryData ", categoryData);
-
+        
         setCategories((prevCategories) => [...prevCategories, categoryData]);
       });
     } catch (error) {
