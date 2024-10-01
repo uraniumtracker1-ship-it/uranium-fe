@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import useLogout from "../hooks/useLogout";
+import logo from "../assets/logo.png";
 // Import AuthContext
 
 const Navbar = () => {
@@ -87,10 +88,11 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-[10000] bg-black1 py-6 px-4 md:px-12 flex justify-between items-center shadow-lg">
       <a href="/">
-        <h1 className="play font-semibold text-white frank text-[22px] md:text-2xl flex items-center">
+        {/* <h1 className="play font-semibold text-white frank text-[22px] md:text-2xl flex items-center">
           <i className="ri-compass-fill text-[15px] md:text-[19px] text-black1 bg-lime1 flex justify-center items-center pt-[2px] w-6 h-6 md:w-7 md:h-7 rounded-full mr-2"></i>
           UraniumTracker
-        </h1>
+        </h1> */}
+        <img className="w-auto h-12 pl-5 scale-[1.6]" src={logo} alt="" />
       </a>
 
       <button
@@ -126,12 +128,7 @@ const Navbar = () => {
           >
             Uranium Investments
           </NavLink>
-          <NavLink
-            to="/essentials"
-            className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
-          >
-            Uranium Essentials
-          </NavLink>
+
           <NavLink
             to="/forum"
             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
@@ -155,6 +152,12 @@ const Navbar = () => {
             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
             Calendar
+          </NavLink>
+          <NavLink
+            to="/essentials"
+            className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
+          >
+            Uranium Essentials
           </NavLink>
         </ul>
 
