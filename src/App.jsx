@@ -32,6 +32,7 @@ import Loader from "./components/Loader";
 import ForumCategory from "./pages/ForumCategory";
 import NewsVideo from "./pages/NewsVideo";
 import PressReleasePage from "./pages/PressReleasePage";
+import { NewsVideoProvider } from "./context/NewsVideoContext";
 
 const App = () => {
   const { loading } = useLoader();
@@ -141,9 +142,9 @@ const App = () => {
           <Route
             path="/videos"
             element={
-              <div>
+              <NewsVideoProvider>
                 <NewsVideo />
-              </div>
+              </NewsVideoProvider>
             }
           />
         </Route>
