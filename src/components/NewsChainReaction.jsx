@@ -11,7 +11,7 @@ const formatDate = (dateString) => {
   });
 };
 
-const NewsChainReaction = ({ newsData, northernMinerData }) => {
+const NewsChainReaction = ({ newsData, northernMinerData, informKzData }) => {
   // Show the loader while loading is true
   if (!newsData) {
     return <Loader />;
@@ -55,8 +55,41 @@ const NewsChainReaction = ({ newsData, northernMinerData }) => {
         ))}
       </div>
 
+      {/* northernMinerData  */}
       <div className="flex justify-between flex-wrap">
         {northernMinerData.map((newsItem) => (
+          <div
+            key={newsItem.id}
+            className="trending-block w-full sm:w-[48%] lg:w-[22%] group mb-6"
+          >
+            <div className="w-full h-[170px] overflow-hidden">
+              <Link to={`/news/${newsItem.site_name}/${newsItem.id}`}>
+                <img
+                  className="w-full h-full object-cover group-hover:opacity-80 transition-all duration-300"
+                  src={newsItem.image_url}
+                  alt={newsItem.title}
+                />
+              </Link>
+            </div>
+
+            <div className="py-2">
+              <Link to={`/news/${newsItem.site_name}/${newsItem.id}`}>
+                <h1 className="text-[15px] md:text-lg leading-[20px] text-white/90 font-semibold truncate-2-lines group-hover:text-lime1">
+                  {newsItem.title}
+                </h1>
+                <span className="text-[11px] md:text-[12px] lato font-medium text-white/40 mt-1">
+                  <span>{formatDate(newsItem.publish_date)}</span>
+                  &nbsp; | &nbsp; <span>{newsItem.publisher}</span>
+                </span>
+              </Link>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* informKzData  */}
+      <div className="flex justify-between flex-wrap">
+        {informKzData.map((newsItem) => (
           <div
             key={newsItem.id}
             className="trending-block w-full sm:w-[48%] lg:w-[22%] group mb-6"

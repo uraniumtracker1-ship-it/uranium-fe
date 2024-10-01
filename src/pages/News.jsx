@@ -17,6 +17,7 @@ const News = () => {
     miningComData,
     northernMinerData,
     pressReleaseData,
+    informKzData,
     loading,
     error,
   } = useContext(NewsContext); // Correct context usage
@@ -35,10 +36,10 @@ const News = () => {
       <NewsHero newsData={iaeaData} />
       {/* sec 1  */}
       <div className="flex flex-wrap justify-between px-6 md:px-20 mt-10">
-        <div className="w-full md:w-[31%] sticky top-24 h-[calc(100vh-10px)]">
+        <div className="w-full md:w-[31%] md:sticky md:top-24 h-[calc(100vh-10px)]">
           <NewsTrending newsData={nucnetData} />
         </div>
-        <div className="w-full md:w-[64%] overflow-auto">
+        <div className="w-full md:w-[64%] overflow-auto -mt-20 md:mt-0">
           <NewsPressRelease newsData={pressReleaseData} />
         </div>
       </div>
@@ -51,6 +52,7 @@ const News = () => {
       <NewsChainReaction
         newsData={worldNuclearData}
         northernMinerData={northernMinerData}
+        informKzData={informKzData}
       />
       <Footer />
     </div>

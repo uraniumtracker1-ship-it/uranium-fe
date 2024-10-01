@@ -8,7 +8,7 @@ const NewsPressRelease = ({ newsData }) => {
   };
 
   return (
-    <div className="pb-28  mt-5 w-full ">
+    <div className="pb-28  md:mt-5 w-full ">
       <h2 className="flex items-center ml-[-2px] text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-9 font-semibold text-white capitalize">
         <i className="ri-menu-4-fill text-lime2 text-bold text-xl mr-2"></i>
         Press Release
