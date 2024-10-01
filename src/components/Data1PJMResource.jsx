@@ -63,21 +63,27 @@ const Data1PJMResource = ({ data }) => {
 
   return (
     <div>
-      <div className="bg-black1 p-4 sm:p-6 sm:px-8 rounded-sm">
-        <h1 className="font-bold text-white frank">{data.graphTitle}</h1>
+      <div className="bg-black1  rounded-sm">
+        {/* Chart */}
+        <div
+          className="py-3 mt-2"
+          style={{ position: "relative", width: "100%", height: "320px" }}
+        >
+          <canvas
+            id="pjmResourceChart"
+            style={{ width: "100%", height: "100%" }}
+          ></canvas>
+        </div>
+
+        <h1 className="font-bold text-white text-xl">{data.graphTitle}</h1>
         <p className="font-medium text-white/35 lato mt-2 text-[14px]">
           {data.dataSource}
         </p>
 
-        {/* Chart */}
-        <div className="py-3 mt-2" style={{ position: "relative", width: "100%", height: "320px" }}>
-          <canvas id="pjmResourceChart" style={{ width: "100%", height: "100%" }}></canvas>
-        </div>
-
         {/* Additional Note */}
-        <p className="font-light text-white/35 lato mt-2 text-[12px]">
+        {/* <p className="font-light text-white/35 lato mt-2 text-[12px]">
           {data.note}
-        </p>
+        </p> */}
       </div>
     </div>
   );

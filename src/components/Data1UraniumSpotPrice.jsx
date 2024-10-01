@@ -97,8 +97,15 @@ const Data1UraniumSpotPrice = ({ data }) => {
 
   return (
     <div>
-      <div className="bg-black1 p-4 sm:p-6 sm:px-8 rounded-sm">
-        <h1 className="font-bold text-white frank">Uranium Spot Prices</h1>
+      <div className="bg-black1  rounded-sm">
+        {/* Chart */}
+        <div className="py-6 mt-3 h-[300px]">
+          {" "}
+          {/* Set a height for the chart */}
+          <Line data={chartData} options={chartOptions} />
+        </div>
+
+        <h1 className="font-bold text-white text-xl">Uranium Spot Prices</h1>
         <p className="font-medium text-white/35 lato mt-2 text-[14px]">
           A long-term time series of the gold price in a range of currencies
           from 1978. <br />
@@ -107,11 +114,6 @@ const Data1UraniumSpotPrice = ({ data }) => {
             {data.x_axis.date_range.end_date}
           </span>
         </p>
-
-        {/* Chart */}
-        <div className="py-6 mt-3 h-[300px]"> {/* Set a height for the chart */}
-          <Line data={chartData} options={chartOptions} />
-        </div>
       </div>
     </div>
   );

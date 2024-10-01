@@ -100,16 +100,18 @@ const Data1SWUOver = ({ data }) => {
 
   return (
     <div>
-      <div className="bg-black1 p-4 sm:p-6 sm:px-8 rounded-sm">
-        <h1 className="font-bold text-white frank">{data.graphTitle}</h1>
+      <div className="bg-black1  rounded-sm">
+       
+
+        {/* Chart */}
+        <div className="py-6 mt-3 h-[340px]"> {/* Set a specific height for the chart */}
+          <Line data={chartData} options={chartOptions} />
+        </div>
+
+        <h1 className="font-bold text-white text-xl">{data.graphTitle}</h1>
         <p className="font-medium text-white/35 lato mt-2 text-[14px]">
           {data.dataSource}
         </p>
-
-        {/* Chart */}
-        <div className="py-7 mt-4 h-[340px]"> {/* Set a specific height for the chart */}
-          <Line data={chartData} options={chartOptions} />
-        </div>
 
         {/* Market Dynamics */}
         {/* <div className="mt-6">

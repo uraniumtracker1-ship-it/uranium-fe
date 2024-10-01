@@ -77,15 +77,19 @@ const Data1BullMarket = ({ data }) => {
 
   return (
     <div>
-      <div className="bg-black1 p-4 sm:p-6 sm:px-8 rounded-sm">
-        <h1 className="font-bold text-white frank">
-          New Uranium Bull Market is Underway, Potentially with Room to Run
-        </h1>
-
+      <div className="bg-black1  rounded-sm">
         {/* Chart */}
-        <div className="py-6 mt-9 h-[300px] sm:h-[325px]"> {/* Set a specific height for the chart */}
+        <div className="py-6 mt-3 h-[300px] sm:h-[325px]">
+          {" "}
+          {/* Set a specific height for the chart */}
           <Line data={chartData} options={chartOptions} />
         </div>
+        <h1 className="font-bold text-white text-xl">
+          New Uranium Bull Market is Underway, Potentially with Room to Run
+        </h1>
+        <p className="font-medium text-white/35 lato mt-2 text-[14px]">
+   
+        </p>
 
         {/* Bull Markets Info */}
         {/* <div className="mt-6">
