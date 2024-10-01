@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Loader from "../components/Loader";
+import { Calendar, User } from "lucide-react"; // Importing icons
 
 const PressReleasePage = () => {
   const { id } = useParams(); // Get the news ID and site name from the URL
@@ -45,12 +46,24 @@ const PressReleasePage = () => {
     return <div>No news found</div>;
   }
 
-  // Determine if `inner_content_paragraphs` is a string or an array
+  // Process the content and merge paragraphs into larger ones
   const formattedContent = Array.isArray(newsItem.inner_content_paragraphs)
-    ? newsItem.inner_content_paragraphs // If it's already an array, use it directly
+    ? newsItem.inner_content_paragraphs
     : typeof newsItem.inner_content_paragraphs === "string"
-    ? newsItem.inner_content_paragraphs.split("\n") // Split string into paragraphs if it's a string
-    : []; // Otherwise, fallback to an empty array if neither
+    ? newsItem.inner_content_paragraphs.split("\n")
+    : [];
+
+  // Combine smaller paragraphs into larger ones
+  const combinedParagraphs = [];
+  let tempParagraph = "";
+  formattedContent.forEach((paragraph, index) => {
+    tempParagraph += `${paragraph} `;
+
+    if ((index + 1) % 2 === 0 || index === formattedContent.length - 1) {
+      combinedParagraphs.push(tempParagraph.trim());
+      tempParagraph = "";
+    }
+  });
 
   return (
     <div>
@@ -70,19 +83,23 @@ const PressReleasePage = () => {
                 {newsItem.title}
               </h1>
               {/* Author Info */}
-              <div className="text-white py-4 flex items-center justify-between">
-                <div className="flex items-center space-x-3">
-                  <div className="flex gap-x-4 items-center text-xs flex-wrap space-y-2 sm:space-y-0">
-                    <p>
-                      By{" "}
-                      <span className="font-semibold">{newsItem.author}</span>
-                    </p>
-                    <p className="text-white/60">
-                      Published on:{" "}
-                      {new Date(newsItem.date).toLocaleDateString()}
-                    </p>
-                  </div>
-                </div>
+              <div className="flex gap-x-4 items-center text-sm flex-wrap space-y-2 sm:space-y-0">
+                <p className="flex items-center text-white/60">
+                  <User size={16} className="mr-1" /> {/* User icon */}
+                  Publisher:{" "}
+                  <span className="font-semibold">{newsItem.publisher}</span>
+                </p>
+                <p className="flex items-center text-white/60">
+                  <Calendar size={16} className="mr-1" />
+                  {"  "}
+                  {/* Calendar icon */}
+                  Published on:{" "}
+                  {new Date(newsItem.date).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                  })}
+                </p>
               </div>
             </div>
             <hr className="border-white/10" />
@@ -96,22 +113,10 @@ const PressReleasePage = () => {
               />
               {/* Display content as paragraphs */}
               <div className="text-[17.5px] text-white/50 font-normal mt-4 space-y-4">
-                {formattedContent.map((paragraph, index) => (
+                {combinedParagraphs.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}
               </div>
-              <h1 className="py-9 text-2xl font-bold">
-                {newsItem.highlightTitle}
-              </h1>
-              {/* Adjusted secondary image size */}
-              <img
-                className="w-full h-[350px] object-cover object-bottom"
-                src={newsItem.inner_content_image}
-                alt="News"
-              />
-              <p className="text-[17.5px] text-white/50 font-normal mt-2">
-                {newsItem.additionalContent}
-              </p>
             </div>
           </div>
         </div>

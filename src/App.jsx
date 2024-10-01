@@ -61,8 +61,10 @@ const App = () => {
             }
           />
           <Route path="/news/:siteName/:id" element={<NewsPage />} />
-          {/* <Route path="/press-release/:id" element={<NewsPage />} /> */}
-          <Route path="/press-release/:id" element={<PressReleasePage />} />
+          <Route
+            path="/news/press-release/:id"
+            element={<PressReleasePage />}
+          />
           <Route
             path="/investments"
             element={
