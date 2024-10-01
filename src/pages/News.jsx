@@ -39,7 +39,7 @@ const News = () => {
         <div className="w-full md:w-[31%] md:sticky md:top-24 h-[calc(100vh-10px)]">
           <NewsTrending newsData={nucnetData} />
         </div>
-        <div className="w-full md:w-[64%] overflow-auto -mt-20 md:mt-0">
+        <div className="w-full md:w-[62%] overflow-auto -mt-20 md:mt-0">
           <NewsPressRelease newsData={pressReleaseData} />
         </div>
       </div>
