@@ -1,32 +1,14 @@
 import Loader from "./Loader"; // Import your loader component
 import { Link } from "react-router-dom";
-// Function to format dates consistently
+
+// Function to format the date from API
 const formatDate = (dateString) => {
-  // Handle date strings with day and without day
-  const datePartsWithDay = dateString.split(", ");
-  const dateParts = datePartsWithDay[datePartsWithDay.length - 1].split(" ");
-
-  let day = dateParts[0];
-  let month = dateParts[1];
-  let year = dateParts[2];
-
-  // Handle dates in the format "dd-mm-yyyy" or "d Month yyyy"
-  if (dateString.includes("-")) {
-    [day, month, year] = dateString.split("-");
-    month = parseInt(month, 10) - 1; // JavaScript months are 0-based
-    return new Date(year, month, day).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
-  } else {
-    // Handle "Day, d Month yyyy" format
-    return new Date(`${month} ${day}, ${year}`).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
-  }
+  const date = new Date(dateString); // Create a Date object from the API date string
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
 };
 
 const NewsChainReaction = ({ newsData }) => {

@@ -16,7 +16,7 @@ const NewsPressRelease = ({ newsData }) => {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-10">
         {newsData.map((news) => (
-          <Link to={`/press-release/${news.id}`}>
+          <Link to={`/news/press-release/${news.id}`}>
             <div className="relative flex flex-col sm:flex-row overflow-hidden group transition-all duration-300 transform bg-zinc-800/ p- rounded-sm">
               {/* Image */}
               <div className="relative w-full sm:w-2/5 h-60 sm:h-auto overflow-hidden">
