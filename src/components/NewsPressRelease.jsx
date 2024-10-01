@@ -23,7 +23,7 @@ const NewsPressRelease = ({ newsData }) => {
                 <p className="text-[10.5px] font-extrabold lato bg-lime1 pt-[3px] py-[2px] px-2 text-[#161616] w-fit mb-4 uppercase">
                   {news.ticker_symbol === "" ? "N/A" : news.ticker_symbol}
                 </p>
-                <h3 className="text-[16px] md:text-xl leading-[25px] capitalize text-white/90 font-semibold frank group-hover:text-lime2 mb-4">
+                <h3 className="text-[16px] md:text-xl leading-[25px] capitalize text-white/90 font-semibold  group-hover:text-lime2 mb-4">
                   {news.title}
                 </h3>
                 <p className="text-white/50 font-light text-[14px] leading-relaxed mb-4">
