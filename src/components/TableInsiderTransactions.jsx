@@ -1,17 +1,38 @@
+import React from "react";
+
 const TableInsiderTransactions = ({ homeData }) => {
   // Helper function to determine the color based on the value
   const getColorClass = (value) => {
-    return value < 0 ? "text-red-500" : "text-green-500";
+    const num = parseFloat(value);
+    return isNaN(num) ? "" : num < 0 ? "text-red-500" : "text-green-500";
   };
 
-  // Make sure that homeData and homeData exist
+  // Helper function to format large numbers with suffixes
+  const formatLargeNumber = (value) => {
+    // Remove any non-numeric characters (except decimal point and minus sign)
+    const num = parseFloat(value.replace(/[^\d.-]/g, ""));
+
+    if (isNaN(num)) return value; // Return original value if not a number
+
+    const absNum = Math.abs(num);
+    if (absNum >= 1000000000) {
+      return (num / 1000000000).toFixed(1) + "B";
+    } else if (absNum >= 1000000) {
+      return (num / 1000000).toFixed(1) + "M";
+    } else if (absNum >= 1000) {
+      return (num / 1000).toFixed(1) + "K";
+    } else {
+      return num.toFixed(1);
+    }
+  };
+
+  // Make sure that homeData exists
   if (!homeData) {
     return <p>Loading...</p>;
   }
 
-  //   console.log(homeData);
   return (
-    <div className="w-full  mb-10 lg:mb-0" id="uranium-table-section">
+    <div className="w-full mb-10 lg:mb-0" id="uranium-table-section">
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-12 font-medium text-white capitalize">
         <i className="ri-menu-4-fill text-lime1 text-bold text-xl mr-2"></i>
         Uranium Insider Transactions
@@ -42,9 +63,6 @@ const TableInsiderTransactions = ({ homeData }) => {
                     Owned
                   </th>
                   <th className="px-2 py-2 md:px-4 md:py-[16px] text-left text-[10px] md:text-[11px] font-medium uppercase tracking-wider">
-                    Filled Date
-                  </th>
-                  <th className="px-2 py-2 md:px-4 md:py-[16px] text-left text-[10px] md:text-[11px] font-medium uppercase tracking-wider">
                     Transaction Date
                   </th>
                 </tr>
@@ -63,16 +81,14 @@ const TableInsiderTransactions = ({ homeData }) => {
                       {data.title}
                     </td>
                     <td className="px-4 py-[16px]">{data.price}</td>
-                    <td className="px-4 py-[16px]">{data.qty}</td>
-                    {/* <td
-                    className={`px-4 py-[16px] ${getColorClass(
-                      parseFloat(data.qty)
-                    )}`}
-                  >
-                    {parseFloat(data.qty).toFixed(2)}%
-                  </td> */}
-                    <td className="px-4 py-[16px]">{data.owned}</td>
-                    <td className="px-4 py-[16px]">{data.filled_date}</td>
+                    <td className={`px-4 py-[16px] ${getColorClass(data.qty)}`}>
+                      {data.qty}
+                    </td>
+                    <td
+                      className={`px-4 py-[16px] ${getColorClass(data.owned)}`}
+                    >
+                      {formatLargeNumber(data.owned)}
+                    </td>
                     <td className="px-4 py-[16px]">{data.transaction_date}</td>
                   </tr>
                 ))}
