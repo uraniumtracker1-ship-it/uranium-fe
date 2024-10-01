@@ -1,16 +1,17 @@
+import { useState, useContext } from "react";
 import DataNavbar from "../components/DataNavbar";
 import Navbar from "../components/Navbar";
 import DataHero from "../components/DataHero";
 import DataPricePremiums from "../components/DataPricePremiums";
-import { useContext } from "react";
-import { DataContext } from "../context/DataContext";
 import Loader from "../components/Loader";
 import Footer from "../components/Footer";
 import DataDemandDatabase from "../components/DataDemandDatabase";
 import DataMiscelaneous from "../components/DataMiscelaneous";
 import DataETF from "../components/DataETF";
+import { DataContext } from "../context/DataContext";
 
 const Data = () => {
+  const [selectedCategory, setSelectedCategory] = useState("all");
   const {
     pricesData,
     bullMarketData,
@@ -36,34 +37,66 @@ const Data = () => {
   if (error) {
     return <div>Error: {error.message}</div>;
   }
+
   return (
     <div>
       <Navbar />
       <DataHero />
-      <DataNavbar />
+      <DataNavbar onSelectCategory={setSelectedCategory} />
 
       <div className="py-16 px-1 md:px-20 md:pb-28 md:pt-7">
-        <DataPricePremiums
-          pricesData={pricesData}
-          bullMarketData={bullMarketData}
-          swuData={swuData}
-          pjmData={pjmData}
-          nuclearElectricityData={nuclearElectricityData}
-        />
+        {/* Render components based on the selected category */}
+        {selectedCategory === "all" ? (
+          <>
+            <DataPricePremiums
+              pricesData={pricesData}
+              bullMarketData={bullMarketData}
+              swuData={swuData}
+              pjmData={pjmData}
+              nuclearElectricityData={nuclearElectricityData}
+            />
+            <DataDemandDatabase
+              reactorNuclearData={reactorNuclearData}
+              reactorOperableData={reactorOperableData}
+              electricityDemandData={electricityDemandData}
+              nationsCommittingData={nationsCommittingData}
+              globalPolicyData={globalPolicyData}
+              aiDataCenterData={aiDataCenterData}
+              nucleaReactorData={nucleaReactorData}
+            />
 
-        <DataDemandDatabase
-          reactorNuclearData={reactorNuclearData}
-          reactorOperableData={reactorOperableData}
-          electricityDemandData={electricityDemandData}
-          nationsCommittingData={nationsCommittingData}
-          globalPolicyData={globalPolicyData}
-          aiDataCenterData={aiDataCenterData}
-          nucleaReactorData={nucleaReactorData}
-        />
+            <DataETF etfData={etfData} />
+            <DataMiscelaneous nationsCommittingData={nationsCommittingData} />
+          </>
+        ) : null}
 
-        <DataETF etfData={etfData} />
+        {selectedCategory === "pricepremium" ? (
+          <DataPricePremiums
+            pricesData={pricesData}
+            bullMarketData={bullMarketData}
+            swuData={swuData}
+            pjmData={pjmData}
+            nuclearElectricityData={nuclearElectricityData}
+          />
+        ) : null}
 
-        <DataMiscelaneous nationsCommittingData={nationsCommittingData} />
+        {selectedCategory === "demanddatabase" ? (
+          <DataDemandDatabase
+            reactorNuclearData={reactorNuclearData}
+            reactorOperableData={reactorOperableData}
+            electricityDemandData={electricityDemandData}
+            nationsCommittingData={nationsCommittingData}
+            globalPolicyData={globalPolicyData}
+            aiDataCenterData={aiDataCenterData}
+            nucleaReactorData={nucleaReactorData}
+          />
+        ) : null}
+
+        {selectedCategory === "etf" ? <DataETF etfData={etfData} /> : null}
+
+        {selectedCategory === "miscelaneous" ? (
+          <DataMiscelaneous nationsCommittingData={nationsCommittingData} />
+        ) : null}
       </div>
 
       <Footer />

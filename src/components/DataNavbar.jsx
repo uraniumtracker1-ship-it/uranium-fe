@@ -1,124 +1,97 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
-const DataNavbar = () => {
-  const [activeLink, setActiveLink] = useState("#"); // Default active link to 'All Categories'
+const DataNavbar = ({ onSelectCategory }) => {
+  const [activeLink, setActiveLink] = useState("#all"); // Default active link to 'All Categories'
 
-  // Function to handle active link
-  const handleLinkClick = (event, href) => {
-    event.preventDefault(); // Prevent default behavior
+  const handleLinkClick = (event, href, category) => {
+    event.preventDefault();
     setActiveLink(href);
-
-    // Get the target element
-    const targetElement = document.querySelector(href);
-
-    // Scroll to the target element with an offset
-    if (targetElement) {
-      const offset = 130; // Adjust this value to match your navbar height
-      const elementPosition =
-        targetElement.getBoundingClientRect().top + window.pageYOffset;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
-    }
+    onSelectCategory(category); // Call the parent function to set the selected category
   };
 
-  // Scroll event to keep the active link based on scrolling position
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = [
-        "#pricepremium",
-        "#pricepremium",
-        "#demanddatabase",
-        "#supply",
-        "#etf",
-        "#miscelaneous",
-      ];
-      let activeSection = "#";
-      sections.forEach((section) => {
-        const element = document.querySelector(section);
-        if (element && window.scrollY >= element.offsetTop - 60) {
-          activeSection = section;
-        }
-      });
-      setActiveLink(activeSection);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
   return (
-    <div className="sticky top-20 z-[10000] w-full py-3 bg-zinc-800/2 bg-lime2 text-black1 flex flex-col lg:flex-row justify-between items-center px-6 lg:px-20">
-      <ul className="flex justify-between min-w-[65%] mx-auto border-white/10 flex-wrap items-center text-[13.9px] font-bold uppercase">
+    <div className="z-[10000] w-full py-3 bg-zinc-800/2 text-black1 flex flex-col lg:flex-row justify-between items-center px-6 lg:px-20">
+      <ul className="flex justify-start gap-x-3 py-8 mt-5 border-white/10 flex-wrap items-center text-[13.9px] font-light uppercase">
         <li>
           <a
-            className={`${
-              activeLink === "#" ? "text-black1" : "text-black1/70"
-            } hover:text-black1`}
-            href="#pricepremium"
-            onClick={(event) => handleLinkClick(event, "#pricepremium")}
+            className={`border border-white/45 rounded-full px-5 lato py-2 text-[13.4px] ${
+              activeLink === "#all"
+                ? "activelink"
+                : "text-white/90 hover:bg-zinc-800/50"
+            }`}
+            href="#all"
+            onClick={(event) => handleLinkClick(event, "#all", "all")}
           >
             All Categories
           </a>
         </li>
         <li>
           <a
-            className={`${
-              activeLink === "#pricepremium" ? "text-black1" : "text-black1/70"
-            } hover:text-black1`}
+            className={`border border-white/45 rounded-full px-5 lato py-2 text-[13.4px] ${
+              activeLink === "#pricepremium"
+                ? "activelink"
+                : "text-white/90 hover:bg-zinc-800/50"
+            }`}
             href="#pricepremium"
-            onClick={(event) => handleLinkClick(event, "#pricepremium")}
+            onClick={(event) =>
+              handleLinkClick(event, "#pricepremium", "pricepremium")
+            }
           >
             Price and Premiums
           </a>
         </li>
         <li>
           <a
-            className={`${
+            className={`border border-white/45 rounded-full px-5 lato py-2 text-[13.4px] ${
               activeLink === "#demanddatabase"
-                ? "text-black1"
-                : "text-black1/70"
-            } hover:text-black1`}
+                ? "activelink"
+                : "text-white/90 hover:bg-zinc-800/50"
+            }`}
             href="#demanddatabase"
-            onClick={(event) => handleLinkClick(event, "#demanddatabase")}
+            onClick={(event) =>
+              handleLinkClick(event, "#demanddatabase", "demanddatabase")
+            }
           >
             Demand Database
           </a>
         </li>
         <li>
           <a
-            className={`${
-              activeLink === "#supply" ? "text-black1" : "text-black1/70"
-            } hover:text-black1`}
+            className={`border border-white/45 rounded-full px-5 lato py-2 text-[13.4px] ${
+              activeLink === "#supply"
+                ? "activelink"
+                : "text-white/90 hover:bg-zinc-800/50"
+            }`}
             href="#supply"
-            onClick={(event) => handleLinkClick(event, "#supply")}
+            onClick={(event) => handleLinkClick(event, "#supply", "supply")}
           >
             Supply
           </a>
         </li>
         <li>
           <a
-            className={`${
-              activeLink === "#etf" ? "text-black1" : "text-black1/70"
-            } hover:text-black1`}
+            className={`border border-white/45 rounded-full px-5 lato py-2 text-[13.4px] ${
+              activeLink === "#etf"
+                ? "activelink"
+                : "text-white/90 hover:bg-zinc-800/50"
+            }`}
             href="#etf"
-            onClick={(event) => handleLinkClick(event, "#etf")}
+            onClick={(event) => handleLinkClick(event, "#etf", "etf")}
           >
             ETF/Trust Holdings
           </a>
         </li>
         <li>
           <a
-            className={`${
-              activeLink === "#miscelaneous" ? "text-black1" : "text-black1/70"
-            } hover:text-black1`}
+            className={`border border-white/45 rounded-full px-5 lato py-2 text-[13.4px] ${
+              activeLink === "#miscelaneous"
+                ? "activelink"
+                : "text-white/90 hover:bg-zinc-800/50"
+            }`}
             href="#miscelaneous"
-            onClick={(event) => handleLinkClick(event, "#miscelaneous")}
+            onClick={(event) =>
+              handleLinkClick(event, "#miscelaneous", "miscelaneous")
+            }
           >
             Miscellaneous
           </a>
