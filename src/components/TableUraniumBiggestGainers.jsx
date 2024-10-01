@@ -55,6 +55,9 @@ const UraniumTableGainers = ({ homeData }) => {
                   Last Price
                 </th>
                 <th className="px-2 py-2 md:px-4 md:py-[16px] text-left text-[10px] md:text-[11px] font-medium uppercase tracking-wider">
+                  Return (1D)
+                </th>
+                <th className="px-2 py-2 md:px-4 md:py-[16px] text-left text-[10px] md:text-[11px] font-medium uppercase tracking-wider">
                   Return (1M)
                 </th>
                 <th className="px-2 py-2 md:px-4 md:py-[16px] text-left text-[10px] md:text-[11px] font-medium uppercase tracking-wider">
@@ -71,9 +74,7 @@ const UraniumTableGainers = ({ homeData }) => {
                   key={data.id}
                   className="hover:bg-zinc-800/30 py-2 border-b border-white/10 text-[13px] text-start"
                 >
-                  <td className="px-4 py-[16px]">
-                    {data.country_name}
-                  </td>
+                  <td className="px-4 py-[16px]">{data.country_name}</td>
                   <td className="px-5 py-[16px] font-semibold">
                     {data.symbols}
                   </td>
@@ -85,16 +86,29 @@ const UraniumTableGainers = ({ homeData }) => {
                     ${parseFloat(data.last_price).toFixed(2)}
                   </td>
                   <td
-                    className={`px-4 py-[16px] ${getColorClass(parseFloat(data.change_1m))}`}
+                    className={`px-4 py-[16px] ${getColorClass(
+                      parseFloat(data.chnage_1d)
+                    )}`}
+                  >
+                    {parseFloat(data.chnage_1d).toFixed(2)}%
+                  </td>
+                  <td
+                    className={`px-4 py-[16px] ${getColorClass(
+                      parseFloat(data.change_1m)
+                    )}`}
                   >
                     {parseFloat(data.change_1m).toFixed(2)}%
                   </td>
                   <td
-                    className={`px-4 py-[16px] ${getColorClass(parseFloat(data.change_1y))}`}
+                    className={`px-4 py-[16px] ${getColorClass(
+                      parseFloat(data.change_1y)
+                    )}`}
                   >
                     {parseFloat(data.change_1y).toFixed(2)}%
                   </td>
-                  <td className="px-4 py-[16px]">{parseInt(data.volume).toLocaleString()}</td>
+                  <td className="px-4 py-[16px]">
+                    {parseInt(data.volume).toLocaleString()}
+                  </td>
                 </tr>
               ))}
             </tbody>

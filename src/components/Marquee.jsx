@@ -13,7 +13,7 @@ const StockMarquee = ({ homeData }) => {
         gradientWidth={300}
       >
         {homeData.map((stock, index) => {
-          const { symbols, current_price, change_1m } = stock;
+          const { symbols, current_price, chnage_1d } = stock;
 
           // Ensure current_price is a number; if not, default to 0 or handle accordingly
           const cprice =
@@ -23,15 +23,15 @@ const StockMarquee = ({ homeData }) => {
 
           // Determine color based on change
           const changeColor =
-            change_1m >= 0 ? "text-green-600" : "text-red-600";
+            chnage_1d >= 0 ? "text-green-600" : "text-red-600";
 
           return (
             <span key={index} className="ml-12 font-semibold">
               {symbols} ${cprice.toFixed(2)}
               <span className={`${changeColor} font-semibold`}>
-                {change_1m >= 0
-                  ? ` ▲${(change_1m * 1).toFixed(2)}%`
-                  : ` ▼${Math.abs(change_1m * 1).toFixed(2)}%`}
+                {chnage_1d >= 0
+                  ? ` ▲${(chnage_1d * 1).toFixed(2)}%`
+                  : ` ▼${Math.abs(chnage_1d * 1).toFixed(2)}%`}
               </span>
             </span>
           );
