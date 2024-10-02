@@ -105,7 +105,9 @@ const UraniumBarChart = ({ data }) => {
           height={350}
         />
       </div>
-      <h1 className="font-bold text-white text-xl mt-4">Uranium Spot Prices</h1>
+      <h1 className="font-bold text-white text-lg lg:text-xl mt-4">
+        Uranium Spot Prices
+      </h1>
       <p className="text-gray-400 text-sm mt-2">
         A long-term time series of the uranium price in various currencies.{" "}
         <br />

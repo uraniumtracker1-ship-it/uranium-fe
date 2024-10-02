@@ -106,7 +106,9 @@ const Data1PJMResource = ({ data }) => {
     <div className="bg-zinc-800/40 rounded-lg shadow-md p-5 px-5">
       <Chart options={chartOptions} series={series} type="line" height={350} />
 
-      <h1 className="font-bold text-white text-xl mt-4">{data.graphTitle}</h1>
+      <h1 className="font-bold text-white  text-lg lg:text-xl mt-4">
+        {data.graphTitle}
+      </h1>
       {/* <p className="font-medium text-white/70 mt-2 text-center text-[14px]">
         {data.dataSource}
       </p> */}
