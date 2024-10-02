@@ -14,13 +14,15 @@ export const CalendarProvider = ({ children }) => {
 
   useEffect(() => {
     const fetchData = async () => {
+      setLoading(true); // Start loading
       try {
         const response = await axios.get(`${apiUrl}/calendar-events`);
         setData(response.data);
-        setLoading(false);
       } catch (err) {
         setError(err);
-        setLoading(false);
+        console.error("Error fetching calendar events: ", err);
+      } finally {
+        setLoading(false); // Stop loading
       }
     };
 

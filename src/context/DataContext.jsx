@@ -1,5 +1,4 @@
 import { createContext, useState, useEffect } from "react";
-// import axiosInstance from "../api/axios";
 import axios from "axios";
 
 // Create the context for Home page
@@ -24,85 +23,49 @@ export const DataProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const apiUrl = "https://web-production-d96b.up.railway.app/price-and-premium";
+  const apiUrl = "https://web-production-d96b.up.railway.app";
 
   useEffect(() => {
     const fetchData = async () => {
+      setLoading(true); // Start loading
       try {
-        // Fetch Uranium Spot Prices
-        const pricesResponse = await axios.get(`${apiUrl}/daily-spot/`);
-        setPricesData(pricesResponse.data);
+        // Fetch data using an array of requests
+        const responses = await Promise.all([
+          axios.get(`${apiUrl}/price-and-premium/daily-spot/`),
+          axios.get(`${apiUrl}/price-and-premium/bull-market/`),
+          axios.get(`${apiUrl}/price-and-premium/swu-over/`),
+          axios.get(`${apiUrl}/price-and-premium/pjm-resource-cleaning/`),
+          axios.get(`${apiUrl}/price-and-premium/nuclear-electricity/`),
+          axios.get(`${apiUrl}/reactor/nuclear/`),
+          axios.get(`${apiUrl}/reactor/operable/`),
+          axios.get(`${apiUrl}/other-demand/future-estimated-electricity/`),
+          axios.get(`${apiUrl}/other-demand/nations-committing/`),
+          axios.get(`${apiUrl}/other-demand/global-policy/`),
+          axios.get(`${apiUrl}/other-demand/ai-data-center/`),
+          axios.get(`${apiUrl}/other-demand/nuclear-reactor/`),
+          axios.get(`${apiUrl}/api/etfdata/`)
+        ]);
 
-        // Fetch Bull Market Data
-        const bullMarketResponse = await axios.get(`${apiUrl}/bull-market/`);
-        setBullMarketData(bullMarketResponse.data);
+        // Set the responses to respective state variables
+        setPricesData(responses[0].data);
+        setBullMarketData(responses[1].data);
+        setSWUData(responses[2].data);
+        setPJMData(responses[3].data);
+        setNuclearElectricityData(responses[4].data);
+        setReactorNuclearData(responses[5].data);
+        setReactorOperableData(responses[6].data);
+        setElectricityDemandData(responses[7].data);
+        setNationsCommittingData(responses[8].data);
+        setGlobalPolicyData(responses[9].data);
+        setAiDataCenterData(responses[10].data);
+        setNucleaReactorData(responses[11].data);
+        setEtfData(responses[12].data);
 
-        // Fetch SWU Data
-        const swuResponse = await axios.get(`${apiUrl}/swu-over/`);
-        setSWUData(swuResponse.data);
-
-        // Fetch PJM Data
-        const pjmResponse = await axios.get(`${apiUrl}/pjm-resource-cleaning/`);
-        setPJMData(pjmResponse.data);
-
-        // Fetch nuclear electricity
-        const nuclearElectricityResponse = await axios.get(
-          `${apiUrl}/nuclear-electricity/`
-        );
-        setNuclearElectricityData(nuclearElectricityResponse.data);
-
-        // Fetch reactor nuclear
-        const reactorNuclearResponse = await axios.get(
-          `https://web-production-d96b.up.railway.app/reactor/nuclear/`
-        );
-        setReactorNuclearData(reactorNuclearResponse.data);
-
-        // Fetch reactor operable
-        const reactorOperableResponse = await axios.get(
-          `https://web-production-d96b.up.railway.app/reactor/operable/`
-        );
-        setReactorOperableData(reactorOperableResponse.data);
-
-        // Fetch other demand factor - electricity demand
-        const electricityDemandResponse = await axios.get(
-          `https://web-production-d96b.up.railway.app/other-demand/future-estimated-electricity/`
-        );
-        setElectricityDemandData(electricityDemandResponse.data);
-
-        // Fetch other demand factor - nations committing
-        const nationsCommittingResponse = await axios.get(
-          `https://web-production-d96b.up.railway.app/other-demand/nations-committing/`
-        );
-        setNationsCommittingData(nationsCommittingResponse.data);
-
-        // Fetch other demand factor - global policy
-        const globalPolicyResponse = await axios.get(
-          `https://web-production-d96b.up.railway.app/other-demand/global-policy/`
-        );
-        setGlobalPolicyData(globalPolicyResponse.data);
-
-        // Fetch other demand factor - ai data center
-        const aiDataCenterResponse = await axios.get(
-          `https://web-production-d96b.up.railway.app/other-demand/ai-data-center/`
-        );
-        setAiDataCenterData(aiDataCenterResponse.data);
-
-        // Fetch nuclear reactor (/other-demand/nuclear-reactor)
-        const nucleaReactorResponse = await axios.get(
-          `https://web-production-d96b.up.railway.app/other-demand/nuclear-reactor/`
-        );
-        setNucleaReactorData(nucleaReactorResponse.data);
-
-        // Fetch ETF Holdings
-        const etfResponse = await axios.get(
-          `https://web-production-d96b.up.railway.app/api/etfdata/`
-        );
-        setEtfData(etfResponse.data);
-
-        setLoading(false);
       } catch (err) {
         setError(err);
-        setLoading(false);
+        console.error("Error fetching data: ", err);
+      } finally {
+        setLoading(false); // Stop loading
       }
     };
 

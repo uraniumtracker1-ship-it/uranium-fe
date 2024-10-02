@@ -1,7 +1,7 @@
 import { createContext, useState, useEffect } from "react";
 import axios from "axios";
 
-// Create the context for Investments page
+// Create the context for the Investments page
 export const InvestmentContext = createContext();
 
 // Create a provider component for Investments
@@ -16,19 +16,22 @@ export const InvestmentProvider = ({ children }) => {
 
   useEffect(() => {
     const fetchData = async () => {
+      setLoading(true);
       try {
-        const response = await axios.get(`${apiUrl}/investment-page/`);
-        setData(response.data);
+        const fetchAPI = async (endpoint, setData) => {
+          try {
+            const response = await axios.get(`${apiUrl}/${endpoint}`);
+            setData(response.data);
+          } catch (err) {
+            console.error(`Error fetching data from ${endpoint}: `, err);
+          }
+        };
 
-        const stocksTableListResponse = await axios.get(
-          `${apiUrl}/investment-uranium-stocks/`
-        );
-        setStocksInvestmentsTable(stocksTableListResponse.data);
-
-        const uraniumStocksTableResponse = await axios.get(
-          `${apiUrl}/uranium-stocks/latest/`
-        );
-        setUraniumStocksTable(uraniumStocksTableResponse.data);
+        await Promise.all([
+          fetchAPI("investment-page/", setData),
+          fetchAPI("investment-uranium-stocks/", setStocksInvestmentsTable),
+          fetchAPI("uranium-stocks/latest/", setUraniumStocksTable),
+        ]);
 
         setLoading(false);
       } catch (err) {

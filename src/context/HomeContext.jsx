@@ -1,19 +1,41 @@
 import { createContext, useState, useEffect } from "react";
-import axiosInstance from "../api/axios";
 import axios from "axios";
 
-// Create the context for Home page
+// Create the context for the Home page
 export const HomeContext = createContext();
+
+// Expiration time in milliseconds (e.g., 1 hour = 3600000ms)
+const EXPIRATION_TIME = 60 * 60 * 1000; // 1 hour
+
+// Function to check if cached data has expired
+const isDataExpired = (timestamp) => {
+  const currentTime = new Date().getTime();
+  return currentTime - timestamp > EXPIRATION_TIME;
+};
 
 // Create a provider component for Home
 export const HomeProvider = ({ children }) => {
-  const [pricesData, setPricesData] = useState(null);
-  const [gainersLosersData, setGainersLosersData] = useState(null);
-  const [latestCompanyNewsData, setLatestCompanyNewsData] = useState(null);
-  const [newsArticlesData, setNewsArticlesData] = useState(null);
-  const [uraniumStocksLatestData, setUraniumStocksLatestData] = useState(null);
-  const [marqueeData, setmarqueeData] = useState(null);
-  const [insiderTransactionsData, setInsiderTransactionsData] = useState(null);
+  const [pricesData, setPricesData] = useState(
+    JSON.parse(localStorage.getItem("pricesData")) || null
+  );
+  const [gainersLosersData, setGainersLosersData] = useState(
+    JSON.parse(localStorage.getItem("gainersLosersData")) || null
+  );
+  const [latestCompanyNewsData, setLatestCompanyNewsData] = useState(
+    JSON.parse(localStorage.getItem("latestCompanyNewsData")) || null
+  );
+  const [newsArticlesData, setNewsArticlesData] = useState(
+    JSON.parse(localStorage.getItem("newsArticlesData")) || null
+  );
+  const [uraniumStocksLatestData, setUraniumStocksLatestData] = useState(
+    JSON.parse(localStorage.getItem("uraniumStocksLatestData")) || null
+  );
+  const [marqueeData, setMarqueeData] = useState(
+    JSON.parse(localStorage.getItem("marqueeData")) || null
+  );
+  const [insiderTransactionsData, setInsiderTransactionsData] = useState(
+    JSON.parse(localStorage.getItem("insiderTransactionsData")) || null
+  );
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -22,51 +44,46 @@ export const HomeProvider = ({ children }) => {
 
   useEffect(() => {
     const fetchData = async () => {
-      try {
-        // Fetch Uranium Prices
-        const pricesResponse = await axios.get(`${apiUrl}/uranium-prices/`);
-        setPricesData(pricesResponse.data);
+      const cacheTimestamp = localStorage.getItem("cacheTimestamp");
 
-        // Fetch Gainers and Losers
-        const gainersLosersResponse = await axios.get(
-          `${apiUrl}/gainers-losers/`
-        );
-        setGainersLosersData(gainersLosersResponse.data);
+      // Check if data is expired or not available in localStorage
+      if (!cacheTimestamp || isDataExpired(cacheTimestamp)) {
+        try {
+          setLoading(true);
 
-        // Fetch latest uranium news (4)
-        const latestCompanyNewsResponse = await axios.get(
-          `${apiUrl}/news-articles/?limit=4&site_name=MINING.COM`
-        );
-        setLatestCompanyNewsData(latestCompanyNewsResponse.data);
+          const fetchAPI = async (endpoint, setData, localStorageKey) => {
+            try {
+              const response = await axios.get(`${apiUrl}/${endpoint}`);
+              setData(response.data);
+              localStorage.setItem(localStorageKey, JSON.stringify(response.data));
+            } catch (err) {
+              console.error(`Error fetching data from ${endpoint}: `, err);
+            }
+          };
 
-        // Fetch news articles
-        const newsArticlesResponse = await axios.get(
-          `${apiUrl}/news-articles/`
-        );
-        setNewsArticlesData(newsArticlesResponse.data);
+          await Promise.all([
+            fetchAPI("uranium-prices/", setPricesData, "pricesData"),
+            fetchAPI("gainers-losers/", setGainersLosersData, "gainersLosersData"),
+            fetchAPI(
+              "news-articles/?limit=4&site_name=MINING.COM",
+              setLatestCompanyNewsData,
+              "latestCompanyNewsData"
+            ),
+            fetchAPI("news-articles/", setNewsArticlesData, "newsArticlesData"),
+            fetchAPI("uranium-stocks/latest/", setUraniumStocksLatestData, "uraniumStocksLatestData"),
+            fetchAPI("uranium-stocks/latest/", setMarqueeData, "marqueeData"),
+            fetchAPI("insider-transactions/", setInsiderTransactionsData, "insiderTransactionsData"),
+          ]);
 
-        // Fetch uranium stocks latest
-        const uraniumStocksLatestResponse = await axios.get(
-          `${apiUrl}/uranium-stocks/latest/`
-        );
-        setUraniumStocksLatestData(uraniumStocksLatestResponse.data);
-
-        // Fetch marquee data
-        const marqueeResponse = await axios.get(
-          `${apiUrl}/uranium-stocks/latest/`
-        );
-        setmarqueeData(marqueeResponse.data);
-
-        // Fetch marquee data
-        const insiderTransactionResponse = await axios.get(
-          `${apiUrl}/insider-transactions/`
-        );
-        setInsiderTransactionsData(insiderTransactionResponse.data);
-
-        setLoading(false);
-      } catch (err) {
-        setError(err);
-        setLoading(false);
+          // Update the cache timestamp after fetching fresh data
+          localStorage.setItem("cacheTimestamp", new Date().getTime());
+          setLoading(false);
+        } catch (err) {
+          setError(err);
+          setLoading(false);
+        }
+      } else {
+        setLoading(false); // Use cached data
       }
     };
 
@@ -78,10 +95,10 @@ export const HomeProvider = ({ children }) => {
       value={{
         pricesData,
         gainersLosersData,
-        marqueeData,
         latestCompanyNewsData,
         newsArticlesData,
         uraniumStocksLatestData,
+        marqueeData,
         insiderTransactionsData,
         loading,
         error,
