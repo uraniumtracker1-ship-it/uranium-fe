@@ -1,16 +1,5 @@
-import { Bar } from "react-chartjs-2";
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
-} from "chart.js";
-
-// Registering components for Chart.js
-ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
+import React from "react";
+import Chart from "react-apexcharts";
 
 const Data2ReactorNuclear = ({ data }) => {
   // Extract reactor names and Gross MWe values from the data
@@ -19,50 +8,128 @@ const Data2ReactorNuclear = ({ data }) => {
     parseInt(reactor["Gross MWe"], 10)
   );
 
-  // Set up data and options for the bar chart
+  // Set up chart data and options
   const chartData = {
-    labels: reactors,
-    datasets: [
+    series: [
       {
-        label: "Gross MWe",
+        name: "Gross MWe",
         data: grossMWe,
-        backgroundColor: "rgba(75, 192, 192, 0.6)",
-        borderColor: "rgba(75, 192, 192, 1)",
-        borderWidth: 1,
       },
     ],
-  };
-
-  const chartOptions = {
-    responsive: true,
-    maintainAspectRatio: false, // Ensures the chart resizes dynamically
-    plugins: {
-      legend: {
-        position: "top",
-      },
-      title: {
-        display: true,
-        text: data.Table_Title[0],
-      },
-    },
-    scales: {
-      y: {
-        beginAtZero: true,
-        title: {
-          display: true,
-          text: "Gross MWe",
+    options: {
+      chart: {
+        type: "area",
+        height: "100%",
+        background: "transparent",
+        toolbar: {
+          show: false, // Remove toolbar for minimalism
+        },
+        zoom: {
+          enabled: false,
         },
       },
+      grid: {
+        borderColor: "rgba(255, 255, 255, 0.1)", // Soft grid lines for subtlety
+        strokeDashArray: 4, // Dashed grid lines for a modern touch
+      },
+      stroke: {
+        curve: "smooth", // Create the wave effect
+        width: 2,
+      },
+      dataLabels: {
+        enabled: false, // No data labels for a cleaner design
+      },
+      fill: {
+        type: "gradient",
+        gradient: {
+          shadeIntensity: 0.6,
+          opacityFrom: 0.7,
+          opacityTo: 0.2,
+          stops: [0, 90, 100],
+          colorStops: [
+            {
+              offset: 0,
+              color: "rgba(75, 192, 192, 0.6)", // Gradient start
+              opacity: 0.6,
+            },
+            {
+              offset: 100,
+              color: "rgba(75, 192, 192, 0.1)", // Gradient end
+              opacity: 0.1,
+            },
+          ],
+        },
+      },
+      xaxis: {
+        categories: reactors,
+        labels: {
+          style: {
+            colors: "#ffffff", // Light text for dark theme
+            fontSize: "7px",
+            fontFamily: "Roboto, sans-serif",
+            fontWeight: 100,
+          },
+        },
+        axisBorder: {
+          show: false, // Hide axis border for minimalism
+        },
+        axisTicks: {
+          show: false, // Hide ticks
+        },
+      },
+      yaxis: {
+        labels: {
+          style: {
+            colors: "#ffffff", // Light text for dark theme
+            fontSize: "10px",
+            fontFamily: "Roboto, sans-serif",
+          },
+        },
+        title: {
+          // text: "Gross MWe",
+          style: {
+            color: "#ffffff",
+            fontSize: "10px",
+            fontFamily: "Roboto, sans-serif",
+            fontWeight: "200",
+          },
+        },
+        min: 0,
+      },
+      tooltip: {
+        theme: "dark", // Dark-themed tooltip for consistency
+        y: {
+          formatter: (value) => `${value} MWe`,
+        },
+      },
+      title: {
+        // text: data.Table_Title[0],
+        align: "left",
+        style: {
+          fontSize: "12px",
+          color: "#ffffff", // Light title color for dark background
+          fontFamily: "Roboto, sans-serif",
+          fontWeight: "500",
+        },
+      },
+      legend: {
+        show: false, // Remove legend for simplicity
+      },
+      colors: ["#4BC0C0"], // Same color style
     },
   };
 
   return (
-    <div className="mt-2 w-full">
-      <h1 className="text-white/35 text-[14px]">{data.title}</h1>
-      {/* Chart Container */}
-      <div className="py-3 mt-10" style={{ height: "400px", width: "100%" }}>
-        <Bar data={chartData} options={chartOptions} />
+    <div className="bg-zinc-800/40 rounded-lg shadow-md p-7 px-7">
+      <div className="h-96 w-full">
+        <Chart
+          options={chartData.options}
+          series={chartData.series}
+          type="area"
+          height="100%"
+        />
       </div>
+      {/* <h1 className="text-white/35 text-[14px]">{data.title}</h1> */}
     </div>
   );
 };
