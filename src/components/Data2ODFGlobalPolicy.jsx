@@ -3,15 +3,15 @@ import Data2ODFGlobalPolicyChart from "./Data2ODFGlobalPolicyChart";
 
 const Data2ODFGlobalPolicy = ({ data }) => {
   return (
-    <div className="bg-zinc-800/20 p-6 w-full mt-10">
-      <h1 className="font-bold text-white frank">
-        {data.nuclearPolicyChart.title}
+    <div className="bg-zinc-800/40 rounded-lg shadow-md p-7 px-7 mt-14">
+      <h1 className="font-bold text-white text-xl">
+        3. {data.nuclearPolicyChart.title}
       </h1>
       <p className="text-white/35 text-[14px] mt-2">
         {data.nuclearPolicyChart.introduction}
       </p>
 
-      <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-7">
+      <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 gap-7 ">
         <Data2ODFGlobalPolicyCards data={data} />
         <Data2ODFGlobalPolicyChart data={data} />
       </div>

@@ -1,31 +1,12 @@
 import React from "react";
-import { Bar } from "react-chartjs-2";
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
-} from "chart.js";
-
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend
-);
+import Chart from "react-apexcharts";
 
 const Data2ODFElectricityDemand = ({ data }) => {
   // Prepare chart data
   const chartData = {
-    labels: Object.keys(data.chart_data), // Years as labels
-    datasets: [
+    series: [
       {
-        label: "World Electricity Demand (TWh)",
+        name: "World Electricity Demand (TWh)",
         data: Object.values(data.chart_data).map((value) => {
           // Convert "Slightly higher than 2021" to a number for 2022
           if (
@@ -36,54 +17,92 @@ const Data2ODFElectricityDemand = ({ data }) => {
           }
           return parseFloat(value);
         }),
-        backgroundColor: "rgba(54, 162, 235, 0.6)", // Bar color
-        borderColor: "rgba(54, 162, 235, 1)",
-        borderWidth: 1,
       },
     ],
-  };
-
-  // Chart options
-  const chartOptions = {
-    responsive: true,
-    plugins: {
-      legend: {
-        display: true,
-        position: "top",
-      },
-      title: {
-        display: true,
-        text: data.title, // Dynamic title from data
-      },
-    },
-    scales: {
-      y: {
-        beginAtZero: true,
-        title: {
-          display: true,
-          text: "TWh (Terawatt-hour)", // Y-axis label
+    options: {
+      chart: {
+        type: "bar",
+        background: "#", // Dark background
+        toolbar: {
+          show: false, // Disable toolbar for minimalism
         },
       },
-      x: {
+      plotOptions: {
+        bar: {
+          borderRadius: 4,
+          horizontal: false,
+        },
+      },
+      dataLabels: {
+        enabled: false,
+      },
+      xaxis: {
+        categories: Object.keys(data.chart_data),
+        labels: {
+          style: {
+            colors: "#fff", // Maintain dark theme
+          },
+        },
         title: {
-          display: true,
-          text: "Year", // X-axis label
+          text: "Year",
+          style: {
+            color: "#fff", // Dark theme consistency
+            fontWeight: 100,
+            fontSize: 10,
+          },
+        },
+      },
+      yaxis: {
+        title: {
+          text: "TWh (Terawatt-hour)",
+          style: {
+            color: "#fff", // Keep text white for dark theme
+            fontWeight: 100,
+            fontSize: 10,
+          },
+        },
+        labels: {
+          style: {
+            colors: "#fff", // Dark theme consistency
+          },
+        },
+      },
+      title: {
+        // text: data.title,
+        align: "left",
+        style: {
+          color: "#fff", // Maintain white text for title
+        },
+      },
+      tooltip: {
+        theme: "dark", // Ensure tooltip fits dark theme
+      },
+      colors: ["rgba(54, 162, 235, 0.6)"], // Preserve the original color scheme
+      grid: {
+        borderColor: "#4444449b", // Subtle grid lines to match dark theme
+      },
+      legend: {
+        labels: {
+          colors: "#fff", // Keep legend white
         },
       },
     },
   };
 
   return (
-    <div className="bg-zinc-800/20 p-6 w-full mt-10">
-      <h1 className="font-bold text-white frank">{data.title}</h1>
+    <div className="bg-zinc-800/40 rounded-lg shadow-md p-7 px-7">
+      <h1 className="font-bold text-white text-lg mt-3">1. {data.title}</h1>
       <p className="text-white/35 text-[14px] mt-2">{data.headline}</p>
 
-      {/* chart  */}
-      <div className="py-3 mt-10 w-full" style={{ width: "100%" }}>
-        <Bar data={chartData} options={chartOptions} />
+      {/* Chart container */}
+      <div className="py-1 mt-12 w-full" style={{ width: "100%" }}>
+        <Chart
+          options={chartData.options}
+          series={chartData.series}
+          type="bar"
+          height={400}
+        />
       </div>
-
-      <p className="text-white/50 text-[12px] mt-4">Source: {data.source}</p>
     </div>
   );
 };

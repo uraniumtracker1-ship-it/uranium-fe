@@ -1,5 +1,5 @@
 import React from "react";
-import { Pie } from "react-chartjs-2";
+import Chart from "react-apexcharts";
 import { MapContainer, TileLayer, GeoJSON } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 
@@ -19,26 +19,41 @@ const Data2ODFNationsCommitting = ({ data }) => {
 
   const geoJsonData = data.geojson_data || null;
 
-  // Pie chart data
+  // ApexCharts pie chart data
   const pieChartData = {
-    labels: [
-      "Net-zero Target in Law",
-      "Net-zero Target in Policy Document",
-      "Net-zero Target in Political Pledge",
-      "No Document Submitted",
+    series: [
+      commitmentTypes["Net-zero Target in Law"] || 0,
+      commitmentTypes["Net-zero Target in Policy Document"] || 0,
+      commitmentTypes["Net-zero Target in Political Pledge"] || 0,
+      commitmentTypes["No Document Submitted"] || 0,
     ],
-    datasets: [
-      {
-        data: [
-          commitmentTypes["Net-zero Target in Law"] || 0,
-          commitmentTypes["Net-zero Target in Policy Document"] || 0,
-          commitmentTypes["Net-zero Target in Political Pledge"] || 0,
-          commitmentTypes["No Document Submitted"] || 0,
-        ],
-        backgroundColor: ["#f9c74f", "#4361ee", "#f3722c", "#adb5bd"],
-        hoverBackgroundColor: ["#f9844a", "#4cc9f0", "#f94144", "#6c757d"],
+    options: {
+      chart: {
+        type: "pie",
+        background: "#", // Dark background
       },
-    ],
+      labels: [
+        "Net-zero Target in Law",
+        "Net-zero Target in Policy Document",
+        "Net-zero Target in Political Pledge",
+        "No Document Submitted",
+      ],
+      colors: ["#f9c74f", "#4361ee", "#f3722c", "#adb5bd"], // Original colors
+      legend: {
+        position: "bottom",
+        labels: {
+          colors: "#fff", // White text for dark mode
+        },
+      },
+      tooltip: {
+        theme: "dark", // Ensure the tooltip follows the dark theme
+      },
+      dataLabels: {
+        style: {
+          colors: ["#fff"], // White data labels for contrast
+        },
+      },
+    },
   };
 
   const countryStyles = {
@@ -53,36 +68,24 @@ const Data2ODFNationsCommitting = ({ data }) => {
     : 0;
 
   return (
-    <div className="bg-zinc-800/20 p-6 w-full mt-10">
-      <h1 className="font-bold text-white frank">{data.title || "Title"}</h1>
-      <p className="text-white/50 text-[15px] w-full sm:w-1/2 mt-2 flex items-center">
-        <span className="text-5xl font-bold text-lime2 mr-2">
-          {data.main_statistic.parties || 0}
-        </span>{" "}
-        parties, representing {data.main_statistic.countries || 0} countries and{" "}
-        {data.main_statistic.percentage_of_global_emissions || 0}% of global
-        greenhouse gas emissions (GHGs), have communicated a net-zero target.
-      </p>
+    <div className="bg-zinc-800/40 rounded-lg shadow-md p-7 px-7 mt-14">
+      <h1 className="font-bold text-white text-xl">
+        2. {data.title || "Title"}
+      </h1>
 
       <div className="grid grid-cols-1 sm:grid-cols-2">
-        {/* Pie chart */}
-        <div className="py-3 mt-10 w-full flex flex-col justify-center">
-          <div className="mx-auto" style={{ width: "250px", height: "250px" }}>
-            <Pie
-              data={pieChartData}
-              options={{
-                maintainAspectRatio: false,
-              }}
-            />
-          </div>
-          <p className="text-white/50 mt-4 text-center">
-            {percentageCovered}% of global emissions are covered by these
-            targets.
-          </p>
-        </div>
-
         {/* Leaflet World Map */}
-        <div className="mt-10 w-full flex justify-center">
+        <div className="mt-5 w-full flex flex-col justify-center">
+          <p className="text-white/50 text-[15px] w-full  my-6 flex items-center">
+            <span className="text-5xl font-bold text-lime2 mr-2">
+              {data.main_statistic.parties || 0}
+            </span>{" "}
+            parties, representing {data.main_statistic.countries || 0} countries
+            and {data.main_statistic.percentage_of_global_emissions || 0}% of
+            global greenhouse gas emissions (GHGs), have communicated a net-zero
+            target.
+          </p>
+
           <div style={{ width: "100%", height: "400px" }}>
             <MapContainer
               style={{ height: "100%", width: "100%" }}
@@ -118,15 +121,28 @@ const Data2ODFNationsCommitting = ({ data }) => {
                       style = countryStyles.orange;
                     }
 
-                    // Log country name and the applied style for debugging
-                    console.log("Country:", country, "Style:", style);
-
                     return { color: style.color, weight: style.weight };
                   }}
                 />
               )}
             </MapContainer>
           </div>
+        </div>
+        {/* ApexCharts Pie chart */}
+        <div className="py-3 mt-10 w-full flex flex-col justify-center">
+          <div className="mx-auto" style={{ width: "370px", height: "370px" }}>
+            <Chart
+              options={pieChartData.options}
+              series={pieChartData.series}
+              type="pie"
+              height={370} // Increase the height
+              width={370} // Increase the width
+            />
+          </div>
+          <p className="text-white/50 mt-4 text-center">
+            {percentageCovered}% of global emissions are covered by these
+            targets.
+          </p>
         </div>
       </div>
     </div>

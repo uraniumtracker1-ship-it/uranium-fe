@@ -1,12 +1,8 @@
 import React from "react";
-import { Bar } from "react-chartjs-2";
-import { Chart, registerables } from "chart.js";
-
-// Register Chart.js components
-Chart.register(...registerables);
+import Chart from "react-apexcharts";
 
 const Data2ODFGlobalPolicyChart = ({ data }) => {
-  // Prepare data for the horizontal bar chart
+  // Prepare data for the wave chart
   const labels = data.numericalDetails.flatMap((region) =>
     region.initiatives.map((initiative) => initiative.initiative)
   );
@@ -25,60 +21,90 @@ const Data2ODFGlobalPolicyChart = ({ data }) => {
   );
 
   const chartData = {
-    labels: labels,
-    datasets: [
+    series: [
       {
-        label: "Funding Amount",
+        name: "Funding Amount",
         data: numericalValues,
-        backgroundColor: "rgba(54, 162, 235, 0.6)",
-        borderColor: "rgba(54, 162, 235, 1)",
-        borderWidth: 1,
       },
     ],
-  };
-
-  const options = {
-    responsive: true,
-    indexAxis: "y", // Change to horizontal
-    plugins: {
-      legend: {
-        display: false,
+    options: {
+      chart: {
+        type: "area",
+        background: "#", // Dark theme background
+        toolbar: {
+          show: false, // Hide chart toolbar
+        },
+        zoom: {
+          enabled: false,
+        },
       },
-      tooltip: {
-        callbacks: {
-          label: (tooltipItem) => {
-            const label = tooltipItem.label || "";
-            const value = tooltipItem.raw;
-            return `${label}: $${value.toLocaleString()}`;
+      colors: ["#36A2EB"], // Line color
+      stroke: {
+        curve: "smooth", // Smooth line
+        width: 2,
+      },
+      dataLabels: {
+        enabled: false, // Disable data labels
+      },
+      xaxis: {
+        categories: labels,
+        title: {
+          text: "Initiatives",
+          style: {
+            color: "#FFFFFF",
+            fontSize: 12,
+            fontWeight: 200,
+          },
+        },
+        labels: {
+          style: {
+            colors: "#FFFFFF",
+            fontSize: 2, // White labels for dark theme
           },
         },
       },
-    },
-    scales: {
-      x: {
-        beginAtZero: true,
+      yaxis: {
         title: {
-          display: true,
           text: "Funding Amount ($)",
+          style: {
+            color: "#FFFFFF", // White text for dark theme
+            fontSize: 12,
+            fontWeight: 200,
+          },
+        },
+        labels: {
+          style: {
+            colors: "#FFFFFF", // White labels for dark theme
+          },
+        },
+        min: 0, // Start y-axis at 0
+      },
+      tooltip: {
+        theme: "dark",
+        y: {
+          formatter: (value) => {
+            return `$${value.toLocaleString()}`;
+          },
         },
       },
-      y: {
-        title: {
-          display: true,
-          text: "Initiatives",
-        },
+      grid: {
+        borderColor: "#444444a8", // Grid line color for dark theme
       },
     },
   };
 
   return (
-    <div className="bg-black1 p-6 rounded-md w-full">
-      {/* <h1 className="font-bold text-white text-xl">Nuclear Policy Initiatives</h1> */}
-      <p className="text-white/30 text-base mt-2">
+    <div className="bg-transparent -mt-6 px-6 rounded-md w-full">
+      <p className="text-white/30 text-base mt-">
         {/* Global policy initiatives supporting nuclear energy funding. */}
       </p>
-      <div className="py-3 w-full" style={{}}>
-        <Bar data={chartData} options={options} />
+      <div className="py- w-full">
+        <Chart
+          options={chartData.options}
+          series={chartData.series}
+          type="area"
+          height={370} // Adjust height as needed
+        />
       </div>
     </div>
   );

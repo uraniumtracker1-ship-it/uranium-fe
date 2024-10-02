@@ -2,17 +2,20 @@ import React from "react";
 
 const Data2ODFAiNewsitem = ({ data }) => {
   return (
-    <div className="mt-5 rounded-lg">
+    <div className="mt-5 rounded-lg sm:ml-7">
       {/* News cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-1 gap-4">
         {data.newsItems.map((item, index) => (
-          <div key={index} className="border-[1px] border-white/10 rounded-lg p-4">
-            <h3 className="font-semibold text-white/90 text-[16px] frank">{item.headline}</h3>
+          <div key={index} className="bg-black1 rounded-lg p-4">
+            <h3 className="font-semibold text-white/90 text-[18px] ">
+              {item.headline}
+            </h3>
             {item.subheadline && (
-              <p className="text-white/30 mt-1">{item.subheadline}</p>
+              <p className="text-white/40 mt-3">{item.subheadline}</p>
             )}
-            <p className="text-white/20 text-sm mt-2">
-              <span>{item.date ? item.date : "N/A"}</span> | <span>{item.source}</span>
+            <p className="text-white/20 text-sm mt-3">
+              <span>{item.date ? item.date : "N/A"}</span> |{" "}
+              <span>{item.source}</span>
             </p>
           </div>
         ))}
