@@ -1,19 +1,8 @@
 import React from "react";
-import { Bar } from "react-chartjs-2";
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
-} from "chart.js";
-
-ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
+import Chart from "react-apexcharts";
 
 const Data2ReactorCountryVoltageData = ({ data }) => {
-  // Prepare the voltage data by stripping non-numeric characters and converting to integer
+  // Prepare the voltage data by stripping non-numeric characters and converting to integers
   const voltageData = data.Country_Voltage_Data.map((country) =>
     parseInt(country.Voltage.replace(/[^\d]/g, ""))
   );
@@ -21,46 +10,96 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
   // Prepare chart data
   const chartData = {
     labels: data.Country_Voltage_Data.map((country) => country.Country), // Country names
-    datasets: [
+    series: [
       {
-        label: "Net Capacity (MWe)",
+        name: "Net Capacity (MWe)",
         data: voltageData, // Voltage (Net Capacity)
-        backgroundColor: "rgba(153, 102, 255, 0.6)",
-        borderColor: "rgba(153, 102, 255, 1)",
-        borderWidth: 1,
       },
     ],
   };
 
   // Chart options
   const chartOptions = {
-    indexAxis: "y", // This makes it a horizontal bar chart
-    responsive: true,
-    maintainAspectRatio: false, // Ensures chart will resize dynamically
-    plugins: {
-      legend: {
-        display: true,
-        position: "top",
+    chart: {
+      type: "line", // Set chart type to line
+      height: "100%",
+      toolbar: {
+        show: false,
       },
-      title: {
-        display: true,
-        text: data.Second_Text_Content,
+      zoom: {
+        enabled: false,
       },
     },
-    scales: {
-      x: {
-        beginAtZero: true,
+    grid: {
+      borderColor: "#ffffff14", // Grid line color
+    },
+    stroke: {
+      curve: "smooth", // Smooth curve for better visual flow
+      width: 2, // Line width
+    },
+    xaxis: {
+      categories: chartData.labels,
+      labels: {
+        style: {
+          colors: "white", // X-axis label color
+          fontSize: "10px", // Font size
+        },
       },
+    },
+    yaxis: {
+      labels: {
+        style: {
+          colors: "white", // Y-axis label color
+          fontSize: "10px", // Font size
+        },
+      },
+      min: 0, // Y-axis minimum value
+    },
+    tooltip: {
+      enabled: true, // Enable tooltips
+      theme: "dark", // Tooltip theme
+      style: {
+        fontSize: "12px", // Tooltip font size
+        color: "white", // Tooltip text color
+      },
+      x: {
+        show: true, // Show x value
+      },
+      y: {
+        formatter: (value) => `${value}`, // Custom y-axis formatting
+      },
+      marker: {
+        show: false, // No marker on tooltip
+      },
+      // Custom tooltip background
+      background: {
+        color: "#333", // Dark background color for tooltip
+      },
+    },
+    colors: ["#9966FF"], // Line color
+    dataLabels: {
+      enabled: false, // Disable data labels on the line
+    },
+    markers: {
+      size: 0, // No markers on the line
     },
   };
 
   return (
-    <div className="bg-zinc-800/20 p-4 sm:p-6 w-full">
-      <h1 className="font-bold text-white frank">{data.Second_Text_Content}</h1>
-      {/* Flexible chart container for responsiveness */}
-      <div className="py-3 mt-10 w-full h-auto sm:h-[400px]">
-        <Bar data={chartData} options={chartOptions} />
+    <div className="bg-zinc-800/40 rounded-lg shadow-md p-5 px-7">
+      {/* Responsive chart container */}
+      <div className="py-1 w-full h-auto sm:h-[370px]">
+        <Chart
+          options={chartOptions}
+          series={chartData.series}
+          type="line"
+          height="100%"
+        />
       </div>
+
+      <h1 className="font-medium text-white/60 text-center text-md py-1 mt-7">
+        Total Operable Reactor Net Capacity (Top 10)
+      </h1>
     </div>
   );
 };

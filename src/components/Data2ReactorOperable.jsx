@@ -5,10 +5,10 @@ import Data2ReactorTopGeneration from "./Data2ReactorTopGeneration";
 
 const Data2ReactorOperable = ({ data }) => {
   return (
-    <div className="mt-5 w-full">
+    <div className="mt- w-full">
       {/* Charts */}
 
-      <div className="py-3 mt-10 grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-7">
+      <div className="py-3 mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-10">
         <Data2ReactorMostRecentGridConnection data={data} />
         <Data2ReactorCountryVoltageData data={data} />
         <Data2ReactorTopGeneration data={data} />

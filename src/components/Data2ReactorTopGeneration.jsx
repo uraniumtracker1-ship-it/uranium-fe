@@ -1,17 +1,5 @@
 import React from "react";
-import { Bar } from "react-chartjs-2";
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
-} from "chart.js";
-
-// Register required Chart.js components
-ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
+import Chart from "react-apexcharts";
 
 const Data2ReactorTopGeneration = ({ data }) => {
   // Prepare the generation data
@@ -22,55 +10,107 @@ const Data2ReactorTopGeneration = ({ data }) => {
   // Prepare chart data
   const chartData = {
     labels: data.Top_Generation_2023.map((reactor) => reactor.Reactor_Name), // Reactor names
-    datasets: [
+    series: [
       {
-        label: "Total Generation (TWh)",
+        name: "Total Generation (TWh)",
         data: generationData, // Total generation in TWh
-        backgroundColor: "rgba(75, 192, 192, 0.6)",
-        borderColor: "rgba(75, 192, 192, 1)",
-        borderWidth: 1,
       },
     ],
   };
 
-  // Chart options for responsiveness
+  // Chart options
   const chartOptions = {
-    responsive: true,
-    maintainAspectRatio: false, // Allows chart to adjust dynamically
-    plugins: {
-      legend: {
-        display: true,
-        position: "top",
+    chart: {
+      type: "bar", // Set chart type to bar
+      height: "100%",
+      toolbar: {
+        show: false,
       },
-      title: {
-        display: true,
-        text: "Top Generation Reactors 2023",
+      zoom: {
+        enabled: false,
       },
     },
-    scales: {
-      y: {
-        beginAtZero: true,
-        title: {
-          display: true,
-          text: "Generation (TWh)",
+    grid: {
+      borderColor: "#ffffff14", // Grid line color
+    },
+    title: {
+      text: "Top Generation Reactors 2023", // Chart title
+      align: "left",
+      style: {
+        color: "#ffffff7e", // Title color
+      },
+    },
+    plotOptions: {
+      bar: {
+        horizontal: false,
+        borderRadius: 4,
+        dataLabels: {
+          enabled: false, // Disable data labels
         },
+      },
+    },
+    xaxis: {
+      categories: chartData.labels,
+      labels: {
+        style: {
+          colors: "white", // X-axis label color
+          fontSize: "10px",
+        },
+      },
+    },
+    yaxis: {
+      title: {
+        text: "Generation (TWh)", // Y-axis title
+        style: {
+          color: "white", // Y-axis title color
+        },
+      },
+      labels: {
+        style: {
+          colors: "white", // Y-axis label color
+        },
+      },
+      min: 0, // Y-axis minimum value
+    },
+    legend: {
+      position: "top",
+      horizontalAlign: "center",
+      labels: {
+        colors: "white", // Legend text color
+      },
+    },
+    tooltip: {
+      enabled: true, // Enable tooltips
+      theme: "dark", // Tooltip theme
+      style: {
+        fontSize: "12px", // Tooltip font size
+        color: "white", // Tooltip text color
       },
       x: {
-        title: {
-          display: true,
-          text: "Reactor Names",
-        },
+        show: true, // Show x value
+      },
+      y: {
+        formatter: (value) => `${value}`, // Format y-axis values
       },
     },
+    colors: ["#9966FF"], // Bar color
   };
 
   return (
-    <div className="bg-zinc-800/20 p-4 sm:p-6 w-full">
-      <h1 className="font-bold text-white frank">Top Generation 2023</h1>
-      {/* Responsive chart container */}
-      <div className="py-3 mt-10 h-auto sm:h-[400px] w-full">
-        <Bar data={chartData} options={chartOptions} />
+    <div className="bg-zinc-800/40 rounded-lg shadow-md p-5 px-7">
+      <div className="py-4 mt-3 h-auto sm:h-[400px] w-full">
+        {/* ApexCharts Bar Chart */}
+        <Chart
+          options={chartOptions}
+          series={chartData.series}
+          type="bar"
+          height="100%"
+        />
       </div>
+
+      <h1 className="font-medium text-white/60 text-center text-md py-1">
+        Top Generation 2023
+      </h1>
     </div>
   );
 };
