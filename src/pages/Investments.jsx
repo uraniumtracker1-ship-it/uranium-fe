@@ -54,11 +54,11 @@ const Investments = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`border border-white/45 rounded-full px-5 py-2 text-[13.4px] lato flex-grow md:flex-grow-0 text-center ${
+              className={`border border-white/45 rounded-full px-5 py-2 text-[13.4px] lato w-full md:w-auto flex-grow md:flex-grow-0 text-center ${
                 activeTab === tab.id
                   ? "bg-lime2 text-black1 font-semibold"
                   : "text-white/90 hover:bg-zinc-800/50 "
-              } flex items-center justify-center text-sm transition-all`}
+              } flex items-center justify-center text-sm transition-all mb-3 md:mb-0`}
             >
               <span
                 className={`${
@@ -102,6 +102,7 @@ const Investments = () => {
           {activeTab === "etf" && <DataETF />}
         </div>
       </div>
+
       <Footer />
     </div>
   );
