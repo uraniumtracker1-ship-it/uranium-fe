@@ -1,11 +1,11 @@
 const InvestmentsTopPerformers = ({ stocksData }) => {
   console.log(stocksData); // Make sure to check the data in the console.
-  
+
   return (
     <div id="performers" className="bg-zinc-800/30 p-8 rounded-md mb-7">
-      <h2 className="frank text-[1rem] md:text-[1.25rem] lg:mb-6 font-semibold inter tracking-tight text-white">
+      <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-white capitalize">
         Top Performers
-        <span className="text-base text-gray-600"> (Last 30 days)</span>
+        <span className="text-base ml-2 text-white/40"> (Last 30 days)</span>
       </h2>
 
       {/* Cards */}
@@ -16,7 +16,9 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
               <p className="font-normal text-[14.5px] text-white/50 mb-1">
                 {stock.ticker_name}
               </p>
-              <p className="text-white/90 mb-1 text-[16px]">{stock.company_name}</p>
+              <p className="text-white/90 mb-1 text-[16px]">
+                {stock.company_name}
+              </p>
               <p
                 className={`text-lg ${
                   stock.change_1m >= 0 ? "text-green-500" : "text-red-500"
