@@ -1,5 +1,6 @@
 import React from "react";
-import Data4ETFChart from "./Data4ETFChart";
+// import Data4ETFChart from "./Data4ETFChart";
+import TableETF from "./TableETF";
 
 const DataETF = ({ etfData }) => {
   return (
@@ -11,7 +12,8 @@ const DataETF = ({ etfData }) => {
 
       {/* charts */}
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-7 -mt-7">
-        <Data4ETFChart data={etfData} />
+        <TableETF />
+        {/* <Data4ETFChart data={etfData} /> */}
       </div>
     </div>
   );
