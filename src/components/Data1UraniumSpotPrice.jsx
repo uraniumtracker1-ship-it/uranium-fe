@@ -1,122 +1,121 @@
-import { Line } from "react-chartjs-2";
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-} from "chart.js";
+import React from "react";
+import ReactApexChart from "react-apexcharts";
 
-// Register the chart components
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend
-);
-
-const Data1UraniumSpotPrice = ({ data }) => {
-  // Extract the required data
-  const years = Object.keys(data.data_points_summary); // ["2021", "2022", "2023", "2024"]
+const UraniumBarChart = ({ data }) => {
+  const years = Object.keys(data.data_points_summary);
   const startPrices = years.map(
     (year) => data.data_points_summary[year].start_price
   );
   const endPrices = years.map(
     (year) => data.data_points_summary[year].end_price
   );
-  const peakPrices = years.map(
-    (year) => data.data_points_summary[year].peak_price || null
-  );
 
-  // Create a dataset for the chart
-  const chartData = {
-    labels: years, // X-axis labels (Years)
-    datasets: [
-      {
-        label: "Start Price",
-        data: startPrices, // Y-axis data for start prices
-        fill: false,
-        borderColor: "#4ade80", // Green color for start prices
-        tension: 0.4, // Create a wave-like curve
+  const options = {
+    chart: {
+      type: "bar",
+      height: 350,
+      background: "#", // Dark background
+      toolbar: {
+        show: false, // Disable the hamburger menu
       },
-      {
-        label: "End Price",
-        data: endPrices, // Y-axis data for end prices
-        fill: false,
-        borderColor: "#f87171", // Red color for end prices
-        tension: 0.4, // Create a wave-like curve
+      zoom: {
+        enabled: false, // Disable zooming when scrolling
       },
-      {
-        label: "Peak Price",
-        data: peakPrices, // Y-axis data for peak prices
-        fill: false,
-        borderColor: "#60a5fa", // Blue color for peak prices
-        tension: 0.4, // Create a wave-like curve
-        pointBackgroundColor: "#60a5fa",
-        pointBorderColor: "#60a5fa",
-        showLine: false, // Only show points for peaks
+    },
+    title: {
+      // text: "Uranium Prices Comparison",
+      align: "center",
+      style: {
+        fontSize: "12",
+        fontWeight: "500",
+        color: "#ffffff50", // White title for contrast
       },
-    ],
-  };
-
-  const chartOptions = {
-    responsive: true,
-    maintainAspectRatio: false, // Ensure the aspect ratio is maintained
-    scales: {
-      y: {
-        title: {
-          display: true,
-          text: data.y_axis.label + " (" + data.y_axis.unit + ")",
-        },
-        min: data.y_axis.min_value,
-        max: data.y_axis.max_value,
-      },
-      x: {
-        title: {
-          display: true,
-          text: data.x_axis.label,
+    },
+    xaxis: {
+      categories: years,
+      labels: {
+        style: {
+          colors: "#9CA3AF", // Light gray for labels
         },
       },
     },
-    plugins: {
-      legend: {
-        position: "top",
-      },
+    yaxis: {
       title: {
-        display: true,
-        text: data.chart_title,
+        text: "Price (USD)",
+        style: {
+          color: "#9CA3AF",
+        },
+      },
+      labels: {
+        style: {
+          colors: "#9CA3AF",
+        },
+      },
+    },
+    grid: {
+      borderColor: "#", // Subtle grid lines
+    },
+    tooltip: {
+      theme: "dark", // Dark-themed tooltip
+      style: {
+        fontSize: "12px", // Adjust the font size if needed
+      },
+      fillSeriesColor: false, // Avoid the default tooltip color
+      onDatasetHover: {
+        highlightDataSeries: false, // Disable highlight
+      },
+      marker: {
+        show: true, // Show marker on hover
+      },
+      background: "#1c1b1b", // Custom background color
+      borderColor: "#333333", // Custom border color to match background
+      dropShadow: {
+        enabled: false, // Remove shadow effect from the tooltip
+      },
+    },
+    plotOptions: {
+      bar: {
+        horizontal: false,
+        borderRadius: 4,
+        columnWidth: "50%",
       },
     },
   };
+
+  const series = [
+    {
+      name: "Start Price",
+      data: startPrices,
+      color: "#4ade80", // Green for start prices
+    },
+    {
+      name: "End Price",
+      data: endPrices,
+      color: "#f87171", // Red for end prices
+    },
+  ];
 
   return (
-    <div>
-      <div className="bg-black1  rounded-sm">
-        {/* Chart */}
-        <div className="py-6 mt-3 h-[300px]">
-          {" "}
-          {/* Set a height for the chart */}
-          <Line data={chartData} options={chartOptions} />
-        </div>
-
-        <h1 className="font-bold text-white text-xl">Uranium Spot Prices</h1>
-        <p className="font-medium text-white/35 lato mt-2 text-[14px]">
-          A long-term time series of the gold price in a range of currencies
-          from 1978. <br />
-          <span className="text-[13px]">
-            {data.x_axis.date_range.start_date} -{" "}
-            {data.x_axis.date_range.end_date}
-          </span>
-        </p>
+    <div className="bg-zinc-800/40 rounded-lg shadow-md p-5 px-7">
+      <div className="rounded-md">
+        <ReactApexChart
+          options={options}
+          series={series}
+          type="bar"
+          height={350}
+        />
       </div>
+      <h1 className="font-bold text-white text-xl mt-4">Uranium Spot Prices</h1>
+      <p className="text-gray-400 text-sm mt-2">
+        A long-term time series of the uranium price in various currencies.{" "}
+        <br />
+        <span>
+          {data.x_axis.date_range.start_date} -{" "}
+          {data.x_axis.date_range.end_date}
+        </span>
+      </p>
     </div>
   );
 };
 
-export default Data1UraniumSpotPrice;
+export default UraniumBarChart;

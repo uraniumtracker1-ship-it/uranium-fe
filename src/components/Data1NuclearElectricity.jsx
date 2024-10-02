@@ -1,120 +1,113 @@
-import React, { useRef } from "react";
-import { Bar } from "react-chartjs-2";
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
-} from "chart.js";
-
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend
-);
+import React from "react";
+import Chart from "react-apexcharts";
 
 const Data1NuclearElectricity = ({ data }) => {
-  const chartRef = useRef(null);
-
-  // Prepare chart data for Bar chart
-  const chartData = {
-    labels: data.data.map((item) => item.year), // X-axis: Years
-    datasets: data.reactorAges.map((reactor) => {
-      return {
-        label: `Age: ${reactor.age}`,
-        data: data.data.map((item) => {
-          const breakdown = item.breakdown.find(
-            (ageGroup) => ageGroup.age === reactor.age
-          );
-          return breakdown ? breakdown.value : 0;
-        }),
-        backgroundColor: reactor.color, // Bar color based on the reactor
-        borderColor: reactor.color,
-        borderWidth: 1, // Border width for each bar
-      };
-    }),
-  };
+  // Prepare chart data for Horizontal Bar chart
+  const series = data.reactorAges.map((reactor) => {
+    return {
+      name: `Age: ${reactor.age}`,
+      data: data.data.map((item) => {
+        const breakdown = item.breakdown.find(
+          (ageGroup) => ageGroup.age === reactor.age
+        );
+        return breakdown ? breakdown.value : 0;
+      }),
+    };
+  });
 
   // Chart options
   const options = {
-    plugins: {
+    chart: {
+      type: "bar",
+      height: 400,
+      background: "#", // Dark background for the chart area
+      foreColor: "#", // Text color
+      toolbar: {
+        show: false, // Hide the toolbar
+      },
+      zoom: {
+        enabled: false, // Disable zooming when scrolling
+      },
+    },
+    title: {
+      // text: data.title,
+      align: "center",
+      style: {
+        fontSize: "20px",
+        color: "#ffffff",
+      },
+    },
+    xaxis: {
+      categories: data.data.map((item) => item.year), // X-axis: Years
       title: {
-        display: true,
-        text: data.title,
-        font: {
-          size: 12,
-          weight: "normal",
-        },
-        color: "#ffffff77",
-        padding: { top: 10, bottom: 20 },
-      },
-      legend: {
-        display: true,
-        position: "bottom",
-        labels: {
-          color: "white",
+        text: data.xAxis.label,
+        style: {
+          color: "#ffffff",
         },
       },
-      tooltip: {
-        backgroundColor: "#000000",
-        titleColor: "#ffffff",
-        bodyColor: "#ffffff",
+      labels: {
+        style: {
+          colors: "rgba(255, 255, 255, 0.8)", // X-axis label color
+        },
+      },
+      axisBorder: {
+        show: true,
+        color: "rgba(255, 255, 255, 0.2)", // Border color
       },
     },
-    scales: {
-      x: {
-        title: {
-          display: true,
-          text: data.xAxis.label,
+    yaxis: {
+      title: {
+        text: `${data.yAxis.label} (${data.yAxis.unit})`,
+        style: {
           color: "#ffffff",
-          font: {
-            size: 10,
-          },
-        },
-        ticks: {
-          color: "rgba(255,255,255,0.7)",
-        },
-        grid: {
-          color: "rgba(255, 255, 255, 0.1)",
         },
       },
-      y: {
-        title: {
-          display: true,
-          text: `${data.yAxis.label} (${data.yAxis.unit})`,
-          color: "#ffffff",
-          font: {
-            size: 10,
-          },
+      labels: {
+        style: {
+          colors: "rgba(255, 255, 255, 0.8)", // Y-axis label color
         },
-        ticks: {
-          color: "rgba(255,255,255,0.7)",
-        },
-        min: data.yAxis.range[0],
-        max: data.yAxis.range[1],
-        grid: {
-          color: "rgba(255, 255, 255, 0.1)",
+      },
+      axisBorder: {
+        show: true,
+        color: "rgba(255, 255, 255, 0.2)", // Border color
+      },
+    },
+    plotOptions: {
+      bar: {
+        horizontal: true, // Horizontal bars
+        dataLabels: {
+          position: "end", // Data labels on the end of the bars
         },
       },
     },
-    responsive: true,
-    maintainAspectRatio: false,
+    dataLabels: {
+      enabled: true,
+      style: {
+        colors: ["#ffffff"], // Data label color
+      },
+    },
+    tooltip: {
+      theme: "dark", // Tooltip theme
+      style: {
+        fontSize: "14px",
+      },
+    },
+    legend: {
+      position: "bottom",
+      labels: {
+        colors: "#ffffff", // Legend text color
+      },
+    },
   };
 
   return (
-    <div className="bg-black1 rounded-sm">
-      <div className="py-3 mt-3" style={{ width: "100%", height: "100%" }}>
-        <div style={{ position: "relative", width: "100%", height: "300px" }}>
-          <Bar ref={chartRef} data={chartData} options={options} />
-        </div>
-        <h1 className="font-bold mt-3 text-white text-xl">{data.title}</h1>
-      </div>
+    <div className="bg-zinc-800/40 rounded-lg shadow-md p-5 px-5">
+      <Chart options={options} series={series} type="bar" height={400} />
+
+      <h1 className="font-bold text-white text-xl mt-4">{data.title}</h1>
+      {/* <p className="font-medium text-white/70 mt-2 text-center text-[14px]">
+        {data.dataSource}
+      </p> */}
     </div>
   );
 };

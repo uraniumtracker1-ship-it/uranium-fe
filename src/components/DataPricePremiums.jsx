@@ -20,7 +20,7 @@ const DataPricePremiums = ({
       </h2>
 
       {/* charts */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-20">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-10">
         <Data1UraniumSpotPrice data={pricesData} />
         <Data1BullMarket data={bullMarketData} />
         <Data1SWUOver data={swuData} />

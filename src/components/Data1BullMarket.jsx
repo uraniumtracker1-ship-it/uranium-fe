@@ -1,120 +1,112 @@
 import React from "react";
-import { Line } from "react-chartjs-2";
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  Filler,
-} from "chart.js";
-
-// Register chart components
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  Filler // For the fill under the chart
-);
+import ReactApexChart from "react-apexcharts";
 
 const Data1BullMarket = ({ data }) => {
   // Extracting data for the chart
   const years = Object.keys(data.uranium_prices);
-  const prices = Object.values(data.uranium_prices).map((price) =>
-    parseFloat(price.slice(1))
+  const prices = Object.values(data.uranium_prices).map(
+    (price) => parseFloat(price.slice(1)) // Removing the dollar sign and converting to number
   );
 
-  // Chart data setup
-  const chartData = {
-    labels: years, // X-axis labels (Years)
-    datasets: [
-      {
-        label: "Uranium Prices (USD)",
-        data: prices, // Y-axis data (Uranium prices)
-        fill: true, // Fill area under the line
-        backgroundColor: "rgba(75,192,192,0.2)", // Fill color under the line
-        borderColor: "#4ade80", // Line color
-        tension: 0.4, // Wave-like curve
+  // ApexCharts options and series
+  const options = {
+    chart: {
+      type: "line",
+      height: 350,
+      background: "#", // Dark background (tailwind black-900)
+      toolbar: {
+        show: false, // Remove hamburger menu
       },
-    ],
+      zoom: {
+        enabled: false, // Disable zooming when scrolling
+      },
+    },
+    title: {
+      // text: "Uranium Prices Over the Years",
+      align: "center",
+      style: {
+        color: "#F9FAFB", // Light text for contrast
+      },
+    },
+    xaxis: {
+      categories: years, // X-axis labels (Years)
+      title: {
+        text: "Year",
+        style: {
+          color: "#D1D5DB", // Light text for X-axis title
+        },
+      },
+      labels: {
+        style: {
+          colors: "#D1D5DB", // Light labels for X-axis
+        },
+      },
+    },
+    yaxis: {
+      title: {
+        text: "Price in USD",
+        style: {
+          color: "#D1D5DB", // Light text for Y-axis title
+        },
+      },
+      labels: {
+        style: {
+          colors: "#D1D5DB", // Light labels for Y-axis
+        },
+      },
+    },
+    stroke: {
+      curve: "smooth", // Smooth curve for the line
+    },
+    grid: {
+      borderColor: "#374151", // Subtle dark grid lines
+    },
+    animations: {
+      enabled: false, // Disable animations that might cause interference
+    },
+    fill: {
+      type: "solid", // Changed from gradient to solid
+    },
+    tooltip: {
+      theme: "dark", // Dark-themed tooltips
+      x: {
+        format: "yyyy", // Format for x-axis tooltip
+      },
+      style: {
+        fontSize: "12px",
+        color: "#F9FAFB",
+      },
+    },
+    colors: ["#4ade80"], // Solid green line color
   };
 
-  // Chart options setup
-  const chartOptions = {
-    responsive: true,
-    maintainAspectRatio: false, // Ensure the aspect ratio is maintained
-    scales: {
-      y: {
-        title: {
-          display: true,
-          text: "Price in USD",
-        },
-      },
-      x: {
-        title: {
-          display: true,
-          text: "Year",
-        },
-      },
+  const series = [
+    {
+      name: "Uranium Prices (USD)",
+      data: prices, // Y-axis data (Uranium prices)
     },
-    plugins: {
-      legend: {
-        position: "top",
-      },
-      title: {
-        display: true,
-        text: "Uranium Prices Over the Years",
-      },
-    },
-  };
+  ];
 
   return (
-    <div>
-      <div className="bg-black1  rounded-sm">
-        {/* Chart */}
-        <div className="py-6 mt-3 h-[300px] sm:h-[325px]">
-          {" "}
-          {/* Set a specific height for the chart */}
-          <Line data={chartData} options={chartOptions} />
+    <div className="bg-zinc-800/40 rounded-lg shadow-md p-5 px-7">
+      <div className="">
+        {" "}
+        {/* Dark background container */}
+        {/* ApexCharts component */}
+        <div className="py-3 mt- h-[300px] sm:h-[325px]">
+          <ReactApexChart
+            options={options}
+            series={series}
+            type="line"
+            height={350}
+          />
         </div>
-        <h1 className="font-bold text-white text-xl">
+        <h1 className="font-bold text-white text-xl mt-14">
           New Uranium Bull Market is Underway, Potentially with Room to Run
         </h1>
-        <p className="font-medium text-white/35 lato mt-2 text-[14px]">
-   
+        <p className="font-medium text-gray-400 mt-2 text-[14px]">
+          {/* Add description or additional content here */}
         </p>
-
-        {/* Bull Markets Info */}
-        {/* <div className="mt-6">
-          <h2 className="font-bold text-white">Historical Bull Markets</h2>
-          <ul className="text-white/70">
-            {data.bull_markets.map((market, index) => (
-              <li key={index} className="mt-2">
-                <strong>Period:</strong> {market.period}, <strong>Increase:</strong>{" "}
-                {market.increase}, <strong>Duration:</strong> {market.duration}
-              </li>
-            ))}
-          </ul>
-        </div> */}
-
-        {/* Events Timeline */}
-        {/* <div className="mt-6">
-          <h2 className="font-bold text-white">Notable Events Timeline</h2>
-          <ul className="text-white/70">
-            {data.events_timeline.map((event, index) => (
-              <li key={index} className="mt-2">
-                {event}
-              </li>
-            ))}
-          </ul>
-        </div> */}
       </div>
     </div>
   );
