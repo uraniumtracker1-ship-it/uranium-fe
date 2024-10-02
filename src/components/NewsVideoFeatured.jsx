@@ -31,11 +31,11 @@ const NewsVideoFeatured = ({ videos }) => {
               </div>
               <div className="flex gap-x-2 items-center -mt-1">
                 <p className="text-[12px] text-white/30">
-                  {item.channel || "Unknown Channel"}
+                  {item.channel_name || "Unknown Channel"}
                 </p>
                 <span className="mt-[-2px] text-white/30"> | </span>
                 <p className="text-[12px] text-white/30">
-                  {item.upload_date || "Unknown Date"}
+                  {item.date || "Unknown Date"}
                 </p>
               </div>
               <h1 className="mt-1 text-[15px] leading-[24px] font-bold text-white/90">
