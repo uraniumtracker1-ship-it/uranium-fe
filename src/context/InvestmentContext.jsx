@@ -8,6 +8,7 @@ export const InvestmentContext = createContext();
 export const InvestmentProvider = ({ children }) => {
   const [data, setData] = useState(null);
   const [stocksInvestmentsTable, setStocksInvestmentsTable] = useState(null);
+  const [uraniumStocksTable, setUraniumStocksTable] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -23,6 +24,12 @@ export const InvestmentProvider = ({ children }) => {
           `${apiUrl}/investment-uranium-stocks/`
         );
         setStocksInvestmentsTable(stocksTableListResponse.data);
+
+        const uraniumStocksTableResponse = await axios.get(
+          `${apiUrl}/uranium-stocks/latest/`
+        );
+        setUraniumStocksTable(uraniumStocksTableResponse.data);
+
         setLoading(false);
       } catch (err) {
         setError(err);
@@ -35,7 +42,13 @@ export const InvestmentProvider = ({ children }) => {
 
   return (
     <InvestmentContext.Provider
-      value={{ data, stocksInvestmentsTable, loading, error }}
+      value={{
+        data,
+        uraniumStocksTable,
+        stocksInvestmentsTable,
+        loading,
+        error,
+      }}
     >
       {children}
     </InvestmentContext.Provider>

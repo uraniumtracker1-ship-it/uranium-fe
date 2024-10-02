@@ -1,7 +1,32 @@
-const UraniumTable = ({ stocksData }) => {
+import React, { useState } from "react";
+import Pagination from "./InvestmentsStockListPagination";
+
+const UraniumTable = ({ uraniumStocksTableData }) => {
   // Helper function to determine the color based on the numeric value
   const getColorClass = (value) => {
     return value < 0 ? "text-red-500" : "text-green-500";
+  };
+
+  // Safely format the number or return a fallback
+  const formatNumber = (value, fallback = "N/A") => {
+    const numberValue = Number(value);
+    return isNaN(numberValue) ? fallback : numberValue.toFixed(2);
+  };
+
+  // Pagination related state and variables
+  const [currentPage, setCurrentPage] = useState(1);
+  const entriesPerPage = 15; // Number of items to show per page
+  const totalPages = Math.ceil(uraniumStocksTableData.length / entriesPerPage);
+
+  // Get the data to be displayed on the current page
+  const paginatedData = uraniumStocksTableData.slice(
+    (currentPage - 1) * entriesPerPage,
+    currentPage * entriesPerPage
+  );
+
+  // Handle page change
+  const handlePageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
   };
 
   return (
@@ -34,6 +59,9 @@ const UraniumTable = ({ stocksData }) => {
                   Last Price
                 </th>
                 <th className="px-2 py-2 md:px-4 md:py-[30px] text-left text-[10px] md:text-[11px] font-medium uppercase tracking-wider">
+                  Return (1D)
+                </th>
+                <th className="px-2 py-2 md:px-4 md:py-[30px] text-left text-[10px] md:text-[11px] font-medium uppercase tracking-wider">
                   Return (1M)
                 </th>
                 <th className="px-2 py-2 md:px-4 md:py-[30px] text-left text-[10px] md:text-[11px] font-medium uppercase tracking-wider">
@@ -45,36 +73,42 @@ const UraniumTable = ({ stocksData }) => {
               </tr>
             </thead>
             <tbody className="bg-bg text-gray-300">
-              {stocksData?.stocks?.map((stock, index) => (
+              {paginatedData.map((stock, index) => (
                 <tr
                   key={index}
                   className="hover:bg-zinc-800/30 border-b border-white/10 text-[13px] text-start"
                 >
-                  <td className="px-4 py-[25px]"></td>
+                  <td className="px-4 py-[25px]">{stock.country_name}</td>
                   <td className="px-4 py-[25px] font-semibold">
-                    {stock.ticker_name}
+                    {stock.symbols}
                   </td>
-                  <td className="px-4 py-[25px]">{stock.company_name}</td>
+                  <td className="px-4 py-[25px]">{stock.name}</td>
                   <td className="px-4 py-[25px]">
-                    {stock.current_price.toFixed(2)}
+                    {formatNumber(stock.current_price)}
                   </td>
                   <td className="px-4 py-[25px]">
-                    {stock.last_price.toFixed(2)}
+                    {formatNumber(stock.last_price)}
                   </td>
-
+                  <td
+                    className={`px-4 py-[25px] ${getColorClass(
+                      stock.chnage_1d
+                    )}`}
+                  >
+                    {formatNumber(stock.chnage_1d)}%
+                  </td>
                   <td
                     className={`px-4 py-[25px] ${getColorClass(
                       stock.change_1m
                     )}`}
                   >
-                    {stock.change_1m.toFixed(2)}%
+                    {formatNumber(stock.change_1m)}%
                   </td>
                   <td
                     className={`px-4 py-[25px] ${getColorClass(
                       stock.change_1y
                     )}`}
                   >
-                    {stock.change_1y.toFixed(2)}%
+                    {formatNumber(stock.change_1y)}%
                   </td>
                   <td className="px-4 py-[25px]">{stock.volume}</td>
                 </tr>
@@ -83,6 +117,13 @@ const UraniumTable = ({ stocksData }) => {
           </table>
         </div>
       </div>
+
+      {/* Pagination Component */}
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={handlePageChange}
+      />
     </div>
   );
 };

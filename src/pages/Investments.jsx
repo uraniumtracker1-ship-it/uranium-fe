@@ -9,7 +9,7 @@ import { InvestmentContext } from "../context/InvestmentContext";
 import { useContext, useState } from "react";
 
 const Investments = () => {
-  const { data, stocksInvestmentsTable, loading, error } =
+  const { data, uraniumStocksTable, stocksInvestmentsTable, loading, error } =
     useContext(InvestmentContext);
   const [activeTab, setActiveTab] = useState("performers");
 
@@ -79,7 +79,9 @@ const Investments = () => {
             />
           )}
           {activeTab === "uranium" && (
-            <InvestmentUraniumTable stocksData={data} />
+            <InvestmentUraniumTable
+              uraniumStocksTableData={uraniumStocksTable}
+            />
           )}
         </div>
       </div>
