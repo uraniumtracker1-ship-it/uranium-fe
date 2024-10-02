@@ -1,56 +1,111 @@
 import React, { useState } from "react";
-
-// Replace this with your actual data import
 import { etfData } from "../etfTableData";
+import ETFFilters from "./ETFFilters";
+import Pagination from "./InvestmentsStockListPagination"; // Import the Pagination component
 
 const TableETF = () => {
   const [filterCountry, setFilterCountry] = useState("");
   const [filterStockExchange, setFilterStockExchange] = useState("");
+  const [filterETFTypes, setFilterETFTypes] = useState("");
+  const [filterMainLocation, setFilterMainLocation] = useState("");
+  const [selectedURNM, setSelectedURNM] = useState(false);
+  const [selectedURNJ, setSelectedURNJ] = useState(false);
+  const [selectedURA, setSelectedURA] = useState(false);
+  const [selectedGEIGER, setSelectedGEIGER] = useState(false);
 
-  // Filter data based on selected filters
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 15; // Define how many items you want per page
+
+  // Handlers for filter changes...
+  const handleETFTypeChange = (event) => {
+    setFilterETFTypes(event.target.value);
+  };
+
+  const handleCountryChange = (event) => {
+    setFilterCountry(event.target.value);
+  };
+
+  const handleStockExchangeChange = (event) => {
+    setFilterStockExchange(event.target.value);
+  };
+
+  const handleMainLocationChange = (event) => {
+    setFilterMainLocation(event.target.value);
+  };
+
+  // Handlers for the new checkboxes
+  const handleURNMChange = (event) => {
+    setSelectedURNM(event.target.checked);
+  };
+
+  const handleURNJChange = (event) => {
+    setSelectedURNJ(event.target.checked);
+  };
+
+  const handleURAChange = (event) => {
+    setSelectedURA(event.target.checked);
+  };
+
+  const handleGEIGERChange = (event) => {
+    setSelectedGEIGER(event.target.checked);
+  };
+
+  // Update the filtering logic
   const filteredData = etfData.filter((item) => {
     return (
-      (filterCountry
+      (filterCountry && filterCountry !== "All"
         ? item.Country.toLowerCase() === filterCountry.toLowerCase()
         : true) &&
-      (filterStockExchange
-        ? item["Stock exchange"] === filterStockExchange
-        : true)
+      (filterStockExchange && filterStockExchange !== "All"
+        ? item["Stock exchange"].toLowerCase() ===
+          filterStockExchange.toLowerCase()
+        : true) &&
+      (filterETFTypes && filterETFTypes !== "All"
+        ? item.Type === filterETFTypes
+        : true) &&
+      (filterMainLocation && filterMainLocation !== "All"
+        ? item["Main Mine Location"] === filterMainLocation
+        : true) &&
+      (selectedURNM ? item.URNM : true) &&
+      (selectedURNJ ? item.URNJ : true) &&
+      (selectedURA ? item.URA : true) &&
+      (selectedGEIGER ? item.GEIGER : true)
     );
   });
 
+  // Calculate total pages
+  const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+
+  // Get the current data to display based on pagination
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const currentData = filteredData.slice(startIndex, startIndex + itemsPerPage);
+
+  // Handle page change
+  const handlePageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
+  };
+
   return (
     <div className="mt-10">
-      <div className="filters" style={{ marginBottom: "20px" }}>
-        <label style={{ marginRight: "15px" }}>
-          Country
-          <select
-            value={filterCountry}
-            onChange={(e) => setFilterCountry(e.target.value)}
-            style={{ marginLeft: "10px", color: "black" }}
-          >
-            <option value="">All</option>
-            <option value="USA">USA</option>
-            <option value="Australia">Australia</option>
-            <option value="Canada">Canada</option>
-          </select>
-        </label>
-
-        <label>
-          Exchange:
-          <select
-            value={filterStockExchange}
-            onChange={(e) => setFilterStockExchange(e.target.value)}
-            style={{ marginLeft: "10px", color: "black" }}
-          >
-            <option value="">All</option>
-            <option value="Nasdaq">Nasdaq</option>
-            <option value="ASX">ASX</option>
-            <option value="TSE">TSE</option>
-          </select>
-        </label>
-      </div>
-
+      <ETFFilters
+        selectedETFTypes={filterETFTypes}
+        handleETFTypeChange={handleETFTypeChange}
+        selectedCountry={filterCountry}
+        handleCountryChange={handleCountryChange}
+        selectedStockExchanges={filterStockExchange}
+        handleStockExchangeChange={handleStockExchangeChange}
+        selectedMainLocation={filterMainLocation}
+        handleMainLocationChange={handleMainLocationChange}
+        selectedURNM={selectedURNM}
+        selectedURNJ={selectedURNJ}
+        selectedURA={selectedURA}
+        selectedGEIGER={selectedGEIGER}
+        handleURNMChange={handleURNMChange}
+        handleURNJChange={handleURNJChange}
+        handleURAChange={handleURAChange}
+        handleGEIGERChange={handleGEIGERChange}
+      />
       {/* Responsive table wrapper */}
       <div style={{ overflowX: "auto" }}>
         <table
@@ -59,7 +114,7 @@ const TableETF = () => {
           cellSpacing="0"
           style={{ width: "100%", textAlign: "left", minWidth: "1000px" }}
         >
-          <thead>
+          <thead className="bg-bg text-white/30 border-b border-white/10">
             <tr>
               <th className="px-2 py-2 md:px-4 md:py-[16px] text-left text-[10px] md:text-[11px] font-medium uppercase tracking-wider">
                 Type
@@ -94,8 +149,8 @@ const TableETF = () => {
             </tr>
           </thead>
           <tbody className="bg-bg text-gray-300">
-            {filteredData.length > 0 ? (
-              filteredData.map((row, index) => (
+            {currentData.length > 0 ? (
+              currentData.map((row, index) => (
                 <tr
                   key={index}
                   className="hover:bg-zinc-800/30 py-2 border-b border-white/10 text-[13px] text-start"
@@ -118,7 +173,10 @@ const TableETF = () => {
               ))
             ) : (
               <tr>
-                <td colSpan="10" style={{ textAlign: "center" }}>
+                <td
+                  colSpan="10"
+                  style={{ textAlign: "center", padding: "15px" }}
+                >
                   No data available
                 </td>
               </tr>
@@ -126,6 +184,12 @@ const TableETF = () => {
           </tbody>
         </table>
       </div>
+      {/* Pagination Component */}
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={handlePageChange}
+      />
     </div>
   );
 };

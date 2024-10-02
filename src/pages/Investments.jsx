@@ -1,17 +1,19 @@
 import Navbar from "../components/Navbar";
 import InvestmentsTopPerformers from "../components/InvestmentsTopPerformers";
-import InvestmentsAtomicPortfolio from "../components/InvestmentsAtomicPortfolio";
+// import InvestmentsAtomicPortfolio from "../components/InvestmentsAtomicPortfolio";
 import InvestmentUraniumTable from "../components/InvestmentsUraniumTable";
 import InvestmentsStocksList from "../components/InvestmentsStocksList";
 import Footer from "../components/Footer";
 import Loader from "../components/Loader";
 import { InvestmentContext } from "../context/InvestmentContext";
 import { useContext, useState } from "react";
+// import TableETF from "../components/TableETF";
+import DataETF from "../components/DataETF";
 
 const Investments = () => {
   const { data, uraniumStocksTable, stocksInvestmentsTable, loading, error } =
     useContext(InvestmentContext);
-  const [activeTab, setActiveTab] = useState("performers");
+  const [activeTab, setActiveTab] = useState("all"); // Set "all" as the initial tab
 
   if (loading) {
     return <Loader />;
@@ -26,16 +28,16 @@ const Investments = () => {
       <Navbar />
       <div className="w-full mx-auto px-6 md:px-20">
         {/* Tabs Navigation */}
-        <div className="flex flex-col md:flex-row justify-start gap-x-3 py-8 border-white/10 flex-wrap items-center text-[13.9px] font-light uppercase  mb-6 rounded-md mt-24">
+        <div className="flex flex-col md:flex-row justify-start gap-x-3 py-8 border-white/10 flex-wrap items-center text-[13.9px] font-light uppercase mb-6 rounded-md mt-24">
           {[
+            {
+              id: "all",
+              label: "ALL",
+            },
             {
               id: "performers",
               label: "TOP PERFORMERS",
             },
-            // {
-            //   id: "portfolio",
-            //   label: "ATOMIC PORTFOLIO",
-            // },
             {
               id: "investment",
               label: "INVESTMENT STOCKS",
@@ -43,6 +45,10 @@ const Investments = () => {
             {
               id: "uranium",
               label: "URANIUM STOCKS",
+            },
+            {
+              id: "etf",
+              label: "ETF/TRUST HOLDINGS",
             },
           ].map((tab) => (
             <button
@@ -57,7 +63,7 @@ const Investments = () => {
               <span
                 className={`${
                   activeTab === tab.id ? "text-black1 " : ""
-                } frank text-[13.4px]`}
+                } frank text-[13.4px}`}
               >
                 {tab.label}
               </span>
@@ -67,12 +73,22 @@ const Investments = () => {
 
         {/* Content below tabs */}
         <div className="w-full overflow-y-auto mt-6">
+          {/* Render all components when "all" is selected */}
+          {activeTab === "all" && (
+            <>
+              <InvestmentsTopPerformers stocksData={data} />
+              <InvestmentsStocksList
+                stocksInvestmentsTable={stocksInvestmentsTable}
+              />
+              <InvestmentUraniumTable
+                uraniumStocksTableData={uraniumStocksTable}
+              />
+              <DataETF />
+            </>
+          )}
           {activeTab === "performers" && (
             <InvestmentsTopPerformers stocksData={data} />
           )}
-          {/* {activeTab === "portfolio" && (
-            <InvestmentsAtomicPortfolio stocksData={data} />
-          )} */}
           {activeTab === "investment" && (
             <InvestmentsStocksList
               stocksInvestmentsTable={stocksInvestmentsTable}
@@ -83,6 +99,7 @@ const Investments = () => {
               uraniumStocksTableData={uraniumStocksTable}
             />
           )}
+          {activeTab === "etf" && <DataETF />}
         </div>
       </div>
       <Footer />

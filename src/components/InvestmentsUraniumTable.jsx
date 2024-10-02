@@ -31,7 +31,7 @@ const UraniumTable = ({ uraniumStocksTableData }) => {
 
   return (
     <div
-      className="w-full lg:w-[100%] mb-10 lg:mb-20 bg-zinc-800/30 p-8 mt-5 rounded-md "
+      className="w-full lg:w-[100%] mb-10 lg:mb-20 bg-zinc-800/30 p-8  rounded-md "
       id="stocks"
     >
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6  font-medium text-white capitalize">
