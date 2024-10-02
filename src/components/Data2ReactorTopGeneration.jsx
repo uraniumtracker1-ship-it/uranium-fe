@@ -34,7 +34,7 @@ const Data2ReactorTopGeneration = ({ data }) => {
       borderColor: "#ffffff14", // Grid line color
     },
     title: {
-      text: "Top Generation Reactors 2023", // Chart title
+      // text: "Top Generation Reactors 2023", // Chart title
       align: "left",
       style: {
         color: "#ffffff7e", // Title color
@@ -98,7 +98,7 @@ const Data2ReactorTopGeneration = ({ data }) => {
 
   return (
     <div className="bg-zinc-800/40 rounded-lg shadow-md p-5 px-7">
-      <div className="py-4 mt-3 h-auto sm:h-[400px] w-full">
+      <div className="py-1 h-auto sm:h-[400px] w-full">
         {/* ApexCharts Bar Chart */}
         <Chart
           options={chartOptions}
