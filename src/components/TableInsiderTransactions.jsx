@@ -47,8 +47,8 @@ const TableInsiderTransactions = ({ homeData }) => {
 
       <div id="uranium-compo" className="overflow-x-auto">
         <div className="component-uranium" id="uranium-stocks">
-          <div className="max-h-[575px] overflow-y-auto">
-            <table className="w-full uranium-stocks-table min-w-[600px]">
+          <div className=" overflow-y-auto">
+            <table className="w-full uranium-stocks-table min-w-[600px] mb-8">
               <thead className="bg-bg text-white/30 border-b border-white/10">
                 <tr>
                   <th className="px-2 py-2 md:px-4 md:py-[16px] text-left text-[10px] md:text-[11px] font-medium uppercase tracking-wider">
@@ -78,7 +78,7 @@ const TableInsiderTransactions = ({ homeData }) => {
                 </tr>
               </thead>
               <tbody className="bg-bg text-gray-300">
-                {homeData.map((data) => (
+                {homeData.slice(0, 10).map((data) => (
                   <tr
                     key={data.id}
                     className="hover:bg-zinc-800/30 py-2 border-b border-white/10 text-[13px] text-start"
@@ -110,6 +110,14 @@ const TableInsiderTransactions = ({ homeData }) => {
                 ))}
               </tbody>
             </table>
+            <div className="flex justify-center">
+              <a
+                className="text-center text-white/40 hover:text-lime2 transition-all duration-200 w-fit  text-sm "
+                href="/investments"
+              >
+                See More
+              </a>
+            </div>
           </div>
         </div>
       </div>
