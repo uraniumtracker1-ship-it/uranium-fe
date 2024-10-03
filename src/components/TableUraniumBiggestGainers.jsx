@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import gsap from "gsap";
+import { flags } from "../flagsData";
 
 const UraniumTableGainers = ({ homeData }) => {
   useEffect(() => {
@@ -20,6 +21,14 @@ const UraniumTableGainers = ({ homeData }) => {
   // Helper function to determine the color based on the value
   const getColorClass = (value) => {
     return value < 0 ? "text-red-500" : "text-green-500";
+  };
+
+  // Function to get the flag SVG based on country name
+  const getCountryFlag = (countryName) => {
+    const country = flags.countries.find(
+      (flag) => flag.name.toLowerCase() === countryName.toLowerCase()
+    );
+    return country ? country.svg : countryName; // Return SVG if found, otherwise return the country name
   };
 
   // Make sure that homeData and homeData.top_gainers exist
@@ -74,7 +83,14 @@ const UraniumTableGainers = ({ homeData }) => {
                   key={data.id}
                   className="hover:bg-zinc-800/30 py-2 border-b border-white/10 text-[13px] text-start"
                 >
-                  <td className="px-4 py-[16px]">{data.country_name}</td>
+                  <td
+                    className="px-4 py-[16px]"
+                    dangerouslySetInnerHTML={{
+                      __html: getCountryFlag(data.country_name),
+                    }}
+                  >
+                    {/* {data.country_name} */}
+                  </td>
                   <td className="px-5 py-[16px] font-semibold">
                     {data.symbols}
                   </td>
