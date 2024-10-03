@@ -20,18 +20,21 @@ const NewsVideoMainSec = ({ filters, newsVideoData }) => {
 
   return (
     <>
-      {/* Conditionally render each component based on the selected filter */}
-      {(filters.all || filters.featured) && (
-        <NewsVideoFeatured videos={featuredVideos} />
+      {/* Show all videos if "all" is selected */}
+      {filters === "all" && (
+        <>
+          <NewsVideoFeatured videos={featuredVideos} />
+          <NewsVideoCompanyNews videos={companyVideos} />
+          <NewsVideoPodcasts videos={podcastVideos} />
+          <NewsVideoEducation videos={educationVideos} />
+        </>
       )}
-      {/* {(filters.all || filters.company) && <NewsVideoFeatured videos={featuredVideos} />} */}
-      {(filters.all || filters.company) && (
-        <NewsVideoCompanyNews videos={companyVideos} />
-      )}
-      {(filters.all || filters.podcasts) && (
-        <NewsVideoPodcasts videos={podcastVideos} />
-      )}
-      {(filters.all || filters.education) && (
+
+      {/* Conditionally render the category-specific videos based on the selected tab */}
+      {filters === "featured" && <NewsVideoFeatured videos={featuredVideos} />}
+      {filters === "company" && <NewsVideoCompanyNews videos={companyVideos} />}
+      {filters === "podcasts" && <NewsVideoPodcasts videos={podcastVideos} />}
+      {filters === "education" && (
         <NewsVideoEducation videos={educationVideos} />
       )}
     </>
