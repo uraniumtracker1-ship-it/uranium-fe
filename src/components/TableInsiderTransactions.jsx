@@ -1,4 +1,5 @@
 import React from "react";
+import { flags } from "../flagsData";
 
 const TableInsiderTransactions = ({ homeData }) => {
   // Helper function to determine the color based on the value
@@ -9,8 +10,7 @@ const TableInsiderTransactions = ({ homeData }) => {
 
   // Helper function to format large numbers with suffixes
   const formatLargeNumber = (value) => {
-    // Remove any non-numeric characters (except decimal point and minus sign)
-    const num = parseFloat(value.replace(/[^\d.-]/g, ""));
+    const num = parseFloat(value.replace(/[^\d.-]/g, "")); // Remove any non-numeric characters
 
     if (isNaN(num)) return value; // Return original value if not a number
 
@@ -26,7 +26,14 @@ const TableInsiderTransactions = ({ homeData }) => {
     }
   };
 
-  // Make sure that homeData exists
+  // Function to get the flag SVG based on country name
+  const getCountryFlag = (countryName) => {
+    const country = flags.countries.find(
+      (flag) => flag.name.toLowerCase() === countryName.toLowerCase()
+    );
+    return country ? country.svg : countryName; // Return SVG if found, otherwise return the country name
+  };
+
   if (!homeData) {
     return <p>Loading...</p>;
   }
@@ -73,7 +80,12 @@ const TableInsiderTransactions = ({ homeData }) => {
                     key={data.id}
                     className="hover:bg-zinc-800/30 py-2 border-b border-white/10 text-[13px] text-start"
                   >
-                    <td className="px-4 py-[16px]">{data.country}</td>
+                    <td
+                      className="px-4 py-[16px]"
+                      dangerouslySetInnerHTML={{
+                        __html: getCountryFlag(data.country),
+                      }}
+                    ></td>
                     <td className="px-5 py-[16px] font-semibold">
                       {data.ticker}
                     </td>
