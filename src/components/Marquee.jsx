@@ -22,8 +22,7 @@ const StockMarquee = ({ homeData }) => {
               : Number(current_price) || 0;
 
           // Determine color based on change
-          const changeColor =
-            chnage_1d >= 0 ? "text-green-600" : "text-red-600";
+          const changeColor = chnage_1d >= 0 ? "text-lime1" : "text-red-600";
 
           return (
             <span key={index} className="ml-12 font-semibold">
