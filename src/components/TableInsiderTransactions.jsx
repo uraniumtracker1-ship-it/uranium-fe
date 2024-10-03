@@ -60,6 +60,9 @@ const TableInsiderTransactions = ({ homeData }) => {
                   <th className="px-2 py-2 md:px-5 md:py-[16px] text-left text-[10px] md:text-[11px] font-medium uppercase tracking-wider">
                     Title
                   </th>
+                  <th className="px-2 py-2 md:px-5 md:py-[16px] text-left text-[10px] md:text-[11px] font-medium uppercase tracking-wider">
+                    Insider Name
+                  </th>
                   <th className="px-2 py-2 md:px-4 md:py-[16px] text-left text-[10px] md:text-[11px] font-medium uppercase tracking-wider">
                     Price
                   </th>
@@ -92,6 +95,7 @@ const TableInsiderTransactions = ({ homeData }) => {
                     <td className="px-5 py-[16px] text-[14px] w-[40%]">
                       {data.title}
                     </td>
+                    <td className="px-4 py-[16px]">{data.insider_name}</td>
                     <td className="px-4 py-[16px]">{data.price}</td>
                     <td className={`px-4 py-[16px] ${getColorClass(data.qty)}`}>
                       {data.qty}
