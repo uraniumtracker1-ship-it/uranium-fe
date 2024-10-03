@@ -67,13 +67,13 @@ const UraniumTableGainers = ({ homeData }) => {
                   Return (1D)
                 </th>
                 <th className="px-2 py-2 md:px-4 md:py-[16px] text-left text-[10px] md:text-[11px] font-medium uppercase tracking-wider">
+                  Volume
+                </th>
+                <th className="px-2 py-2 md:px-4 md:py-[16px] text-left text-[10px] md:text-[11px] font-medium uppercase tracking-wider">
                   Return (1M)
                 </th>
                 <th className="px-2 py-2 md:px-4 md:py-[16px] text-left text-[10px] md:text-[11px] font-medium uppercase tracking-wider">
                   Return (1Y)
-                </th>
-                <th className="px-2 py-2 md:px-4 md:py-[16px] text-left text-[10px] md:text-[11px] font-medium uppercase tracking-wider">
-                  Volume
                 </th>
               </tr>
             </thead>
@@ -108,6 +108,9 @@ const UraniumTableGainers = ({ homeData }) => {
                   >
                     {parseFloat(data.chnage_1d).toFixed(2)}%
                   </td>
+                  <td className="px-4 py-[16px]">
+                    {parseInt(data.volume).toLocaleString()}
+                  </td>
                   <td
                     className={`px-4 py-[16px] ${getColorClass(
                       parseFloat(data.change_1m)
@@ -121,9 +124,6 @@ const UraniumTableGainers = ({ homeData }) => {
                     )}`}
                   >
                     {parseFloat(data.change_1y).toFixed(2)}%
-                  </td>
-                  <td className="px-4 py-[16px]">
-                    {parseInt(data.volume).toLocaleString()}
                   </td>
                 </tr>
               ))}
