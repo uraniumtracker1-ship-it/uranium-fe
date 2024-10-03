@@ -1,26 +1,5 @@
-import React from "react";
-import { Line } from "react-chartjs-2";
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-} from "chart.js";
-
-// Register the required components for Chart.js
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend
-);
+import React, { useState } from "react";
+import Chart from "react-apexcharts";
 
 const mortalityData = [
   { source: "Solar", rate: 0.02 },
@@ -33,63 +12,88 @@ const mortalityData = [
   { source: "Coal", rate: 24.6 },
 ];
 
-const radiationData = {
-  labels: [0, 5, 10, 15, 20, 25, 30, 40], // Corresponding to "years"
-  datasets: [
-    {
-      label: "Activity",
-      data: [125, 50, 25, 12, 8, 6, 5, 4], // Corresponding to "activity"
-      fill: false,
-      borderColor: "#8884d8",
-      backgroundColor: "#8884d8",
-      tension: 0.1, // Smooth curve
-    },
-  ],
-};
-
-const options = {
-  responsive: true,
-  plugins: {
-    legend: {
-      position: "top",
-      labels: {
-        color: "#ffffff",
-      },
-    },
-    title: {
-      display: true,
-      text: "Post Reactor Radiation Levels (years)",
-      color: "#ffffff",
-    },
-  },
-  scales: {
-    x: {
-      title: {
-        display: true,
-        text: "Years Ex-Reactor",
-        color: "#ffffff",
-      },
-      ticks: {
-        color: "#ffffff",
-      },
-    },
-    y: {
-      title: {
-        display: true,
-        text: "Activity",
-        color: "#ffffff",
-      },
-      ticks: {
-        color: "#ffffff",
-      },
-    },
-  },
-};
-
 const Data3DrivingForcesSafe = () => {
+  const [chartData] = useState({
+    series: [
+      {
+        name: "Activity",
+        data: [125, 50, 25, 12, 8, 6, 5, 4], // Corresponding to "activity" values
+      },
+    ],
+    options: {
+      chart: {
+        type: "line",
+        background: "#", // Dark theme background
+        toolbar: {
+          show: false,
+        },
+        zoom: {
+          enabled: false,
+        },
+      },
+      stroke: {
+        curve: "smooth", // Smooth curve for wave-like effect
+      },
+      xaxis: {
+        categories: [0, 5, 10, 15, 20, 25, 30, 40], // Corresponding to "years"
+        title: {
+          text: "Years Ex-Reactor",
+          style: {
+            color: "#ffffff", // White title text for dark theme
+            fontSize: 10,
+            fontWeight: 200,
+          },
+        },
+        labels: {
+          style: {
+            colors: "#ffffff", // White X-axis ticks for dark theme
+          },
+        },
+      },
+      yaxis: {
+        title: {
+          text: "Activity",
+          style: {
+            color: "#ffffff", // White Y-axis title for dark theme
+            fontSize: 10,
+            fontWeight: 200,
+          },
+        },
+        labels: {
+          style: {
+            colors: "#ffffff", // White Y-axis ticks for dark theme
+          },
+        },
+      },
+      dataLabels: {
+        enabled: false, // Disable data labels for a cleaner look
+      },
+      grid: {
+        borderColor: "#444", // Dark grid lines for subtle contrast
+      },
+      colors: ["#8884d8"], // Keep the same color for the line
+      legend: {
+        labels: {
+          colors: "#ffffff", // White legend text for dark theme
+        },
+      },
+      title: {
+        // text: "Post Reactor Radiation Levels (years)",
+        align: "left",
+        style: {
+          fontSize: "16px",
+          color: "#ffffff", // White title for dark theme
+        },
+      },
+      tooltip: {
+        theme: "dark", // Dark theme for tooltips
+      },
+    },
+  });
+
   return (
-    <div className="bg-zinc-800/20 p-6 w-full mt-5">
-      <h1 className="font-bold text-white">Safe</h1>
+    <div className="bg-zinc-800/2 borde border-[#373535] rounded-lg shadow-md p- mt-11">
+      <h1 className="font-bold text-white text-lg lg:text-xl mt-4">3. Safe</h1>
       <ul className="text-white/35 text-[14px] mt-1 list-disc pl-4">
         <li>
           Uranium is responsible for the lowest mortality rate per terawatt hour
@@ -103,7 +107,7 @@ const Data3DrivingForcesSafe = () => {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
         {/* Mortality Rate Table */}
-        <div className="bg-black1 p-6 mt-10 w-full">
+        <div className="bg-zinc-800/20 h-fit rounded-md shadow-l p-8 mt-10 w-full">
           <h2 className="font-bold text-white text-md mb-4">
             Mortality Rate per TWh of Energy Produced
           </h2>
@@ -138,8 +142,13 @@ const Data3DrivingForcesSafe = () => {
           <h2 className="font-bold text-white text-md mb-4">
             Post Reactor Radiation Levels (years)
           </h2>
-          <div className="py-3 px-5 mt-10 w-full mx-auto">
-            <Line data={radiationData} options={options} />
+          <div className="py-1 px-5 w-full mx-auto">
+            <Chart
+              options={chartData.options}
+              series={chartData.series}
+              type="line"
+              height={290}
+            />
           </div>
         </div>
       </div>

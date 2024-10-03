@@ -68,7 +68,7 @@ const Data2ODFNationsCommitting = ({ data }) => {
     : 0;
 
   return (
-    <div className="bg-zinc-800/40 rounded-lg shadow-md p-7 px-7 mt-14">
+    <div className="bg-zinc-800/4 border border-[#373535] rounded-lg shadow-md p-5 px-5 mt-14">
       <h1 className="font-bold text-white text-xl">
         2. {data.title || "Title"}
       </h1>
