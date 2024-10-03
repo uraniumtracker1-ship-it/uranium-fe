@@ -96,7 +96,7 @@ const UraniumBarChart = ({ data }) => {
   ];
 
   return (
-    <div className="bg-zinc-800/40 rounded-lg shadow-md p-5 px-7">
+    <div className="bg-zinc-800/4 border border-[#373535] rounded-lg shadow-md p-5 px-7">
       <div className="rounded-md">
         <ReactApexChart
           options={options}

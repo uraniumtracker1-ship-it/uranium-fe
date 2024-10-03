@@ -120,7 +120,7 @@ const Data1SWUOver = ({ data }) => {
   ];
 
   return (
-    <div className="bg-zinc-800/40 rounded-lg shadow-md p-5 px-7 overflow-x-hidden">
+    <div className="bg-zinc-800/4 border border-[#373535] rounded-lg shadow-md p-5 px-7 overflow-x-hidden">
       <Chart options={chartOptions} series={series} type="line" height={350} />
 
       <h1 className="font-bold text-white text-lg lg:text-xl mt-4">
