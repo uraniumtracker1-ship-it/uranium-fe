@@ -1,7 +1,7 @@
 import React from "react";
 import { flags } from "../flagsData";
 
-const TableInsiderTransactions = ({ homeData }) => {
+const TableInsiderTransactions = ({ homeData, rows }) => {
   // Helper function to determine the color based on the value
   const getColorClass = (value) => {
     const num = parseFloat(value);
@@ -37,6 +37,7 @@ const TableInsiderTransactions = ({ homeData }) => {
   if (!homeData) {
     return <p>Loading...</p>;
   }
+  // const rows = 10;
 
   return (
     <div className="w-full mb-10 lg:mb-0" id="uranium-table-section">
@@ -78,7 +79,7 @@ const TableInsiderTransactions = ({ homeData }) => {
                 </tr>
               </thead>
               <tbody className="bg-bg text-gray-300">
-                {homeData.slice(0, 10).map((data) => (
+                {homeData.slice(0, rows).map((data) => (
                   <tr
                     key={data.id}
                     className="hover:bg-zinc-800/30 py-2 border-b border-white/10 text-[13px] text-start"
@@ -110,14 +111,6 @@ const TableInsiderTransactions = ({ homeData }) => {
                 ))}
               </tbody>
             </table>
-            <div className="flex justify-center">
-              <a
-                className="text-center text-white/40 hover:text-lime2 transition-all duration-200 w-fit  text-sm "
-                href="/investments"
-              >
-                See More
-              </a>
-            </div>
           </div>
         </div>
       </div>
