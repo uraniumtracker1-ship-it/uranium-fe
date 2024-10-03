@@ -6,10 +6,10 @@ import Data2ODFNationsCommitting from "./Data2ODFNationsCommitting";
 
 const Data3DrivingForces = ({ nationsCommittingData }) => {
   return (
-    <div className="bg-black1 p-6 px-8 rounded-sm w-full">
+    <div className="bg-black1  rounded-sm w-full">
       {" "}
       {/* Make div full width */}
-      <h1 className="font-bold text-white frank">
+      <h1 className="font-bold text-black1 text-start text-xl mt-3 bg-gradient-to-r from-lime2 via-lime2/80 to-transparent py-1 pl-4 pr-14 w-fit">
         Driving Forces Behind Uranium{" "}
       </h1>
       <div className="flex flex-col flex-wrap">

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Pagination from "./InvestmentsStockListPagination";
+import { flags } from "../flagsData";
 
 const UraniumTable = ({ uraniumStocksTableData }) => {
   // Helper function to determine the color based on the numeric value
@@ -27,6 +28,14 @@ const UraniumTable = ({ uraniumStocksTableData }) => {
   // Handle page change
   const handlePageChange = (pageNumber) => {
     setCurrentPage(pageNumber);
+  };
+
+  // Function to get the flag SVG based on country name
+  const getCountryFlag = (countryName) => {
+    const country = flags.countries.find(
+      (flag) => flag.name.toLowerCase() === countryName.toLowerCase()
+    );
+    return country ? country.svg : countryName; // Return SVG if found, otherwise return the country name
   };
 
   return (
@@ -78,7 +87,14 @@ const UraniumTable = ({ uraniumStocksTableData }) => {
                   key={index}
                   className="hover:bg-zinc-800/30 border-b border-white/10 text-[13px] text-start"
                 >
-                  <td className="px-4 py-[25px]">{stock.country_name}</td>
+                  <td
+                    className="px-4 py-[25px]"
+                    dangerouslySetInnerHTML={{
+                      __html: getCountryFlag(stock.country_name),
+                    }}
+                  >
+                    {/* {stock.country_name} */}
+                  </td>
                   <td className="px-4 py-[25px] font-semibold">
                     {stock.symbols}
                   </td>

@@ -1,7 +1,16 @@
 // InvestmentsStocksTable.js
 import React from "react";
+import { flags } from "../flagsData";
 
 const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
+  // Function to get the flag SVG based on country name
+  const getCountryFlag = (countryName) => {
+    const country = flags.countries.find(
+      (flag) => flag.name.toLowerCase() === countryName.toLowerCase()
+    );
+    return country ? country.svg : countryName; // Return SVG if found, otherwise return the country name
+  };
+
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[600px] bg-black1">
@@ -48,7 +57,14 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
                 <td className="px-4 py-[25px]">{stock.stock_type}</td>
                 <td className="px-4 py-[25px] font-semibold">{stock.ticker}</td>
                 <td className="px-4 py-[25px]">{stock.stock_exchange}</td>
-                <td className="px-4 py-[25px]">{stock.domiciled}</td>
+                {/* <td
+                  className="px-4 py-[25px]"
+                  dangerouslySetInnerHTML={{
+                    __html: getCountryFlag(stock.domiciled),
+                  }}
+                >
+                </td> */}
+                <td className="px-4 py-[25px]">{stock.domiciled} </td>
                 <td className="px-4 py-[25px]">{stock.mine_location}</td>
                 <td className="px-4 py-[25px]">
                   {stock.marketcap && !isNaN(stock.marketcap)
