@@ -92,9 +92,11 @@ const TableInsiderTransactions = ({ homeData, rows }) => {
                       {data.title}
                     </td>
                     <td className="px-4 py-[16px]">{data.insider_name}</td>
-                    <td className="px-4 py-[16px]">{data.price}</td>
+                    <td className="px-4 py-[16px]">
+                      {formatLargeNumber(data.price)}
+                    </td>
                     <td className={`px-4 py-[16px] ${getColorClass(data.qty)}`}>
-                      {data.qty}
+                      {formatLargeNumber(data.qty)}
                     </td>
                     <td
                       className={`px-4 py-[16px] ${getColorClass(data.owned)}`}
