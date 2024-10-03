@@ -102,9 +102,9 @@ const Data1NuclearElectricity = ({ data }) => {
 
   return (
     <div className="bg-zinc-800/40 rounded-lg shadow-md p-5 px-5">
-      <Chart options={options} series={series} type="bar" height={400} />
+      <Chart options={options} series={series} type="bar" height={370} />
 
-      <h1 className="font-bold text-white text-lg lg:text-xl mt-4">
+      <h1 className="font-bold text-white text-lg lg:text-xl mt-3">
         {data.title}
       </h1>
       {/* <p className="font-medium text-white/70 mt-2 text-center text-[14px]">

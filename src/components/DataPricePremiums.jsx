@@ -11,23 +11,27 @@ const DataPricePremiums = ({
   pjmData,
   nuclearElectricityData,
 }) => {
-  console.log(swuData);
   return (
     <div
       id="pricepremium"
       className="border-b border-white/10 pb-20 pt-8 rounded-md px-6 lg:px-0"
     >
-      <h2 className="flex items-center text-[1rem] md:text-[1.4rem]  frank mb-6 lg:mb-12 font-medium text-white capitalize">
+      <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-12 font-medium text-white capitalize">
         <i className="ri-menu-4-fill text-lime1 text-bold text-xl mr-2"></i>
         Price and Premiums
       </h2>
 
       {/* charts */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3  gap-4 sm:gap-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-10">
+        {/* The first 3 charts */}
         <Data1UraniumSpotPrice data={pricesData} />
         <Data1BullMarket data={bullMarketData} />
+        <Data1PJMResource data={pjmData} />{" "}
+      </div>
+
+      {/* The last two charts taking half width each */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-10 sm:mt-10 mt-4">
         <Data1SWUOver data={swuData} />
-        <Data1PJMResource data={pjmData} />
         <Data1NuclearElectricity data={nuclearElectricityData} />
       </div>
     </div>
