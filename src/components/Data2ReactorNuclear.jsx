@@ -120,7 +120,7 @@ const Data2ReactorNuclear = ({ data }) => {
   };
 
   return (
-    <div className="bg-zinc-800/40 rounded-lg shadow-md p-7 px-7">
+    <div className="bg-zinc-800/4 rounded-lg shadow-md p-">
       <div className="h-96 w-full">
         <Chart
           options={chartData.options}
