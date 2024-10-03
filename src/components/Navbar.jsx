@@ -157,7 +157,7 @@ const Navbar = () => {
             to="/essentials"
             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
-            Uranium Essentials
+            Uranium 101
           </NavLink>
         </ul>
 
