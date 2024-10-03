@@ -10,8 +10,10 @@ const Data2OtherDemandFactors = ({
   aiDataCenterData,
 }) => {
   return (
-    <div className="bg-black1 rounded-sm w-full mt-14">
-      <h1 className="font-bold text-white text-xl">Other Demand Factors</h1>
+    <div className="bg-black1 rounded-sm w-full mt-20">
+      <h1 className="font-bold text-black1 text-start text-xl mt-3 bg-gradient-to-r from-lime2 via-lime2/70 to-transparent py-1 pl-4 pr-14 w-fit">
+        Other Demand Factors
+      </h1>
       <p className="text-white/40 text-[16px] mt-2 font-light mb-8">
         Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae
         repellat expedita, odit esse ipsa explicabo possimus exercitationem
