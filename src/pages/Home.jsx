@@ -41,8 +41,9 @@ const Home = () => {
   return (
     <div>
       <Navbar />
-      <HomeHero homeData={pricesData} />
       <Marquee homeData={marqueeData} />
+      <HomeHero homeData={pricesData} />
+
       <HomePriceChart homeData={pricesData} />
       <HomeTableNews
         gainersLosersData={gainersLosersData}

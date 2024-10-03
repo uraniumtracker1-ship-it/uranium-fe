@@ -4,7 +4,7 @@ const StockMarquee = ({ homeData }) => {
   console.log(homeData);
 
   return (
-    <div className="my-0 py-14 sm:py-20 pb-20 sm:pb-28 lato w-full h-[35px] overflow-hidden">
+    <div className="my-0 py-14 sm:py-10 pb-20 lato w-full h-[35px] overflow-hidden mt-20">
       <Marquee
         pauseOnHover={true}
         speed={90}

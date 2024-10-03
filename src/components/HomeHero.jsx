@@ -46,7 +46,7 @@ const HomeHero = ({ homeData }) => {
   return (
     <div
       ref={heroRef}
-      className="relative overflow-hidden px-5 sm:px-8 md:px-20 lg:px-32 xl:px-40 w-full h-fit py-20 md:h-[88vh] flex items-center justify-start bg-black mt-20"
+      className="relative overflow-hidden px-5 sm:px-8 md:px-20 lg:px-32 xl:px-40 w-full h-fit py-20 md:h-[78vh] flex items-center justify-start bg-black mb-14"
     >
       {/* Background video and gradient overlay */}
       <div className="absolute inset-0">
