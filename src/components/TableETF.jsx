@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { etfData } from "../etfTableData";
 import ETFFilters from "./ETFFilters";
 import Pagination from "./InvestmentsStockListPagination"; // Import the Pagination component
+import { flags } from "../flagsData";
 
 const TableETF = () => {
   const [filterCountry, setFilterCountry] = useState("");
@@ -84,6 +85,14 @@ const TableETF = () => {
   // Handle page change
   const handlePageChange = (pageNumber) => {
     setCurrentPage(pageNumber);
+  };
+
+  // Function to get the flag SVG based on country name
+  const getCountryFlag = (countryName) => {
+    const country = flags.countries.find(
+      (flag) => flag.name.toLowerCase() === countryName.toLowerCase()
+    );
+    return country ? country.svg : countryName; // Return SVG if found, otherwise return the country name
   };
 
   return (
@@ -170,7 +179,14 @@ const TableETF = () => {
                 >
                   <td className="px-4 py-[24px]">{row.Type}</td>
                   <td className="px-4 py-[25px]">{row.Name}</td>
-                  <td className="px-4 py-[25px]">{row.Country}</td>
+                  <td
+                    className="px-4 py-[25px]"
+                    dangerouslySetInnerHTML={{
+                      __html: getCountryFlag(row.Country),
+                    }}
+                  >
+                    {/* {row.Country} */}
+                  </td>
                   <td className="px-4 py-[25px]">{row.Ticker}</td>
                   <td className="px-4 py-[25px]">{row["Stock exchange"]}</td>
                   <td className="px-4 py-[25px]">
