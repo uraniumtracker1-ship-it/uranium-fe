@@ -41,12 +41,7 @@ const TableInsiderTransactions = ({ homeData, rows }) => {
 
   return (
     <div className="w-full mb-10 lg:mb-0" id="uranium-table-section">
-      <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-12 font-medium text-white capitalize">
-        <i className="ri-menu-4-fill text-lime1 text-bold text-xl mr-2"></i>
-        Uranium Insider Transactions
-      </h2>
-
-      <div id="uranium-compo" className="overflow-x-auto">
+      <div id="uranium-compo" className="overflow-x-auto bg-black1">
         <div className="component-uranium" id="uranium-stocks">
           <div className=" overflow-y-auto">
             <table className="w-full uranium-stocks-table min-w-[600px] mb-8">
