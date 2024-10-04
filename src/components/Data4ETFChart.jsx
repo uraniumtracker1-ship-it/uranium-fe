@@ -14,7 +14,7 @@ ChartJS.register(BarElement, Tooltip, Legend, CategoryScale, LinearScale);
 const Data4ETFChart = ({ data }) => {
   return (
     <div className="overflow-x-auto">
-      {data.map((etfData, index) => {
+      {data.slice(1, 5).map((etfData, index) => {
         const {
           headers,
           top_10_holdings: topHoldings,
