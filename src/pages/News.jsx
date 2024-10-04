@@ -26,6 +26,7 @@ const News = () => {
     return <Loader />;
   }
 
+
   if (error) {
     return <div>Error: {error.message}</div>;
   }
