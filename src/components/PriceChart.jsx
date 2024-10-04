@@ -19,9 +19,14 @@ const PriceChart = ({ homeData }) => {
     });
   }, []);
 
+  // Find the index of the "Indic$/lbs" column
+  const indicColumnIndex = homeData?.headers?.findIndex(
+    (header) => header === "Indic$/lbs"
+  );
+
   return (
     <div className="w-full lg:w-[49%] flex flex-col uranium-prices mb-10 lg:mb-0">
-      <div className="bg-zinc-800/30 rounded-sm p-6 flex-grow uranium-table-container">
+      <div className="bg-zinc-800/3 border border-[#373535] rounded-md p-6 flex-grow uranium-table-container">
         <h3 className="text-xl sm:text-2xl text-white frank font-medium mb-5 uranium-heading">
           Uranium Prices
         </h3>
@@ -45,7 +50,9 @@ const PriceChart = ({ homeData }) => {
                   {row.map((cellData, cellIndex) => (
                     <td
                       key={cellIndex}
-                      className="px-2 sm:px-3 py-2 sm:py-4 border-b border-white/5"
+                      className={`px-2 sm:px-3 py-2 sm:py-4 border-b border-white/5 ${
+                        cellIndex === indicColumnIndex ? "text-lime2" : ""
+                      }`}  // Add red color for "Indic$/lbs" column
                     >
                       {cellData}
                     </td>
@@ -54,6 +61,8 @@ const PriceChart = ({ homeData }) => {
               ))}
             </tbody>
           </table>
+
+          <p className="mt-4 font-light text-white/70 text-sm">source: <a className="text-white/50  hover:text-lime2 transition-all duration-200" href="https://numerco.com/">numerco.com</a></p>
         </div>
       </div>
     </div>
