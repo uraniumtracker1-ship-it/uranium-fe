@@ -90,7 +90,7 @@ const Data2ODFElectricityDemand = ({ data }) => {
   };
 
   return (
-    <div className="bg-zinc-800/40 rounded-lg shadow-md p-7 px-7">
+    <div className="border border-[#373535] shadow-md p-7 px-7">
       <h1 className="font-bold text-white text-lg mt-3">1. {data.title}</h1>
       <p className="text-white/35 text-[14px] mt-2">{data.headline}</p>
 
@@ -100,7 +100,7 @@ const Data2ODFElectricityDemand = ({ data }) => {
           options={chartData.options}
           series={chartData.series}
           type="bar"
-          height={400}
+          height={300}
         />
       </div>
     </div>

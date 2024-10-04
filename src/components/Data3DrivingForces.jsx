@@ -14,7 +14,7 @@ const Data3DrivingForces = ({ nationsCommittingData }) => {
       </h1>
       <div className="flex flex-col flex-wrap">
         <Data3DrivingForcesClean />
-        <div className="mt-2">
+        <div className="-mt-3">
           <Data2ODFNationsCommitting data={nationsCommittingData} />
         </div>
         <Data3DrivingForcesSafe />

@@ -86,7 +86,7 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
   };
 
   return (
-    <div className="bg-zinc-800/40 rounded-lg shadow-md p-5 px-7">
+    <div className="border border-[#373535] shadow-md p-5 px-7">
       {/* Responsive chart container */}
       <div className="py-1 w-full h-auto sm:h-[370px]">
         <Chart

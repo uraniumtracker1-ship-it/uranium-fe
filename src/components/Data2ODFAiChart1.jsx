@@ -2,40 +2,28 @@ import React from "react";
 import Chart from "react-apexcharts";
 
 const Data2ODFAiChart1 = ({ data }) => {
-  // Prepare the data for the chart
-  const consumptionValues = [];
-  const labels = [];
-
-  if (
-    data &&
-    data.dataCenterElectricityConsumption &&
-    data.dataCenterElectricityConsumption.data
-  ) {
-    data.dataCenterElectricityConsumption.data.forEach((item) => {
-      if (item.year) {
-        consumptionValues.push(item.consumption);
-        labels.push(`${item.year} (${item.consumption} TWh)`);
-      } else if (item.scenarios) {
-        item.scenarios.forEach((scenario) => {
-          consumptionValues.push(scenario.consumption);
-          labels.push(`${scenario.name} (${scenario.consumption} TWh)`);
-        });
-      }
-    });
-  }
+  // Data from the uploaded image chart
+  const consumptionValues = [74, 126, 320, 335, 390]; // 2020, 2022, 2030 Original, 2030 Min AI, 2030 Max AI
+  const labels = [
+    "2020 (2.0%)",
+    "2022 (2.5%)",
+    "2030 Original (6.0%)",
+    "2030 w/ Gen AI Min (6.5%)",
+    "2030 w/ Gen AI Max (7.5%)",
+  ];
 
   // Chart configuration
   const chartData = {
     series: [
       {
-        name: "Data Center Electricity Consumption (TWh)",
+        name: "Data Center Electricity Consumption In The U.S. Is Growing (TWh)",
         data: consumptionValues,
       },
     ],
     options: {
       chart: {
-        type: "line",
-        background: "#", // Background color for dark theme
+        type: "bar", // Use bar chart as in the image
+        background: "#", // Dark theme background
         toolbar: {
           show: false, // Hide toolbar
         },
@@ -43,30 +31,36 @@ const Data2ODFAiChart1 = ({ data }) => {
           enabled: false,
         },
       },
-      stroke: {
-        curve: "smooth", // Smooth line curve
-        width: 2, // Line width
-      },
-      colors: ["#4BC0C0"], // Line color
-      title: {
-        // text: data.dataCenterElectricityConsumption.report || "Electricity Consumption Chart", // Fallback title
-        style: {
-          color: "#FFFFFF", // Title color
+      plotOptions: {
+        bar: {
+          horizontal: false,
+          columnWidth: "50%", // Adjust column width as needed
+          endingShape: "rounded", // Rounded bars for a polished look
         },
+      },
+      colors: ["#4BC0C0", "#7ed957", "#7ed957", "#7ed957", "#7ed957"], // Colors for bars
+      dataLabels: {
+        enabled: false, // Disable data labels for a clean look
+      },
+      stroke: {
+        show: true,
+        width: 2,
+        colors: ["transparent"], // No border on bars
       },
       xaxis: {
         categories: labels,
         title: {
-          text: "Years / Scenarios",
+          // text: "Years / Scenarios",
           style: {
             color: "#FFFFFF", // X-axis title color
-            fontSize: 12,
+            fontSize: 8,
             fontWeight: 200,
           },
         },
         labels: {
           style: {
             colors: "#FFFFFF", // X-axis labels color
+            fontSize: 10,
           },
         },
       },
@@ -75,13 +69,14 @@ const Data2ODFAiChart1 = ({ data }) => {
           text: "Electricity Consumption (TWh)",
           style: {
             color: "#FFFFFF", // Y-axis title color
-            fontSize: 12,
+            fontSize: 8,
             fontWeight: 200,
           },
         },
         labels: {
           style: {
             colors: "#FFFFFF", // Y-axis labels color
+            fontSize: 10,
           },
         },
         min: 0, // Start y-axis at 0
@@ -93,7 +88,10 @@ const Data2ODFAiChart1 = ({ data }) => {
         },
       },
       grid: {
-        borderColor: "#44444493", // Grid line color
+        borderColor: "#4444443b", // Grid line color
+      },
+      legend: {
+        show: false, // Disable legend for clarity
       },
     },
   };
@@ -101,15 +99,15 @@ const Data2ODFAiChart1 = ({ data }) => {
   return (
     <div className="bg-transparent rounded-md w-full">
       <p className="text-white/35 text-[14px] mt-2">
-        {/* {data.dataCenterElectricityConsumption.report} */}
+        Data Center Electricity Consumption Chart
       </p>
       {/* Chart */}
-      <div className="py-2 w-full">
+      <div className="py-3 w-full">
         <Chart
           options={chartData.options}
           series={chartData.series}
-          type="line"
-          height={350} // Adjust height as needed
+          type="bar" // Bar chart type
+          height={355} // Adjust height as needed
         />
       </div>
     </div>
