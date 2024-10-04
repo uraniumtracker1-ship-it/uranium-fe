@@ -9,6 +9,7 @@ import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import GeneralHelpers from "../utils/general-helpers";
 import Loader from "../components/Loader";
 import { toast } from "react-toastify";
+import axiosInstance from "../api/axios";
 
 const Forum = () => {
   const [categories, setCategories] = useState([]);
@@ -18,9 +19,9 @@ const Forum = () => {
   async function getCategories() {
     try {
       setLoading(true);
-      const response = await axiosPrivate.get("/api/forum/categories/");
+      const response = await axiosInstance.get("/api/forum/categories/");
       setCategories([]);
-
+      
       console.log("response.data --", response.data);
       response.data.forEach((category) => {
         const categoryData = {
@@ -83,24 +84,8 @@ const Forum = () => {
           </div>
 
           {/* Left Section */}
-          <div className="md:col-span-2">
+          <div className="md:col-span-3">
             <ForumLeft categories={categories} />
-          </div>
-
-          {/* Right Section */}
-          <div className="relative right-section">
-            <div
-              className="sticky top-[6.5rem] space-y-6"
-              style={{ maxHeight: "calc(100vh - 6.5rem)", overflowY: "auto" }}
-            >
-              <div className="mb-[6.9rem] ">
-                {/* CategoryForm for medium and large screens */}
-                <div className="hidden md:block">
-                  <CategoryForm onAddCategory={handleAddCategory} />
-                </div>
-                <ForumRightTags />
-              </div>
-            </div>
           </div>
         </div>
       </div>

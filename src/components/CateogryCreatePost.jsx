@@ -2,10 +2,13 @@ import { useRef, useState } from "react";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import { toast } from "react-toastify";
 
+
 const CateogryCreatePost = ({ id, fetchCategoryPosts }) => {
   const [loading, setLoading] = useState(false);
   const axiosPrivate = useAxiosPrivate();
   const imageRef = useRef();
+
+
 
   const [post, setPost] = useState({
     title: "",
@@ -15,6 +18,7 @@ const CateogryCreatePost = ({ id, fetchCategoryPosts }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
 
     try {
       setLoading(true);
@@ -59,13 +63,22 @@ const CateogryCreatePost = ({ id, fetchCategoryPosts }) => {
             alt="Avatar"
             className="w-10 h-10 rounded-full object-cover"
           />
-          <textarea
-            rows="5"
+           <div className="flex flex-col space-y-4 w-full">
+           <textarea
+            rows="1"
             value={post.title}
             onChange={(e) => setPost({ ...post, title: e.target.value })}
+            placeholder="Write post title here..."
+            className="bg-black1 text-white w-full p-4 border-none focus:outline-none resize-y rounded-md placeholder-white/20"
+          ></textarea>
+          <textarea
+            rows="5"
+            value={post.content}
+            onChange={(e) => setPost({ ...post, content: e.target.value })}
             placeholder="Share what are you thinking here..."
             className="bg-black1 text-white w-full p-4 border-none focus:outline-none resize-y rounded-md placeholder-white/20"
           ></textarea>
+           </div>
         </div>
 
         <hr className="my-4 border-white/10" />
