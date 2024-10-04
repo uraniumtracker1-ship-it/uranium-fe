@@ -37,7 +37,7 @@ const NewsHero = ({ newsData }) => {
   }, [newsData]);
 
   // Show the loader while loading is true
-  if (!newsData) {
+  if (!newsData || newsData?.length == 0) {
     return <Loader />;
   }
   console.log("Hello HERE WE ARE CHECKING NEWSDATA");

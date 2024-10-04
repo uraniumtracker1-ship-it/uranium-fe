@@ -28,6 +28,9 @@ export const NewsProvider = ({ children }) => {
         const fetchNews = async (siteName, setData) => {
           try {
             const response = await axios.get(`${apiUrl}${siteName}`);
+
+            console.log("fetchNews --- response", response.data);
+
             setData(response.data);
           } catch (err) {
             console.error(`Error fetching data for ${siteName}: `, err);
