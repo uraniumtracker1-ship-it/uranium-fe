@@ -29,7 +29,7 @@ export const NewsProvider = ({ children }) => {
           try {
             const response = await axios.get(`${apiUrl}${siteName}`);
 
-            console.log("fetchNews --- response", response.data);
+            console.log("fetchNews --- response", response.data);   // Add this line to inspect the data
 
             setData(response.data);
           } catch (err) {
