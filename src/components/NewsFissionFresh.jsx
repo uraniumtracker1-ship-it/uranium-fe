@@ -181,47 +181,59 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
   const leftNews = newsData.slice(1, 3);
   const rightNews = northernMinerData.slice(0, 2);
 
-  const LeftNewsItem = ({ news, index }) => (
-    <div
-      className={`bg-zinc-800/40 shadow-lg overflow-hidden rounded-3xl rounded-tl-none ${
-        index === 0 ? "mb-6" : ""
-      }`}
-    >
-      <div className="relative w-full h-48 overflow-hidden">
-        <img
-          src={news.image_url}
-          alt={news.title}
-          className="w-full h-full object-cover hover:opacity-80 transition-all duration-200"
-        />
+  const LeftNewsItem = ({ news, index }) => {
+    // Function to truncate title to 3 words
+    const truncateTitle = (title) => {
+      const words = title.split(" ");
+      return words.length > 3 ? `${words.slice(0, 3).join(" ")}...` : title;
+    };
+
+    return (
+      <div
+        className={`bg-zinc-800/40 shadow-lg overflow-hidden rounded-3xl rounded-tl-none ${
+          index === 0 ? "mb-6" : ""
+        }`}
+      >
+        <Link to={`/news/${news.site_name}/${news.id}`}>
+          <div className="relative w-full h-48 overflow-hidden">
+            <img
+              src={news.image_url}
+              alt={news.title}
+              className="w-full h-full object-cover hover:opacity-80 transition-all duration-200"
+            />
+          </div>
+          <div className="p-4">
+            <h3 className="text-[1.1rem] font-semibold text-white/90 hover:text-lime1 transition-all duration-200">
+              {truncateTitle(news.title)}
+            </h3>
+            <p className="text-xs roboto font-medium text-white/50 mt-1">
+              <i className="ri-time-line mr-1"></i>
+              {timeAgo(news.publish_date)}
+            </p>
+          </div>
+        </Link>
       </div>
-      <div className="p-4">
-        <div className="text-white/70 text-lg font-semibold mb-2">
-          Lorem ipsum
-        </div>
-        <p className="text-xs roboto font-medium text-white/50">
-          <i className="ri-time-line mr-1"></i>
-          {timeAgo(news.publish_date)}
-        </p>
-      </div>
-    </div>
-  );
+    );
+  };
 
   const RightNewsItem = ({ news }) => (
     <div className="mb-6">
-      <div className="w-full h-40 overflow-hidden mb-2 rounded-3xl rounded-tl-none">
-        <img
-          src={news.image_url}
-          alt={news.title}
-          className="w-full h-full object-cover hover:opacity-80 transition-all duration-200"
-        />
-      </div>
-      <h3 className="text-[1.1rem] font-semibold text-white/90 hover:text-lime1 transition-all duration-200">
-        {news.title}
-      </h3>
-      <p className="text-xs roboto font-medium text-white/50 mt-1">
-        <i className="ri-time-line mr-1"></i>
-        {timeAgo(news.publish_date)}
-      </p>
+      <Link to={`/news/${news.site_name}/${news.id}`}>
+        <div className="w-full h-40 overflow-hidden mb-2 rounded-3xl rounded-tl-none">
+          <img
+            src={news.image_url}
+            alt={news.title}
+            className="w-full h-full object-cover hover:opacity-80 transition-all duration-200"
+          />
+        </div>
+        <h3 className="text-[1.1rem] font-semibold text-white/90 hover:text-lime1 transition-all duration-200">
+          {news.title}
+        </h3>
+        <p className="text-xs roboto font-medium text-white/50 mt-1">
+          <i className="ri-time-line mr-1"></i>
+          {timeAgo(news.publish_date)}
+        </p>
+      </Link>
     </div>
   );
 
