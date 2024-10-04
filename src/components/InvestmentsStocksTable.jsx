@@ -23,10 +23,6 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
               "Domiciled",
               "Mine Location",
               "Market Cap",
-              "URNM",
-              "URNJ",
-              "URA",
-              "GEIGER",
               "STOCK OPEN",
               "STOCK CLOSE",
               "INTRADAY CHANGE",
@@ -36,6 +32,10 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
               "YTD",
               "WEEK 52 LOW",
               "WEEK 52 HIGH",
+              "URNM",
+              "URNJ",
+              "URA",
+              "GEIGER",
             ].map((header) => (
               <th
                 key={header}
@@ -71,10 +71,7 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
                     ? `${Number(stock.marketcap).toFixed(2)}`
                     : "N/A"}
                 </td>
-                <td className="px-4 py-[25px]">{stock.urnm}</td>
-                <td className="px-4 py-[25px]">{stock.urnj}</td>
-                <td className="px-4 py-[25px]">{stock.ura}</td>
-                <td className="px-4 py-[25px]">{stock.geiger}</td>
+
                 <td className="px-4 py-[25px]">{stock.stock_open}</td>
                 <td className="px-4 py-[25px]">{stock.stock_close}</td>
                 <td
@@ -104,6 +101,10 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
                 </td>
                 <td className="px-4 py-[25px]">{stock.week_52_low}</td>
                 <td className="px-4 py-[25px]">{stock.week_52_high}</td>
+                <td className="px-4 py-[25px]">{stock.urnm}</td>
+                <td className="px-4 py-[25px]">{stock.urnj}</td>
+                <td className="px-4 py-[25px]">{stock.ura}</td>
+                <td className="px-4 py-[25px]">{stock.geiger}</td>
               </tr>
             ))
           ) : (
