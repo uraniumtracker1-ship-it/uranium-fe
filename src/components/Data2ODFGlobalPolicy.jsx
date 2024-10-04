@@ -3,7 +3,7 @@ import Data2ODFGlobalPolicyChart from "./Data2ODFGlobalPolicyChart";
 
 const Data2ODFGlobalPolicy = ({ data }) => {
   return (
-    <div className="bg-zinc-800/40 rounded-lg shadow-md p-7 px-7 mt-14">
+    <div className="border border-[#373535] shadow-md p-7 px-7 mt-14">
       <h1 className="font-bold text-white text-xl">
         3. {data.nuclearPolicyChart.title}
       </h1>
