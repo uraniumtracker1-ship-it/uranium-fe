@@ -79,6 +79,9 @@ const PressReleasePage = () => {
               <p className="px-3 py-1 bg-lime2 w-fit text-black1 font-semibold uppercase text-[13px]">
                 {newsItem.ticker_symbol}
               </p>
+              <p className=" py-1 w-fit text-lime1 font-semibold tracking-wide uppercase text-[13px]">
+                FISSION URANIUM HAS RELEASED AN UPDATE
+              </p>
               <h1 className="text-[25px] sm:text-[30px] font-extrabold leading-[34px] sm:leading-[40px] text-white/90">
                 {newsItem.title}
               </h1>
@@ -106,11 +109,11 @@ const PressReleasePage = () => {
             {/* News            {/* News Content */}
             <div className="py-4">
               {/* Adjusted image size */}
-              <img
+              {/* <img
                 className="w-full h-[400px] object-cover object-bottom"
                 src={newsItem.thumbnail}
                 alt="News"
-              />
+              /> */}
               {/* Display content as paragraphs */}
               <div className="text-[17.5px] text-white/50 font-normal mt-4 space-y-4">
                 {combinedParagraphs.map((paragraph, index) => (
