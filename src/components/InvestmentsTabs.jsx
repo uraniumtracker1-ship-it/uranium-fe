@@ -12,7 +12,7 @@ const InvestmentTabs = ({ activeTab, setActiveTab, tabs }) => {
               ? "bg-lime2 text-black1 font-semibold"
               : "text-white/90 hover:bg-zinc-800/50"
           } flex items-center justify-center transition-all`}
-          style={{ minWidth: "150px" }} // Fixed width for tabs
+          // style={{ minWidth: "90px" }} // Fixed width for tabs
         >
           <span
             className={`${
