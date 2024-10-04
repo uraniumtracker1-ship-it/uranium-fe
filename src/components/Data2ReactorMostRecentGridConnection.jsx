@@ -92,7 +92,7 @@ const Data2ReactorMostRecentGridConnection = ({ data }) => {
   };
 
   return (
-    <div className="bg-zinc-800/40 rounded-lg shadow-md p-5 px-7">
+    <div className="border border-[#373535] shadow-md p-5 px-7">
       <div className="py-1 h-auto sm:h-[400px] w-full">
         {/* ApexCharts Bar Chart */}
         <Chart
