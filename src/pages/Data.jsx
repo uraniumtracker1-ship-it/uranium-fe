@@ -26,6 +26,7 @@ const Data = () => {
     aiDataCenterData,
     nucleaReactorData,
     etfData,
+    etfChartData,
     loading,
     error,
   } = useContext(DataContext); // Changed homeData to data
@@ -65,7 +66,7 @@ const Data = () => {
               nucleaReactorData={nucleaReactorData}
             />
 
-            <DataETF etfData={etfData} />
+            <DataETF etfData={etfData} etfChartData={etfChartData}/>
             <DataMiscelaneous nationsCommittingData={nationsCommittingData} />
           </>
         ) : null}
