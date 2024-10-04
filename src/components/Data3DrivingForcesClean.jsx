@@ -81,7 +81,7 @@ const Data3DrivingForcesClean = () => {
   ];
 
   return (
-    <div className="bg-zinc-800/2 borde border-[#373535] rounded-lg shadow-md p- mt-5">
+    <div className=" border border-[#373535] rounded-lg shadow-md p-5 mt-10">
       <h1 className="font-bold text-white  text-lg lg:text-xl mt-4">1. Clean</h1>
       <p className="text-white/35 text-[14px] mt-1">
         Nuclear energy produces the least CO2 equivalent emissions versus other

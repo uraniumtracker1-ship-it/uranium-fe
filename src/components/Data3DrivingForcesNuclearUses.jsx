@@ -2,7 +2,7 @@ import React from "react";
 
 const Data3DrivingForcesNuclearUses = () => {
   return (
-    <div className="bg-zinc-800/2 border border-[#373535] rounded-lg shadow-md p-5 mt-14">
+    <div className=" border border-[#373535] rounded-lg shadow-md p-5 mt-10">
       <h1 className="font-bold text-white  text-lg lg:text-xl mt-4">4. Nuclear Uses Less Land</h1>
       <ul className="text-white/35 text-[14px] mt-1 list-disc pl-4">
         <li>
