@@ -24,6 +24,9 @@ export const HomeProvider = ({ children }) => {
   const [latestCompanyNewsData, setLatestCompanyNewsData] = useState(
     JSON.parse(localStorage.getItem("latestCompanyNewsData")) || null
   );
+  const [informKZNewsData, setInformKZNewsData] = useState(
+    JSON.parse(localStorage.getItem("informKZNewsData")) || null // New state variable for INFORM_KZ news
+  );
   const [newsArticlesData, setNewsArticlesData] = useState(
     JSON.parse(localStorage.getItem("newsArticlesData")) || null
   );
@@ -55,7 +58,10 @@ export const HomeProvider = ({ children }) => {
             try {
               const response = await axios.get(`${apiUrl}/${endpoint}`);
               setData(response.data);
-              localStorage.setItem(localStorageKey, JSON.stringify(response.data));
+              localStorage.setItem(
+                localStorageKey,
+                JSON.stringify(response.data)
+              );
             } catch (err) {
               console.error(`Error fetching data from ${endpoint}: `, err);
             }
@@ -63,16 +69,34 @@ export const HomeProvider = ({ children }) => {
 
           await Promise.all([
             fetchAPI("uranium-prices/", setPricesData, "pricesData"),
-            fetchAPI("gainers-losers/", setGainersLosersData, "gainersLosersData"),
+            fetchAPI(
+              "gainers-losers/",
+              setGainersLosersData,
+              "gainersLosersData"
+            ),
             fetchAPI(
               "news-articles/?limit=4&site_name=MINING.COM",
               setLatestCompanyNewsData,
               "latestCompanyNewsData"
             ),
+            fetchAPI(
+              "news-articles/?limit=4&site_name=INFORM_KZ", // New API call for INFORM_KZ news
+              setInformKZNewsData,
+              "informKZNewsData" // New localStorage key
+            ),
+
             fetchAPI("news-articles/", setNewsArticlesData, "newsArticlesData"),
-            fetchAPI("uranium-stocks/latest/", setUraniumStocksLatestData, "uraniumStocksLatestData"),
+            fetchAPI(
+              "uranium-stocks/latest/",
+              setUraniumStocksLatestData,
+              "uraniumStocksLatestData"
+            ),
             fetchAPI("uranium-stocks/latest/", setMarqueeData, "marqueeData"),
-            fetchAPI("insider-transactions/", setInsiderTransactionsData, "insiderTransactionsData"),
+            fetchAPI(
+              "insider-transactions/",
+              setInsiderTransactionsData,
+              "insiderTransactionsData"
+            ),
           ]);
 
           // Update the cache timestamp after fetching fresh data
@@ -96,6 +120,7 @@ export const HomeProvider = ({ children }) => {
         pricesData,
         gainersLosersData,
         latestCompanyNewsData,
+        informKZNewsData, // Expose the new state variable
         newsArticlesData,
         uraniumStocksLatestData,
         marqueeData,
