@@ -161,7 +161,7 @@ const Navbar = () => {
           </NavLink>
         </ul>
 
-        {auth?.accessToken ? (
+        {auth?.user ? (
           <button
             onClick={handleLogout}
             className="bg-lime1 text-[15px] text-black font-semibold ml-14 md:ml-0 px-3 py-1 hover:bg-lime2 hover:text-white transition-all duration-300 lato"
@@ -169,12 +169,21 @@ const Navbar = () => {
             Logout
           </button>
         ) : (
+         <div className="flex items-center gap-x-1">
+         <NavLink
+            to="/login"
+            className="bg-lime1 text-[15px] text-black font-semibold ml-14 md:ml-0 px-3 py-1 hover:bg-lime2 hover:text-white transition-all duration-300 lato"
+          >
+            Log in
+          </NavLink>
+
           <NavLink
             to="/signup"
-            className="bg-lime1 text-[15px] text-black font-semibold ml-14 md:ml-0 px-3 py-1 hover:bg-lime2 hover:text-white transition-all duration-300 lato"
+            className="bg-lime1/80 text-[15px] text-black font-semibold ml-2 md:ml-0 px-3 py-1 hover:bg-lime2 hover:text-white transition-all duration-300 lato"
           >
             Sign Up
           </NavLink>
+         </div>
         )}
       </div>
     </nav>
