@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import gsap from "gsap";
+import { Link } from "react-router-dom";
 
 const LatestUraniumCompNews = ({ homeData }) => {
   useEffect(() => {
@@ -46,7 +47,11 @@ const LatestUraniumCompNews = ({ homeData }) => {
       {/* Dynamically render each news item */}
       {homeData.length > 0 ? (
         homeData.map((news) => (
-          <div key={news.id} className="border-b border-white/10 pb-5">
+          <Link
+            to={`/news/${news.site_name}/${news.id}`}
+            key={news.id}
+            className="border-b border-white/10 pb-5"
+          >
             <p className="text-[10.5px] mt-7 font-extrabold lato bg-lime1 pt-[3px] py-[2px] px-2 text-[#161616] w-fit uppercase">
               {news.category}
             </p>
@@ -62,7 +67,7 @@ const LatestUraniumCompNews = ({ homeData }) => {
               </span>{" "}
               &nbsp; | &nbsp; <span>{news.publisher}</span>
             </p>
-          </div>
+          </Link>
         ))
       ) : (
         <p className="text-white">No news available</p>
