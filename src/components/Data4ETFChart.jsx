@@ -45,13 +45,13 @@ const Data4ETFChart = ({ data }) => {
         };
 
         return (
-          <div key={index} className="bg-black1 p-6 mt-7 rounded-md">
+          <div key={index} className="bg-black1 y-6 mt-14 rounded-md">
             {/* ETF Overview */}
             <h2 className="flex items-center text-[1rem] md:text-[1.3rem] ml-[-7px] frank mb-6 lg:mb-12 font-medium text-lime1 capitalize">
-              <i className="ri-color-filter-fill text-lime1 text-bold text-[22px] mr-2"></i>
+              <i className="ri-color-filter-fill text-lime1 text-bold text-[22px] mr-2 ml-2"></i>
               {headers["ETF Name"]}
             </h2>
-            <div className="flex flex-col md:flex-row md:justify-between mb-4">
+            <div className="flex flex-col md:flex-row md:justify-between mb-2 -mt-4">
               <p className="text-md text-white font-semibold">
                 Price: <strong>${headers.Price}</strong>{" "}
                 {headers["Price Change"]} {headers["Price Change Percent"]}
@@ -63,7 +63,7 @@ const Data4ETFChart = ({ data }) => {
             <p className="text-md font-semibold mb-4">
               {headers["Exchange Info"]}
             </p>
-            <h2 className="text-xl font-semibold mb-2">ETF Summary</h2>
+            <h2 className=" font-semibold mb-2">ETF Summary</h2>
             <p className="mb-6 text-white/35">{description["ETF Summary"]}</p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
