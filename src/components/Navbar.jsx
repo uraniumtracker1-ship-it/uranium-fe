@@ -92,7 +92,11 @@ const Navbar = () => {
           <i className="ri-compass-fill text-[15px] md:text-[19px] text-black1 bg-lime1 flex justify-center items-center pt-[2px] w-6 h-6 md:w-7 md:h-7 rounded-full mr-2"></i>
           UraniumTracker
         </h1> */}
-        <img className="w-auto h-12 pl-5 scale-[1.6]" src={logo} alt="" />
+        <img
+          className="w-auto h-12 pl-5 scale-[1.6]"
+          src={logo}
+          alt="Uranium Tracker"
+        />
       </a>
 
       <button
@@ -164,26 +168,26 @@ const Navbar = () => {
         {auth?.user ? (
           <button
             onClick={handleLogout}
-            className="bg-lime1 text-[15px] text-black font-semibold ml-14 md:ml-0 px-3 py-1 hover:bg-lime2 hover:text-white transition-all duration-300 lato"
+            className="bg-lime1 text-[15px] text-black font-semibold ml-14 md:ml-0 px-3 py-1 hover:bg-lime2 hover:text-black transition-all duration-300 lato"
           >
             Logout
           </button>
         ) : (
-         <div className="flex items-center gap-x-1">
-         <NavLink
-            to="/login"
-            className="bg-lime1 text-[15px] text-black font-semibold ml-14 md:ml-0 px-3 py-1 hover:bg-lime2 hover:text-white transition-all duration-300 lato"
-          >
-            Log in
-          </NavLink>
+          <div className="flex items-center gap-x-1">
+            <NavLink
+              to="/login"
+              className="bg-lime1 text-[15px] text-black font-semibold ml-14 md:ml-0 px-3 py-1 hover:bg-lime2 hover:text-black transition-all duration-300 lato"
+            >
+              Log in
+            </NavLink>
 
-          <NavLink
-            to="/signup"
-            className="bg-lime1/80 text-[15px] text-black font-semibold ml-2 md:ml-0 px-3 py-1 hover:bg-lime2 hover:text-white transition-all duration-300 lato"
-          >
-            Sign Up
-          </NavLink>
-         </div>
+            <NavLink
+              to="/signup"
+              className="bg-lime1 text-[15px] text-black font-semibold ml-2 md:ml-0 px-3 py-1 hover:bg-lime2 hover:text-black transition-all duration-300 lato"
+            >
+              Sign Up
+            </NavLink>
+          </div>
         )}
       </div>
     </nav>
