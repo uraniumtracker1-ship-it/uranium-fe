@@ -152,7 +152,7 @@ const Navbar = () => {
             Data
           </NavLink>
           <NavLink
-            to="/calender"
+            to="/calendar"
             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
             Calendar

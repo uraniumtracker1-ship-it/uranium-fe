@@ -98,11 +98,20 @@ const Footer = () => {
               <a href="/investments" className="hover:underline text-gray-400">
                 Uranium Investments
               </a>
-              <a href="/essentials" className="hover:underline text-gray-400">
-                Uranium Essentials
-              </a>
               <a href="/forum" className="hover:underline text-gray-400">
                 Forum
+              </a>
+              <a href="/videos" className="hover:underline text-gray-400">
+                Videos
+              </a>
+              <a href="/data" className="hover:underline text-gray-400">
+                Data
+              </a>
+              <a href="/calendar" className="hover:underline text-gray-400">
+                Calendar
+              </a>
+              <a href="/essentials" className="hover:underline text-gray-400">
+                Uranium 101
               </a>
             </div>
             <p className="text-gray-400 mb-4 sm:mb-0">

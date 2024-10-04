@@ -15,7 +15,7 @@ import Esix from "./pages/essential_subpages/Esix";
 import Eseven from "./pages/essential_subpages/Eseven";
 import Eeight from "./pages/essential_subpages/Eeight";
 import Data from "./pages/Data";
-import Calender from "./pages/Calender";
+import Calendar from "./pages/Calendar";
 import SignUp from "./pages/SignUp";
 import LogIn from "./pages/LogIn";
 import ForgotPassword from "./pages/ForgetPassword";
@@ -108,10 +108,10 @@ const App = () => {
             }
           />
           <Route
-            path="/calender"
+            path="/calendar"
             element={
               <CalendarProvider>
-                <Calender />
+                <Calendar />
               </CalendarProvider>
             }
           />
@@ -158,7 +158,6 @@ const App = () => {
           {/* to protect routes that need authentication */}
           <Route element={<RequireAuth />}>
             {/* put protected routes in here and implement role based access in require auth if any */}
-            
           </Route>
         </Route>
       </Routes>
