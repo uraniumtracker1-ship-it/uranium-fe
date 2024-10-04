@@ -1,5 +1,10 @@
-import React, { useEffect, useState } from "react";
-import axiosInstance, { axiosPrivate } from "../api/axios";
+import { useEffect, useState } from "react";
+import axiosInstance from "../api/axios";
+import { toast } from "react-toastify";
+import GeneralHelpers from "../utils/general-helpers";
+import useAxiosPrivate from "../hooks/useAxiosPrivate";
+import { useAuth } from "../hooks/useAuth";
+import { useNavigate } from "react-router-dom";
 
 // Fake user data for the commenter
 const fakeUser = {
@@ -22,68 +27,51 @@ const getRelativeTime = (timestamp) => {
   return `${diffInDays} day${diffInDays > 1 ? "s" : ""} ago`;
 };
 
-// Array of posts
-const posts = [
-  {
-    id: 1,
-    user: {
-      name: "Ethan Blake",
-      profileImage:
-        "https://cdn.pixabay.com/photo/2016/11/23/00/57/adult-1851571_640.jpg",
-      username: "@ethanblake",
-      timeAgo: "2 hours ago",
-      visibility: "Public",
-    },
-    content:
-      "Dhaka is wonderful no matter what! Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis officia maxime voluptatibus perspiciatis vitae aliquam voluptatum at, minima deleniti nobis.",
-    image: "https://cdn.pixabay.com/photo/2022/12/31/14/32/cat-7688749_640.jpg",
-    stats: {
-      likes: 20,
-      comments: 12,
-      shares: 5,
-    },
-    comments: [], // Array to store comments for each post
-  },
-  {
-    id: 2,
-    user: {
-      name: "Michelle Jones",
-      profileImage:
-        "https://cdn.pixabay.com/photo/2022/10/24/17/22/girl-7543957_640.jpg",
-      username: "@michellejones",
-      timeAgo: "2 minutes ago",
-      visibility: "Public",
-    },
-    content:
-      "Dhaka is wonderful no matter what! Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-    image: null, // No image for this post
-    stats: {
-      likes: 20,
-      comments: 9,
-      shares: 5,
-    },
-    comments: [], // Empty comments initially
-  },
-];
-
 const CategoryPost = ({ categoryPosts }) => {
   console.log("categoryPosts -------", categoryPosts);
 
+  const axiosPrivate = useAxiosPrivate();
+  const { auth } = useAuth();
+  const navigate = useNavigate();
+
   const [commentVisibility, setCommentVisibility] = useState({});
+  const [postVisibility, setPostVisibility] = useState({});
   const [postsState, setPostsState] = useState([]);
   const [commentText, setCommentText] = useState({}); // Store individual comment text for each post
+  const [comments, setComments] = useState([]);
 
   useEffect(() => {
     setPostsState(categoryPosts);
   }, [categoryPosts]);
 
   // Toggle comment box visibility for a specific post
-  const handleCommentClick = (postId) => {
+  const handleCommentClick = async (postId) => {
     setCommentVisibility((prevVisibility) => ({
       ...prevVisibility,
       [postId]: !prevVisibility[postId],
     }));
+
+    const responseFetchComments = await fetchComments(postId);
+    console.log("responseFetchComments -------", responseFetchComments);
+    setComments(responseFetchComments) || [];
   };
+
+  const handleReadMoreCLick = async (postId) => {
+    setPostVisibility((prevVisibility) => ({
+      ...prevVisibility,
+      [postId]: !prevVisibility[postId],
+    }));
+  };
+
+  async function fetchComments(postId) {
+    try {
+      const response = await axiosInstance.get(`posts/${postId}/comments/`);
+      return response.data;
+    } catch (error) {
+      console.log(error);
+      return null;
+    }
+  }
 
   // Handle comment text change
   const handleCommentChange = (postId, text) => {
@@ -94,14 +82,22 @@ const CategoryPost = ({ categoryPosts }) => {
   };
 
   async function addComment(postId) {
+    if (!auth.user) {
+      toast.error("Please login to add a comment");
+      // navigate("/login");
+      return;
+    }
     try {
-      const response = await axiosPrivate.post("api/forum/comments/", {
+      const response = await axiosPrivate.post("/api/forum/comments/", {
         post_id: postId,
         post: postId,
         content: commentText[postId],
       });
+
+      toast.success("Comment added successfully");
       return response;
     } catch (error) {
+      toast.error("Failed to add comment");
       console.log(error);
       return null;
     }
@@ -200,10 +196,27 @@ const CategoryPost = ({ categoryPosts }) => {
             </div>
           </div>
 
+          {/* Post title */}
+
+          <h1 className="text-white/95 mb-4 font-medium text-2xl">
+            {post.title}
+          </h1>
+
           {/* Post Content */}
-          <p className="text-white/60 lato font-normal mb-6 px-1">
+          <p
+            className={`text-white/60 lato font-normal transition-all mb-2 px-1 line-clamp-4 ${
+              postVisibility[post.id] ? "line-clamp-none" : ""
+            }`}
+          >
             {post.content}
           </p>
+
+          <button
+            onClick={() => handleReadMoreCLick(post.id)}
+            className="text-white/60 lato font-normal mb-2 px-5 text-sm w-full text-center"
+          >
+            {postVisibility[post.id] ? "Hide" : "Read More"}
+          </button>
 
           {/* Post Image */}
           {post.image && (
@@ -217,13 +230,9 @@ const CategoryPost = ({ categoryPosts }) => {
 
           {/* Comments and Share Section */}
           <div className="flex items-center justify-between text-sm text-white/60 mb-4">
-            <div className="flex gap-2">
-              <span>❤️ {post.stats.likes}</span>
-            </div>
+            <div className="flex gap-2"></div>
             <div className="flex gap-3 font-normal text-white/50 items-center">
               <span>{post.stats.comments} Comments</span>
-              <span className="mx-2">•</span>
-              <span>{post.stats.shares} Share</span>
             </div>
           </div>
 
@@ -232,69 +241,76 @@ const CategoryPost = ({ categoryPosts }) => {
 
           {/* Like, Comment, and Share Buttons */}
           <div className="flex gap-2">
-            <button className="flex items-center text-white/40 font-normal hover:text-lime1 pr-2 py-2 rounded">
-              <i className="ri-thumb-up-line mr-2"></i> Like
-            </button>
             <button
               className="flex items-center text-white/40 font-normal hover:text-lime1 px-4 py-2 rounded"
               onClick={() => handleCommentClick(post.id)}
             >
               <i className="ri-chat-3-line mr-2"></i> Comment
             </button>
-            <button className="flex items-center text-white/40 font-normal hover:text-lime1 px-4 py-2 rounded">
-              <i className="ri-share-forward-line mr-2"></i> Share
-            </button>
           </div>
 
           {/* Comment Input Box */}
           {commentVisibility[post.id] && (
             <div className="mt-4">
-              <textarea
-                rows="2"
-                placeholder="Write a comment..."
-                className="w-full p-2 rounded-sm bg-black1 text-white focus:outline-none focus:ring-1 focus:ring-gray-500/40 placeholder-white/20"
-                value={commentText[post.id] || ""}
-                onChange={(e) => handleCommentChange(post.id, e.target.value)}
-              ></textarea>
+              {auth.user && (
+                <>
+                  <textarea
+                    rows="2"
+                    placeholder="Write a comment..."
+                    className="w-full p-2 rounded-sm bg-black1 text-white focus:outline-none focus:ring-1 focus:ring-gray-500/40 placeholder-white/20"
+                    value={commentText[post.id] || ""}
+                    onChange={(e) =>
+                      handleCommentChange(post.id, e.target.value)
+                    }
+                  ></textarea>
 
-              <button
-                className="mt-2 px-2 py-1 bg-lime1 text-black  hover:bg-lime2"
-                onClick={() => handleAddComment(post.id)}
-              >
-                Post Comment
-              </button>
+                  <button
+                    className="mt-2 px-2 py-1 bg-lime1 text-black  hover:bg-lime2"
+                    onClick={() => handleAddComment(post.id)}
+                  >
+                    Post Comment
+                  </button>
+                </>
+              )}
 
               {/* Display Comments */}
 
               <div className="mt-4 space-y-3">
-                {post.comments &&
-                  post.comments.map((comment, commentIndex) => (
+                {comments &&
+                  comments.map((comment, commentIndex) => (
                     <div
                       key={commentIndex}
                       className="bg-black1 p-3 rounded-md shadow-md"
                     >
                       <div className="flex items-start">
                         <img
-                          src={comment.user.avatar}
+                          src={
+                            comment.user_image
+                              ? GeneralHelpers.getImageUrl(comment.user.avatar)
+                              : GeneralHelpers.getAvatarPlaceholderUrl()
+                          }
                           alt="User Avatar"
                           className="w-8 h-8 rounded-full mr-3 object-cover"
                         />
                         <div className="text-white">
                           <div className="flex items-center mb-1">
                             <h3 className="font-semibold text-base text-white/95 mr-2">
-                              {comment.user.name}
+                              {comment.created_by}
                             </h3>
                             <span className="text-xs text-white/50">
-                              {getRelativeTime(comment.timestamp)}
+                              {GeneralHelpers.getTimeAgo(comment.created_at)}
                             </span>
                           </div>
-                          <p className="text-white/70 mb-2">{comment.text}</p>
+                          <p className="text-white/70 mb-2">
+                            {comment.content}
+                          </p>
                         </div>
                         <button
                           className="ml-auto text-white/40 hover:text-red-400"
-                          onClick={() =>
-                            handleDeleteComment(post.id, commentIndex)
-                          }
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleDeleteComment(comment.id);
+                          }}
                         >
                           <i className="ri-delete-bin-line"></i>
                         </button>

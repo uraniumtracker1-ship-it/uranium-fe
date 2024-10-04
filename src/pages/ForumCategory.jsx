@@ -1,19 +1,19 @@
 import Navbar from "../components/Navbar";
 import CateogryCreatePost from "../components/CateogryCreatePost";
 import CategoryPost from "../components/CategoryPost";
-import CategoryMemberTagSection from "../components/CategoryMemberTagSection";
 import Footer from "../components/Footer";
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import GeneralHelpers from "../utils/general-helpers";
 import Loader from "../components/Loader";
+import axiosInstance from "../api/axios";
+import { useAuth } from "../hooks/useAuth";
 
 const ForumCategory = () => {
   const { id } = useParams();
-  const axiosPrivate = useAxiosPrivate();
   const [loading, setLoading] = useState(false);
   const [categoryPosts, setCategoryPosts] = useState([]);
+  const { auth } = useAuth();
 
   console.log("id ", id);
 
@@ -21,9 +21,9 @@ const ForumCategory = () => {
     setLoading(false);
     try {
       setLoading(true);
-      const response = await axiosPrivate.get(`/categories/${postId}/posts/`);
+      const response = await axiosInstance.get(`/categories/${postId}/posts/`);
       console.log("response ", response.data);
-      setCategoryPosts(response.data)
+      setCategoryPosts(response.data);
     } catch (error) {
       console.log(error);
     } finally {
@@ -38,6 +38,7 @@ const ForumCategory = () => {
   const posts = categoryPosts.map((post) => {
     return {
       id: post.id,
+      title: post.post_title,
       user: {
         name: post.author_name,
         profileImage: post.profile_image
@@ -50,7 +51,7 @@ const ForumCategory = () => {
       content: post.post_content,
       image: post.post_image
         ? GeneralHelpers.getImageUrl(post.post_image)
-        : GeneralHelpers.getPostPlaceHolderUrl(),
+        : "",
       stats: {
         likes: post.likes_count,
         comments: post.comment_count,
@@ -71,13 +72,15 @@ const ForumCategory = () => {
           {/**Left side */}
           <div className="flex-1 space-y-6 md:mb-24 mt-5">
             {/*original post section */}
-            <CateogryCreatePost id={id}   fetchCategoryPosts={fetchCategoryPosts} />
+            {/* {auth.user && (
+              <CateogryCreatePost
+                id={id}
+                fetchCategoryPosts={fetchCategoryPosts}
+              />
+            )} */}
             <CategoryPost categoryPosts={posts} />
           </div>
           {/*right side part */}
-          <div className=" md:w-1/4 w-full  space-y-6 md:sticky top-[84px] max-h-screen overflow-y-auto right-sidebar pb-12">
-            <CategoryMemberTagSection />
-          </div>
         </div>
       </div>
       <Footer />

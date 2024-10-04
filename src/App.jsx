@@ -147,6 +147,10 @@ const App = () => {
               </NewsVideoProvider>
             }
           />
+
+          <Route path="/forum" element={<Forum />} />
+
+          <Route path="/category/:id" element={<ForumCategory />} />
         </Route>
 
         {/* to persist login when user hard refreshes */}
@@ -154,8 +158,7 @@ const App = () => {
           {/* to protect routes that need authentication */}
           <Route element={<RequireAuth />}>
             {/* put protected routes in here and implement role based access in require auth if any */}
-            <Route path="/forum" element={<Forum />} />
-            <Route path="/category/:id" element={<ForumCategory />} />
+            
           </Route>
         </Route>
       </Routes>
