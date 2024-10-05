@@ -1,9 +1,8 @@
-import React, { useContext } from "react";
+import { useContext } from "react";
 import DataBreadcrumb from "../../components/DataBreadcrumb";
 import Data1UraniumSpotPrice from "../../components/Data1UraniumSpotPrice";
-
+import Loader from "../../components/Loader";
 import { DataContext } from "../../context/DataContext";
-import { Loader } from "lucide-react";
 
 const Data1USP = () => {
   const { pricesData, loading, error } = useContext(DataContext); // Changed homeData to data
@@ -30,7 +29,9 @@ const Data1USP = () => {
 
         {/* detail  */}
         <div className="mt-10">
-          <h1 className="text-2xl font-bold text-lime2 mb-5" >U3O8 3-Year Spot Price Overview</h1>
+          <h1 className="text-2xl font-bold text-lime2 mb-5">
+            U3O8 3-Year Spot Price Overview
+          </h1>
 
           <p className="text-white/60 font-light">
             From March 17, 2021, to July 30, 2024, uranium spot prices have

@@ -25,25 +25,29 @@ const DataDemandDatabase = ({
         Demand Database
       </h2>
       <p className="text-white/40 text-[16px] mt-2 font-light mb-3 md:mb-12">
-        A detailed overview of key nuclear
-        energy metrics and reactor data. It features several charts, including
-        global Nuclear Electricity Generation, showing a modest recovery in 2023
-        after previous declines, with France's contribution highlighted. The
-        Nuclear Reactors by Region chart offers insights into the status of
-        reactors worldwide, segmented by operational, under-construction, and
-        planned units. Further charts explore the performance and efficiency of
-        top reactors, as well as Upcoming Reactor Capacities, with a smooth,
-        visually engaging design that compares reactor power output. Together,
-        these data points give stakeholders a comprehensive understanding of
-        nuclear energy demand and the evolving landscape of reactor development
-        and performance.
+        A detailed overview of key nuclear energy metrics and reactor data. It
+        features several charts, including global Nuclear Electricity
+        Generation, showing a modest recovery in 2023 after previous declines,
+        with France's contribution highlighted. The Nuclear Reactors by Region
+        chart offers insights into the status of reactors worldwide, segmented
+        by operational, under-construction, and planned units. Further charts
+        explore the performance and efficiency of top reactors, as well as
+        Upcoming Reactor Capacities, with a smooth, visually engaging design
+        that compares reactor power output. Together, these data points give
+        stakeholders a comprehensive understanding of nuclear energy demand and
+        the evolving landscape of reactor development and performance.
       </p>
 
       {/* charts */}
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-4 sm:gap-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-20">
-          <Data2NuclearElectricity />
-          <Data2NuclearReactor data={nucleaReactorData} />
+          <a href="/demand-nuclear-electricity">
+            <Data2NuclearElectricity />
+          </a>
+
+          <a href="/demand-nuclear-reactor">
+            <Data2NuclearReactor data={nucleaReactorData} />
+          </a>
         </div>
         <Data2Reactors reactorOperableData={reactorOperableData} />
         <Data2UpcomingReactors reactorNuclearData={reactorNuclearData} />

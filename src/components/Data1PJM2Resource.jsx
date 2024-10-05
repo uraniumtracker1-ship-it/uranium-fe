@@ -22,6 +22,9 @@ const Data1PJM2Resource = () => {
         toolbar: {
           show: false,
         },
+        zoom: {
+          enabled: false,
+        },
       },
       stroke: {
         width: [0, 2],
@@ -38,13 +41,23 @@ const Data1PJM2Resource = () => {
       colors: ["#29b6f6", "#f44336"], // Bar and line colors
       xaxis: {
         categories: [
-          "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", 
-          "2015", "2016", "2017", "2025",
+          "2007",
+          "2008",
+          "2009",
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2025",
         ],
         labels: {
           style: {
             colors: "#ffffff", // White X-axis labels
-            fontSize:10
+            fontSize: 10,
           },
         },
       },
@@ -55,13 +68,13 @@ const Data1PJM2Resource = () => {
             style: {
               color: "#ffffff",
               fontSize: 10,
-            //   fontWeight: 500
+              //   fontWeight: 500
             },
           },
           labels: {
             style: {
               colors: "#ffffff", // White Y-axis labels
-              fontSize:10
+              fontSize: 10,
             },
           },
         },
@@ -108,9 +121,9 @@ const Data1PJM2Resource = () => {
         options={chartData.options}
         series={chartData.series}
         type="line"
-        height={360}
+        height={400}
       />
-      <h1 className="font-bold text-white text-lg lg:text-xl mt-2">
+      <h1 className="font-bold text-white text-lg lg:text-xl mt-[2.1rem]">
         PJM resource clearing price versus U3O8*
       </h1>
     </div>

@@ -26,7 +26,9 @@ const Data2OtherDemandFactors = ({
       {/* <Data2ReactorOperable data={reactorOperableData} /> */}
 
       <div className="grid grid-col-1 sm:grid-cols-2 gap-4 sm:gap-10">
-        <Data2ODFElectricityDemand data={electricityDemandData} />
+        <a href="/projected-electricity-demand">
+          <Data2ODFElectricityDemand data={electricityDemandData} />
+        </a>
       </div>
 
       <Data2ODFNationsCommitting data={nationsCommittingData} />

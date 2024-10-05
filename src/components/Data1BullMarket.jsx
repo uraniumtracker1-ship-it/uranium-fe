@@ -98,10 +98,10 @@ const Data1BullMarket = ({ data }) => {
             options={options}
             series={series}
             type="line"
-            height={350}
+            height={360}
           />
         </div>
-        <h1 className="font-bold text-white text-lg lg:text-xl mt-14">
+        <h1 className="font-bold text-white text-lg lg:text-xl mt-[5.5rem]">
           New Uranium Bull Market is Underway, Potentially with Room to Run
         </h1>
         <p className="font-medium text-gray-400 mt-2 text-[14px]">
