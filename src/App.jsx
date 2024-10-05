@@ -1,4 +1,3 @@
-
 // import Main from "./pages/Main";
 // import { Routes, Route } from "react-router-dom";
 // import Home from "./pages/Home";
@@ -159,7 +158,7 @@
 //           {/* to protect routes that need authentication */}
 //           <Route element={<RequireAuth />}>
 //             {/* put protected routes in here and implement role based access in require auth if any */}
-            
+
 //           </Route>
 //         </Route>
 //       </Routes>
@@ -169,48 +168,45 @@
 
 // export default App;
 
-
-
-import { Suspense, lazy, useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
-import Home from './pages/Home'; // Home is excluded from lazy loading
-import Loader from './components/Loader';
+import { Suspense, lazy, useEffect } from "react";
+import { Routes, Route } from "react-router-dom";
+import Home from "./pages/Home"; // Home is excluded from lazy loading
+import Loader from "./components/Loader";
 
 // Lazy loading all other components
-const Main = lazy(() => import('./pages/Main'));
-const News = lazy(() => import('./pages/News'));
-const Investments = lazy(() => import('./pages/Investments'));
-const Essentials = lazy(() => import('./pages/Essentials'));
-const Forum = lazy(() => import('./pages/Forum'));
-const NewsPage = lazy(() => import('./pages/NewsPage'));
-const Eone = lazy(() => import('./pages/essential_subpages/Eone'));
-const Etwo = lazy(() => import('./pages/essential_subpages/Etwo'));
-const Ethree = lazy(() => import('./pages/essential_subpages/Ethree'));
-const Efour = lazy(() => import('./pages/essential_subpages/Efour'));
-const Efive = lazy(() => import('./pages/essential_subpages/Efive'));
-const Esix = lazy(() => import('./pages/essential_subpages/Esix'));
-const Eseven = lazy(() => import('./pages/essential_subpages/Eseven'));
-const Eeight = lazy(() => import('./pages/essential_subpages/Eeight'));
-const Data = lazy(() => import('./pages/Data'));
-const Calender = lazy(() => import('./pages/Calender'));
-const SignUp = lazy(() => import('./pages/SignUp'));
-const LogIn = lazy(() => import('./pages/LogIn'));
-const ForgotPassword = lazy(() => import('./pages/ForgetPassword'));
-const ForumCategory = lazy(() => import('./pages/ForumCategory'));
-const NewsVideo = lazy(() => import('./pages/NewsVideo'));
-const PressReleasePage = lazy(() => import('./pages/PressReleasePage'));
-const PersistLogin = lazy(() => import('./components/PersistLogin'));
-const RequireAuth = lazy(() => import('./components/RequireAuth'));
+const Main = lazy(() => import("./pages/Main"));
+const News = lazy(() => import("./pages/News"));
+const Investments = lazy(() => import("./pages/Investments"));
+const Essentials = lazy(() => import("./pages/Essentials"));
+const Forum = lazy(() => import("./pages/Forum"));
+const NewsPage = lazy(() => import("./pages/NewsPage"));
+const Eone = lazy(() => import("./pages/essential_subpages/Eone"));
+const Etwo = lazy(() => import("./pages/essential_subpages/Etwo"));
+const Ethree = lazy(() => import("./pages/essential_subpages/Ethree"));
+const Efour = lazy(() => import("./pages/essential_subpages/Efour"));
+const Efive = lazy(() => import("./pages/essential_subpages/Efive"));
+const Esix = lazy(() => import("./pages/essential_subpages/Esix"));
+const Eseven = lazy(() => import("./pages/essential_subpages/Eseven"));
+const Eeight = lazy(() => import("./pages/essential_subpages/Eeight"));
+const Data = lazy(() => import("./pages/Data"));
+const Calendar = lazy(() => import("./pages/Calendar"));
+const SignUp = lazy(() => import("./pages/SignUp"));
+const LogIn = lazy(() => import("./pages/LogIn"));
+const ForgotPassword = lazy(() => import("./pages/ForgetPassword"));
+const ForumCategory = lazy(() => import("./pages/ForumCategory"));
+const NewsVideo = lazy(() => import("./pages/NewsVideo"));
+const PressReleasePage = lazy(() => import("./pages/PressReleasePage"));
+const PersistLogin = lazy(() => import("./components/PersistLogin"));
+const RequireAuth = lazy(() => import("./components/RequireAuth"));
 
 // Context Providers
-import { HomeProvider } from './context/HomeContext';
-import { NewsProvider } from './context/NewsContext';
-import { InvestmentProvider } from './context/InvestmentContext';
-import { DataProvider } from './context/DataContext';
-import { CalendarProvider } from './context/CalendarContext';
-import { GlossaryProvider } from './context/GlossaryContext';
-import { NewsVideoProvider } from './context/NewsVideoContext';
-
+import { HomeProvider } from "./context/HomeContext";
+import { NewsProvider } from "./context/NewsContext";
+import { InvestmentProvider } from "./context/InvestmentContext";
+import { DataProvider } from "./context/DataContext";
+import { CalendarProvider } from "./context/CalendarContext";
+import { GlossaryProvider } from "./context/GlossaryContext";
+import { NewsVideoProvider } from "./context/NewsVideoContext";
 
 const App = () => {
   useEffect(() => {
@@ -267,7 +263,10 @@ const App = () => {
             }
           />
           <Route path="/news/:siteName/:id" element={<NewsPage />} />
-          <Route path="/news/press-release/:id" element={<PressReleasePage />} />
+          <Route
+            path="/news/press-release/:id"
+            element={<PressReleasePage />}
+          />
           <Route
             path="/investments"
             element={
@@ -327,9 +326,7 @@ const App = () => {
         <Route element={<PersistLogin />}>
           {/* to protect routes that need authentication */}
           <Route element={<RequireAuth />}>
-
             {/* Protected routes go here */}
-
           </Route>
         </Route>
       </Routes>
@@ -338,4 +335,3 @@ const App = () => {
 };
 
 export default App;
-
