@@ -207,6 +207,7 @@ import { DataProvider } from "./context/DataContext";
 import { CalendarProvider } from "./context/CalendarContext";
 import { GlossaryProvider } from "./context/GlossaryContext";
 import { NewsVideoProvider } from "./context/NewsVideoContext";
+import Data1USP from "./pages/data_subpages/Data1USP";
 
 const App = () => {
   useEffect(() => {
@@ -299,6 +300,7 @@ const App = () => {
               </DataProvider>
             }
           />
+          <Route path="/uranium-spot-price" element={<Data1USP />} />
           <Route
             path="/calendar"
             element={
