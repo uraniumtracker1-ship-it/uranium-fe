@@ -208,6 +208,10 @@ import { CalendarProvider } from "./context/CalendarContext";
 import { GlossaryProvider } from "./context/GlossaryContext";
 import { NewsVideoProvider } from "./context/NewsVideoContext";
 import Data1USP from "./pages/data_subpages/Data1USP";
+import Data1BM from "./pages/data_subpages/Data1BM";
+import Data1PJM from "./pages/data_subpages/Data1PJM";
+import Data1SWU from "./pages/data_subpages/Data1SWU";
+import Data1NE from "./pages/data_subpages/Data1NE";
 
 const App = () => {
   useEffect(() => {
@@ -305,6 +309,38 @@ const App = () => {
             element={
               <DataProvider>
                 <Data1USP />
+              </DataProvider>
+            }
+          />
+          <Route
+            path="/bull-market"
+            element={
+              <DataProvider>
+                <Data1BM />
+              </DataProvider>
+            }
+          />
+          <Route
+            path="/pjm"
+            element={
+              <DataProvider>
+                <Data1PJM />
+              </DataProvider>
+            }
+          />
+          <Route
+            path="/swu"
+            element={
+              <DataProvider>
+                <Data1SWU />
+              </DataProvider>
+            }
+          />
+          <Route
+            path="/nuclear-electricity"
+            element={
+              <DataProvider>
+                <Data1NE />
               </DataProvider>
             }
           />

@@ -38,15 +38,23 @@ const DataPricePremiums = ({
         <a href="/uranium-spot-price">
           <Data1UraniumSpotPrice data={pricesData} />
         </a>
-        <Data1BullMarket data={bullMarketData} />
-        {/* <Data1PJMResource data={pjmData} />{" "} */}
-        <Data1PJM2Resource />
+        <a href="/bull-market">
+          <Data1BullMarket data={bullMarketData} />
+        </a>
+        <a href="/pjm" className="inline">
+          {/* <Data1PJMResource data={pjmData} />{" "} */}
+          <Data1PJM2Resource />
+        </a>
       </div>
 
       {/* The last two charts taking half width each */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-10 sm:mt-10 mt-4">
-        <Data1SWUOver data={swuData} />
-        <Data1NuclearElectricity data={nuclearElectricityData} />
+        <a href="/swu">
+          <Data1SWUOver data={swuData} />
+        </a>
+        <a href="/nuclear-electricity">
+          <Data1NuclearElectricity data={nuclearElectricityData} />
+        </a>
       </div>
     </div>
   );

@@ -121,9 +121,9 @@ const Data1PJM2Resource = () => {
         options={chartData.options}
         series={chartData.series}
         type="line"
-        height={360}
+        height={400}
       />
-      <h1 className="font-bold text-white text-lg lg:text-xl mt-2">
+      <h1 className="font-bold text-white text-lg lg:text-xl mt-[2.1rem]">
         PJM resource clearing price versus U3O8*
       </h1>
     </div>
