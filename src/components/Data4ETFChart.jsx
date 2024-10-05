@@ -12,6 +12,10 @@ import {
 ChartJS.register(BarElement, Tooltip, Legend, CategoryScale, LinearScale);
 
 const Data4ETFChart = ({ data }) => {
+  if (!data || !Array.isArray(data) || data.length === 0) {
+    return <div className="text-white">Loading data...</div>;
+  }
+
   return (
     <div className="overflow-x-auto">
       {data.slice(1, 5).map((etfData, index) => {
