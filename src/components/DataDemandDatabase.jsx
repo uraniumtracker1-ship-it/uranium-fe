@@ -25,13 +25,18 @@ const DataDemandDatabase = ({
         Demand Database
       </h2>
       <p className="text-white/40 text-[16px] mt-2 font-light mb-3 md:mb-12">
-        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Molestias
-        expedita id accusantium quos, repellendus, adipisci quibusdam quo vero,
-        reiciendis suscipit temporibus eos officia odit harum repellat maxime
-        nam possimus consectetur. Lorem ipsum dolor sit amet consectetur
-        adipisicing elit. Laboriosam dignissimos inventore porro beatae at saepe
-        nihil, magni error sint aspernatur consectetur odit aliquam, animi
-        incidunt. Quam eum iusto iure alias?
+        A detailed overview of key nuclear
+        energy metrics and reactor data. It features several charts, including
+        global Nuclear Electricity Generation, showing a modest recovery in 2023
+        after previous declines, with France's contribution highlighted. The
+        Nuclear Reactors by Region chart offers insights into the status of
+        reactors worldwide, segmented by operational, under-construction, and
+        planned units. Further charts explore the performance and efficiency of
+        top reactors, as well as Upcoming Reactor Capacities, with a smooth,
+        visually engaging design that compares reactor power output. Together,
+        these data points give stakeholders a comprehensive understanding of
+        nuclear energy demand and the evolving landscape of reactor development
+        and performance.
       </p>
 
       {/* charts */}

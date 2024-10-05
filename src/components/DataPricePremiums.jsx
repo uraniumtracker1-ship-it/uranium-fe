@@ -22,13 +22,14 @@ const DataPricePremiums = ({
         Price and Premiums
       </h2>
       <p className="text-white/40 text-[16px] mt-2 font-light mb-3 md:mb-12">
-        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Molestias
-        expedita id accusantium quos, repellendus, adipisci quibusdam quo vero,
-        reiciendis suscipit temporibus eos officia odit harum repellat maxime
-        nam possimus consectetur. Lorem ipsum dolor sit amet consectetur
-        adipisicing elit. Laboriosam dignissimos inventore porro beatae at saepe
-        nihil, magni error sint aspernatur consectetur odit aliquam, animi
-        incidunt. Quam eum iusto iure alias?
+        The Price and Premiums section offers insights into key uranium market
+        trends through five charts. These include Uranium Spot Prices, the New
+        Uranium Bull Market, the PJM Resource Clearing Price vs. U3O8, the SWU
+        over U3O8 Ratio, and Global Nuclear Electricity Generation by Reactor
+        Age. Together, these charts provide a snapshot of uranium pricing,
+        market momentum, cost dynamics, and nuclear power trends, helping
+        stakeholders understand the industry's current state and future
+        potential.
       </p>
 
       {/* charts */}
