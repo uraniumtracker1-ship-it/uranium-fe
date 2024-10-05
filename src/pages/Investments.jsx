@@ -11,6 +11,8 @@ import { useContext, useState } from "react";
 import InvestmentsETFTable from "../components/InvestmentsETFTable";
 import InvestmentTabs from "../components/InvestmentsTabs";
 import InvestmentsInsiderTransaction from "../components/InvestmentsInsiderTransaction";
+import { DataContext } from "../context/DataContext";
+import ETFCharts from "../components/ETFCharts";
 
 const Investments = () => {
   const {
@@ -21,6 +23,11 @@ const Investments = () => {
     loading,
     error,
   } = useContext(InvestmentContext);
+
+  const { etfChartData } = useContext(DataContext);
+
+  console.log(etfChartData);
+
   const [activeTab, setActiveTab] = useState("all");
 
   const tabs = [
@@ -70,6 +77,7 @@ const Investments = () => {
               {/* <InvestmentUraniumTable
                 uraniumStocksTableData={uraniumStocksTable}
               /> */}
+              <ETFCharts data={etfChartData} />
               <InvestmentsETFTable />
             </>
           )}
@@ -98,7 +106,13 @@ const Investments = () => {
               uraniumStocksTableData={uraniumStocksTable}
             />
           )} */}
-          {activeTab === "etf" && <InvestmentsETFTable />}
+          {/* {activeTab === "etf" && <InvestmentsETFTable />} */}
+          {activeTab === "etf" && (
+            <>
+              <ETFCharts data={etfChartData} />
+              <InvestmentsETFTable />
+            </>
+          )}
         </div>
       </div>
       <Footer />
