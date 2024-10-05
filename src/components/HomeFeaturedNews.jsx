@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 const HomeFeaturedNews = ({ homeData }) => {
   console.log(homeData);
   return (
@@ -11,7 +12,8 @@ const HomeFeaturedNews = ({ homeData }) => {
         <div className="max-w-4xl mx-auto">
           {/* Mapping only the first 3 news items */}
           {homeData.slice(0, 3).map((newsItem) => (
-            <div
+            <Link
+              to={`/news/${newsItem.site_name}/${newsItem.id}`}
               key={newsItem.id}
               className="flex flex-col sm:flex-row py-7 border-b border-white/10 news-card"
             >
@@ -44,7 +46,7 @@ const HomeFeaturedNews = ({ homeData }) => {
                   &nbsp; | &nbsp; <span>{newsItem.publisher || "Unknown"}</span>
                 </p>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

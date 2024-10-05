@@ -111,12 +111,21 @@ const App = () => {
             path="/news/press-release/:id"
             element={<PressReleasePage />}
           />
-          <Route
+          {/* <Route
             path="/investments"
             element={
               <InvestmentProvider>
                 <Investments />
               </InvestmentProvider>
+            } */}
+          <Route
+            path="/investments"
+            element={
+              <DataProvider>
+                <InvestmentProvider>
+                  <Investments />
+                </InvestmentProvider>
+              </DataProvider>
             }
           />
           <Route path="/essentials" element={<Essentials />} />
