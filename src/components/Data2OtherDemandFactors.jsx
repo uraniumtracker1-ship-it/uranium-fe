@@ -15,10 +15,13 @@ const Data2OtherDemandFactors = ({
         Other Demand Factors
       </h1>
       <p className="text-white/40 text-[16px] mt-2 font-light mb-8">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae
-        repellat expedita, odit esse ipsa explicabo possimus exercitationem
-        voluptas blanditiis. Quasi repudiandae illum pariatur iure quisquam
-        tempore, deleniti voluptates voluptate. Voluptatibus.
+        The Other Demand Factors section explores key drivers of future power
+        demand, including a projected 165% increase in electricity demand by
+        2050 and the widespread adoption of Net-Zero Emissions Targets. Nuclear
+        energy is gaining support through Global Policy Initiatives for its
+        carbon-free benefits. Additionally, the growth of AI and Data Centers is
+        expected to further increase electricity consumption, highlighting
+        nuclear power's pivotal role in meeting future energy needs.
       </p>
       {/* <Data2ReactorOperable data={reactorOperableData} /> */}
 
