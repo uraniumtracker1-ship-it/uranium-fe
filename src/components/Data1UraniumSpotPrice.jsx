@@ -111,7 +111,7 @@ const UraniumBarChart = ({ data }) => {
       <p className="text-gray-400 text-sm mt-2">
         A long-term time series of the uranium price in various currencies.{" "}
         <br />
-        <span>
+        <span className="text-[12px] text-white/50">
           {data.x_axis.date_range.start_date} -{" "}
           {data.x_axis.date_range.end_date}
         </span>
