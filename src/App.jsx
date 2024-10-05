@@ -300,7 +300,14 @@ const App = () => {
               </DataProvider>
             }
           />
-          <Route path="/uranium-spot-price" element={<Data1USP />} />
+          <Route
+            path="/uranium-spot-price"
+            element={
+              <DataProvider>
+                <Data1USP />
+              </DataProvider>
+            }
+          />
           <Route
             path="/calendar"
             element={
