@@ -44,6 +44,9 @@ import Data1SWU from "./pages/data_subpages/Data1SWU";
 import Data1NE from "./pages/data_subpages/Data1NE";
 import Data2NElectricity from "./pages/data_subpages/Data2NElectricity";
 import Data2NReactor from "./pages/data_subpages/Data2NReactor";
+import Data2GridConnections from "./pages/data_subpages/Data2GridConnections";
+import Data2CountryVoltage from "./pages/data_subpages/Data2CountryVoltage";
+import Data2TopGeneration from "./pages/data_subpages/Data2TopGeneration";
 const App = () => {
   useEffect(() => {
     // Prefetch other pages after Home is loaded
@@ -172,6 +175,30 @@ const App = () => {
             element={
               <DataProvider>
                 <Data1NE />
+              </DataProvider>
+            }
+          />
+          <Route
+            path="/reactor-grid-connections"
+            element={
+              <DataProvider>
+                <Data2GridConnections />
+              </DataProvider>
+            }
+          />
+           <Route
+            path="/reactor-grid-connections"
+            element={
+              <DataProvider>
+                <Data2GridConnections />
+              </DataProvider>
+            }
+          />
+           <Route
+            path="/reactor-top-generation"
+            element={
+              <DataProvider>
+                <Data2TopGeneration />
               </DataProvider>
             }
           />
