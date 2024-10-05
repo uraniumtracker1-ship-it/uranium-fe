@@ -18,7 +18,7 @@ const PolicyCard = ({ regionData }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="bg-black1 rounded-lg shadow-lg p-4">
+    <div className="bg-zinc-800/20 rounded-lg shadow-lg p-4">
       <div
         className="flex justify-between items-center cursor-pointer"
         onClick={() => setIsOpen(!isOpen)}

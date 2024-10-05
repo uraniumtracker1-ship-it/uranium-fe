@@ -1,3 +1,4 @@
+
 // import Main from "./pages/Main";
 // import { Routes, Route } from "react-router-dom";
 // import Home from "./pages/Home";
@@ -210,6 +211,7 @@ import { CalendarProvider } from './context/CalendarContext';
 import { GlossaryProvider } from './context/GlossaryContext';
 import { NewsVideoProvider } from './context/NewsVideoContext';
 
+
 const App = () => {
   useEffect(() => {
     // Prefetch other pages after Home is loaded
@@ -299,10 +301,10 @@ const App = () => {
             }
           />
           <Route
-            path="/calender"
+            path="/calendar"
             element={
               <CalendarProvider>
-                <Calender />
+                <Calendar />
               </CalendarProvider>
             }
           />
@@ -325,7 +327,9 @@ const App = () => {
         <Route element={<PersistLogin />}>
           {/* to protect routes that need authentication */}
           <Route element={<RequireAuth />}>
+
             {/* Protected routes go here */}
+
           </Route>
         </Route>
       </Routes>

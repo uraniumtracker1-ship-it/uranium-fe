@@ -9,7 +9,7 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
       </h2>
 
       {/* Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
         {stocksData?.top_performing_stocks?.length > 0 ? (
           stocksData?.top_performing_stocks?.map((stock, index) => (
             <div className="bg-black1 p-4 rounded-sm shadow-sm" key={index}>

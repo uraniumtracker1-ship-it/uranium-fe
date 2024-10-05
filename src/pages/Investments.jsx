@@ -1,6 +1,8 @@
 import Navbar from "../components/Navbar";
 import InvestmentsTopPerformers from "../components/InvestmentsTopPerformers";
-import InvestmentUraniumTable from "../components/InvestmentsUraniumTable";
+import InvestmentsTopLosers from "../components/InvesmentsTopLosers";
+import InvestmentsMostFollowed from "../components/InvestmentsMostFollowed";
+// import InvestmentUraniumTable from "../components/InvestmentsUraniumTable";
 import InvestmentsStocksList from "../components/InvestmentsStocksList";
 import Footer from "../components/Footer";
 import Loader from "../components/Loader";
@@ -13,7 +15,7 @@ import InvestmentsInsiderTransaction from "../components/InvestmentsInsiderTrans
 const Investments = () => {
   const {
     data,
-    uraniumStocksTable,
+    // uraniumStocksTable,
     stocksInvestmentsTable,
     insiderTransactionsData,
     loading,
@@ -23,10 +25,12 @@ const Investments = () => {
 
   const tabs = [
     { id: "all", label: "ALL" },
-    { id: "performers", label: "TOP PERFORMERS" },
-    { id: "insiderTransactions", label: "INSIDER TRANSACTIONS" },
+    { id: "topPerformers", label: "TOP PERFORMERS" },
+    { id: "topLosers", label: "TOP LOSERS" },
+    { id: "mostFollowed", label: "MOST FOLLOWED" },
     { id: "investment", label: "INVESTMENT STOCKS" },
-    { id: "uranium", label: "URANIUM STOCKS" },
+    { id: "insiderTransactions", label: "INSIDER TRANSACTIONS" },
+    // { id: "uranium", label: "URANIUM STOCKS" },
     { id: "etf", label: "ETF/TRUST HOLDINGS" },
   ];
 
@@ -54,36 +58,46 @@ const Investments = () => {
           {activeTab === "all" && (
             <>
               <InvestmentsTopPerformers stocksData={data} />
-              <InvestmentsInsiderTransaction
-                insiderTransactionsData={insiderTransactionsData}
-              />
+              <InvestmentsTopLosers stocksData={data} />
+              <InvestmentsMostFollowed stocksData={data} />
               <InvestmentsStocksList
                 stocksInvestmentsTable={stocksInvestmentsTable}
               />
-              <InvestmentUraniumTable
-                uraniumStocksTableData={uraniumStocksTable}
+              <InvestmentsInsiderTransaction
+                insiderTransactionsData={insiderTransactionsData}
               />
+
+              {/* <InvestmentUraniumTable
+                uraniumStocksTableData={uraniumStocksTable}
+              /> */}
               <InvestmentsETFTable />
             </>
           )}
-          {activeTab === "performers" && (
+          {activeTab === "topPerformers" && (
             <InvestmentsTopPerformers stocksData={data} />
           )}
-          {activeTab === "insiderTransactions" && (
-            <InvestmentsInsiderTransaction
-              insiderTransactionsData={insiderTransactionsData}
-            />
+          {activeTab === "topLosers" && (
+            <InvestmentsTopLosers stocksData={data} />
+          )}
+          {activeTab === "mostFollowed" && (
+            <InvestmentsMostFollowed stocksData={data} />
           )}
           {activeTab === "investment" && (
             <InvestmentsStocksList
               stocksInvestmentsTable={stocksInvestmentsTable}
             />
           )}
-          {activeTab === "uranium" && (
+          {activeTab === "insiderTransactions" && (
+            <InvestmentsInsiderTransaction
+              insiderTransactionsData={insiderTransactionsData}
+            />
+          )}
+
+          {/* {activeTab === "uranium" && (
             <InvestmentUraniumTable
               uraniumStocksTableData={uraniumStocksTable}
             />
-          )}
+          )} */}
           {activeTab === "etf" && <InvestmentsETFTable />}
         </div>
       </div>

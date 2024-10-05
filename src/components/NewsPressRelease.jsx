@@ -11,7 +11,7 @@ const NewsPressRelease = ({ newsData }) => {
     <div className="pb-28  md:mt-5 w-full ">
       <h2 className="flex items-center ml-[-2px] text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-9 font-semibold text-white capitalize">
         <i className="ri-menu-4-fill text-lime2 text-bold text-xl mr-2"></i>
-        Press Release
+        Uranium Company Press Release
       </h2>
 
       <div className="grid grid-cols-1 gap-2 -mt-6">
@@ -21,7 +21,9 @@ const NewsPressRelease = ({ newsData }) => {
               {/* Card content */}
               <div className="border-b border-white/10 py-6">
                 <p className="text-[10.5px] font-extrabold lato bg-lime1 pt-[3px] py-[2px] px-2 text-[#161616] w-fit mb-4 uppercase">
-                  {news.ticker_symbol === "" ? "N/A" : news.ticker_symbol}
+                  Fission Uranium{" "}
+                  {news.ticker_symbol === "" ? "N/A" : news.ticker_symbol} Has
+                  Released An Update
                 </p>
                 <h3 className="text-[16px] md:text-xl leading-[25px] capitalize text-white/90 font-semibold  group-hover:text-lime2 mb-4">
                   {news.title}

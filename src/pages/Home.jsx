@@ -23,6 +23,7 @@ const Home = () => {
     gainersLosersData,
     marqueeData,
     latestCompanyNewsData,
+    informKZNewsData, // Add informKZNewsData here
     newsArticlesData,
     uraniumStocksLatestData,
     insiderTransactionsData,
@@ -49,7 +50,10 @@ const Home = () => {
         gainersLosersData={gainersLosersData}
         latestCompanyNewsData={latestCompanyNewsData}
       />
-      <HomeLosarsTableSec gainersLosersData={gainersLosersData} />
+      <HomeLosarsTableSec
+        gainersLosersData={gainersLosersData}
+        informKZNewsData={informKZNewsData} // Pass the new data here
+      />
 
       {/* <HomeUraniumStocksLatest
         uraniumStocksLatestData={uraniumStocksLatestData}

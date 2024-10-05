@@ -19,6 +19,7 @@ export const DataProvider = ({ children }) => {
   const [aiDataCenterData, setAiDataCenterData] = useState(null);
   const [nucleaReactorData, setNucleaReactorData] = useState(null);
   const [etfData, setEtfData] = useState(null);
+  const [etfChartData, setEtfChartData] = useState(null);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -43,7 +44,8 @@ export const DataProvider = ({ children }) => {
           axios.get(`${apiUrl}/other-demand/global-policy/`),
           axios.get(`${apiUrl}/other-demand/ai-data-center/`),
           axios.get(`${apiUrl}/other-demand/nuclear-reactor/`),
-          axios.get(`${apiUrl}/api/etfdata/`)
+          axios.get(`${apiUrl}/api/etfdata/`),
+          axios.get(`${apiUrl}/api/etf-chart-data/`),
         ]);
 
         // Set the responses to respective state variables
@@ -60,7 +62,7 @@ export const DataProvider = ({ children }) => {
         setAiDataCenterData(responses[10].data);
         setNucleaReactorData(responses[11].data);
         setEtfData(responses[12].data);
-
+        setEtfChartData(responses[13].data);
       } catch (err) {
         setError(err);
         console.error("Error fetching data: ", err);
@@ -88,6 +90,7 @@ export const DataProvider = ({ children }) => {
         aiDataCenterData,
         nucleaReactorData,
         etfData,
+        etfChartData,
         loading,
         error,
       }}

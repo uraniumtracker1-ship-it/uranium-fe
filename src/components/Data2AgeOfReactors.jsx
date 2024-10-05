@@ -21,7 +21,7 @@ const Data2AgeOfReactors = () => {
   const options = {
     chart: {
       type: "line", // Specify the chart type
-      background: "#1E1E1E", // Dark background
+      background: "#", // Dark background
       toolbar: {
         show: false, // Hide toolbar
       },
@@ -106,7 +106,7 @@ const Data2AgeOfReactors = () => {
       </p>
 
       <div
-        className="bg-zinc-800/40 rounded-lg shadow-md p-7 px-7 mt-8"
+        className="border border-[#373535] rounded-lg shadow-md p-7 px-7 mt-8"
         style={{ height: "400px" }}
       >
         <Chart
