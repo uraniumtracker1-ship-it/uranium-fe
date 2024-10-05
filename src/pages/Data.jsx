@@ -66,7 +66,7 @@ const Data = () => {
               nucleaReactorData={nucleaReactorData}
             />
 
-            <DataETF etfData={etfData} etfChartData={etfChartData}/>
+            <DataETF etfData={etfData} etfChartData={etfChartData} />
             <DataMiscelaneous nationsCommittingData={nationsCommittingData} />
           </>
         ) : null}
@@ -93,7 +93,9 @@ const Data = () => {
           />
         ) : null}
 
-        {selectedCategory === "etf" ? <DataETF etfData={etfData} /> : null}
+        {selectedCategory === "etf" ? (
+          <DataETF etfData={etfData} etfChartData={etfChartData} />
+        ) : null}
 
         {selectedCategory === "miscelaneous" ? (
           <DataMiscelaneous nationsCommittingData={nationsCommittingData} />

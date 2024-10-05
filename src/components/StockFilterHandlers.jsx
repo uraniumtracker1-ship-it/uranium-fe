@@ -1,4 +1,115 @@
-// StockFilterHandlers.js
+// // StockFilterHandlers.js
+// import { useState, useEffect } from "react";
+
+// const StockFilterHandlers = (stocksInvestmentsTable) => {
+//   const [filteredData, setFilteredData] = useState([]);
+//   const [currentPage, setCurrentPage] = useState(1);
+//   const [selectedTypes, setSelectedTypes] = useState("All");
+//   const [selectedExchanges, setSelectedExchanges] = useState("All");
+//   const [selectedCountries, setSelectedCountries] = useState(["All"]);
+//   const [selectedMineCountries, setSelectedMineCountries] = useState(["All"]);
+//   const [selectedMarketCap, setSelectedMarketCap] = useState("All");
+//   const [selectedYTD, setSelectedYTD] = useState("All");
+
+//   useEffect(() => {
+//     if (
+//       Array.isArray(stocksInvestmentsTable) &&
+//       stocksInvestmentsTable.length
+//     ) {
+//       setFilteredData(stocksInvestmentsTable);
+//     } else {
+//       setFilteredData([]);
+//     }
+//   }, [stocksInvestmentsTable]);
+
+//   const handleTypeChange = (event) => {
+//     setSelectedTypes(event.target.value);
+//     setCurrentPage(1);
+//   };
+
+//   const handleExchangeChange = (event) => {
+//     setSelectedExchanges(event.target.value);
+//     setCurrentPage(1);
+//   };
+
+//   const handleCountryChange = (event) => {
+//     const { options } = event.target;
+//     const values = Array.from(options)
+//       .filter((o) => o.selected)
+//       .map((o) => o.value);
+//     setSelectedCountries(values.length ? values : ["All"]);
+//     setCurrentPage(1);
+//   };
+
+//   const handleMineLocationChange = (event) => {
+//     const { options } = event.target;
+//     const values = Array.from(options)
+//       .filter((o) => o.selected)
+//       .map((o) => o.value);
+//     setSelectedMineCountries(values.length ? values : ["All"]);
+//     setCurrentPage(1);
+//   };
+
+//   const handleMarketCapChange = (event) => {
+//     const value = event.target.value;
+//     setSelectedMarketCap(
+//       value !== "All" ? value.split(",").map(Number) : "All"
+//     );
+//     setCurrentPage(1);
+//   };
+
+//   const handleYTDChange = (event) => {
+//     const value = event.target.value;
+//     setSelectedYTD(value !== "All" ? value.split(",").map(Number) : "All");
+//     setCurrentPage(1);
+//   };
+
+//   const filteredByAllCriteria = filteredData.filter((stock) => {
+//     const typeMatch =
+//       selectedTypes === "All" || selectedTypes === stock.stock_type;
+//     const exchangeMatch =
+//       selectedExchanges === "All" || selectedExchanges === stock.stock_exchange;
+//     const countryMatch =
+//       selectedCountries.includes("All") ||
+//       selectedCountries.includes(stock.domiciled);
+//     const mineLocationMatch =
+//       selectedMineCountries.includes("All") ||
+//       selectedMineCountries.includes(stock.mine_location);
+
+//     let marketCapMatch =
+//       selectedMarketCap === "All" || stock.marketcap <= selectedMarketCap;
+//     let ytdMatch = selectedYTD === "All" || stock.ytd >= selectedYTD;
+
+//     return (
+//       typeMatch &&
+//       exchangeMatch &&
+//       countryMatch &&
+//       mineLocationMatch &&
+//       marketCapMatch &&
+//       ytdMatch
+//     );
+//   });
+
+//   return {
+//     filteredByAllCriteria,
+//     currentPage,
+//     setCurrentPage,
+//     selectedTypes,
+//     selectedExchanges,
+//     selectedCountries,
+//     selectedMineCountries,
+//     selectedMarketCap,
+//     selectedYTD,
+//     handleTypeChange,
+//     handleExchangeChange,
+//     handleCountryChange,
+//     handleMineLocationChange,
+//     handleMarketCapChange,
+//     handleYTDChange,
+//   };
+// };
+
+// export default StockFilterHandlers;
 import { useState, useEffect } from "react";
 
 const StockFilterHandlers = (stocksInvestmentsTable) => {
@@ -52,15 +163,23 @@ const StockFilterHandlers = (stocksInvestmentsTable) => {
 
   const handleMarketCapChange = (event) => {
     const value = event.target.value;
-    setSelectedMarketCap(
-      value !== "All" ? value.split(",").map(Number) : "All"
-    );
+    if (value === "All") {
+      setSelectedMarketCap("All");
+    } else {
+      const range = value.split(",").map(Number);
+      setSelectedMarketCap(range);
+    }
     setCurrentPage(1);
   };
 
   const handleYTDChange = (event) => {
     const value = event.target.value;
-    setSelectedYTD(value !== "All" ? value.split(",").map(Number) : "All");
+    if (value === "All") {
+      setSelectedYTD("All");
+    } else {
+      const range = value.split(",").map(Number); // Expecting a range like "0,10" for example
+      setSelectedYTD(range);
+    }
     setCurrentPage(1);
   };
 
@@ -76,9 +195,19 @@ const StockFilterHandlers = (stocksInvestmentsTable) => {
       selectedMineCountries.includes("All") ||
       selectedMineCountries.includes(stock.mine_location);
 
+    // Market cap match logic
     let marketCapMatch =
-      selectedMarketCap === "All" || stock.marketcap <= selectedMarketCap;
-    let ytdMatch = selectedYTD === "All" || stock.ytd >= selectedYTD;
+      selectedMarketCap === "All" ||
+      (Array.isArray(selectedMarketCap) &&
+        stock.marketcap >= selectedMarketCap[0] &&
+        stock.marketcap <= selectedMarketCap[1]);
+
+    // Adjusted YTD match logic
+    let ytdMatch =
+      selectedYTD === "All" ||
+      (Array.isArray(selectedYTD) &&
+        stock.ytd >= selectedYTD[0] &&
+        stock.ytd <= selectedYTD[1]);
 
     return (
       typeMatch &&

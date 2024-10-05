@@ -3,7 +3,13 @@ import ReactApexChart from "react-apexcharts";
 
 const ETFChartsURNM = ({ data }) => {
   // Extracting the URNM return data
+  if (!data || !data[0]?.three_year_returns?.URNM) {
+    return <p className="text-white">No data available for URNM.</p>;
+  }
+
   const urnmData = data[0].three_year_returns.URNM;
+
+  // console.log(urnmData);
 
   // Format data for candlestick chart
   const chartData = urnmData.map((item) => {
@@ -83,7 +89,7 @@ const ETFChartsURNM = ({ data }) => {
         type="candlestick"
         height={350}
       />
-        <p className="mt-6 text-white text-center text-lg">URNM</p>
+      <p className="mt-6 text-white text-center text-lg">URNM</p>
     </div>
   );
 };

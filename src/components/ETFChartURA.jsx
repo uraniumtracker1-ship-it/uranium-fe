@@ -3,6 +3,9 @@ import ReactApexChart from "react-apexcharts";
 
 const ETFChartURA = ({ data }) => {
   // Extracting the URA return data
+  if (!data || !data[0]?.three_year_returns?.URA) {
+    return <p className="text-white">No data available for URA.</p>;
+  }
   const uraData = data[0].three_year_returns.URA;
 
   // Format data for candlestick chart

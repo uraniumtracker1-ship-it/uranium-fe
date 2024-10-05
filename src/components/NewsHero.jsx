@@ -40,8 +40,8 @@ const NewsHero = ({ newsData }) => {
   if (!newsData || newsData?.length == 0) {
     return <Loader />;
   }
-  console.log("Hello HERE WE ARE CHECKING NEWSDATA");
-  console.log(newsData);
+
+  // console.log(newsData);
 
   return (
     <div className="py-16 px-0 md:px-0 md:py-20">
