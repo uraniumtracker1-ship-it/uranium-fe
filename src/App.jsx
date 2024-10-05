@@ -51,6 +51,7 @@ import Data2UpcomingR from "./pages/data_subpages/Data2UpcomingR";
 import Data2ODFProjectedElectricity from "./pages/data_subpages/Data2ODFProjectedElectricity";
 import Data2ODFGlobalP from "./pages/data_subpages/Data2ODFGlobalP";
 import Data2ODFAiData from "./pages/data_subpages/Data2ODFAiData";
+import Data2AgeOfR from "./pages/data_subpages/Data2AgeOfR";
 const App = () => {
   useEffect(() => {
     // Prefetch other pages after Home is loaded
@@ -253,6 +254,14 @@ const App = () => {
             element={
               <DataProvider>
                 <Data2ODFAiData />
+              </DataProvider>
+            }
+          />
+          <Route
+            path="/age-of-reactors"
+            element={
+              <DataProvider>
+                <Data2AgeOfR />
               </DataProvider>
             }
           />
