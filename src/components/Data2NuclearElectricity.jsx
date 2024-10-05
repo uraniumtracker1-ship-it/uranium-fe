@@ -155,8 +155,7 @@ const Data2NuclearElectricity = () => {
         up 58 TWh from 2544 TWh in 2022, but still down 51 TWh on the 2653 TWh
         generated in 2021. A key contributor to the recovery in 2023 was the 42
         TWh increase in generation in France, recovering around half of the
-        reduction in output that was caused by extended outages the previous
-        year.
+        reduction in output.
       </p>
     </div>
   );
