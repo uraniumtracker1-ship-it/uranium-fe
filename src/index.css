@@ -263,10 +263,13 @@ input[type="checkbox"]:checked::before {
   height: 100%;
 }
 
-
-.activelink{
+.activelink {
   background-color: #27ecab;
   color: #161616;
   font-weight: 700;
   border: 1px solid #27ecab;
+}
+
+::-webkit-calendar-picker-indicator {
+  filter: invert(1);
 }

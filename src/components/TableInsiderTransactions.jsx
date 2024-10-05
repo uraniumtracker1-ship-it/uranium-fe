@@ -55,7 +55,7 @@ const TableInsiderTransactions = ({ homeData, rowsPerPage = 15 }) => {
     <div className="w-full mb-10 lg:mb-0" id="uranium-table-section">
       <div id="uranium-compo" className="overflow-x-auto bg-black1">
         <div className="component-uranium" id="uranium-stocks">
-          <div className=" overflow-y-auto">
+          <div className="overflow-y-auto">
             <table className="w-full uranium-stocks-table min-w-[600px] mb-8">
               <thead className="bg-bg text-white/30 border-b border-white/10">
                 <tr>
@@ -74,7 +74,6 @@ const TableInsiderTransactions = ({ homeData, rowsPerPage = 15 }) => {
                   <th className="px-2 py-2 md:px-5 md:py-[16px] text-left text-[10px] md:text-[11px] font-medium uppercase tracking-wider">
                     Trade Type
                   </th>
-
                   <th className="px-2 py-2 md:px-4 md:py-[16px] text-left text-[10px] md:text-[11px] font-medium uppercase tracking-wider">
                     Price
                   </th>
@@ -90,41 +89,55 @@ const TableInsiderTransactions = ({ homeData, rowsPerPage = 15 }) => {
                 </tr>
               </thead>
               <tbody className="bg-bg text-gray-300">
-                {paginatedData.map((data) => (
-                  <tr
-                    key={data.id}
-                    className="hover:bg-zinc-800/30 py-2 border-b border-white/10 text-[13px] text-start"
-                  >
-                    <td
-                      className="px-4 py-[16px]"
-                      dangerouslySetInnerHTML={{
-                        __html: getCountryFlag(data.country),
-                      }}
-                    ></td>
-                    <td className="px-5 py-[16px] font-semibold">
-                      {data.ticker}
+                {paginatedData.length === 0 ? (
+                  <tr>
+                    <td colSpan="9" className="text-center py-4 ">
+                      No Data Available
                     </td>
-                    <td className="px-4 py-[16px]">{data.insider_name}</td>
-                    <td className="px-5 py-[16px] text-[14px]">
-                      {data.title}
-                    </td>
-                    <td className="px-5 py-[16px] text-[14px]">
-                      {data.trade_type}
-                    </td>
-                    <td className="px-4 py-[16px]">
-                      {formatLargeNumber(data.price)}
-                    </td>
-                    <td className={`px-4 py-[16px] ${getColorClass(data.qty)}`}>
-                      {formatLargeNumber(data.qty)}
-                    </td>
-                    <td
-                      className={`px-4 py-[16px] ${getColorClass(data.owned)}`}
-                    >
-                      {formatLargeNumber(data.owned)}
-                    </td>
-                    <td className="px-4 py-[16px]">{data.transaction_date}</td>
                   </tr>
-                ))}
+                ) : (
+                  paginatedData.map((data) => (
+                    <tr
+                      key={data.id}
+                      className="hover:bg-zinc-800/30 py-2 border-b border-white/10 text-[13px] text-start"
+                    >
+                      <td
+                        className="px-4 py-[16px]"
+                        dangerouslySetInnerHTML={{
+                          __html: getCountryFlag(data.country),
+                        }}
+                      ></td>
+                      <td className="px-5 py-[16px] font-semibold">
+                        {data.ticker}
+                      </td>
+                      <td className="px-4 py-[16px]">{data.insider_name}</td>
+                      <td className="px-5 py-[16px] text-[14px]">
+                        {data.title}
+                      </td>
+                      <td className="px-5 py-[16px] text-[14px]">
+                        {data.trade_type}
+                      </td>
+                      <td className="px-4 py-[16px]">
+                        {formatLargeNumber(data.price)}
+                      </td>
+                      <td
+                        className={`px-4 py-[16px] ${getColorClass(data.qty)}`}
+                      >
+                        {formatLargeNumber(data.qty)}
+                      </td>
+                      <td
+                        className={`px-4 py-[16px] ${getColorClass(
+                          data.owned
+                        )}`}
+                      >
+                        {formatLargeNumber(data.owned)}
+                      </td>
+                      <td className="px-4 py-[16px]">
+                        {data.transaction_date}
+                      </td>
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
           </div>
