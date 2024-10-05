@@ -19,7 +19,9 @@ const Data2UpcomingReactors = ({ reactorNuclearData }) => {
         aesthetic.
       </p>
       {/* Make div full width */}
-      <Data2ReactorNuclear data={reactorNuclearData} />
+      <a href="/upcoming-reactor">
+        <Data2ReactorNuclear data={reactorNuclearData} />
+      </a>
     </div>
   );
 };

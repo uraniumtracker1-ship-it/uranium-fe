@@ -47,6 +47,10 @@ import Data2NReactor from "./pages/data_subpages/Data2NReactor";
 import Data2GridConnections from "./pages/data_subpages/Data2GridConnections";
 import Data2CountryVoltage from "./pages/data_subpages/Data2CountryVoltage";
 import Data2TopGeneration from "./pages/data_subpages/Data2TopGeneration";
+import Data2UpcomingR from "./pages/data_subpages/Data2UpcomingR";
+import Data2ODFProjectedElectricity from "./pages/data_subpages/Data2ODFProjectedElectricity";
+import Data2ODFGlobalP from "./pages/data_subpages/Data2ODFGlobalP";
+import Data2ODFAiData from "./pages/data_subpages/Data2ODFAiData";
 const App = () => {
   useEffect(() => {
     // Prefetch other pages after Home is loaded
@@ -178,30 +182,7 @@ const App = () => {
               </DataProvider>
             }
           />
-          <Route
-            path="/reactor-grid-connections"
-            element={
-              <DataProvider>
-                <Data2GridConnections />
-              </DataProvider>
-            }
-          />
-           <Route
-            path="/reactor-grid-connections"
-            element={
-              <DataProvider>
-                <Data2GridConnections />
-              </DataProvider>
-            }
-          />
-           <Route
-            path="/reactor-top-generation"
-            element={
-              <DataProvider>
-                <Data2TopGeneration />
-              </DataProvider>
-            }
-          />
+
           {/* Demand database graphs  */}
           <Route
             path="/demand-nuclear-electricity"
@@ -219,8 +200,62 @@ const App = () => {
               </DataProvider>
             }
           />
-
-
+          <Route
+            path="/reactor-grid-connections"
+            element={
+              <DataProvider>
+                <Data2GridConnections />
+              </DataProvider>
+            }
+          />
+          <Route
+            path="/reactor-country-voltage"
+            element={
+              <DataProvider>
+                <Data2CountryVoltage />
+              </DataProvider>
+            }
+          />
+          <Route
+            path="/reactor-top-generation"
+            element={
+              <DataProvider>
+                <Data2TopGeneration />
+              </DataProvider>
+            }
+          />
+          <Route
+            path="/upcoming-reactor"
+            element={
+              <DataProvider>
+                <Data2UpcomingR />
+              </DataProvider>
+            }
+          />
+          <Route
+            path="/projected-electricity-demand"
+            element={
+              <DataProvider>
+                <Data2ODFProjectedElectricity />
+              </DataProvider>
+            }
+          />
+          <Route
+            path="/global-policy-initiatives"
+            element={
+              <DataProvider>
+                <Data2ODFGlobalP />
+              </DataProvider>
+            }
+          />
+          <Route
+            path="/ai-data-center"
+            element={
+              <DataProvider>
+                <Data2ODFAiData />
+              </DataProvider>
+            }
+          />
 
           {/* calendar  */}
           <Route

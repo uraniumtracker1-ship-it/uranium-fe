@@ -13,7 +13,10 @@ const Data2ODFGlobalPolicy = ({ data }) => {
 
       <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 gap-7 ">
         <Data2ODFGlobalPolicyCards data={data} />
-        <Data2ODFGlobalPolicyChart data={data} />
+
+        <a href="/global-policy-initiatives">
+          <Data2ODFGlobalPolicyChart data={data} />
+        </a>
       </div>
     </div>
   );
