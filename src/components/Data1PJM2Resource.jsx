@@ -1,0 +1,120 @@
+import React, { useState } from "react";
+import Chart from "react-apexcharts";
+
+const Data1PJM2Resource = () => {
+  const [chartData] = useState({
+    series: [
+      {
+        name: "PJM Capacity Market Auction Resource Clearing Price (RTO)",
+        type: "column",
+        data: [44, 39, 174, 136, 120, 126, 59, 100, 165, 179, 140, 270],
+      },
+      {
+        name: "U3O8 (RHS)",
+        type: "line",
+        data: [90, 85, 74, 65, 55, 39, 35, 34, 25, 34, 50, 100],
+      },
+    ],
+    options: {
+      chart: {
+        background: "#", // Dark theme background
+        foreColor: "#ffffff", // White text for dark theme
+        toolbar: {
+          show: false,
+        },
+      },
+      stroke: {
+        width: [0, 2],
+      },
+      plotOptions: {
+        bar: {
+          borderRadius: 5,
+          columnWidth: "50%",
+        },
+      },
+      dataLabels: {
+        enabled: false,
+      },
+      colors: ["#29b6f6", "#f44336"], // Bar and line colors
+      xaxis: {
+        categories: [
+          "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", 
+          "2015", "2016", "2017", "2025",
+        ],
+        labels: {
+          style: {
+            colors: "#ffffff", // White X-axis labels
+            fontSize:10
+          },
+        },
+      },
+      yaxis: [
+        {
+          title: {
+            text: "PJM Clearing Price ($/MWh)",
+            style: {
+              color: "#ffffff",
+              fontSize: 10,
+            //   fontWeight: 500
+            },
+          },
+          labels: {
+            style: {
+              colors: "#ffffff", // White Y-axis labels
+              fontSize:10
+            },
+          },
+        },
+        {
+          opposite: true,
+          title: {
+            text: "$/lb U3O8",
+            style: {
+              color: "#ffffff",
+              fontSize: 10,
+            },
+          },
+          labels: {
+            style: {
+              colors: "#ffffff", // White labels for right Y-axis
+            },
+          },
+        },
+      ],
+      legend: {
+        labels: {
+          colors: "#ffffff", // White legend text
+        },
+      },
+      grid: {
+        borderColor: "#4444444f", // Darker grid lines
+      },
+      tooltip: {
+        theme: "dark", // Dark theme tooltip
+      },
+      title: {
+        // text: "PJM resource clearing price versus U3O8",
+        style: {
+          color: "#ffffff",
+        },
+      },
+    },
+  });
+
+  return (
+    <div className="bg-zinc-800/4 border border-[#373535] rounded-lg shadow-md p-5 px-5">
+      {/* Chart */}
+      <Chart
+        options={chartData.options}
+        series={chartData.series}
+        type="line"
+        height={360}
+      />
+      <h1 className="font-bold text-white text-lg lg:text-xl mt-2">
+        PJM resource clearing price versus U3O8*
+      </h1>
+    </div>
+  );
+};
+
+export default Data1PJM2Resource;

@@ -1,5 +1,6 @@
 import Data1BullMarket from "./Data1BullMarket";
 import Data1NuclearElectricity from "./Data1NuclearElectricity";
+import Data1PJM2Resource from "./Data1PJM2Resource";
 import Data1PJMResource from "./Data1PJMResource";
 import Data1SWUOver from "./Data1SWUOver";
 import Data1UraniumSpotPrice from "./Data1UraniumSpotPrice";
@@ -24,7 +25,10 @@ const DataPricePremiums = ({
         Lorem, ipsum dolor sit amet consectetur adipisicing elit. Molestias
         expedita id accusantium quos, repellendus, adipisci quibusdam quo vero,
         reiciendis suscipit temporibus eos officia odit harum repellat maxime
-        nam possimus consectetur. Lorem ipsum dolor sit amet consectetur adipisicing elit. Laboriosam dignissimos inventore porro beatae at saepe nihil, magni error sint aspernatur consectetur odit aliquam, animi incidunt. Quam eum iusto iure alias?
+        nam possimus consectetur. Lorem ipsum dolor sit amet consectetur
+        adipisicing elit. Laboriosam dignissimos inventore porro beatae at saepe
+        nihil, magni error sint aspernatur consectetur odit aliquam, animi
+        incidunt. Quam eum iusto iure alias?
       </p>
 
       {/* charts */}
@@ -32,7 +36,8 @@ const DataPricePremiums = ({
         {/* The first 3 charts */}
         <Data1UraniumSpotPrice data={pricesData} />
         <Data1BullMarket data={bullMarketData} />
-        <Data1PJMResource data={pjmData} />{" "}
+        {/* <Data1PJMResource data={pjmData} />{" "} */}
+        <Data1PJM2Resource />
       </div>
 
       {/* The last two charts taking half width each */}
