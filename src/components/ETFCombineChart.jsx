@@ -78,7 +78,7 @@ const ETFCombineChart = ({ data }) => {
   ];
 
   return (
-    <div className='bg-black1 p- mt- rounded-md grid grid-cols-1 gap-4'>
+    <div className='border border-[#373535] rounded-lg shadow-md p-5 px-7'>
       <Chart 
         options={chartOptions} 
         series={chartSeries} 
