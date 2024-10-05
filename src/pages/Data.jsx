@@ -9,6 +9,7 @@ import DataDemandDatabase from "../components/DataDemandDatabase";
 import DataMiscelaneous from "../components/DataMiscelaneous";
 import DataETF from "../components/DataETF";
 import { DataContext } from "../context/DataContext";
+import DataSupply from "../components/DataSupply";
 
 const Data = () => {
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -65,6 +66,7 @@ const Data = () => {
               aiDataCenterData={aiDataCenterData}
               nucleaReactorData={nucleaReactorData}
             />
+            <DataSupply />
 
             <DataETF etfData={etfData} etfChartData={etfChartData} />
             <DataMiscelaneous nationsCommittingData={nationsCommittingData} />
@@ -92,6 +94,8 @@ const Data = () => {
             nucleaReactorData={nucleaReactorData}
           />
         ) : null}
+
+        {selectedCategory === "supply" ? <DataSupply /> : null}
 
         {selectedCategory === "etf" ? (
           <DataETF etfData={etfData} etfChartData={etfChartData} />
