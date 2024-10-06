@@ -25,12 +25,14 @@ const UraniumTableGainers = ({ homeData }) => {
 
   // Function to get the flag SVG based on country name
   const getCountryFlag = (countryName) => {
+    if (!countryName || typeof countryName !== "string") {
+      return "";
+    }
     const country = flags.countries.find(
       (flag) => flag.name.toLowerCase() === countryName.toLowerCase()
     );
-    return country ? country.svg : countryName; // Return SVG if found, otherwise return the country name
+    return country ? country.svg : countryName;
   };
-
   // Make sure that homeData and homeData.top_gainers exist
   if (!homeData || !homeData.top_gainers) {
     return <p>Loading...</p>;
