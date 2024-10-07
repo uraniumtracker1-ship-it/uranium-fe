@@ -28,7 +28,9 @@ const Data5SupplyUraniumProduction = () => {
               <tr key={country}>
                 <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/40 font-light">{country}</td>
                 {years.map((year) => (
-                  <td key={year} className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/40 font-light">{data[year] || "N/A"}</td>
+                  <td key={year} className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/40 font-light">
+                    {country === "% of world demand" ? `${data[year] || "0"}%` : data[year] || "0"}
+                  </td>
                 ))}
               </tr>
             ))}
