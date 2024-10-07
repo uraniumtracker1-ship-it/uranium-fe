@@ -31,35 +31,36 @@ const Data1BullMarket = ({ data }) => {
     xaxis: {
       categories: years, // X-axis labels (Years)
       title: {
-        text: "Year",
+        // text: "Year",
         style: {
-          color: "#D1D5DB", // Light text for X-axis title
+          color: "#161616", // Light text for X-axis title
         },
       },
       labels: {
         style: {
-          colors: "#D1D5DB", // Light labels for X-axis
+          colors: "#9ca3af63", // Light labels for X-axis
         },
       },
     },
     yaxis: {
       title: {
-        text: "Price in USD",
+        // text: "Price in USD",
         style: {
           color: "#D1D5DB", // Light text for Y-axis title
         },
       },
       labels: {
         style: {
-          colors: "#D1D5DB", // Light labels for Y-axis
+          colors: "#9ca3af63", // Light labels for Y-axis
         },
       },
     },
     stroke: {
       curve: "smooth", // Smooth curve for the line
+      width: 3
     },
     grid: {
-      borderColor: "#374151", // Subtle dark grid lines
+      borderColor: "#2727274b", // Subtle dark grid lines
     },
     animations: {
       enabled: false, // Disable animations that might cause interference
@@ -77,7 +78,7 @@ const Data1BullMarket = ({ data }) => {
         color: "#F9FAFB",
       },
     },
-    colors: ["#4ade80"], // Solid green line color
+    colors: ["#ffce08"], // Solid green line color
   };
 
   const series = [
@@ -88,26 +89,21 @@ const Data1BullMarket = ({ data }) => {
   ];
 
   return (
-    <div className="bg-zinc-800/4 border border-[#373535] rounded-lg shadow-md p-5 px-7">
-      <div className="">
-        {" "}
-        {/* Dark background container */}
-        {/* ApexCharts component */}
-        <div className="py-3 mt- h-[300px] sm:h-[325px]">
-          <ReactApexChart
-            options={options}
-            series={series}
-            type="line"
-            height={360}
-          />
-        </div>
-        <h1 className="font-bold text-white text-lg lg:text-xl mt-[5.5rem]">
-          New Uranium Bull Market is Underway, Potentially with Room to Run
-        </h1>
-        <p className="font-medium text-gray-400 mt-2 text-[14px]">
-          {/* Add description or additional content here */}
-        </p>
+    <div className="bg-zinc-800/4 borde border-[#373535] rounded-lg shadow-md p- px-">
+      <div className="-ml-[16px] pr-2">
+        <ReactApexChart
+          options={options}
+          series={series}
+          type="line"
+          height={240}
+        />
       </div>
+      <h1 className="font-bold text-white text-lg lg:text-xl mt-4">
+        New Uranium Bull Market is Underway, Potentially with Room to Run
+      </h1>
+      <p className="font-medium text-gray-400 mt-2 text-[14px]">
+        {/* Add description or additional content here */}
+      </p>
     </div>
   );
 };

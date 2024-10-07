@@ -55,51 +55,59 @@ const Data1SWUOver = ({ data }) => {
         enabled: false, // Disable zooming when scrolling
       },
     },
+    colors: ["#ffce08", "#832fe3"],
+    legend: {
+      show: false,
+    },
+    stroke: {
+      curve: "smooth", // Smooth curve for the line
+      width: 3,
+    },
     title: {
       // text: data.graphTitle,
       align: "left",
       style: {
         fontSize: "20px",
-        color: "#ffffff",
+        color: "#9ca3af63",
       },
     },
     xaxis: {
       categories: years,
       labels: {
         style: {
-          colors: "#ffffff",
-          fontSize: "9px",
+          colors: "#9ca3af63",
+          fontSize: "1px",
         },
       },
     },
     grid: {
-      borderColor: "#", // Subtle grid lines
+      borderColor: "#2727274b", // Subtle grid lines
     },
     yaxis: [
       {
         title: {
-          text: "U3O8 Spot Price ($/lb)",
+          // text: "U3O8 Spot Price ($/lb)",
           style: {
-            color: "#4ade80",
+            color: "#9ca3af63",
           },
         },
         labels: {
           style: {
-            colors: "#4ade80",
+            colors: "#9ca3af63",
           },
         },
       },
       {
         opposite: true,
         title: {
-          text: "U3O8/SWU Ratio (%)",
+          // text: "U3O8/SWU Ratio (%)",
           style: {
-            color: "#60a5fa",
+            color: "#9ca3af63",
           },
         },
         labels: {
           style: {
-            colors: "#60a5fa",
+            colors: "#9ca3af63",
           },
         },
       },
@@ -120,15 +128,22 @@ const Data1SWUOver = ({ data }) => {
   ];
 
   return (
-    <div className="bg-zinc-800/4 border border-[#373535] rounded-lg shadow-md p-5 px-7 overflow-x-hidden">
-      <Chart options={chartOptions} series={series} type="line" height={350} />
+    <div className="bg-zinc-800/4 borde border-[#373535] rounded-lg shadow-md p- px- overflow-x-hidden">
+      <div className="-ml-[16px] pr-2">
+        <Chart
+          options={chartOptions}
+          series={series}
+          type="line"
+          height={240}
+        />
+      </div>
 
       <h1 className="font-bold text-white text-lg lg:text-xl mt-4">
         {data.graphTitle}
       </h1>
-      <p className="font-medium text-gray-300 mt-2 text-[14px]">
+      {/* <p className="font-medium text-gray-300 mt-2 text-[14px]">
         {data.dataSource}
-      </p>
+      </p> */}
     </div>
   );
 };

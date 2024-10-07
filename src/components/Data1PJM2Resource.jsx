@@ -18,7 +18,7 @@ const Data1PJM2Resource = () => {
     options: {
       chart: {
         background: "#", // Dark theme background
-        foreColor: "#ffffff", // White text for dark theme
+        foreColor: "#9ca3af63", // White text for dark theme
         toolbar: {
           show: false,
         },
@@ -31,14 +31,14 @@ const Data1PJM2Resource = () => {
       },
       plotOptions: {
         bar: {
-          borderRadius: 5,
-          columnWidth: "50%",
+          borderRadius: 2,
+          columnWidth: "76%",
         },
       },
       dataLabels: {
         enabled: false,
       },
-      colors: ["#29b6f6", "#f44336"], // Bar and line colors
+      colors: ["#832fe3", "#aa2121"], // Bar and line colors
       xaxis: {
         categories: [
           "2007",
@@ -56,7 +56,7 @@ const Data1PJM2Resource = () => {
         ],
         labels: {
           style: {
-            colors: "#ffffff", // White X-axis labels
+            colors: "#9ca3af63", // White X-axis labels
             fontSize: 10,
           },
         },
@@ -64,16 +64,16 @@ const Data1PJM2Resource = () => {
       yaxis: [
         {
           title: {
-            text: "PJM Clearing Price ($/MWh)",
+            // text: "PJM Clearing Price ($/MWh)",
             style: {
-              color: "#ffffff",
+              color: "#9ca3af63",
               fontSize: 10,
               //   fontWeight: 500
             },
           },
           labels: {
             style: {
-              colors: "#ffffff", // White Y-axis labels
+              colors: "#9ca3af63", // White Y-axis labels
               fontSize: 10,
             },
           },
@@ -81,26 +81,27 @@ const Data1PJM2Resource = () => {
         {
           opposite: true,
           title: {
-            text: "$/lb U3O8",
+            // text: "$/lb U3O8",
             style: {
-              color: "#ffffff",
+              color: "#9ca3af63",
               fontSize: 10,
             },
           },
           labels: {
             style: {
-              colors: "#ffffff", // White labels for right Y-axis
+              colors: "#9ca3af63", // White labels for right Y-axis
             },
           },
         },
       ],
       legend: {
+        show: false,
         labels: {
-          colors: "#ffffff", // White legend text
+          colors: "#9ca3af63", // White legend text
         },
       },
       grid: {
-        borderColor: "#4444444f", // Darker grid lines
+        borderColor: "#2727274b", // Darker grid lines
       },
       tooltip: {
         theme: "dark", // Dark theme tooltip
@@ -108,22 +109,24 @@ const Data1PJM2Resource = () => {
       title: {
         // text: "PJM resource clearing price versus U3O8",
         style: {
-          color: "#ffffff",
+          color: "#9ca3af63",
         },
       },
     },
   });
 
   return (
-    <div className="bg-zinc-800/4 border border-[#373535] rounded-lg shadow-md p-5 px-5">
+    <div className="bg-zinc-800/4 borde border-[#373535] rounded-lg shadow-md p- px-">
       {/* Chart */}
-      <Chart
-        options={chartData.options}
-        series={chartData.series}
-        type="line"
-        height={400}
-      />
-      <h1 className="font-bold text-white text-lg lg:text-xl mt-[2.1rem]">
+      <div className="-ml-[16px] pr-2">
+        <Chart
+          options={chartData.options}
+          series={chartData.series}
+          type="line"
+          height={240}
+        />
+      </div>
+      <h1 className="font-bold text-white text-lg lg:text-xl mt-4">
         PJM resource clearing price versus U3O8*
       </h1>
     </div>

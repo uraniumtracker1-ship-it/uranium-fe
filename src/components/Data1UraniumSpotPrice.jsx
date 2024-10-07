@@ -22,6 +22,9 @@ const UraniumBarChart = ({ data }) => {
         enabled: false, // Disable zooming when scrolling
       },
     },
+    legend: {
+      show: false, // Hide the legend
+    },
     title: {
       // text: "Uranium Prices Comparison",
       align: "center",
@@ -35,25 +38,25 @@ const UraniumBarChart = ({ data }) => {
       categories: years,
       labels: {
         style: {
-          colors: "#9CA3AF", // Light gray for labels
+          colors: "#9ca3af63", // Light gray for labels
         },
       },
     },
     yaxis: {
       title: {
-        text: "Price (USD)",
+        // text: "Price (USD)",
         style: {
           color: "#9CA3AF",
         },
       },
       labels: {
         style: {
-          colors: "#9CA3AF",
+          colors: "#9ca3af63",
         },
       },
     },
     grid: {
-      borderColor: "#", // Subtle grid lines
+      borderColor: "#2727274b", // Subtle grid lines
     },
     tooltip: {
       theme: "dark", // Dark-themed tooltip
@@ -76,8 +79,8 @@ const UraniumBarChart = ({ data }) => {
     plotOptions: {
       bar: {
         horizontal: false,
-        borderRadius: 4,
-        columnWidth: "50%",
+        borderRadius: 2,
+        columnWidth: "52%",
       },
     },
   };
@@ -86,23 +89,23 @@ const UraniumBarChart = ({ data }) => {
     {
       name: "Start Price",
       data: startPrices,
-      color: "#4ade80", // Green for start prices
+      color: "#09a90c", // Green for start prices
     },
     {
       name: "End Price",
       data: endPrices,
-      color: "#f87171", // Red for end prices
+      color: "#aa2121", // Red for end prices
     },
   ];
 
   return (
-    <div className="bg-zinc-800/4 border border-[#373535] rounded-lg shadow-md p-5 px-7">
-      <div className="rounded-md">
+    <div className="bg-zinc-800/4 borde border-[#373535] rounded-lg shadow-md p- px-">
+      <div className="rounded-md -ml-[16px] pr-2">
         <ReactApexChart
           options={options}
           series={series}
           type="bar"
-          height={350}
+          height={240}
         />
       </div>
       <h1 className="font-bold text-white text-lg lg:text-xl mt-4">
