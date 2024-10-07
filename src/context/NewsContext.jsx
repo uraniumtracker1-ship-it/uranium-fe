@@ -29,7 +29,7 @@ export const NewsProvider = ({ children }) => {
           try {
             const response = await axios.get(`${apiUrl}${siteName}`);
 
-            console.log("fetchNews --- response", response.data);   // Add this line to inspect the data
+            console.log("fetchNews --- response", response.data); // Add this line to inspect the data
 
             setData(response.data);
           } catch (err) {
@@ -46,9 +46,13 @@ export const NewsProvider = ({ children }) => {
           fetchNews("INFORM_KZ", setInformKzData),
           fetchNews("NORTHERN_MINER", setNorthernMinerData),
           axios
-            .get(`https://web-production-d96b.up.railway.app/api/press-release/`)
+            .get(
+              `https://web-production-d96b.up.railway.app/api/press-release/`
+            )
             .then((response) => setPressReleaseData(response.data))
-            .catch((err) => console.error("Error fetching press releases: ", err)),
+            .catch((err) =>
+              console.error("Error fetching press releases: ", err)
+            ),
         ]);
 
         setLoading(false);
