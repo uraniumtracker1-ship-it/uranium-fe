@@ -3,7 +3,7 @@ import img from "../assets/SMR.png";
 const Data3SmallModularReactor = () => {
   return (
     <div className="bg-black1 w-full mt-20 overflow-hidden">
-      <h1 className="font-bold text-black1 text-start text-xl mt-3 bg-gradient-to-r from-lime2 via-lime2/80 to-transparent py-1 pl-4 pr-14 w-fit">
+      <h1 className="font-bold frank text-white text-start text-[16px] md:text-[25px] mt-3 py-1 w-fit">
         Small Modular Reactor
       </h1>
       <div className="w-full h-auto mt-10">
