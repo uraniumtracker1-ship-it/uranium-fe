@@ -26,7 +26,6 @@ const News = () => {
     return <Loader />;
   }
 
-
   if (error) {
     return <div>Error: {error.message}</div>;
   }
@@ -34,7 +33,7 @@ const News = () => {
   return (
     <div>
       <Navbar />
-      <NewsHero newsData={iaeaData} />
+      <NewsHero newsData={worldNuclearData} />
       {/* sec 1  */}
       <div className="flex flex-wrap justify-between px-6 md:px-20 mt-10">
         <div className="w-full md:w-[31%] md:sticky md:top-24 h-[calc(100vh-10px)]">
