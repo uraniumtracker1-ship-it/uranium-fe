@@ -33,14 +33,15 @@ const Investments = () => {
   const [activeTab, setActiveTab] = useState("topPerformers");
 
   const tabs = [
-    // { id: "all", label: "ALL" },
-    { id: "topPerformers", label: "TOP PERFORMERS" },
-    { id: "topLosers", label: "TOP LOSERS" },
-    { id: "mostFollowed", label: "MOST FOLLOWED" },
+    { id: "performers", label: "PERFORMERS" },
+    // { id: "topPerformers", label: "TOP PERFORMERS" },
+    // { id: "topLosers", label: "TOP LOSERS" },
+    // { id: "mostFollowed", label: "MOST FOLLOWED" },
     { id: "investment", label: "INVESTMENT STOCKS" },
     { id: "insiderTransactions", label: "INSIDER TRANSACTIONS" },
     // { id: "uranium", label: "URANIUM STOCKS" },
     { id: "etf", label: "ETF/TRUST HOLDINGS" },
+    { id: "sputTracker", label: "SPUT TRACKER" },
   ];
 
   if (loading) {
@@ -83,23 +84,19 @@ const Investments = () => {
               <Data4ETFChart data={etfData} />
             </>
           )} */}
-          {activeTab === "topPerformers" && (
+          {activeTab === "performers" && (
             <div className="mb-20">
               <InvestmentsTopPerformers stocksData={data} />
-              <div className="mt-10 bg-zinc-800/30 p-8 rounded-md mb-7">
-                <h1 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-white capitalize">
-                  Performance
-                </h1>
-                <PerformanceTable />
-              </div>
+              <InvestmentsTopLosers stocksData={data} />
+              <InvestmentsMostFollowed stocksData={data} />
             </div>
           )}
-          {activeTab === "topLosers" && (
+          {/* {activeTab === "topLosers" && (
             <InvestmentsTopLosers stocksData={data} />
-          )}
-          {activeTab === "mostFollowed" && (
+          )} */}
+          {/* {activeTab === "mostFollowed" && (
             <InvestmentsMostFollowed stocksData={data} />
-          )}
+          )} */}
           {activeTab === "investment" && (
             <InvestmentsStocksList
               stocksInvestmentsTable={stocksInvestmentsTable}
@@ -122,6 +119,14 @@ const Investments = () => {
               <ETFCombineChart data={etfChartData} />
               <Data4ETFChart data={etfData} />
               {/* <InvestmentsETFTable /> */}
+            </div>
+          )}
+          {activeTab === "sputTracker" && (
+            <div className="bg-zinc-800/30 p-8 rounded-md mb-20">
+              <h1 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-white capitalize">
+                Performance
+              </h1>
+              <PerformanceTable />
             </div>
           )}
         </div>
