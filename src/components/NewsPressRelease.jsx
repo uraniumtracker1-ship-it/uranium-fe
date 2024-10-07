@@ -21,9 +21,7 @@ const NewsPressRelease = ({ newsData }) => {
               {/* Card content */}
               <div className="border-b border-white/10 py-6">
                 <p className="text-[10.5px] font-extrabold lato bg-lime1 pt-[3px] py-[2px] px-2 text-[#161616] w-fit mb-4 uppercase">
-                  Fission Uranium{" "}
-                  {news.ticker_symbol === "" ? "N/A" : news.ticker_symbol} Has
-                  Released An Update
+                  {news.ticker_symbol === "" ? "N/A" : news.ticker_symbol} 
                 </p>
                 <h3 className="text-[16px] md:text-xl leading-[25px] capitalize text-white/90 font-semibold  group-hover:text-lime2 mb-4">
                   {news.title}
