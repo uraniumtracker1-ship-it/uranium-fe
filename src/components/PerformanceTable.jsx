@@ -25,7 +25,7 @@ const PerformanceTable = () => {
   ];
 
   return (
-    <div className="overflow-x-auto bg-zinc-800/2  p-6 px-8 rounded-lg w-full">
+    <div className="overflow-x-auto bg-black1  p-6 px-8 rounded-lg w-full">
       <table className="min-w-full table-auto">
         <tbody>
           {Object.keys(data).map((key, index) => (

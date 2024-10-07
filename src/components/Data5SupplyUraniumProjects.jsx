@@ -5,10 +5,10 @@ const UraniumProjectsTable = () => {
   const projects = uraniumProjects.projects;
 
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto bg- py-10 w-full px-1 md:px-20">
       {/* Heading */}
-      <h1 className="font-bold text-black1 text-start text-xl bg-gradient-to-r from-lime2 via-lime2/80 to-transparent py-1 pl-4 pr-14 w-fit mb-4 mt-20">
-        Uranium Production
+      <h1 className="font-semibold frank text-white text-start text-[16px] md:text-[24px] mt- py-1 w-fit">
+        Uranium Project
       </h1>
 
       <div className="overflow-x-auto bg-zinc-800/2 border border-[#373535] p-6 rounded-lg  mt-7">

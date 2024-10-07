@@ -75,14 +75,14 @@ const Data5SupplyAvailabilityOfUranium = () => {
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full pb-20 px-1 md:px-20">
       {/* Heading */}
-      <h1 className="font-bold text-black1 text-start text-xl mt-3 bg-gradient-to-r from-lime2 via-lime2/80 to-transparent py-1 pl-4 pr-14 w-fit mb-4">
+      <h1 className="font-semibold frank text-white text-start text-[16px] md:text-[24px] mt- py-1 w-fit">
         Availability Of Uranium
       </h1>
 
       {/* Flex container for chart and table */}
-      <div className="flex flex-col lg:flex-row items-start lg:space-x-8 space-y-8 lg:space-y-0 w-full mt-7">
+      <div className="flex flex-col lg:flex-row items-start lg:space-x-8 space-y-8 lg:space-y-0 w-full mt-5">
         {/* Table Section */}
         <div className="overflow-x-auto bg-zinc-800/2 border border-[#373535] p-6 rounded-lg w-full lg:w-1/2">
           <h2 className="text-md font-semibold mb-4">Top Uranium Producers</h2>
