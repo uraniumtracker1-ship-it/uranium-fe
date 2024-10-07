@@ -12,8 +12,9 @@ import InvestmentsETFTable from "../components/InvestmentsETFTable";
 import InvestmentTabs from "../components/InvestmentsTabs";
 import InvestmentsInsiderTransaction from "../components/InvestmentsInsiderTransaction";
 import { DataContext } from "../context/DataContext";
-import ETFCharts from "../components/ETFCharts";
 import Data4ETFChart from "../components/Data4ETFChart";
+import ETFCombineChart from "../components/ETFCombineChart";
+import PerformanceTable from "../components/Performancetable";
 
 const Investments = () => {
   const {
@@ -66,6 +67,7 @@ const Investments = () => {
           {activeTab === "all" && (
             <>
               <InvestmentsTopPerformers stocksData={data} />
+              <PerformanceTable />
               <InvestmentsTopLosers stocksData={data} />
               <InvestmentsMostFollowed stocksData={data} />
               <InvestmentsStocksList
@@ -78,13 +80,21 @@ const Investments = () => {
               {/* <InvestmentUraniumTable
                 uraniumStocksTableData={uraniumStocksTable}
               /> */}
-              <ETFCharts data={etfChartData} />
+              <ETFCombineChart data={etfChartData} />
               <Data4ETFChart data={etfData} />
               <InvestmentsETFTable />
             </>
           )}
           {activeTab === "topPerformers" && (
-            <InvestmentsTopPerformers stocksData={data} />
+            <div className="mb-20">
+              <InvestmentsTopPerformers stocksData={data} />
+              <div className="mt-10 bg-zinc-800/30 p-8 rounded-md mb-7">
+                <h1 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-white capitalize">
+                  Performance
+                </h1>
+                <PerformanceTable />
+              </div>
+            </div>
           )}
           {activeTab === "topLosers" && (
             <InvestmentsTopLosers stocksData={data} />
@@ -111,7 +121,7 @@ const Investments = () => {
           {/* {activeTab === "etf" && <InvestmentsETFTable />} */}
           {activeTab === "etf" && (
             <>
-              <ETFCharts data={etfChartData} />
+              <ETFCombineChart data={etfChartData} />
               <Data4ETFChart data={etfData} />
               <InvestmentsETFTable />
             </>
