@@ -1,7 +1,7 @@
 import React from "react";
 import Chart from "react-apexcharts";
 
-const Data1SWUOver = ({ data }) => {
+const Data1SWUOver = () => {
   const years = [
     "1994",
     "1995",
@@ -36,23 +36,25 @@ const Data1SWUOver = ({ data }) => {
   ];
 
   const u3o8Prices = [
-    20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 40, 60, 80, 140, 80, 60, 60, 50, 40,
-    30, 30, 20, 25, 30, 35, 40, 45, 50, 85, 100,
+    10, 11, 12, 11, 10, 11, 12, 13, 14, 19.5, 25, 30, 35, 82.5, 130, 105, 80,
+    65, 50, 55, 60, 50, 40, 35, 30, 27.5, 25, 32.5, 40, 35, 30, 40, 50, 57.5,
+    65,
   ];
 
   const swuRatios = [
-    40, 42, 43, 45, 48, 50, 55, 60, 65, 70, 75, 80, 90, 100, 80, 60, 55, 50, 45,
-    40, 35, 30, 40, 50, 60, 65, 70, 75, 80, 85,
+    10, 12.5, 15, 13.5, 12, 14.5, 18, 20, 22, 24.5, 28, 29, 30, 65, 100, 80, 60,
+    51, 42, 43.5, 45, 43, 38, 36.5, 35, 28.5, 22, 28.5, 35, 31.5, 28, 36.5, 45,
+    52.5, 60,
   ];
 
   // Chart options
   const chartOptions = {
     chart: {
       height: 350,
-      type: "line", // Change to 'bar' for a bar graph
+      type: "line",
       toolbar: { show: false },
       zoom: {
-        enabled: false, // Disable zooming when scrolling
+        enabled: false,
       },
     },
     colors: ["#13b6bf", "#c99a00"],
@@ -60,16 +62,8 @@ const Data1SWUOver = ({ data }) => {
       show: false,
     },
     stroke: {
-      curve: "smooth", // Smooth curve for the line
+      curve: "smooth",
       width: 3,
-    },
-    title: {
-      // text: data.graphTitle,
-      align: "left",
-      style: {
-        fontSize: "20px",
-        color: "#9ca3af4a",
-      },
     },
     xaxis: {
       categories: years,
@@ -81,24 +75,18 @@ const Data1SWUOver = ({ data }) => {
       },
       axisBorder: {
         show: true,
-        color: "#9ca3af4a", // Change this to the desired color for the X-axis line
+        color: "#9ca3af4a",
       },
       axisTicks: {
         show: true,
-        color: "#9ca3af4a", // Change this to the desired color for the tick marks
+        color: "#9ca3af4a",
       },
     },
     grid: {
-      borderColor: "#2727274b", // Subtle grid lines
+      borderColor: "#2727274b",
     },
     yaxis: [
       {
-        title: {
-          // text: "U3O8 Spot Price ($/lb)",
-          style: {
-            color: "#9ca3af4a",
-          },
-        },
         labels: {
           style: {
             colors: "#9ca3af4a",
@@ -107,12 +95,6 @@ const Data1SWUOver = ({ data }) => {
       },
       {
         opposite: true,
-        title: {
-          // text: "U3O8/SWU Ratio (%)",
-          style: {
-            color: "#9ca3af4a",
-          },
-        },
         labels: {
           style: {
             colors: "#9ca3af4a",
@@ -147,11 +129,8 @@ const Data1SWUOver = ({ data }) => {
       </div>
 
       <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
-        {data.graphTitle}
+        Uranium Price and Ratio Over Time
       </h1>
-      {/* <p className="font-medium text-gray-300 mt-2 text-[14px]">
-        {data.dataSource}
-      </p> */}
     </div>
   );
 };
