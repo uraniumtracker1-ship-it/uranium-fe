@@ -38,8 +38,16 @@ const UraniumBarChart = ({ data }) => {
       categories: years,
       labels: {
         style: {
-          colors: "#9ca3af63", // Light gray for labels
+          colors: "#9ca3af2c", // Light gray for labels
         },
+      },
+      axisBorder: {
+        show: true,
+        color: "#9ca3af2c", // Change this to the desired color for the X-axis line
+      },
+      axisTicks: {
+        show: true,
+        color: "#9ca3af2c", // Change this to the desired color for the tick marks
       },
     },
     yaxis: {
@@ -51,7 +59,7 @@ const UraniumBarChart = ({ data }) => {
       },
       labels: {
         style: {
-          colors: "#9ca3af63",
+          colors: "#9ca3af2c",
         },
       },
     },
@@ -81,6 +89,10 @@ const UraniumBarChart = ({ data }) => {
         horizontal: false,
         borderRadius: 2,
         columnWidth: "52%",
+        dataLabels: {
+          enabled: false, // Completely disable data labels
+          position: 'top'
+        },
       },
     },
   };
@@ -89,12 +101,12 @@ const UraniumBarChart = ({ data }) => {
     {
       name: "Start Price",
       data: startPrices,
-      color: "#09a90c", // Green for start prices
+      color: "#1DBF8D", // Green for start prices
     },
     {
       name: "End Price",
       data: endPrices,
-      color: "#aa2121", // Red for end prices
+      color: "#087d5a", // Red for end prices
     },
   ];
 

@@ -18,7 +18,7 @@ const Data1PJM2Resource = () => {
     options: {
       chart: {
         background: "#", // Dark theme background
-        foreColor: "#9ca3af63", // White text for dark theme
+        foreColor: "#9ca3af2c", // White text for dark theme
         toolbar: {
           show: false,
         },
@@ -38,7 +38,7 @@ const Data1PJM2Resource = () => {
       dataLabels: {
         enabled: false,
       },
-      colors: ["#832fe3", "#aa2121"], // Bar and line colors
+      colors: ["#087d5a", "#B3E8D9"], // Bar and line colors
       xaxis: {
         categories: [
           "2007",
@@ -56,9 +56,17 @@ const Data1PJM2Resource = () => {
         ],
         labels: {
           style: {
-            colors: "#9ca3af63", // White X-axis labels
+            colors: "#9ca3af2c", // White X-axis labels
             fontSize: 10,
           },
+        },
+        axisBorder: {
+          show: true,
+          color: "#9ca3af2c", // Change this to the desired color for the X-axis line
+        },
+        axisTicks: {
+          show: true,
+          color: "#9ca3af2c", // Change this to the desired color for the tick marks
         },
       },
       yaxis: [
@@ -66,14 +74,14 @@ const Data1PJM2Resource = () => {
           title: {
             // text: "PJM Clearing Price ($/MWh)",
             style: {
-              color: "#9ca3af63",
+              color: "#9ca3af2c",
               fontSize: 10,
               //   fontWeight: 500
             },
           },
           labels: {
             style: {
-              colors: "#9ca3af63", // White Y-axis labels
+              colors: "#9ca3af2c", // White Y-axis labels
               fontSize: 10,
             },
           },
@@ -83,13 +91,13 @@ const Data1PJM2Resource = () => {
           title: {
             // text: "$/lb U3O8",
             style: {
-              color: "#9ca3af63",
+              color: "#9ca3af2c",
               fontSize: 10,
             },
           },
           labels: {
             style: {
-              colors: "#9ca3af63", // White labels for right Y-axis
+              colors: "#9ca3af2c", // White labels for right Y-axis
             },
           },
         },
@@ -97,7 +105,7 @@ const Data1PJM2Resource = () => {
       legend: {
         show: false,
         labels: {
-          colors: "#9ca3af63", // White legend text
+          colors: "#9ca3af2c", // White legend text
         },
       },
       grid: {
@@ -109,7 +117,7 @@ const Data1PJM2Resource = () => {
       title: {
         // text: "PJM resource clearing price versus U3O8",
         style: {
-          color: "#9ca3af63",
+          color: "#9ca3af2c",
         },
       },
     },
