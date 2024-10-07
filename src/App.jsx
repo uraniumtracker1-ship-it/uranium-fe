@@ -148,7 +148,9 @@ const App = () => {
             path="/data"
             element={
               <DataProvider>
-                <Data />
+                <InvestmentProvider>
+                  <Data />
+                </InvestmentProvider>
               </DataProvider>
             }
           />

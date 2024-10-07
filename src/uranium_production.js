@@ -1,6 +1,4 @@
-
-
-{
+const uraniumProduction = {
     "Kazakhstan": {
         "2013": 22451,
         "2014": 23127,
@@ -266,3 +264,5 @@
         "2022": 74
     }
 }
+
+export default uraniumProduction

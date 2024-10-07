@@ -63,30 +63,14 @@ const Data5SupplyAvailabilityOfUranium = () => {
   return (
     <div className="w-full">
       {/* Heading */}
-      <h1 className="font-bold text-white text-start text-xl mt-3 bg-gradient-to-r from-lime2 via-lime2/80 to-transparent py-1 pl-4 pr-14 w-fit mb-4">
+      <h1 className="font-bold text-black1 text-start text-xl mt-3 bg-gradient-to-r from-lime2 via-lime2/80 to-transparent py-1 pl-4 pr-14 w-fit mb-4">
         Availability Of Uranium
       </h1>
 
       {/* Flex container for chart and table */}
-      <div className="flex flex-col lg:flex-row items-start lg:space-x-8 space-y-8 lg:space-y-0 w-full">
-        {/* Pie Chart Section */}
-        <div className="w-full lg:w-1/2 flex justify-center">
-          <div className="w-[95%] lg:w-[100%]">
-            {/* Centering the chart */}
-            <div className="mt-5 flex justify-center">
-              <Chart
-                options={chartOptions}
-                series={chartSeries}
-                type="pie"
-                width="500" // Adjusted width
-                height="500" // Adjusted height
-              />
-            </div>
-          </div>
-        </div>
-
+      <div className="flex flex-col lg:flex-row items-start lg:space-x-8 space-y-8 lg:space-y-0 w-full mt-7">
         {/* Table Section with Similar Styling */}
-        <div className="overflow-x-auto bg-zinc-800/20 p-6 rounded-sm w-full lg:w-1/2">
+        <div className="overflow-x-auto bg-zinc-800/2 border border-[#373535] p-6 rounded-lg w-full lg:w-1/2">
           <h2 className="text-md font-semibold mb-4">Top Uranium Producers</h2>
           <table className="min-w-full border-collapse text-start border-b border-white/5">
             <thead>
@@ -112,6 +96,22 @@ const Data5SupplyAvailabilityOfUranium = () => {
               ))}
             </tbody>
           </table>
+        </div>
+
+        {/* Pie Chart Section */}
+        <div className="w-full lg:w-1/2 flex justify-center">
+          <div className="w-[95%] lg:w-[100%]">
+            {/* Centering the chart */}
+            <div className="mt-5 flex justify-center">
+              <Chart
+                options={chartOptions}
+                series={chartSeries}
+                type="pie"
+                width="500" // Adjusted width
+                height="500" // Adjusted height
+              />
+            </div>
+          </div>
         </div>
       </div>
     </div>
