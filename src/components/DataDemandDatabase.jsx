@@ -18,29 +18,22 @@ const DataDemandDatabase = ({
   return (
     <div
       id="demanddatabase"
-      className="border-b border-white/10 pb-20 pt-8 rounded-md"
+      className="border-b border-white/10  pb-20 pt-8 rounded-md"
     >
-      <h2 className="flex items-center text-[1rem] md:text-[1.4rem] ml-[-7px] frank mb-2 lg:mb-3 font-medium text-white capitalize">
-        <i className="ri-menu-4-fill text-lime1 text-bold text-xl mr-2"></i>
+      <h2 className="flex px-1 md:px-20 items-center text-[1rem] md:text-[1.6rem] frank mb-2 lg:mb-3 font-semibold text-white capitalize">
+        <i className="ri-menu-4-fill text-lime1 mr-[7px]"></i>
         Demand Database
       </h2>
-      <p className="text-white/40 text-[16px] mt-2 font-light mb-3 md:mb-12">
+      <p className="text-white/90 px-1 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-16">
         A detailed overview of key nuclear energy metrics and reactor data. It
         features several charts, including global Nuclear Electricity
         Generation, showing a modest recovery in 2023 after previous declines,
-        with France's contribution highlighted. The Nuclear Reactors by Region
-        chart offers insights into the status of reactors worldwide, segmented
-        by operational, under-construction, and planned units. Further charts
-        explore the performance and efficiency of top reactors, as well as
-        Upcoming Reactor Capacities, with a smooth, visually engaging design
-        that compares reactor power output. Together, these data points give
-        stakeholders a comprehensive understanding of nuclear energy demand and
-        the evolving landscape of reactor development and performance.
+        with France's contribution highlighted. 
       </p>
 
       {/* charts */}
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-4 sm:gap-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-20">
+        <div className="grid grid-cols-1  sm:grid-cols-2 gap-6 sm:gap-20 px-1 md:px-20">
           <a href="/demand-nuclear-electricity">
             <Data2NuclearElectricity />
           </a>

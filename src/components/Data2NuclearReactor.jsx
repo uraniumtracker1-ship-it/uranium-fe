@@ -46,24 +46,24 @@ const Data2NuclearReactor = ({ data }) => {
       },
     },
     grid: {
-      borderColor: "#ffffff14", // Optional: set grid color
+      borderColor: "#2727274b", // Optional: set grid color
     },
     title: {
       // text: "Nuclear Reactors by Region",
       align: "left",
       style: {
-        color: "#ffffff7e", // Chart title color
+        color: "#9ca3af4a", // Chart title color
       },
     },
     stroke: {
-      curve: "smooth", // Smooth lines
+      curve: "straight", // Smooth lines
       width: 3,
     },
     xaxis: {
       categories: regions,
       labels: {
         style: {
-          colors: "white", // X-axis labels color
+          colors: "#9ca3af4a", // X-axis labels color
         },
       },
     },
@@ -73,24 +73,20 @@ const Data2NuclearReactor = ({ data }) => {
       },
       labels: {
         style: {
-          colors: "white", // Y-axis labels color
+          colors: "#9ca3af4a", // Y-axis labels color
         },
       },
       min: 0, // Ensure the y-axis starts from 0
     },
     legend: {
-      position: "top",
-      horizontalAlign: "center",
-      labels: {
-        colors: "white", // Legend text color
-      },
+      show: false,
     },
     tooltip: {
       enabled: true, // Ensure tooltips are enabled
       theme: "dark", // Tooltip theme
       style: {
         fontSize: "12px", // Tooltip font size
-        color: "white", // Tooltip text color
+        color: "#9ca3af4a", // Tooltip text color
       },
       marker: {
         show: true, // Show marker on tooltip
@@ -104,28 +100,30 @@ const Data2NuclearReactor = ({ data }) => {
       },
     },
     colors: [
-      "rgba(75, 192, 192, 1)", // Operational Reactors color
-      "rgba(255, 159, 64, 1)", // Under Construction color
-      "rgba(153, 102, 255, 1)", // Planned Reactors color
+      "#1DBF8D", // Operational Reactors color
+      "#087d5a", // Under Construction color
+      "#A6F1E2", // Planned Reactors color
     ],
   };
 
   return (
-    <div className="border border-[#373535] rounded-lg shadow-md p-5 px-7">
-      <div className="py-1 h-auto sm:h-[400px] w-full">
+    <div className="bg-zinc-800/4 borde border-[#373535] rounded-lg shadow-md">
+      <div className="-ml-[16px] pr-2">
         {/* ApexCharts Line Chart */}
         <Chart
           options={chartOptions}
           series={chartData.series}
           type="line"
-          height="100%"
+          height={350}
         />
       </div>
-      <h1 className="font-bold mt-6 text-white text-xl">Nuclear Reactor</h1>
-      <p className="text-white/40 text-[15px] mt-2 font-light">
-        {data.title}. <br /> The Nuclear Reactors by Region chart displays the number
-        of operational, under-construction, and planned reactors across regions,
-        using teal, orange, and purple colors for easy comparison.
+      <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
+        Nuclear Reactor
+      </h1>
+      <p className="text-white/70 text-[15px] mt-2 font-light">
+        {data.title}. <br /> The Nuclear Reactors by Region chart displays the
+        number of operational, under-construction, and planned reactors across
+        regions, using teal, orange, and purple colors for easy comparison.
       </p>
     </div>
   );

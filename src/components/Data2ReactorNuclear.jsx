@@ -29,11 +29,11 @@ const Data2ReactorNuclear = ({ data }) => {
         },
       },
       grid: {
-        borderColor: "rgba(255, 255, 255, 0.1)", // Soft grid lines for subtlety
+        borderColor: "#2727274b", // Soft grid lines for subtlety
         strokeDashArray: 4, // Dashed grid lines for a modern touch
       },
       stroke: {
-        curve: "smooth", // Create the wave effect
+        curve: "straight", // Create the wave effect
         width: 2,
       },
       dataLabels: {
@@ -49,12 +49,12 @@ const Data2ReactorNuclear = ({ data }) => {
           colorStops: [
             {
               offset: 0,
-              color: "rgba(75, 192, 192, 0.6)", // Gradient start
+              color: "#1dbf8c0", // Gradient start
               opacity: 0.6,
             },
             {
               offset: 100,
-              color: "rgba(75, 192, 192, 0.1)", // Gradient end
+              color: "rgba(75, 192, 192, 0.301)", // Gradient end
               opacity: 0.1,
             },
           ],
@@ -64,7 +64,7 @@ const Data2ReactorNuclear = ({ data }) => {
         categories: reactors,
         labels: {
           style: {
-            colors: "#ffffff", // Light text for dark theme
+            colors: "#9ca3af2c", // Light text for dark theme
             fontSize: "7px",
             fontFamily: "Roboto, sans-serif",
             fontWeight: 100,
@@ -80,7 +80,7 @@ const Data2ReactorNuclear = ({ data }) => {
       yaxis: {
         labels: {
           style: {
-            colors: "#ffffff", // Light text for dark theme
+            colors: "#9ca3af2c", // Light text for dark theme
             fontSize: "10px",
             fontFamily: "Roboto, sans-serif",
           },
@@ -88,7 +88,7 @@ const Data2ReactorNuclear = ({ data }) => {
         title: {
           // text: "Gross MWe",
           style: {
-            color: "#ffffff",
+            color: "#9ca3af2c",
             fontSize: "10px",
             fontFamily: "Roboto, sans-serif",
             fontWeight: "200",
@@ -107,7 +107,7 @@ const Data2ReactorNuclear = ({ data }) => {
         align: "left",
         style: {
           fontSize: "12px",
-          color: "#ffffff", // Light title color for dark background
+          color: "#9ca3af2c", // Light title color for dark background
           fontFamily: "Roboto, sans-serif",
           fontWeight: "500",
         },
@@ -115,18 +115,18 @@ const Data2ReactorNuclear = ({ data }) => {
       legend: {
         show: false, // Remove legend for simplicity
       },
-      colors: ["#4BC0C0"], // Same color style
+      colors: ["#1DBF8D"], // Same color style
     },
   };
 
   return (
-    <div className="bg-zinc-800/4 rounded-lg shadow-md p-">
-      <div className="h-96 w-full">
+    <div className="bg-zinc-800/4 shadow-md p-">
+      <div className="">
         <Chart
           options={chartData.options}
           series={chartData.series}
           type="area"
-          height="100%"
+          height={400}
         />
       </div>
       {/* <h1 className="text-white/35 text-[14px]">{data.title}</h1> */}

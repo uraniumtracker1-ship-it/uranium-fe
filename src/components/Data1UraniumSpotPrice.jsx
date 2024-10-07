@@ -1,18 +1,15 @@
 import React from "react";
 import ReactApexChart from "react-apexcharts";
 
-const UraniumBarChart = ({ data }) => {
+const UraniumZigzagChart = ({ data }) => {
   const years = Object.keys(data.data_points_summary);
   const startPrices = years.map(
     (year) => data.data_points_summary[year].start_price
   );
-  const endPrices = years.map(
-    (year) => data.data_points_summary[year].end_price
-  );
 
   const options = {
     chart: {
-      type: "bar",
+      type: "line",
       height: 350,
       background: "#", // Dark background
       toolbar: {
@@ -23,10 +20,9 @@ const UraniumBarChart = ({ data }) => {
       },
     },
     legend: {
-      show: false, // Hide the legend
+      show: false, // Hide the legend for line chart
     },
     title: {
-      // text: "Uranium Prices Comparison",
       align: "center",
       style: {
         fontSize: "12",
@@ -38,28 +34,27 @@ const UraniumBarChart = ({ data }) => {
       categories: years,
       labels: {
         style: {
-          colors: "#9ca3af2c", // Light gray for labels
+          colors: "#9ca3af4a", // Light gray for labels
         },
       },
       axisBorder: {
         show: true,
-        color: "#9ca3af2c", // Change this to the desired color for the X-axis line
+        color: "#9ca3af4a", // X-axis line color
       },
       axisTicks: {
         show: true,
-        color: "#9ca3af2c", // Change this to the desired color for the tick marks
+        color: "#9ca3af4a", // Tick marks color
       },
     },
     yaxis: {
       title: {
-        // text: "Price (USD)",
         style: {
           color: "#9CA3AF",
         },
       },
       labels: {
         style: {
-          colors: "#9ca3af2c",
+          colors: "#9ca3af4a",
         },
       },
     },
@@ -69,31 +64,31 @@ const UraniumBarChart = ({ data }) => {
     tooltip: {
       theme: "dark", // Dark-themed tooltip
       style: {
-        fontSize: "12px", // Adjust the font size if needed
+        fontSize: "12px", // Font size for tooltip
       },
-      fillSeriesColor: false, // Avoid the default tooltip color
+      fillSeriesColor: false, // Avoid default tooltip color
       onDatasetHover: {
         highlightDataSeries: false, // Disable highlight
       },
       marker: {
         show: true, // Show marker on hover
       },
-      background: "#1c1b1b", // Custom background color
+      background: "#1c1b1b", // Custom tooltip background color
       borderColor: "#333333", // Custom border color to match background
       dropShadow: {
         enabled: false, // Remove shadow effect from the tooltip
       },
-    },
-    plotOptions: {
-      bar: {
-        horizontal: false,
-        borderRadius: 2,
-        columnWidth: "52%",
-        dataLabels: {
-          enabled: false, // Completely disable data labels
-          position: 'top'
-        },
+      x: {
+        formatter: (value) => `Year: ${value}`, // Custom formatter for X value
       },
+      y: {
+        formatter: (value) => `Start Price: $${value}`, // Custom formatter for Y value
+      },
+    },
+    stroke: {
+      curve: "straight", // Smooth curve for line
+      width: 2, // Line width
+      colors: ["#13b6bf"], // Color for the line
     },
   };
 
@@ -101,12 +96,6 @@ const UraniumBarChart = ({ data }) => {
     {
       name: "Start Price",
       data: startPrices,
-      color: "#1DBF8D", // Green for start prices
-    },
-    {
-      name: "End Price",
-      data: endPrices,
-      color: "#087d5a", // Red for end prices
     },
   ];
 
@@ -116,7 +105,7 @@ const UraniumBarChart = ({ data }) => {
         <ReactApexChart
           options={options}
           series={series}
-          type="bar"
+          type="line"
           height={240}
         />
       </div>
@@ -135,4 +124,4 @@ const UraniumBarChart = ({ data }) => {
   );
 };
 
-export default UraniumBarChart;
+export default UraniumZigzagChart;

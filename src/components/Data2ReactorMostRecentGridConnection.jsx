@@ -30,20 +30,22 @@ const Data2ReactorMostRecentGridConnection = ({ data }) => {
       },
     },
     grid: {
-      borderColor: "#ffffff14",
+      borderColor: "#2727274b",
     },
     title: {
       align: "left",
       style: {
-        color: "#ffffff7e", // Title color
+        color: "#9ca3af2c", // Title color
       },
     },
     plotOptions: {
       bar: {
         horizontal: false,
-        borderRadius: 4,
+        borderRadius: 2,
         dataLabels: {
+          position:'top',
           enabled: false, // Ensure data labels are disabled
+          
         },
       },
     },
@@ -51,7 +53,7 @@ const Data2ReactorMostRecentGridConnection = ({ data }) => {
       categories: chartData.labels,
       labels: {
         style: {
-          colors: "white", // X-axis labels color
+          colors: "#9ca3af2c", // X-axis labels color
           fontSize: 10,
         },
       },
@@ -62,24 +64,20 @@ const Data2ReactorMostRecentGridConnection = ({ data }) => {
       },
       labels: {
         style: {
-          colors: "white", // Y-axis labels color
+          colors: "#9ca3af2c", // Y-axis labels color
         },
       },
       min: 0, // Ensure the y-axis starts from 0
     },
     legend: {
-      position: "top",
-      horizontalAlign: "center",
-      labels: {
-        colors: "white", // Legend text color
-      },
+      show:false,
     },
     tooltip: {
       enabled: true, // Enable tooltips
       theme: "dark", // Tooltip theme
       style: {
         fontSize: "12px", // Tooltip font size
-        color: "white", // Tooltip text color
+        color: "#9ca3af2c", // Tooltip text color
       },
       x: {
         show: true, // Show x value
@@ -88,22 +86,22 @@ const Data2ReactorMostRecentGridConnection = ({ data }) => {
         formatter: (value) => `${value}`, // Custom format for y-axis values
       },
     },
-    colors: ["#9966FF"], // Bar color
+    colors: ["#1DBF8D"], // Bar color
   };
 
   return (
-    <div className="border border-[#373535] rounded-lg shadow-md p-5 px-7">
-      <div className="py-1 h-auto sm:h-[400px] w-full">
+    <div className="bg-zinc-800/4 borde border-[#373535] rounded-lg shadow-md p- px-">
+      <div className="-ml-[16px] pr-2">
         {/* ApexCharts Bar Chart */}
         <Chart
           options={chartOptions}
           series={chartData.series}
           type="bar"
-          height="100%"
+          height={260}
         />
       </div>
 
-      <h1 className="font-medium text-white/60 text-center text-md py-1">
+      <h1 className="font-medium text-white text-center text-[14px] lg:text-[17px] mt-2">
         Most Recent Grid Connections
       </h1>
     </div>

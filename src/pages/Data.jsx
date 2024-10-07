@@ -46,7 +46,7 @@ const Data = () => {
       <DataHero />
       <DataNavbar onSelectCategory={setSelectedCategory} />
 
-      <div className="py-16 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
+      <div className=" md:pb-28 md:pt-7 grid gap-y-8">
         {/* Render components based on the selected category */}
         {/* {selectedCategory === "all" ? (
           <>

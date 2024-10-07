@@ -82,8 +82,9 @@ const Data2NuclearElectricity = () => {
 
   const chartOptions = {
     chart: {
-      type: "line", // Change chart type to line
+      type: "bar",
       height: 400,
+      stacked: true, // Stack bars
       toolbar: {
         show: false,
       },
@@ -91,71 +92,74 @@ const Data2NuclearElectricity = () => {
         enabled: false,
       },
     },
-    title: {
-      align: "left",
-      style: {
-        color: "#",
-        fontSize: "10px",
+    plotOptions: {
+      bar: {
+        horizontal: false,
+        borderRadius: 0,
+        dataLabels: {
+          position: "top", // Remove this or set position as 'none' to keep bars plain
+        },
       },
     },
-    stroke: {
-      curve: "smooth", // Optional: to make the line smooth
-      width: 2,
+    dataLabels: {
+      enabled: false, // Disable data labels
     },
     xaxis: {
       categories: data.labels,
       labels: {
         style: {
-          colors: "#ffffff",
-          fontSize: "10",
+          colors: "#9ca3af2c",
+          fontSize: "10px",
         },
+      },
+      axisBorder: {
+        show: true,
+        color: "#9ca3af2c",
+      },
+      axisTicks: {
+        show: true,
+        color: "#9ca3af2c",
       },
     },
     yaxis: {
-      title: {
-        text: "Electricity Production (TWh)",
-        style: {
-          color: "#ffffff9c",
-          fontWeight: "300"
-        },
-      },
       labels: {
         style: {
-          colors: "#ffffff",
+          colors: "#9ca3af2c",
         },
       },
+      min: 0,
     },
     legend: {
-      position: "top",
-      horizontalAlign: "center",
-      labels: {
-        colors: "#ffffff",
-      },
+      show: false
     },
     tooltip: {
       theme: "dark",
     },
     grid: {
-      borderColor: "#ffffff14", // Optional: set grid color
+      borderColor: "#2727274b",
     },
+    colors: ["#087d5a", "#4DEBC0", "#A6F1E2", "#1d9579", "#1DBF8D"], // Colors for the bars
   };
 
   return (
-    <div className="border border-[#373535] rounded-lg shadow-md p-5 px-7">
-      <Chart
-        options={chartOptions}
-        series={data.series}
-        type="line"
-        height={400}
-      />
+    <div className="bg-zinc-800/4 borde border-[#373535] rounded-lg shadow-md">
+      <div className="-ml-[16px] pr-2">
+        <Chart
+          options={chartOptions}
+          series={data.series}
+          type="bar"
+          height={350}
+        />
+      </div>
 
-      <h1 className="font-bold mt-3 text-white text-xl">Nuclear Electricity</h1>
-      <p className="text-white/40 text-[15px] mt-2 font-light">
+      <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
+        Nuclear Electricity
+      </h1>
+      <p className="text-white/70 text-[15px] mt-2 font-light">
         Nuclear reactors generated a total of 2602 TWh of electricity in 2023,
         up 58 TWh from 2544 TWh in 2022, but still down 51 TWh on the 2653 TWh
         generated in 2021. A key contributor to the recovery in 2023 was the 42
-        TWh increase in generation in France, recovering around half of the
-        reduction in output.
+        TWh increase in generation in France.
       </p>
     </div>
   );

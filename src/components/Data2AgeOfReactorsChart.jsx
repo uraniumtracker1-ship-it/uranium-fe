@@ -30,7 +30,7 @@ const Data2AgeOfReactorsChart = () => {
       },
     },
     stroke: {
-      curve: "smooth", // Smooth curve for wave effect
+      curve: "straight", // Smooth curve for wave effect
       width: 2, // Line width
     },
     colors: ["rgba(75, 192, 192, 1)"], // Line color

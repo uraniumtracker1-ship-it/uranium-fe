@@ -2,11 +2,11 @@ import Data2ReactorOperable from "./Data2ReactorOperable";
 
 const Data2Reactors = ({ reactorOperableData }) => {
   return (
-    <div className="bg-black1  rounded-sm w-full mt-20">
-      <h1 className="font-bold text-black1 text-start text-xl mt-3 bg-gradient-to-r from-lime2 via-lime2/50 to-transparent py-1 pl-4 pr-14 w-fit">
+    <div className="bg-zinc-800/20 px-1 md:px-20 py-20  rounded-sm w-full mt-20">
+      <h1 className="font-bold frank text-white text-start text-[16px] md:text-[27px] mt-3 py-1 w-fit">
         Reactor
       </h1>
-      <p className="text-white/40 text-[16px] mt-2 font-light">
+      <p className="text-white/90 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-16">
         These three graphs provide a comprehensive overview of the nuclear
         energy landscape. They not only highlight recent advancements in grid
         connections and operational capacities but also showcase the efficiency

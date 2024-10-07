@@ -31,21 +31,22 @@ const Data2ReactorTopGeneration = ({ data }) => {
       },
     },
     grid: {
-      borderColor: "#ffffff14", // Grid line color
+      borderColor: "#2727274b", // Grid line color
     },
     title: {
       // text: "Top Generation Reactors 2023", // Chart title
       align: "left",
       style: {
-        color: "#ffffff7e", // Title color
+        color: "#9ca3af2c", // Title color
       },
     },
     plotOptions: {
       bar: {
         horizontal: false,
-        borderRadius: 4,
+        borderRadius: 2,
         dataLabels: {
           enabled: false, // Disable data labels
+          position:'top',
         },
       },
     },
@@ -53,21 +54,29 @@ const Data2ReactorTopGeneration = ({ data }) => {
       categories: chartData.labels,
       labels: {
         style: {
-          colors: "white", // X-axis label color
+          colors: "#9ca3af2c", // X-axis label color
           fontSize: "10px",
         },
+      },
+      axisBorder: {
+        show: true,
+        color: "#9ca3af2c", // Change this to the desired color for the X-axis line
+      },
+      axisTicks: {
+        show: true,
+        color: "#9ca3af2c", // Change this to the desired color for the tick marks
       },
     },
     yaxis: {
       title: {
-        text: "Generation (TWh)", // Y-axis title
+        // text: "Generation (TWh)", // Y-axis title
         style: {
-          color: "white", // Y-axis title color
+          color: "#9ca3af2c", // Y-axis title color
         },
       },
       labels: {
         style: {
-          colors: "white", // Y-axis label color
+          colors: "#9ca3af2c", // Y-axis label color
         },
       },
       min: 0, // Y-axis minimum value
@@ -76,7 +85,7 @@ const Data2ReactorTopGeneration = ({ data }) => {
       position: "top",
       horizontalAlign: "center",
       labels: {
-        colors: "white", // Legend text color
+        colors: "#9ca3af2c", // Legend text color
       },
     },
     tooltip: {
@@ -84,7 +93,7 @@ const Data2ReactorTopGeneration = ({ data }) => {
       theme: "dark", // Tooltip theme
       style: {
         fontSize: "12px", // Tooltip font size
-        color: "white", // Tooltip text color
+        color: "#9ca3af2c", // Tooltip text color
       },
       x: {
         show: true, // Show x value
@@ -93,22 +102,22 @@ const Data2ReactorTopGeneration = ({ data }) => {
         formatter: (value) => `${value}`, // Format y-axis values
       },
     },
-    colors: ["#9966FF"], // Bar color
+    colors: ["#1DBF8D"], // Bar color
   };
 
   return (
-    <div className="border border-[#373535] rounded-lg shadow-md p-5 px-7">
-      <div className="py-1 h-auto sm:h-[400px] w-full">
+    <div className="bg-zinc-800/4 borde border-[#373535] rounded-lg shadow-md p- px-">
+      <div className="-ml-[16px] pr-2">
         {/* ApexCharts Bar Chart */}
         <Chart
           options={chartOptions}
           series={chartData.series}
           type="bar"
-          height="100%"
+          height={260}
         />
       </div>
 
-      <h1 className="font-medium text-white/60 text-center text-md py-1">
+      <h1 className="font-medium text-center text-white text-[14px] lg:text-[17px] mt-2">
         Top Generation 2023
       </h1>
     </div>

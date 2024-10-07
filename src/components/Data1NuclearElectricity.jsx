@@ -16,7 +16,7 @@ const Data1NuclearElectricity = ({ data }) => {
   const categories = data.data.map((item) => item.year);
 
   // Define custom colors for each age group
-  const customColors = ["#087d5a", "#4DEBC0", "#A6F1E2", "#1d9579", "#1DBF8D"];
+  const customColors = ["#02a071", "#c99a00", "#6109b3", "#c40239", "#167eb7"];
 
   // Chart options
   const options = {
@@ -44,18 +44,18 @@ const Data1NuclearElectricity = ({ data }) => {
     },
     xaxis: {
       categories,
-      labels: { style: { colors: "#9ca3af2c" } },
+      labels: { style: { colors: "#9ca3af4a" } },
       axisBorder: {
         show: true,
-        color: "#9ca3af2c", // Change this to the desired color for the X-axis line
+        color: "#9ca3af4a", // Change this to the desired color for the X-axis line
       },
       axisTicks: {
         show: true,
-        color: "#9ca3af2c", // Change this to the desired color for the tick marks
+        color: "#9ca3af4a", // Change this to the desired color for the tick marks
       },
     },
     yaxis: {
-      labels: { style: { colors: "#9ca3af2c" } },
+      labels: { style: { colors: "#9ca3af4a" } },
     },
     tooltip: {
       theme: "dark",

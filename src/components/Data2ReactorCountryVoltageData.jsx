@@ -31,7 +31,7 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
       },
     },
     grid: {
-      borderColor: "#ffffff14", // Grid line color
+      borderColor: "#2727274b", // Grid line color
     },
     stroke: {
       curve: "smooth", // Smooth curve for better visual flow
@@ -41,15 +41,23 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
       categories: chartData.labels,
       labels: {
         style: {
-          colors: "white", // X-axis label color
-          fontSize: "10px", // Font size
+          colors: "#9ca3af2c", // X-axis label color
+          fontSize: "12px", // Font size
         },
+      },
+      axisBorder: {
+        show: true,
+        color: "#9ca3af4a", // Change this to the desired color for the X-axis line
+      },
+      axisTicks: {
+        show: true,
+        color: "#9ca3af4a", // Change this to the desired color for the tick marks
       },
     },
     yaxis: {
       labels: {
         style: {
-          colors: "white", // Y-axis label color
+          colors: "#9ca3af2c", // Y-axis label color
           fontSize: "10px", // Font size
         },
       },
@@ -60,7 +68,7 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
       theme: "dark", // Tooltip theme
       style: {
         fontSize: "12px", // Tooltip font size
-        color: "white", // Tooltip text color
+        color: "#9ca3af2c", // Tooltip text color
       },
       x: {
         show: true, // Show x value
@@ -73,10 +81,10 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
       },
       // Custom tooltip background
       background: {
-        color: "#333", // Dark background color for tooltip
+        color: "#", // Dark background color for tooltip
       },
     },
-    colors: ["#9966FF"], // Line color
+    colors: ["#1DBF8D"], // Line color
     dataLabels: {
       enabled: false, // Disable data labels on the line
     },
@@ -86,18 +94,18 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
   };
 
   return (
-    <div className="border border-[#373535] rounded-lg shadow-md p-5 px-7">
+    <div className="bg-zinc-800/4 borde border-[#373535] rounded-lg shadow-md p- px-">
       {/* Responsive chart container */}
-      <div className="py-1 w-full h-auto sm:h-[370px]">
+      <div className="-ml-[16px] pr-2">
         <Chart
           options={chartOptions}
           series={chartData.series}
           type="line"
-          height="100%"
+          height={260}
         />
       </div>
 
-      <h1 className="font-medium text-white/60 text-center text-md py-1 mt-7">
+      <h1 className="font-medium text-center text-white text-[14px] lg:text-[17px] mt-2">
         Total Operable Reactor Net Capacity (Top 10)
       </h1>
     </div>

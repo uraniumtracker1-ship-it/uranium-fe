@@ -8,7 +8,7 @@ const Data2ReactorOperable = ({ data }) => {
     <div className="mt- w-full">
       {/* Charts */}
 
-      <div className="py-3 mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-10">
+      <div className="py-3 mt-5 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-20">
         <a href="/reactor-grid-connections">
           <Data2ReactorMostRecentGridConnection data={data} />
         </a>

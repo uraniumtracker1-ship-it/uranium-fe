@@ -15,7 +15,7 @@ const DataPricePremiums = ({
   return (
     <div
       id="pricepremium"
-      className="border- border-white/10 pt-8 rounded-md px-6 lg:px-0"
+      className="border- border-white/10 pt-8 py-16 md:px-20 rounded-md px-1"
     >
       <h2 className="flex items-center text-[1rem] md:text-[1.6rem] frank mb-2 lg:mb-3 font-semibold text-white capitalize">
         <i className="ri-menu-4-fill text-lime1 mr-[7px]"></i>
