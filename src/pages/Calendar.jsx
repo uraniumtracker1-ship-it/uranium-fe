@@ -1,12 +1,13 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import Loader from "../components/Loader"; // Loader component
-import YearCalendar from "../components/YearCalendar"; // Yearly Calendar Component
+import Loader from "../components/Loader";
+import YearCalendar from "../components/YearCalendar"; // Updated YearCalendar
 import { CalendarContext } from "../context/CalendarContext";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 
 const Calendar = () => {
-  const { data, loading, error } = useContext(CalendarContext); // Changed homeData to data
+  const { data, loading, error } = useContext(CalendarContext);
+  const [selectedYear, setSelectedYear] = useState(2024); // State for the year
 
   if (loading) {
     return <Loader />;
@@ -15,11 +16,22 @@ const Calendar = () => {
   if (error) {
     return <div>Error: {error.message}</div>;
   }
+
+  // Filter events based on the selected year
+  const filteredEvents = data.filter((event) =>
+    event.date.includes(selectedYear)
+  );
+
   return (
     <>
       <Navbar />
       <div className="px-6 md:px-20 mt-6">
-        <YearCalendar calendarData={data} />
+        {/* Pass selectedYear and setSelectedYear to YearCalendar */}
+        <YearCalendar
+          calendarData={filteredEvents}
+          selectedYear={selectedYear}
+          setSelectedYear={setSelectedYear} // Pass state change function
+        />
       </div>
       <Footer />
     </>
