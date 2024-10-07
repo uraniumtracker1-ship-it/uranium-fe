@@ -30,7 +30,7 @@ const Investments = () => {
 
   console.log(etfData);
 
-  const [activeTab, setActiveTab] = useState("topPerformers");
+  const [activeTab, setActiveTab] = useState("performers");
 
   const tabs = [
     { id: "performers", label: "PERFORMERS" },
