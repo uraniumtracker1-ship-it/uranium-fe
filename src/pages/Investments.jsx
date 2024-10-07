@@ -82,7 +82,7 @@ const Investments = () => {
               /> */}
               <ETFCombineChart data={etfChartData} />
               <Data4ETFChart data={etfData} />
-              <InvestmentsETFTable />
+              {/* <InvestmentsETFTable /> */}
             </>
           )}
           {activeTab === "topPerformers" && (
