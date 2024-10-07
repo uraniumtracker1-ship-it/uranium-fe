@@ -2,25 +2,30 @@ import React, { useState } from 'react';
 import Chart from 'react-apexcharts';
 
 const ETFCombineChart = ({ data }) => {
+  if (!data || !data[0] || !data[0].three_year_returns || !data[0].intraday_returns) {
+    // Return null or a fallback UI if the data is not ready
+    return <div>Loading chart data...</div>;
+  }
+
   const [chartOptions, setChartOptions] = useState({
     chart: {
-      type: 'area',  // Changed to 'area' chart for better visualization
+      type: 'area',
       background: '#', // Dark background
       toolbar: {
-        show: true,  // Allow toolbar with zoom and reset options
+        show: true,
         tools: {
-          zoom: true, // Enable zoom
-          pan: true,  // Enable panning across the chart
-          reset: true // Allow reset of the zoom level
+          zoom: true,
+          pan: true,
+          reset: true
         }
       },
       zoom: {
-        enabled: false // Zoom enabled for better navigation in large datasets
+        enabled: false
       }
     },
-    colors: ['#00E396', '#0090FF', '#FEB019', '#FF4560'], // Colors for each ETF
+    colors: ['#00E396', '#0090FF', '#FEB019', '#FF4560'],
     theme: {
-      mode: 'dark' // Dark theme
+      mode: 'dark'
     },
     stroke: {
       curve: 'smooth',
@@ -30,14 +35,14 @@ const ETFCombineChart = ({ data }) => {
       type: 'datetime',
       labels: {
         style: {
-          colors: '#fff' // White label text for dark theme
+          colors: '#fff'
         }
       }
     },
     yaxis: {
       labels: {
         style: {
-          colors: '#fff' // White label text for dark theme
+          colors: '#fff'
         }
       }
     },
@@ -45,9 +50,9 @@ const ETFCombineChart = ({ data }) => {
       yaxis: {
         lines: {
           show: true,
-          color: '#FF0000' // Change horizontal grid line color to red
+          color: '#FF0000'
         }
-      },
+      }
     },
     tooltip: {
       theme: 'dark'
@@ -58,11 +63,10 @@ const ETFCombineChart = ({ data }) => {
       }
     },
     dataLabels: {
-      enabled: false // Disable data labels for better clarity in large datasets
+      enabled: false
     }
   });
 
-  // Create series for both three-year returns and intraday returns
   const chartSeries = [
     {
       name: 'URA - 3Y',
@@ -92,7 +96,6 @@ const ETFCombineChart = ({ data }) => {
         y: item.return
       }))
     },
-    // Intraday data
     {
       name: 'URA - Intraday',
       data: [
@@ -136,11 +139,11 @@ const ETFCombineChart = ({ data }) => {
       <Chart 
         options={chartOptions} 
         series={chartSeries} 
-        type="area" // Area chart for smoother visual
+        type="area" 
         height={360} 
       />
     </div>
   );
-}
+};
 
 export default ETFCombineChart;
