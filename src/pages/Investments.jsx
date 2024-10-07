@@ -68,7 +68,9 @@ const Investments = () => {
             <>
               <InvestmentsTopPerformers stocksData={data} />
               <PerformanceTable />
-              <InvestmentsTopLosers stocksData={data} />
+              <div className="mt-9">
+                <InvestmentsTopLosers stocksData={data} />
+              </div>
               <InvestmentsMostFollowed stocksData={data} />
               <InvestmentsStocksList
                 stocksInvestmentsTable={stocksInvestmentsTable}
@@ -120,11 +122,11 @@ const Investments = () => {
           )} */}
           {/* {activeTab === "etf" && <InvestmentsETFTable />} */}
           {activeTab === "etf" && (
-            <>
+            <div className="mb-20">
               <ETFCombineChart data={etfChartData} />
               <Data4ETFChart data={etfData} />
-              <InvestmentsETFTable />
-            </>
+              {/* <InvestmentsETFTable /> */}
+            </div>
           )}
         </div>
       </div>
