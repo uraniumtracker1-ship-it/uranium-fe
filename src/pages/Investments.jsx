@@ -85,7 +85,7 @@ const Investments = () => {
             </>
           )} */}
           {activeTab === "performers" && (
-            <div className="mb-20">
+            <div className="mb-40">
               <InvestmentsTopPerformers stocksData={data} />
               <InvestmentsTopLosers stocksData={data} />
               <InvestmentsMostFollowed stocksData={data} />
@@ -98,14 +98,18 @@ const Investments = () => {
             <InvestmentsMostFollowed stocksData={data} />
           )} */}
           {activeTab === "investment" && (
-            <InvestmentsStocksList
-              stocksInvestmentsTable={stocksInvestmentsTable}
-            />
+            <div className="mb-40">
+              <InvestmentsStocksList
+                stocksInvestmentsTable={stocksInvestmentsTable}
+              />
+            </div>
           )}
           {activeTab === "insiderTransactions" && (
-            <InvestmentsInsiderTransaction
-              insiderTransactionsData={insiderTransactionsData}
-            />
+            <div className="mb-40">
+              <InvestmentsInsiderTransaction
+                insiderTransactionsData={insiderTransactionsData}
+              />
+            </div>
           )}
 
           {/* {activeTab === "uranium" && (
@@ -122,11 +126,13 @@ const Investments = () => {
             </div>
           )}
           {activeTab === "sputTracker" && (
-            <div className="bg-zinc-800/30 p-8 rounded-md mb-20">
+            <div className="bg-zinc-800/30 p-8 rounded-md mb-40">
               <h1 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-white capitalize">
-                Performance
+                Sput Tracker
               </h1>
-              <PerformanceTable />
+              <div className="bg-black1 border-none">
+                <PerformanceTable />
+              </div>
             </div>
           )}
         </div>

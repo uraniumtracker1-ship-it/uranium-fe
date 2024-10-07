@@ -10,14 +10,17 @@ const DataSupply = () => {
         Supply
       </h2>
       <p className="text-white/40 text-[16px] mt-2 font-light mb-3 md:mb-12">
-      Explore comprehensive data on uranium availability and production across leading countries, offering key insights into global supply trends. Stay informed with up-to-date statistics shaping the future of the uranium industry.
+        Explore comprehensive data on uranium availability and production across
+        leading countries, offering key insights into global supply trends. Stay
+        informed with up-to-date statistics shaping the future of the uranium
+        industry.
       </p>
 
       {/* charts */}
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-7">
         <Data5SupplyAvailabilityOfUranium />
-        <Data5SupplyUraniumProduction/>
-        <Data5SupplyPerformanceTable/>
+        <Data5SupplyUraniumProduction />
+        <Data5SupplyPerformanceTable />
       </div>
     </div>
   );
