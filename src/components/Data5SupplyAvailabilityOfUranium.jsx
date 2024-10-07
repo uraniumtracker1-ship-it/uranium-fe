@@ -1,9 +1,9 @@
 import React from "react";
-import { Doughnut } from "react-chartjs-2";
-import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
+import { Radar } from "react-chartjs-2";
+import { Chart as ChartJS, RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend } from "chart.js";
 import availabilityOfUranium from "../availability_of_uranium"; // Import your JSON data
 
-ChartJS.register(ArcElement, Tooltip, Legend);
+ChartJS.register(RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend);
 
 const Data5SupplyAvailabilityOfUranium = () => {
   // Extract country names and percentages from the JSON data
@@ -14,36 +14,21 @@ const Data5SupplyAvailabilityOfUranium = () => {
     (country) => availabilityOfUranium[country]["percentage of world"]
   );
 
-  // Define the chart data for the Doughnut chart with improved color palette
+  // Define the chart data for the Radar chart
   const chartData = {
     labels: countries,
     datasets: [
       {
+        label: "Uranium Availability (%)",
         data: percentages,
-        backgroundColor: [
-          "#1abc9c",  // Soft turquoise
-          "#e74c3c",  // Bright red
-          "#f39c12",  // Vibrant orange
-          "#8e44ad",  // Deep purple
-          "#3498db",  // Bright blue
-          "#2ecc71",  // Neon green
-          "#e67e22",  // Warm orange
-          "#9b59b6",  // Light purple
-        ],
-        hoverBackgroundColor: [
-          "#16a085",  // Hover turquoise
-          "#c0392b",  // Hover red
-          "#d35400",  // Hover orange
-          "#7d3c98",  // Hover purple
-          "#2980b9",  // Hover blue
-          "#27ae60",  // Hover green
-          "#d35400",  // Hover orange
-          "#8e44ad",  // Hover light purple
-        ],
-        borderColor: "rgba(0, 0, 0, 0.2)",
-        hoverBorderColor: "rgba(255, 255, 255, 0.8)",
-        borderWidth: 1,
-        hoverOffset: 8, // Adds a nice hover effect
+        backgroundColor: "rgba(46, 204, 113, 0.4)", // Green with transparency for dark mode
+        borderColor: "#2ecc71", // Green border
+        pointBackgroundColor: "#27ae60", // Dark green points
+        pointBorderColor: "#fff", // White borders for points
+        pointHoverBackgroundColor: "#1abc9c", // Lighter green on hover
+        pointHoverBorderColor: "#fff", // White border on hover
+        borderWidth: 2,
+        tension: 0.2, // Adds slight curvature to lines
       },
     ],
   };
@@ -52,7 +37,7 @@ const Data5SupplyAvailabilityOfUranium = () => {
   const chartOptions = {
     plugins: {
       legend: {
-        position: "bottom",
+        position: "top",
         labels: {
           color: "#fff", // Text color for dark mode
           font: {
@@ -66,12 +51,27 @@ const Data5SupplyAvailabilityOfUranium = () => {
         titleColor: "#fff", // Tooltip title color
         bodyColor: "#fff", // Tooltip body text color
         padding: 12,
-        displayColors: false,
       },
     },
     maintainAspectRatio: false,
     responsive: true,
-    cutout: '50%', // Hollow center for Doughnut chart
+    scales: {
+      r: {
+        angleLines: {
+          color: "#fff", // White angle lines
+        },
+        grid: {
+          color: "#444", // Dark grid lines
+        },
+        ticks: {
+          color: "#fff", // White numbers on axes
+          backdropColor: "transparent", // Transparent backdrop
+        },
+        pointLabels: {
+          color: "#fff", // White labels for each country
+        },
+      },
+    },
   };
 
   return (
@@ -83,7 +83,7 @@ const Data5SupplyAvailabilityOfUranium = () => {
 
       {/* Flex container for chart and table */}
       <div className="flex flex-col lg:flex-row items-start lg:space-x-8 space-y-8 lg:space-y-0 w-full mt-7">
-        {/* Table Section with Similar Styling */}
+        {/* Table Section */}
         <div className="overflow-x-auto bg-zinc-800/2 border border-[#373535] p-6 rounded-lg w-full lg:w-1/2">
           <h2 className="text-md font-semibold mb-4">Top Uranium Producers</h2>
           <table className="min-w-full border-collapse text-start border-b border-white/5">
@@ -112,12 +112,12 @@ const Data5SupplyAvailabilityOfUranium = () => {
           </table>
         </div>
 
-        {/* Doughnut Chart Section */}
+        {/* Radar Chart Section */}
         <div className="w-full lg:w-1/2 flex justify-center">
           <div className="w-[95%] lg:w-[100%]">
             {/* Centering the chart */}
             <div className="mt-5 flex justify-center">
-              <Doughnut
+              <Radar
                 data={chartData}
                 options={chartOptions}
                 width={500} // Adjusted width
