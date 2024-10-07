@@ -24,8 +24,8 @@ const PerformanceTable = () => {
   ];
 
   return (
-    <div className="overflow-x-auto bg-zinc-800/2 border border-[#373535] p-6 px-8 rounded-lg w-fit">
-      <table className="performance-table">
+    <div className="overflow-x-auto bg-zinc-800/2 border border-[#373535] p-6 px-8 rounded-lg w-full">
+      <table className="min-w-full table-auto">
         <tbody>
           {Object.keys(data).map((key, index) => (
             <tr
@@ -36,10 +36,10 @@ const PerformanceTable = () => {
                   : "text-white/80"
               }`}
             >
-              <td className="px-6 py-3 pr-20 text-[14px] font-semibold tracking-[0.5px] title">
+              <td className="px-6 py-3 text-[14px] font-semibold tracking-[0.5px]">
                 {key}
               </td>
-              <td className="px-6 py-3 text-[14px] text-white/40 value">
+              <td className="px-6 py-3 text-[14px] text-white/40">
                 {data[key]}
               </td>
             </tr>
