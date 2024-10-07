@@ -55,7 +55,7 @@ const Data1SWUOver = ({ data }) => {
         enabled: false, // Disable zooming when scrolling
       },
     },
-    colors: ["#ffce08", "#832fe3"],
+    colors: ["#1DBF8D", "#B3E8D9"],
     legend: {
       show: false,
     },
@@ -68,16 +68,24 @@ const Data1SWUOver = ({ data }) => {
       align: "left",
       style: {
         fontSize: "20px",
-        color: "#9ca3af63",
+        color: "#9ca3af2c",
       },
     },
     xaxis: {
       categories: years,
       labels: {
         style: {
-          colors: "#9ca3af63",
+          colors: "#9ca3af2c",
           fontSize: "1px",
         },
+      },
+      axisBorder: {
+        show: true,
+        color: "#9ca3af2c", // Change this to the desired color for the X-axis line
+      },
+      axisTicks: {
+        show: true,
+        color: "#9ca3af2c", // Change this to the desired color for the tick marks
       },
     },
     grid: {
@@ -88,12 +96,12 @@ const Data1SWUOver = ({ data }) => {
         title: {
           // text: "U3O8 Spot Price ($/lb)",
           style: {
-            color: "#9ca3af63",
+            color: "#9ca3af2c",
           },
         },
         labels: {
           style: {
-            colors: "#9ca3af63",
+            colors: "#9ca3af2c",
           },
         },
       },
@@ -102,12 +110,12 @@ const Data1SWUOver = ({ data }) => {
         title: {
           // text: "U3O8/SWU Ratio (%)",
           style: {
-            color: "#9ca3af63",
+            color: "#9ca3af2c",
           },
         },
         labels: {
           style: {
-            colors: "#9ca3af63",
+            colors: "#9ca3af2c",
           },
         },
       },

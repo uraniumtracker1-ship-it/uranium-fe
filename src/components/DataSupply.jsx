@@ -1,10 +1,11 @@
 import Data5SupplyAvailabilityOfUranium from "./Data5SupplyAvailabilityOfUranium";
 import Data5SupplyPerformanceTable from "./Data5SupplyPerformanceTable";
 import Data5SupplyUraniumProduction from "./Data5SupplyUraniumProduction";
+import Data5SupplyUraniumProjects from "./Data5SupplyUraniumProjects";
 
 const DataSupply = () => {
   return (
-    <div id="supply" className="border-b border-white/10 pb-20 pt-8 rounded-md">
+    <div id="supply" className="border- border-white/10  pt-8 rounded-md">
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-2 lg:mb-3 font-medium text-white capitalize">
         <i className="ri-menu-4-fill text-lime1 text-bold text-xl mr-2"></i>
         Supply
@@ -21,6 +22,7 @@ const DataSupply = () => {
         <Data5SupplyAvailabilityOfUranium />
         <Data5SupplyUraniumProduction />
         <Data5SupplyPerformanceTable />
+        <Data5SupplyUraniumProjects />
       </div>
     </div>
   );

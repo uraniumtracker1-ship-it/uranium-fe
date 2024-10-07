@@ -38,8 +38,16 @@ const Data1BullMarket = ({ data }) => {
       },
       labels: {
         style: {
-          colors: "#9ca3af63", // Light labels for X-axis
+          colors: "#9ca3af2c", // Light labels for X-axis
         },
+      },
+      axisBorder: {
+        show: true,
+        color: "#9ca3af2c", // Change this to the desired color for the X-axis line
+      },
+      axisTicks: {
+        show: true,
+        color: "#9ca3af2c", // Change this to the desired color for the tick marks
       },
     },
     yaxis: {
@@ -51,13 +59,13 @@ const Data1BullMarket = ({ data }) => {
       },
       labels: {
         style: {
-          colors: "#9ca3af63", // Light labels for Y-axis
+          colors: "#9ca3af2c", // Light labels for Y-axis
         },
       },
     },
     stroke: {
       curve: "smooth", // Smooth curve for the line
-      width: 3
+      width: 3,
     },
     grid: {
       borderColor: "#2727274b", // Subtle dark grid lines
@@ -78,7 +86,7 @@ const Data1BullMarket = ({ data }) => {
         color: "#F9FAFB",
       },
     },
-    colors: ["#ffce08"], // Solid green line color
+    colors: ["#1DBF8D"], // Solid green line color
   };
 
   const series = [
