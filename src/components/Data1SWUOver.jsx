@@ -138,7 +138,7 @@ const Data1SWUOver = ({ data }) => {
         />
       </div>
 
-      <h1 className="font-bold text-white text-lg lg:text-xl mt-4">
+      <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
         {data.graphTitle}
       </h1>
       {/* <p className="font-medium text-gray-300 mt-2 text-[14px]">

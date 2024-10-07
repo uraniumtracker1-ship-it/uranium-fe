@@ -21,7 +21,7 @@ const DataPricePremiums = ({
         <i className="ri-menu-4-fill text-lime1 mr-[7px]"></i>
         Price and Premiums
       </h2>
-      <p className="text-white/80 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-16">
+      <p className="text-white/90 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-16">
         The Price and Premiums section offers insights into key uranium market
         trends through five charts. Together, these charts provide a snapshot of uranium pricing,
         market momentum, cost dynamics, and nuclear power trends, helping
@@ -30,7 +30,7 @@ const DataPricePremiums = ({
       </p>
 
       {/* charts */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-14 gap-y-6 sm:gap-y-16">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-16 ">
         {/* The first 3 charts */}
         <a href="/uranium-spot-price">
           <Data1UraniumSpotPrice data={pricesData} />

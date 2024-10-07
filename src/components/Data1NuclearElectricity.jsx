@@ -69,7 +69,7 @@ const Data1NuclearElectricity = ({ data }) => {
           height={240}
         />
       </div>
-      <h1 className="font-bold text-white text-lg lg:text-xl mt-6">
+      <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
         {data.title}
       </h1>
     </div>

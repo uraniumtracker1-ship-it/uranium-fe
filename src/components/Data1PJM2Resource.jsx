@@ -126,7 +126,7 @@ const Data1PJM2Resource = () => {
           height={240}
         />
       </div>
-      <h1 className="font-bold text-white text-lg lg:text-xl mt-4">
+      <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
         PJM resource clearing price versus U3O8*
       </h1>
     </div>
