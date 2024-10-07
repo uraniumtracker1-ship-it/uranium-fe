@@ -1,4 +1,5 @@
 import Data5SupplyAvailabilityOfUranium from "./Data5SupplyAvailabilityOfUranium";
+import Data5SupplyUraniumProduction from "./Data5SupplyUraniumProduction";
 
 const DataSupply = () => {
   return (
@@ -23,6 +24,7 @@ const DataSupply = () => {
       {/* charts */}
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-7">
         <Data5SupplyAvailabilityOfUranium />
+        <Data5SupplyUraniumProduction/>
       </div>
     </div>
   );
