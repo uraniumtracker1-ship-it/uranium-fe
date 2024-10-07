@@ -30,10 +30,10 @@ const Investments = () => {
 
   console.log(etfData);
 
-  const [activeTab, setActiveTab] = useState("all");
+  const [activeTab, setActiveTab] = useState("topPerformers");
 
   const tabs = [
-    { id: "all", label: "ALL" },
+    // { id: "all", label: "ALL" },
     { id: "topPerformers", label: "TOP PERFORMERS" },
     { id: "topLosers", label: "TOP LOSERS" },
     { id: "mostFollowed", label: "MOST FOLLOWED" },
@@ -64,7 +64,7 @@ const Investments = () => {
 
         {/* Content below tabs */}
         <div className="w-full overflow-y-auto mt-6">
-          {activeTab === "all" && (
+          {/* {activeTab === "all" && (
             <>
               <InvestmentsTopPerformers stocksData={data} />
               <PerformanceTable />
@@ -79,14 +79,10 @@ const Investments = () => {
                 insiderTransactionsData={insiderTransactionsData}
               />
 
-              {/* <InvestmentUraniumTable
-                uraniumStocksTableData={uraniumStocksTable}
-              /> */}
               <ETFCombineChart data={etfChartData} />
               <Data4ETFChart data={etfData} />
-              {/* <InvestmentsETFTable /> */}
             </>
-          )}
+          )} */}
           {activeTab === "topPerformers" && (
             <div className="mb-20">
               <InvestmentsTopPerformers stocksData={data} />

@@ -12,7 +12,7 @@ import { DataContext } from "../context/DataContext";
 import DataSupply from "../components/DataSupply";
 
 const Data = () => {
-  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [selectedCategory, setSelectedCategory] = useState("pricepremium");
   const {
     pricesData,
     bullMarketData,
@@ -48,7 +48,7 @@ const Data = () => {
 
       <div className="py-16 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
         {/* Render components based on the selected category */}
-        {selectedCategory === "all" ? (
+        {/* {selectedCategory === "all" ? (
           <>
             <DataPricePremiums
               pricesData={pricesData}
@@ -71,7 +71,7 @@ const Data = () => {
             <DataETF etfData={etfData} etfChartData={etfChartData} />
             <DataMiscelaneous nationsCommittingData={nationsCommittingData} />
           </>
-        ) : null}
+        ) : null} */}
 
         {selectedCategory === "pricepremium" ? (
           <DataPricePremiums
