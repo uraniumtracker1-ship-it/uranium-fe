@@ -1,6 +1,7 @@
 import { useState } from "react";
 import dayjs from "dayjs";
 import isBetween from "dayjs/plugin/isBetween";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 dayjs.extend(isBetween);
 
@@ -44,10 +45,8 @@ const formatEventDate = (eventDate) => {
   return "";
 };
 
-const YearCalendar = ({ calendarData }) => {
-  const currentYear = dayjs().year();
+const YearCalendar = ({ calendarData, selectedYear, setSelectedYear }) => {
   const [hoveredDate, setHoveredDate] = useState(null);
-
   const eventColors = [
     "bg-[#bc7ebc]",
     "bg-[#d88e9b]",
@@ -55,11 +54,42 @@ const YearCalendar = ({ calendarData }) => {
     "bg-[#7abde1]",
   ];
 
+  const handlePrevYear = () => {
+    if (selectedYear > 2024) {
+      setSelectedYear(selectedYear - 1);
+    }
+  };
+
+  const handleNextYear = () => {
+    if (selectedYear < 2025) {
+      setSelectedYear(selectedYear + 1);
+    }
+  };
+
+  const getEventsForDate = (date) => {
+    return calendarData.filter((event) => isDateInRange(event.date, date));
+  };
+
   return (
-    <div className=" mx-auto px-4 py-8 mt-24">
-      <h2 className="text-3xl font-bold mb-12 text-center text-white frank">
-        {currentYear} Yearly Calendar
-      </h2>
+    <div className="mx-auto px-4 py-8 mt-24">
+      <div className="flex items-center justify-center mb-12">
+        <button
+          onClick={handlePrevYear}
+          className="mr-4 text-white hover:text-lime2"
+        >
+          <ChevronLeft size={24} />
+        </button>
+        <h2 className="text-3xl font-bold text-center text-white frank">
+          {selectedYear} Yearly Calendar
+        </h2>
+        <button
+          onClick={handleNextYear}
+          className="ml-4 text-white hover:text-lime2"
+        >
+          <ChevronRight size={24} />
+        </button>
+      </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-1">
         {Array.from({ length: 12 }).map((_, month) => (
           <div
@@ -77,36 +107,59 @@ const YearCalendar = ({ calendarData }) => {
               ))}
             </div>
             <div className="grid grid-cols-7 gap-1 mt-2 text-[13px] relative">
-              {getDaysInMonth(currentYear, month).map((day, idx) => {
+              {getDaysInMonth(selectedYear, month).map((day, idx) => {
                 const date = day
-                  ? dayjs(`${currentYear}-${month + 1}-${day}`)
+                  ? dayjs(`${selectedYear}-${month + 1}-${day}`)
                   : null;
-                const event =
-                  day &&
-                  calendarData.find((event) => isDateInRange(event.date, date));
-                const eventColor = event
+                const events = date ? getEventsForDate(date) : [];
+                const hasEvents = events.length > 0;
+                const eventColor = hasEvents
                   ? eventColors[
-                      calendarData.indexOf(event) % eventColors.length
+                      events[0]
+                        ? calendarData.indexOf(events[0]) % eventColors.length
+                        : 0
                     ]
                   : "bg-zinc-800/70";
-                const textColor = event ? "text-black1" : "text-white";
+                const textColor = hasEvents ? "text-black1" : "text-white";
 
                 return (
                   <div
                     key={idx}
                     className={`w-6 h-6 flex items-center justify-center cursor-pointer transition-colors
-        ${day ? `${eventColor} ${textColor}` : ""} relative`}
+                      ${day ? `${eventColor} ${textColor}` : ""} relative`}
                     onMouseEnter={() => setHoveredDate(date)}
                     onMouseLeave={() => setHoveredDate(null)}
                   >
                     <span>{day}</span>
-                    {event && hoveredDate?.isSame(date, "day") && (
-                      <div className="absolute z-50 left-full ml-1 overflow-auto top-1/2 transform -translate-y-1/2 whitespace-nowrap">
-                        <div className="bg-yellow-300 text-wrap text-black text-sm rounded-md px-2 py-1 flex items-center">
-                          <span className="mr-1">*</span>
-                          <span>{event.title}</span>
+                    {hasEvents && hoveredDate?.isSame(date, "day") && (
+                      <>
+                        {/* Tooltip for sm to md screens */}
+                        <div className="absolute z-50 left-full ml-1 overflow-auto top-1/2 transform -translate-y-1/2 whitespace-nowrap lg:hidden">
+                          <div className="bg-yellow-300 text-wrap text-black text-sm rounded-md px-2 py-1 flex flex-col">
+                            {events.map((event, index) => (
+                              <div key={index} className="flex">
+                                <span className="mr-1 font-bold">*</span>
+                                <span>{event.title}</span>
+                              </div>
+                            ))}
+                          </div>
                         </div>
-                      </div>
+
+                        {/* Tooltip for larger screens */}
+                        <div className="absolute z-50 left-full ml-1 top-1/2 transform -translate-y-1/2 whitespace-nowrap hidden lg:block">
+                          <div className="bg-yellow-300 text-black text-sm rounded-md px-3 py-2 shadow-lg">
+                            {events.map((event, index) => (
+                              <div
+                                key={index}
+                                className="flex items-start mb-1 last:mb-0"
+                              >
+                                <span className="mr-2 flex-shrink-0">*</span>
+                                <span className="flex-grow">{event.title}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </>
                     )}
                   </div>
                 );
@@ -122,14 +175,12 @@ const YearCalendar = ({ calendarData }) => {
             key={index}
             className="bg-zinc-800/20 text-white p-6 rounded-sm shadow-lg flex flex-col md:flex-row overflow-hidden"
           >
-            {/* Date column */}
             <div className="flex flex-col items-center justify-center pr-6 border-b md:border-r border-white/5 md:border-b-0 mb-4 md:mb-0">
               <span className="text-lg font-bold pb-3 md:pb-0">
                 {formatEventDate(event.date)}
               </span>
             </div>
 
-            {/* Event details column */}
             <div className="flex-grow pl-0 md:pl-6">
               <h3 className="text-xl font-semibold text-lime1 mb-3 frank">
                 {event.title}
