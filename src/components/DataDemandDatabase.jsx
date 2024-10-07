@@ -18,7 +18,7 @@ const DataDemandDatabase = ({
   return (
     <div
       id="demanddatabase"
-      className="border-b border-white/10  pb-20 pt-8 rounded-md"
+      className="border- border-white/10  py-8 rounded-md"
     >
       <h2 className="flex px-1 md:px-20 items-center text-[1rem] md:text-[1.6rem] frank mb-2 lg:mb-3 font-semibold text-white capitalize">
         <i className="ri-menu-4-fill text-lime1 mr-[7px]"></i>

@@ -40,13 +40,13 @@ const Data2ODFElectricityDemand = ({ data }) => {
         categories: Object.keys(data.chart_data),
         labels: {
           style: {
-            colors: "#fff", // Maintain dark theme
+            colors: "#9ca3afa2", // Maintain dark theme
           },
         },
         title: {
           text: "Year",
           style: {
-            color: "#fff", // Dark theme consistency
+            color: "#9ca3afa2", // Dark theme consistency
             fontWeight: 100,
             fontSize: 10,
           },
@@ -56,14 +56,14 @@ const Data2ODFElectricityDemand = ({ data }) => {
         title: {
           text: "TWh (Terawatt-hour)",
           style: {
-            color: "#fff", // Keep text white for dark theme
+            color: "#9ca3afa2", // Keep text white for dark theme
             fontWeight: 100,
             fontSize: 10,
           },
         },
         labels: {
           style: {
-            colors: "#fff", // Dark theme consistency
+            colors: "#9ca3afa2", // Dark theme consistency
           },
         },
       },
@@ -71,19 +71,19 @@ const Data2ODFElectricityDemand = ({ data }) => {
         // text: data.title,
         align: "left",
         style: {
-          color: "#fff", // Maintain white text for title
+          color: "#9ca3afa2", // Maintain white text for title
         },
       },
       tooltip: {
         theme: "dark", // Ensure tooltip fits dark theme
       },
-      colors: ["rgba(54, 162, 235, 0.6)"], // Preserve the original color scheme
+      colors: ["#1DBF8D"], // Preserve the original color scheme
       grid: {
-        borderColor: "#4444449b", // Subtle grid lines to match dark theme
+        borderColor: "#2727274b", // Subtle grid lines to match dark theme
       },
       legend: {
         labels: {
-          colors: "#fff", // Keep legend white
+          colors: "#9ca3afa2", // Keep legend white
         },
       },
     },

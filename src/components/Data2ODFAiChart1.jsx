@@ -38,7 +38,7 @@ const Data2ODFAiChart1 = ({ data }) => {
           endingShape: "rounded", // Rounded bars for a polished look
         },
       },
-      colors: ["#4BC0C0", "#7ed957", "#7ed957", "#7ed957", "#7ed957"], // Colors for bars
+      colors: ["#1DBF8D", "#7ed957", "#7ed957", "#7ed957", "#7ed957"], // Colors for bars
       dataLabels: {
         enabled: false, // Disable data labels for a clean look
       },
@@ -52,14 +52,14 @@ const Data2ODFAiChart1 = ({ data }) => {
         title: {
           // text: "Years / Scenarios",
           style: {
-            color: "#FFFFFF", // X-axis title color
+            color: "#9ca3afa2", // X-axis title color
             fontSize: 8,
             fontWeight: 200,
           },
         },
         labels: {
           style: {
-            colors: "#FFFFFF", // X-axis labels color
+            colors: "#9ca3afa2", // X-axis labels color
             fontSize: 10,
           },
         },
@@ -68,14 +68,14 @@ const Data2ODFAiChart1 = ({ data }) => {
         title: {
           text: "Electricity Consumption (TWh)",
           style: {
-            color: "#FFFFFF", // Y-axis title color
+            color: "#9ca3afa2", // Y-axis title color
             fontSize: 8,
             fontWeight: 200,
           },
         },
         labels: {
           style: {
-            colors: "#FFFFFF", // Y-axis labels color
+            colors: "#9ca3afa2", // Y-axis labels color
             fontSize: 10,
           },
         },
@@ -88,7 +88,7 @@ const Data2ODFAiChart1 = ({ data }) => {
         },
       },
       grid: {
-        borderColor: "#4444443b", // Grid line color
+        borderColor: "#2727274b", // Grid line color
       },
       legend: {
         show: false, // Disable legend for clarity

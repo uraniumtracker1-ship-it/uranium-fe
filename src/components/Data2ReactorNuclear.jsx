@@ -64,7 +64,7 @@ const Data2ReactorNuclear = ({ data }) => {
         categories: reactors,
         labels: {
           style: {
-            colors: "#9ca3af2c", // Light text for dark theme
+            colors: "#9ca3afa2", // Light text for dark theme
             fontSize: "7px",
             fontFamily: "Roboto, sans-serif",
             fontWeight: 100,
@@ -72,15 +72,18 @@ const Data2ReactorNuclear = ({ data }) => {
         },
         axisBorder: {
           show: false, // Hide axis border for minimalism
+          color: '#9ca3af7a'
+
         },
         axisTicks: {
           show: false, // Hide ticks
+          color: '#9ca3af7a'
         },
       },
       yaxis: {
         labels: {
           style: {
-            colors: "#9ca3af2c", // Light text for dark theme
+            colors: "#9ca3afa2", // Light text for dark theme
             fontSize: "10px",
             fontFamily: "Roboto, sans-serif",
           },
@@ -88,7 +91,7 @@ const Data2ReactorNuclear = ({ data }) => {
         title: {
           // text: "Gross MWe",
           style: {
-            color: "#9ca3af2c",
+            color: "#9ca3afa2",
             fontSize: "10px",
             fontFamily: "Roboto, sans-serif",
             fontWeight: "200",
@@ -107,7 +110,7 @@ const Data2ReactorNuclear = ({ data }) => {
         align: "left",
         style: {
           fontSize: "12px",
-          color: "#9ca3af2c", // Light title color for dark background
+          color: "#9ca3afa2", // Light title color for dark background
           fontFamily: "Roboto, sans-serif",
           fontWeight: "500",
         },

@@ -33,13 +33,13 @@ const Data2AgeOfReactorsChart = () => {
       curve: "straight", // Smooth curve for wave effect
       width: 2, // Line width
     },
-    colors: ["rgba(75, 192, 192, 1)"], // Line color
+    colors: ["#1DBF8D"], // Line color
     title: {
       text: "Mean Capacity Factor 2019-2023 by Age of Reactor",
       align: "center", // Align the title to center
       margin: 10, // Margin between chart and title
       style: {
-        color: "white", // Title color
+        color: "#9ca3afa2", // Title color
         fontSize: "13px", // Title font size
         fontWeight: 300,
       },
@@ -49,32 +49,40 @@ const Data2AgeOfReactorsChart = () => {
       title: {
         text: "Age of Reactor (years)",
         style: {
-          color: "white", // X-axis title color
+          color: "#9ca3afa2", // X-axis title color
           fontSize: 12,
           fontWeight: 200,
         },
       },
+      axisBorder: {
+        show: true,
+        color: "#9ca3afa2", // Change this to the desired color for the X-axis line
+      },
+      axisTicks: {
+        show: true,
+        color: "#9ca3afa2", // Change this to the desired color for the tick marks
+      },
       labels: {
         style: {
-          colors: "white", // X-axis labels color
+          colors: "#9ca3afa2", // X-axis labels color
         },
       },
       grid: {
-        color: "rgba(255, 255, 255, 0.1)", // Gridline color
+        color: "#2727274b", // Gridline color
       },
     },
     yaxis: {
       title: {
         text: "Capacity Factor (%)",
         style: {
-          color: "white", // Y-axis title color
+          color: "#9ca3afa2", // Y-axis title color
           fontSize: 12,
           fontWeight: 200,
         },
       },
       labels: {
         style: {
-          colors: "white", // Y-axis labels color
+          colors: "#9ca3afa2", // Y-axis labels color
         },
       },
       grid: {
@@ -90,7 +98,7 @@ const Data2AgeOfReactorsChart = () => {
       },
     },
     grid: {
-      borderColor: "#444", // Grid line color
+      borderColor: "#2727274b", // Grid line color
     },
   };
   return (

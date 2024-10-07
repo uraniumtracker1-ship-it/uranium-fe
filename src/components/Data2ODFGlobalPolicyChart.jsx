@@ -38,7 +38,7 @@ const Data2ODFGlobalPolicyChart = ({ data }) => {
           enabled: false,
         },
       },
-      colors: ["#36A2EB"], // Line color
+      colors: ["#1DBF8D"], // Line color
       stroke: {
         curve: "smooth", // Smooth line
         width: 2,
@@ -51,14 +51,14 @@ const Data2ODFGlobalPolicyChart = ({ data }) => {
         title: {
           text: "Initiatives",
           style: {
-            color: "#FFFFFF",
+            color: "#9ca3afa2",
             fontSize: 12,
             fontWeight: 200,
           },
         },
         labels: {
           style: {
-            colors: "#FFFFFF",
+            colors: "#9ca3afa2",
             fontSize: 2, // White labels for dark theme
           },
         },
@@ -67,14 +67,14 @@ const Data2ODFGlobalPolicyChart = ({ data }) => {
         title: {
           text: "Funding Amount ($)",
           style: {
-            color: "#FFFFFF", // White text for dark theme
+            color: "#9ca3afa2", // White text for dark theme
             fontSize: 12,
             fontWeight: 200,
           },
         },
         labels: {
           style: {
-            colors: "#FFFFFF", // White labels for dark theme
+            colors: "#9ca3afa2", // White labels for dark theme
           },
         },
         min: 0, // Start y-axis at 0
@@ -88,7 +88,7 @@ const Data2ODFGlobalPolicyChart = ({ data }) => {
         },
       },
       grid: {
-        borderColor: "#444444a8", // Grid line color for dark theme
+        borderColor: "#2727274b", // Grid line color for dark theme
       },
     },
   };

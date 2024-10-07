@@ -6,7 +6,7 @@ const Data2ODFAiNewsitem = ({ data }) => {
       {/* News cards */}
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-4">
         {data.newsItems.map((item, index) => (
-          <div key={index} className="bg-zinc-800/20 rounded-lg p-4">
+          <div key={index} className="bg-zinc-800/20 shadow-lg rounded-lg p-4">
             <h3 className="font-semibold text-white/90 text-[18px] ">
               {item.headline}
             </h3>

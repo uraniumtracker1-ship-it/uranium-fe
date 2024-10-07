@@ -1,7 +1,8 @@
 import React from "react";
 import Chart from "react-apexcharts";
-import { MapContainer, TileLayer, GeoJSON } from "react-leaflet";
+// import { MapContainer, TileLayer, GeoJSON } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+import map from "../assets/map.png";
 
 const Data2ODFNationsCommitting = ({ data }) => {
   const commitmentTypes = data.commitment_types || {
@@ -86,8 +87,8 @@ const Data2ODFNationsCommitting = ({ data }) => {
             target.
           </p>
 
-          <div style={{ width: "100%", height: "400px" }}>
-            <MapContainer
+          <div className="scale-[0.97]">
+            {/* <MapContainer
               style={{ height: "100%", width: "100%" }}
               center={[20, 0]}
               zoom={2}
@@ -125,7 +126,8 @@ const Data2ODFNationsCommitting = ({ data }) => {
                   }}
                 />
               )}
-            </MapContainer>
+            </MapContainer> */}
+            <img className="w-full h-full object-cover" src={map} alt="" />
           </div>
         </div>
         {/* ApexCharts Pie chart */}
