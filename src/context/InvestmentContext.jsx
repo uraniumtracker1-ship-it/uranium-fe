@@ -12,6 +12,7 @@ export const InvestmentProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [insiderTransactionsData, setInsiderTransactionsData] = useState(null);
+  const [performanceTableData, setPerformanceTableData] = useState(null);
 
   const apiUrl = "https://web-production-d96b.up.railway.app/api";
 
@@ -37,6 +38,7 @@ export const InvestmentProvider = ({ children }) => {
             setInsiderTransactionsData,
             "insiderTransactionsData"
           ),
+          fetchAPI("performance-table/", setPerformanceTableData),
         ]);
 
         setLoading(false);
@@ -56,6 +58,7 @@ export const InvestmentProvider = ({ children }) => {
         uraniumStocksTable,
         stocksInvestmentsTable,
         insiderTransactionsData,
+        performanceTableData,
         loading,
         error,
       }}
