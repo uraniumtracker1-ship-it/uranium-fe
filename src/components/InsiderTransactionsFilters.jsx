@@ -24,11 +24,7 @@ const InsiderTransactionsFilters = ({
   ];
 
   // List of trade types
-  const tradeTypes = [
-    "All",
-    "S - Sale+OE",
-    "10 - Acquisition or disposition in the public market",
-  ];
+  const tradeTypes = ["All", "S - Sale+OE", "P - Purchase", "S - Sale"];
 
   return (
     <div className="overflow-x-auto pb-2">
