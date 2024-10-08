@@ -9,19 +9,21 @@ const Data1UraniumSpotPrice = ({ data }) => {
     if (data && data.length > 0) {
       const spotPriceData = data[0].spot_price;
 
-      // Extracting data for the year 2024
-      const months = Object.keys(spotPriceData);
-      const prices2024 = months.map((month) =>
-        spotPriceData[month]["2024"] !== "-"
-          ? parseFloat(spotPriceData[month]["2024"])
-          : null
-      );
+      // Create an array for all months in order
+      const allMonths = [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+      ];
 
-      // Filter out null values and the corresponding months
-      const validPrices = prices2024.filter((price) => price !== null);
-      const validMonths = months.filter(
-        (_, index) => prices2024[index] !== null
-      );
+      // Extracting prices for the year 2024 in the correct month order
+      const prices2024 = allMonths.map((month) => {
+        const price = spotPriceData[month]?.["2024"];
+        return price !== "-" ? parseFloat(price) : null;
+      });
+
+      // Filter out null values and get the corresponding valid months
+      const validPrices = prices2024.filter(price => price !== null);
+      const validMonths = allMonths.filter((month, index) => prices2024[index] !== null);
 
       // Chart options for a single line (2024 spot prices)
       setChartOptions({
@@ -29,23 +31,19 @@ const Data1UraniumSpotPrice = ({ data }) => {
           type: "line",
           background: "transparent",
           toolbar: { show: false },
-          zoom: {
-            enabled: false,
-          },
+          zoom: { enabled: false },
         },
-        legend: {
-          show: false,
-        },
+        legend: { show: false },
         xaxis: {
-          categories: validMonths, // Use only valid months
+          categories: validMonths, // Now ordered months
           labels: { style: { colors: "#9ca3afa2" } }, // For dark theme
           axisBorder: {
             show: true,
-            color: "#9ca3afa2", // Change this to the desired color for the X-axis line
+            color: "#9ca3afa2", // Desired color for the X-axis line
           },
           axisTicks: {
             show: true,
-            color: "#9ca3afa2", // Change this to the desired color for the tick marks
+            color: "#9ca3afa2", // Desired color for the tick marks
           },
         },
         yaxis: {
