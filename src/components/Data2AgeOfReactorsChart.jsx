@@ -179,7 +179,6 @@ const Data2AgeOfReactorsChart = () => {
     { age_of_reactor_years: 51, capacity_factor_percent: 88 },
     { age_of_reactor_years: 52, capacity_factor_percent: 93 },
     { age_of_reactor_years: 53, capacity_factor_percent: 95 },
-    { age_of_reactor_years: 53, capacity_factor_percent: 89 },
   ];
 
   // Data and options for the chart
@@ -195,85 +194,84 @@ const Data2AgeOfReactorsChart = () => {
 
   const options = {
     chart: {
-      type: "line", // Specify the chart type
-      background: "#", // Dark background
-      toolbar: {
-        show: false, // Hide toolbar
-      },
-      zoom: {
-        enabled: false, // Disable zooming
-      },
+      type: "line",
+      background: "#",
+      toolbar: { show: false },
+      zoom: { enabled: false },
     },
     stroke: {
-      curve: "straight", // Smooth curve for wave effect
-      width: 2, // Line width
+      curve: "straight",
+      width: 2,
     },
-    colors: ["#1DBF8D"], // Line color
+    colors: ["#1DBF8D"],
     title: {
       text: "Mean Capacity Factor 2019-2023 by Age of Reactor",
-      align: "center", // Align the title to center
-      margin: 10, // Margin between chart and title
+      align: "center",
+      margin: 10,
       style: {
-        color: "#9ca3afa2", // Title color
-        fontSize: "13px", // Title font size
+        color: "#9ca3afa2",
+        fontSize: "13px",
         fontWeight: 300,
       },
     },
     xaxis: {
+      type: "numeric", // Use numeric x-axis to handle intervals
       categories: data.labels,
       title: {
         text: "Age of Reactor (years)",
         style: {
-          color: "#9ca3afa2", // X-axis title color
+          color: "#9ca3afa2",
           fontSize: 12,
           fontWeight: 200,
         },
       },
+      tickAmount: Math.ceil(data.labels.length / 2), // Show only half of the labels (every other one)
       axisBorder: {
         show: true,
-        color: "#9ca3afa2", // Change this to the desired color for the X-axis line
+        color: "#9ca3afa2",
       },
       axisTicks: {
         show: true,
-        color: "#9ca3afa2", // Change this to the desired color for the tick marks
+        color: "#9ca3afa2",
       },
       labels: {
+        formatter: (val) => (val % 2 === 1 ? val : ""),
         style: {
-          colors: "#9ca3afa2", // X-axis labels color
+          colors: "#9ca3afa2",
         },
       },
       grid: {
-        color: "#2727274b", // Gridline color
+        color: "#2727274b",
       },
     },
     yaxis: {
       title: {
         text: "Capacity Factor (%)",
         style: {
-          color: "#9ca3afa2", // Y-axis title color
+          color: "#9ca3afa2",
           fontSize: 12,
           fontWeight: 200,
         },
       },
       labels: {
         style: {
-          colors: "#9ca3afa2", // Y-axis labels color
+          colors: "#9ca3afa2",
         },
       },
       grid: {
-        color: "rgba(255, 255, 255, 0.1)", // Gridline color
+        color: "rgba(255, 255, 255, 0.1)",
       },
-      min: 0, // Start y-axis at 0
-      max: 100, // Set max y-axis value
+      min: 0,
+      max: 100,
     },
     tooltip: {
-      theme: "dark", // Tooltip theme
+      theme: "dark",
       y: {
-        formatter: (value) => `${value}%`, // Tooltip format
+        formatter: (value) => `${value}%`,
       },
     },
     grid: {
-      borderColor: "#2727274b", // Grid line color
+      borderColor: "#2727274b",
     },
   };
 
