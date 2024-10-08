@@ -1,4 +1,6 @@
+import CitiBaseTable from "./citiBasetable";
 import Data1BullMarket from "./Data1BullMarket";
+import Data1CitiBaseTable from "./Data1CitiBaseTable";
 import Data1NuclearElectricity from "./Data1NuclearElectricity";
 import Data1PJM2Resource from "./Data1PJM2Resource";
 import Data1PJMResource from "./Data1PJMResource";
@@ -23,10 +25,10 @@ const DataPricePremiums = ({
       </h2>
       <p className="text-white/90 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-16">
         The Price and Premiums section offers insights into key uranium market
-        trends through five charts. Together, these charts provide a snapshot of uranium pricing,
-        market momentum, cost dynamics, and nuclear power trends, helping
-        stakeholders understand the industry's current state and future
-        potential.
+        trends through five charts. Together, these charts provide a snapshot of
+        uranium pricing, market momentum, cost dynamics, and nuclear power
+        trends, helping stakeholders understand the industry's current state and
+        future potential.
       </p>
 
       {/* charts */}
@@ -48,6 +50,10 @@ const DataPricePremiums = ({
         <a href="/nuclear-electricity">
           <Data1NuclearElectricity data={nuclearElectricityData} />
         </a>
+      </div>
+
+      <div>
+        <Data1CitiBaseTable />
       </div>
 
       {/* The last two charts taking half width each */}
