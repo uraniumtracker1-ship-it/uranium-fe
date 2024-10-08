@@ -52,7 +52,7 @@ const Data2NuclearReactor = ({ data }) => {
       // text: "Nuclear Reactors by Region",
       align: "left",
       style: {
-        color: "#9ca3af4a", // Chart title color
+        color: "#9ca3afa2", // Chart title color
       },
     },
     stroke: {
@@ -63,7 +63,7 @@ const Data2NuclearReactor = ({ data }) => {
       categories: regions,
       labels: {
         style: {
-          colors: "#9ca3af4a", // X-axis labels color
+          colors: "#9ca3afa2", // X-axis labels color
         },
       },
     },
@@ -73,7 +73,7 @@ const Data2NuclearReactor = ({ data }) => {
       },
       labels: {
         style: {
-          colors: "#9ca3af4a", // Y-axis labels color
+          colors: "#9ca3afa2", // Y-axis labels color
         },
       },
       min: 0, // Ensure the y-axis starts from 0
@@ -86,7 +86,7 @@ const Data2NuclearReactor = ({ data }) => {
       theme: "dark", // Tooltip theme
       style: {
         fontSize: "12px", // Tooltip font size
-        color: "#9ca3af4a", // Tooltip text color
+        color: "#9ca3afa2", // Tooltip text color
       },
       marker: {
         show: true, // Show marker on tooltip

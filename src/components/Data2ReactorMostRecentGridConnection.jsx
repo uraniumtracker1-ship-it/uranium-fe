@@ -35,7 +35,7 @@ const Data2ReactorMostRecentGridConnection = ({ data }) => {
     title: {
       align: "left",
       style: {
-        color: "#9ca3af2c", // Title color
+        color: "#9ca3afa2", // Title color
       },
     },
     plotOptions: {
@@ -53,7 +53,7 @@ const Data2ReactorMostRecentGridConnection = ({ data }) => {
       categories: chartData.labels,
       labels: {
         style: {
-          colors: "#9ca3af2c", // X-axis labels color
+          colors: "#9ca3afa2", // X-axis labels color
           fontSize: 10,
         },
       },
@@ -64,7 +64,7 @@ const Data2ReactorMostRecentGridConnection = ({ data }) => {
       },
       labels: {
         style: {
-          colors: "#9ca3af2c", // Y-axis labels color
+          colors: "#9ca3afa2", // Y-axis labels color
         },
       },
       min: 0, // Ensure the y-axis starts from 0
@@ -77,7 +77,7 @@ const Data2ReactorMostRecentGridConnection = ({ data }) => {
       theme: "dark", // Tooltip theme
       style: {
         fontSize: "12px", // Tooltip font size
-        color: "#9ca3af2c", // Tooltip text color
+        color: "#9ca3afa2", // Tooltip text color
       },
       x: {
         show: true, // Show x value

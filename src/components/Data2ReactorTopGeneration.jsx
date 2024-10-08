@@ -37,7 +37,7 @@ const Data2ReactorTopGeneration = ({ data }) => {
       // text: "Top Generation Reactors 2023", // Chart title
       align: "left",
       style: {
-        color: "#9ca3af2c", // Title color
+        color: "#9ca3afa2", // Title color
       },
     },
     plotOptions: {
@@ -54,29 +54,29 @@ const Data2ReactorTopGeneration = ({ data }) => {
       categories: chartData.labels,
       labels: {
         style: {
-          colors: "#9ca3af2c", // X-axis label color
+          colors: "#9ca3afa2", // X-axis label color
           fontSize: "10px",
         },
       },
       axisBorder: {
         show: true,
-        color: "#9ca3af2c", // Change this to the desired color for the X-axis line
+        color: "#9ca3afa2", // Change this to the desired color for the X-axis line
       },
       axisTicks: {
         show: true,
-        color: "#9ca3af2c", // Change this to the desired color for the tick marks
+        color: "#9ca3afa2", // Change this to the desired color for the tick marks
       },
     },
     yaxis: {
       title: {
         // text: "Generation (TWh)", // Y-axis title
         style: {
-          color: "#9ca3af2c", // Y-axis title color
+          color: "#9ca3afa2", // Y-axis title color
         },
       },
       labels: {
         style: {
-          colors: "#9ca3af2c", // Y-axis label color
+          colors: "#9ca3afa2", // Y-axis label color
         },
       },
       min: 0, // Y-axis minimum value
@@ -85,7 +85,7 @@ const Data2ReactorTopGeneration = ({ data }) => {
       position: "top",
       horizontalAlign: "center",
       labels: {
-        colors: "#9ca3af2c", // Legend text color
+        colors: "#9ca3afa2", // Legend text color
       },
     },
     tooltip: {
@@ -93,7 +93,7 @@ const Data2ReactorTopGeneration = ({ data }) => {
       theme: "dark", // Tooltip theme
       style: {
         fontSize: "12px", // Tooltip font size
-        color: "#9ca3af2c", // Tooltip text color
+        color: "#9ca3afa2", // Tooltip text color
       },
       x: {
         show: true, // Show x value

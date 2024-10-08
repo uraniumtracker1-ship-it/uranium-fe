@@ -108,23 +108,23 @@ const Data2NuclearElectricity = () => {
       categories: data.labels,
       labels: {
         style: {
-          colors: "#9ca3af2c",
+          colors: "#9ca3afa2",
           fontSize: "10px",
         },
       },
       axisBorder: {
         show: true,
-        color: "#9ca3af2c",
+        color: "#9ca3afa2",
       },
       axisTicks: {
         show: true,
-        color: "#9ca3af2c",
+        color: "#9ca3afa2",
       },
     },
     yaxis: {
       labels: {
         style: {
-          colors: "#9ca3af2c",
+          colors: "#9ca3afa2",
         },
       },
       min: 0,
