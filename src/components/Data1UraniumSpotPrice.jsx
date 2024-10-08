@@ -29,6 +29,9 @@ const Data1UraniumSpotPrice = ({ data }) => {
           type: "line",
           background: "transparent",
           toolbar: { show: false },
+          zoom: {
+            enabled: false,
+          },
         },
         legend: {
           show: false,
