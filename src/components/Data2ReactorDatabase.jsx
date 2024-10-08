@@ -10,15 +10,15 @@ const Data2ReactorDatabase = () => {
       </h2>
 
       {/* Responsive grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-16">
         {/* 1 */}
         <div className="flex text-start flex-col py-9 bg-zinc-800/20 p-6 shadow-md">
-          <h1 className="text-[50px] mt-[-1rem] md:mt-[-2rem] md:text-[100px] text-white/40 font-semibold">
+          <h1 className="text-[50px] mt-[-1rem] md:mt-[-2rem] md:text-[70px] text-white/40 font-semibold">
             439
           </h1>
-          <p className="text-lime1 text-[15px] md:mt-[-14px] flex items-center gap-x-2">
+          <p className="text-lime1 text-[14px] md:mt-[-14px] flex items-center gap-x-2">
             <span>
-              <PiNuclearPlantFill className="text-[17px]" />
+              <PiNuclearPlantFill className="text-[16px]" />
             </span>{" "}
             Operable Reactors
           </p>
@@ -26,12 +26,12 @@ const Data2ReactorDatabase = () => {
 
         {/* 2 */}
         <div className="flex text-start flex-col py-9 bg-zinc-800/20 p-6 shadow-md">
-          <h1 className="text-[50px] mt-[-1rem] md:mt-[-2rem] md:text-[100px] text-white/40 font-semibold">
+          <h1 className="text-[50px] mt-[-1rem] md:mt-[-2rem] md:text-[70px] text-white/40 font-semibold">
             9%
           </h1>
-          <p className="text-lime1 text-[15px] md:mt-[-14px] flex items-center gap-x-2">
+          <p className="text-lime1 text-[14px] md:mt-[-14px] flex items-center gap-x-2">
             <span>
-              <MdElectricBolt className="text-[17px]" />
+              <MdElectricBolt className="text-[16px]" />
             </span>{" "}
             Share of Global Electricity Generation
           </p>
@@ -39,12 +39,12 @@ const Data2ReactorDatabase = () => {
 
         {/* 3 */}
         <div className="flex text-start flex-col py-9 bg-zinc-800/20 p-6 shadow-md">
-          <h1 className="text-[50px] mt-[-1rem] md:mt-[-2rem] md:text-[100px] text-white/40 font-semibold">
+          <h1 className="text-[50px] mt-[-1rem] md:mt-[-2rem] md:text-[70px] text-white/40 font-semibold">
             64
           </h1>
-          <p className="text-lime1 text-[15px] md:mt-[-14px] flex items-center gap-x-2">
+          <p className="text-lime1 text-[14px] md:mt-[-14px] flex items-center gap-x-2">
             <span>
-              <GiReactor className="text-[17px]" />
+              <GiReactor className="text-[16px]" />
             </span>{" "}
             Reactors Under Construction
           </p>

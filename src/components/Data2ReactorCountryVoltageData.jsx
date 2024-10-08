@@ -105,7 +105,7 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
         />
       </div>
 
-      <h1 className="font-medium text-center text-white text-[14px] lg:text-[17px] mt-2">
+      <h1 className="font-medium text-white/60 text-center text-[14px] lg:text-[16px] mt-2">
         Total Operable Reactor Net Capacity (Top 10)
       </h1>
     </div>

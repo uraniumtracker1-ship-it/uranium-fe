@@ -101,7 +101,7 @@ const Data2ReactorMostRecentGridConnection = ({ data }) => {
         />
       </div>
 
-      <h1 className="font-medium text-white text-center text-[14px] lg:text-[17px] mt-2">
+      <h1 className="font-medium text-white/60 text-center text-[14px] lg:text-[16px] mt-2">
         Most Recent Grid Connections
       </h1>
     </div>

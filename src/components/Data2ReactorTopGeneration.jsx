@@ -117,7 +117,7 @@ const Data2ReactorTopGeneration = ({ data }) => {
         />
       </div>
 
-      <h1 className="font-medium text-center text-white text-[14px] lg:text-[17px] mt-2">
+      <h1 className="font-medium text-white/60 text-center text-[14px] lg:text-[16px] mt-2">
         Top Generation 2023
       </h1>
     </div>
