@@ -28,6 +28,7 @@ const Data = () => {
     nucleaReactorData,
     etfData,
     etfChartData,
+    spotPriceData,
     loading,
     error,
   } = useContext(DataContext); // Changed homeData to data
@@ -75,6 +76,7 @@ const Data = () => {
 
         {selectedCategory === "pricepremium" ? (
           <DataPricePremiums
+            spotPriceData={spotPriceData}
             pricesData={pricesData}
             bullMarketData={bullMarketData}
             swuData={swuData}

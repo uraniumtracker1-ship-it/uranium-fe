@@ -9,17 +9,15 @@ import Data1SWUOver from "./Data1SWUOver";
 import Data1UraniumSpotPrice from "./Data1UraniumSpotPrice";
 
 const DataPricePremiums = ({
-  pricesData,
+  // pricesData,
+  spotPriceData,
   bullMarketData,
   swuData,
   pjmData,
   nuclearElectricityData,
 }) => {
   return (
-    <div
-      id="pricepremium"
-      className="border- border-white/10 pt-8 py-16 "
-    >
+    <div id="pricepremium" className="border- border-white/10 pt-8 py-16 ">
       <h2 className="flex md:px-20 px-1 items-center text-[1rem] md:text-[1.6rem] frank mb-2 lg:mb-3 font-semibold text-white capitalize">
         <i className="ri-menu-4-fill text-lime1 mr-[7px]"></i>
         Price and Premiums
@@ -36,7 +34,7 @@ const DataPricePremiums = ({
       <div className="md:px-20 px-1 pb-28 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-16 ">
         {/* The first 3 charts */}
         <a href="/uranium-spot-price">
-          <Data1UraniumSpotPrice data={pricesData} />
+          <Data1UraniumSpotPrice data={spotPriceData} />
         </a>
         <a href="/bull-market">
           <Data1BullMarket data={bullMarketData} />
@@ -52,14 +50,13 @@ const DataPricePremiums = ({
           <Data1NuclearElectricity data={nuclearElectricityData} />
         </a>
         <a href="">
-          <Data1EnrichmentConversion/>
+          <Data1EnrichmentConversion />
         </a>
       </div>
 
       <div className="-mb-[10.9rem]">
         <Data1CitiBaseTable />
       </div>
-
     </div>
   );
 };
