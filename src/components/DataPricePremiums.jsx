@@ -1,6 +1,7 @@
 import CitiBaseTable from "./citiBasetable";
 import Data1BullMarket from "./Data1BullMarket";
 import Data1CitiBaseTable from "./Data1CitiBaseTable";
+import Data1EnrichmentConversion from "./Data1EnrichmentConversion";
 import Data1NuclearElectricity from "./Data1NuclearElectricity";
 import Data1PJM2Resource from "./Data1PJM2Resource";
 import Data1PJMResource from "./Data1PJMResource";
@@ -49,6 +50,9 @@ const DataPricePremiums = ({
         </a>
         <a href="/nuclear-electricity">
           <Data1NuclearElectricity data={nuclearElectricityData} />
+        </a>
+        <a href="">
+          <Data1EnrichmentConversion/>
         </a>
       </div>
 
