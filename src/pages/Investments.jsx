@@ -62,6 +62,7 @@ const Investments = () => {
           setActiveTab={setActiveTab}
           tabs={tabs}
         />
+        
 
         {/* Content below tabs */}
         <div className="w-full overflow-y-auto mt-6">

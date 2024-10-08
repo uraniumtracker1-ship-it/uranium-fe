@@ -1,14 +1,12 @@
-// InvestmentsStocksTable.js
 import React from "react";
 import { flags } from "../flagsData";
 
 const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
-  // Function to get the flag SVG based on country name
   const getCountryFlag = (countryName) => {
     const country = flags.countries.find(
       (flag) => flag.name.toLowerCase() === countryName.toLowerCase()
     );
-    return country ? country.svg : countryName; // Return SVG if found, otherwise return the country name
+    return country ? country.svg : countryName;
   };
 
   return (
@@ -47,7 +45,7 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
           </tr>
         </thead>
         <tbody className="bg-bg text-gray-300">
-          {displayedData.length > 0 ? (
+          {Array.isArray(displayedData) && displayedData.length > 0 ? (
             displayedData.map((stock, index) => (
               <tr
                 key={index}
@@ -64,14 +62,13 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
                   }}
                 >
                 </td> */}
-                <td className="px-4 py-[25px]">{stock.domiciled} </td>
+                <td className="px-4 py-[25px]">{stock.domiciled}</td>
                 <td className="px-4 py-[25px]">{stock.mine_location}</td>
                 <td className="px-4 py-[25px]">
                   {stock.marketcap && !isNaN(stock.marketcap)
                     ? `${Number(stock.marketcap).toFixed(2)}`
                     : "N/A"}
                 </td>
-
                 <td className="px-4 py-[25px]">{stock.stock_open}</td>
                 <td className="px-4 py-[25px]">{stock.stock_close}</td>
                 <td

@@ -8,8 +8,8 @@ const ETFCombineChart = ({ data }) => {
     !data[0].three_year_returns ||
     !data[0].intraday_returns
   ) {
-    // Return null or a fallback UI if the data is not ready
-    return <div>Loading chart data...</div>;
+    // Display a message when data is missing or invalid
+    return <div className="text-center text-gray-300">Data not available.</div>;
   }
 
   const [chartOptions, setChartOptions] = useState({
@@ -45,11 +45,11 @@ const ETFCombineChart = ({ data }) => {
       },
       axisBorder: {
         show: true,
-        color: "#9ca3af46", // Change this to the desired color for the X-axis line
+        color: "#9ca3af46", // Desired color for the X-axis line
       },
       axisTicks: {
         show: true,
-        color: "#9ca3af46", // Change this to the desired color for the tick marks
+        color: "#9ca3af46", // Desired color for the tick marks
       },
     },
     yaxis: {

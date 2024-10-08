@@ -6,6 +6,9 @@ import useStockFilterHandlers from "./StockFilterHandlers"; // Import the filter
 const PAGE_SIZE = 15;
 
 const InvestmentsStocksList = ({ stocksInvestmentsTable }) => {
+  // If stocksInvestmentsTable is null, undefined, or empty, provide a fallback value
+  const safeStocksInvestmentsTable = stocksInvestmentsTable || [];
+  
   const {
     filteredByAllCriteria,
     currentPage,
@@ -22,7 +25,7 @@ const InvestmentsStocksList = ({ stocksInvestmentsTable }) => {
     handleMineLocationChange,
     handleMarketCapChange,
     handleYTDChange,
-  } = useStockFilterHandlers(stocksInvestmentsTable); // Destructure everything
+  } = useStockFilterHandlers(safeStocksInvestmentsTable); // Use the safe fallback value
 
   const totalPages = Math.ceil(filteredByAllCriteria.length / PAGE_SIZE);
   const displayedData = filteredByAllCriteria.slice(
@@ -39,34 +42,41 @@ const InvestmentsStocksList = ({ stocksInvestmentsTable }) => {
         Investment Stocks
       </h2>
 
-      {/* Filter Section */}
-      <StockFilters
-        selectedTypes={selectedTypes}
-        selectedExchanges={selectedExchanges}
-        selectedCountries={selectedCountries}
-        selectedMineCountries={selectedMineCountries}
-        selectedMarketCap={selectedMarketCap}
-        selectedYTD={selectedYTD}
-        handleTypeChange={handleTypeChange}
-        handleExchangeChange={handleExchangeChange}
-        handleCountryChange={handleCountryChange}
-        handleMineLocationChange={handleMineLocationChange}
-        handleMarketCapChange={handleMarketCapChange}
-        handleYTDChange={handleYTDChange}
-      />
+      {/* Display a message if there's no data */}
+      {safeStocksInvestmentsTable.length === 0 ? (
+        <p className="text-white/50">No investment stocks available.</p>
+      ) : (
+        <>
+          {/* Filter Section */}
+          <StockFilters
+            selectedTypes={selectedTypes}
+            selectedExchanges={selectedExchanges}
+            selectedCountries={selectedCountries}
+            selectedMineCountries={selectedMineCountries}
+            selectedMarketCap={selectedMarketCap}
+            selectedYTD={selectedYTD}
+            handleTypeChange={handleTypeChange}
+            handleExchangeChange={handleExchangeChange}
+            handleCountryChange={handleCountryChange}
+            handleMineLocationChange={handleMineLocationChange}
+            handleMarketCapChange={handleMarketCapChange}
+            handleYTDChange={handleYTDChange}
+          />
 
-      {/* Stocks Table */}
-      <InvestmentsStocksTable
-        displayedData={displayedData}
-        getColorClass={getColorClass}
-      />
+          {/* Stocks Table */}
+          <InvestmentsStocksTable
+            displayedData={displayedData}
+            getColorClass={getColorClass}
+          />
 
-      {/* Pagination */}
-      <Pagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPageChange={setCurrentPage}
-      />
+          {/* Pagination */}
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={setCurrentPage}
+          />
+        </>
+      )}
     </div>
   );
 };

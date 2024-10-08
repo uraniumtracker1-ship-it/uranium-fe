@@ -1,21 +1,3 @@
-// import React from "react";
-// import TableInsiderTransactions from "./TableInsiderTransactions";
-// import InsiderTransactionsFilters from "./InsiderTransactionsFilters";
-
-// const InvestmentsInsiderTransaction = ({ insiderTransactionsData }) => {
-//   return (
-//     <div className="bg-zinc-800/30 p-8 rounded-md mb-7">
-//       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-white capitalize">
-//         Uranium Insider Transactions
-//       </h2>
-//       <InsiderTransactionsFilters />
-//       <TableInsiderTransactions homeData={insiderTransactionsData} rows={-1} />
-//     </div>
-//   );
-// };
-
-// export default InvestmentsInsiderTransaction;
-
 import React, { useState } from "react";
 import TableInsiderTransactions from "./TableInsiderTransactions";
 import InsiderTransactionsFilters from "./InsiderTransactionsFilters";
@@ -60,24 +42,30 @@ const InvestmentsInsiderTransaction = ({ insiderTransactionsData }) => {
 
     return insiderNameMatch && tradeTypeMatch && transactionDateMatch;
   });
+
   return (
     <div className="bg-zinc-800/30 p-8 rounded-md mb-7">
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-white capitalize">
         Uranium Insider Transactions
       </h2>
 
-      {/* Pass the state and handlers as props to the filter component */}
-      <InsiderTransactionsFilters
-        selectedInsiderName={selectedInsiderName}
-        selectedTradeType={selectedTradeType}
-        selectedTransactionDate={selectedTransactionDate}
-        handleInsiderNameChange={handleInsiderNameChange}
-        handleTradeTypeChange={handleTradeTypeChange}
-        handleTransactionDateChange={handleTransactionDateChange}
-      />
+      {/* Check if insiderTransactionsData is available and has data */}
+      {insiderTransactionsData && insiderTransactionsData.length > 0 ? (
+        <>
+          <InsiderTransactionsFilters
+            selectedInsiderName={selectedInsiderName}
+            selectedTradeType={selectedTradeType}
+            selectedTransactionDate={selectedTransactionDate}
+            handleInsiderNameChange={handleInsiderNameChange}
+            handleTradeTypeChange={handleTradeTypeChange}
+            handleTransactionDateChange={handleTransactionDateChange}
+          />
 
-      {/* Pass the filtered data to the table */}
-      <TableInsiderTransactions homeData={filteredTransactions} rows={-1} />
+          <TableInsiderTransactions homeData={filteredTransactions} rows={-1} />
+        </>
+      ) : (
+        <p className="text-center text-gray-300">Data not available.</p>
+      )}
     </div>
   );
 };

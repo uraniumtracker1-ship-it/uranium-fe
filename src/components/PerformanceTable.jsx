@@ -3,8 +3,7 @@ import Loader from "./Loader";
 import { InvestmentContext } from "../context/InvestmentContext";
 
 const PerformanceTable = () => {
-  const { performanceTableData, loading, error } =
-    useContext(InvestmentContext);
+  const { performanceTableData, loading, error } = useContext(InvestmentContext);
 
   if (loading) {
     return <Loader />;
@@ -15,7 +14,12 @@ const PerformanceTable = () => {
   }
 
   // Destructuring data for easier reference
-  const data = performanceTableData.data;
+  const data = performanceTableData?.data; // Using optional chaining
+
+  // Check if data is null, undefined, or empty
+  if (!data || Object.keys(data).length === 0) {
+    return <div>No performance data available.</div>;
+  }
 
   // Define the keys that need custom styling
   const highlightedRows = [
@@ -25,7 +29,7 @@ const PerformanceTable = () => {
   ];
 
   return (
-    <div className="overflow-x-auto bg-black1  p-6 px-8 rounded-lg w-full">
+    <div className="overflow-x-auto bg-black1 p-6 px-8 rounded-lg w-full">
       <table className="min-w-full table-auto">
         <tbody>
           {Object.keys(data).map((key, index) => (

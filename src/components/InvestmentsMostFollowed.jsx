@@ -1,5 +1,5 @@
 const InvestmentsTopPerformers = ({ stocksData }) => {
-  console.log(stocksData); // Make sure to check the data in the console.
+  console.log(stocksData); // Ensure to check the data in the console.
 
   return (
     <div id="performers" className="bg-zinc-800/30 p-8 rounded-md mb-7">
@@ -11,7 +11,7 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
       {/* Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
         {stocksData?.most_followed_stocks?.length > 0 ? (
-          stocksData?.most_followed_stocks?.map((stock, index) => (
+          stocksData.most_followed_stocks.map((stock, index) => (
             <div className="bg-black1 p-4 rounded-sm shadow-sm" key={index}>
               <p className="font-normal text-[14.5px] text-white/50 mb-1">
                 {stock.ticker_name}
@@ -26,16 +26,7 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
               >
                 {stock.change_1m.toFixed(2)}%
               </p>
-              {/* Optional fields */}
-              {/* <p className="text-white/50 text-sm">
-                    Volume: {stock.volume?.toLocaleString()}
-                  </p> */}
-              {/* <p className="text-white/50 text-sm">
-                    Market Cap: ${stock.market_cap?.toLocaleString()}
-                  </p> */}
-              {/* <p className="text-white/50 text-sm">
-                    P/E Ratio: {stock.pe_ratio}
-                  </p> */}
+             
             </div>
           ))
         ) : (
