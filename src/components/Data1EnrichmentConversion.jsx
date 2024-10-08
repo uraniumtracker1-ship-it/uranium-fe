@@ -70,22 +70,22 @@ const Data1EnrichmentConversion = () => {
       title: {
         // text: "Date",
         style: {
-          color: "#9ca3af4a",
+          color: "#9ca3afa2",
         },
       },
       labels: {
         style: {
-          colors: "#9ca3af4a", // Light labels for X-axis
+          colors: "#9ca3afa2", // Light labels for X-axis
           fontSize: 2,
         },
       },
       axisBorder: {
         show: true,
-        color: "#9ca3af4a", // Change this to the desired color for the X-axis line
+        color: "#9ca3afa2", // Change this to the desired color for the X-axis line
       },
       axisTicks: {
         show: true,
-        color: "#9ca3af4a", // Change this to the desired color for the tick marks
+        color: "#9ca3afa2", // Change this to the desired color for the tick marks
       },
     },
     grid: {
@@ -98,22 +98,28 @@ const Data1EnrichmentConversion = () => {
       title: {
         // text: "Value",
         style: {
-          color: "#9ca3af4a",
+          color: "#9ca3afa2",
+        },
+      },
+      labels: {
+        style: {
+          colors: "#9ca3afa2", // Light labels for X-axis
+        //   fontSize: 2,
         },
       },
     },
-    colors: ["#c99a00", "#00E396", "#775DD0"],
+    colors: ["#087d5a", "#08c089", "#5ad8b3"],
     dataLabels: {
       enabled: false,
     },
     stroke: {
-        curve: "smooth",
-        width: 3, // Set the desired line width here
-      },
+      curve: "smooth",
+      width: 3, // Set the desired line width here
+    },
     title: {
       //   text: "Enrichment and Conversion Prices",
       style: {
-        color: "#9ca3af4a",
+        color: "#9ca3afa2",
       },
     },
   };

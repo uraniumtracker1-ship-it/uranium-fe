@@ -57,7 +57,7 @@ const Data1SWUOver = () => {
         enabled: false,
       },
     },
-    colors: ["#13b6bf", "#c99a00"],
+    colors: ["#087d5a", "#5ad8b3"],
     legend: {
       show: false,
     },
@@ -69,17 +69,17 @@ const Data1SWUOver = () => {
       categories: years,
       labels: {
         style: {
-          colors: "#9ca3af4a",
+          colors: "#9ca3afa2",
           fontSize: "1px",
         },
       },
       axisBorder: {
         show: true,
-        color: "#9ca3af4a",
+        color: "#9ca3afa2",
       },
       axisTicks: {
         show: true,
-        color: "#9ca3af4a",
+        color: "#9ca3afa2",
       },
     },
     grid: {
@@ -89,7 +89,7 @@ const Data1SWUOver = () => {
       {
         labels: {
           style: {
-            colors: "#9ca3af4a",
+            colors: "#9ca3afa2",
           },
         },
       },
@@ -97,7 +97,7 @@ const Data1SWUOver = () => {
         opposite: true,
         labels: {
           style: {
-            colors: "#9ca3af4a",
+            colors: "#9ca3afa2",
           },
         },
       },

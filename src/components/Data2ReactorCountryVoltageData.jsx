@@ -41,7 +41,7 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
       categories: chartData.labels,
       labels: {
         style: {
-          colors: "#9ca3af2c", // X-axis label color
+          colors: "#9ca3afa2", // X-axis label color
           fontSize: "12px", // Font size
         },
       },
@@ -57,7 +57,7 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
     yaxis: {
       labels: {
         style: {
-          colors: "#9ca3af2c", // Y-axis label color
+          colors: "#9ca3afa2", // Y-axis label color
           fontSize: "10px", // Font size
         },
       },
@@ -68,7 +68,7 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
       theme: "dark", // Tooltip theme
       style: {
         fontSize: "12px", // Tooltip font size
-        color: "#9ca3af2c", // Tooltip text color
+        color: "#9ca3afa2", // Tooltip text color
       },
       x: {
         show: true, // Show x value

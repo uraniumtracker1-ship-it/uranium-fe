@@ -38,28 +38,28 @@ const Data1BullMarket = ({ data }) => {
       },
       labels: {
         style: {
-          colors: "#9ca3af4a", // Light labels for X-axis
+          colors: "#9ca3afa2", // Light labels for X-axis
         },
       },
       axisBorder: {
         show: true,
-        color: "#9ca3af4a", // Change this to the desired color for the X-axis line
+        color: "#9ca3afa2", // Change this to the desired color for the X-axis line
       },
       axisTicks: {
         show: true,
-        color: "#9ca3af4a", // Change this to the desired color for the tick marks
+        color: "#9ca3afa2", // Change this to the desired color for the tick marks
       },
     },
     yaxis: {
       title: {
         // text: "Price in USD",
         style: {
-          color: "#D1D5DB", // Light text for Y-axis title
+          color: "#9ca3afa2", // Light text for Y-axis title
         },
       },
       labels: {
         style: {
-          colors: "#9ca3af4a", // Light labels for Y-axis
+          colors: "#9ca3afa2", // Light labels for Y-axis
         },
       },
     },
@@ -83,10 +83,10 @@ const Data1BullMarket = ({ data }) => {
       },
       style: {
         fontSize: "12px",
-        color: "#F9FAFB",
+        color: "#9ca3afa2",
       },
     },
-    colors: ["#c99a00"], // Solid green line color
+    colors: ["#08c089"], // Solid green line color
   };
 
   const series = [
