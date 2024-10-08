@@ -8,7 +8,6 @@ const NewsHero = ({ newsData }) => {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    // Animate the large image section
     gsap.from(".animate-large-img", {
       opacity: 0,
       y: 50,
@@ -21,7 +20,6 @@ const NewsHero = ({ newsData }) => {
       },
     });
 
-    // Animate the smaller image sections
     gsap.from(".animate-small-imgs > *", {
       opacity: 0,
       y: 30,
@@ -36,12 +34,10 @@ const NewsHero = ({ newsData }) => {
     });
   }, [newsData]);
 
-  // Show the loader while loading is true
-  if (!newsData || newsData?.length == 0) {
-    return <Loader />;
+  // Check if newsData is empty or has insufficient items
+  if (!newsData || newsData.length < 3) {
+    return <p>No data available</p>; // Display this message when no data is available
   }
-
-  // console.log(newsData);
 
   return (
     <div className="py-16 px-0 md:px-0 md:py-20">
@@ -49,37 +45,32 @@ const NewsHero = ({ newsData }) => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-[2px] h-full">
           {/* Left Section - Large Image */}
           <div className="lg:col-span-2 h-full">
-            <Link
-              to={`/news/${newsData[0].site_name}/${newsData[0].id}`} // Include the news ID in the URL
-              className="block h-full"
-            >
+            <Link to={`/news/${newsData[0].site_name}/${newsData[0].id}`} className="block h-full">
               <div className="relative h-[580px] group overflow-hidden animate-large-img">
                 <img
                   src={newsData[0]?.image_url}
-                  alt={newsData[0]?.title}
+                  alt={newsData[0]?.title || "No Image"}
                   className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500 object-bottom"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/40 to-transparent"></div>
                 <div className="absolute bottom-6 left-5 text-white z-10">
                   <span className="bg-lime1 text-black font-semibold text-xs px-2 py-1 uppercase">
-                    {newsData[0]?.category}
+                    {newsData[0]?.category || "Uncategorized"}
                   </span>
                   <h2 className="text-2xl font-semibold pr-6 mt-4 leading-[35px]">
-                    {newsData[0]?.title}
+                    {newsData[0]?.title || "No Title"}
                   </h2>
                   <div className="flex gap-x-3 items-center">
                     <p className="text-[13.5px] lato text-white/80 mt-5">
-                      {newsData[0]?.publisher} –{" "}
+                      {newsData[0]?.publisher || "Unknown Publisher"} –{" "}
                     </p>
                     <p className="text-[13.5px] lato text-white/80 mt-5">
-                      {new Date(newsData[0]?.publish_date).toLocaleDateString(
-                        "en-US",
-                        {
+                      {newsData[0]?.publish_date ? 
+                        new Date(newsData[0]?.publish_date).toLocaleDateString("en-US", {
                           year: "numeric",
                           month: "short",
                           day: "numeric",
-                        }
-                      )}
+                        }) : "Unknown Date"}
                     </p>
                   </div>
                 </div>
@@ -89,77 +80,39 @@ const NewsHero = ({ newsData }) => {
 
           {/* Right Section - Stacked Smaller Images */}
           <div className="flex flex-col space-y-1 animate-small-imgs">
-            {/* Top Small Image */}
-            <Link to={`/news/${newsData[1].site_name}/${newsData[1].id}`}>
-              <div className="relative w-full h-[288px] group overflow-hidden">
-                <img
-                  src={newsData[1]?.image_url}
-                  alt="Not Available"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/40 to-transparent"></div>
-                <div className="absolute bottom-6 left-5 text-white z-10">
-                  <span className="bg-lime1 text-black font-semibold text-[11px] px-2 py-1 uppercase">
-                    {newsData[1]?.category}
-                  </span>
-                  <h3 className="text-[20px] leading-[25px] font-semibold mt-2 pr-4">
-                    {newsData[1]?.title}
-                  </h3>
-                  <div className="flex gap-x-3 items-center">
-                    <p className="text-[13.5px] lato text-white/80 mt-5">
-                      {newsData[1]?.publisher} –{" "}
-                    </p>
-
-                    <p className="text-[13.5px] lato text-white/80 mt-5">
-                      {new Date(newsData[1]?.publish_date).toLocaleDateString(
-                        "en-US",
-                        {
-                          year: "numeric",
-                          month: "short",
-                          day: "numeric",
-                        }
-                      )}
-                    </p>
+            {newsData.slice(1, 3).map((news, index) => (
+              <Link to={`/news/${news.site_name}/${news.id}`} key={index}>
+                <div className="relative w-full h-[288px] group overflow-hidden">
+                  <img
+                    src={news?.image_url || ""}
+                    alt={news?.title || "Not Available"}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/40 to-transparent"></div>
+                  <div className="absolute bottom-6 left-5 text-white z-10">
+                    <span className="bg-lime1 text-black font-semibold text-[11px] px-2 py-1 uppercase">
+                      {news?.category || "Uncategorized"}
+                    </span>
+                    <h3 className="text-[20px] leading-[25px] font-semibold mt-2 pr-4">
+                      {news?.title || "No Title"}
+                    </h3>
+                    <div className="flex gap-x-3 items-center">
+                      <p className="text-[13.5px] lato text-white/80 mt-5">
+                        {news?.publisher || "Unknown Publisher"} –{" "}
+                      </p>
+                      <p className="text-[13.5px] lato text-white/80 mt-5">
+                        {news?.publish_date ? 
+                          new Date(news?.publish_date).toLocaleDateString("en-US", {
+                            year: "numeric",
+                            month: "short",
+                            day: "numeric",
+                          }) : "Unknown Date"}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </Link>
-
-            {/* Bottom Small Image */}
-            <Link to={`/news/${newsData[2].site_name}/${newsData[2].id}`}>
-              <div className="relative w-full h-[288px] group overflow-hidden">
-                <img
-                  src={newsData[2]?.image_url}
-                  alt="Not Available"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/40 to-transparent"></div>
-                <div className="absolute bottom-6 left-5 text-white z-10">
-                  <span className="bg-lime1 text-black font-semibold text-[11px] px-2 py-1 uppercase">
-                    {newsData[2]?.category}
-                  </span>
-                  <h3 className="text-[20px] leading-[25px] font-semibold mt-2 pr-4">
-                    {newsData[2]?.title}
-                  </h3>
-                  <div className="flex gap-x-3 items-center">
-                    <p className="text-[13.5px] lato text-white/80 mt-5">
-                      {newsData[2]?.publisher} –{" "}
-                    </p>
-
-                    <p className="text-[13.5px] lato text-white/80 mt-5">
-                      {new Date(newsData[2]?.publish_date).toLocaleDateString(
-                        "en-US",
-                        {
-                          year: "numeric",
-                          month: "short",
-                          day: "numeric",
-                        }
-                      )}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </Link>
+              </Link>
+            ))}
           </div>
         </div>
       </div>

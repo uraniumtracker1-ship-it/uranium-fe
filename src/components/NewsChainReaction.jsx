@@ -11,25 +11,33 @@ const formatDate = (dateString) => {
   });
 };
 
-const NewsChainReaction = ({ newsData, northernMinerData, informKzData }) => {
+const NewsChainReaction = ({ newsData, northernMinerData, informKzData, iaeaData }) => {
   // Combine all data into one array to create a single flow of news
-  const allNewsData = [...newsData, ...northernMinerData, ...informKzData];
+  const allNewsData = [
+    ...(newsData || []),
+    ...(northernMinerData || []),
+    ...(informKzData || []),
+    ...(iaeaData || []),
+  ];
 
   // Show the loader while loading is true
-  if (!newsData) {
+  if (!newsData && !northernMinerData && !informKzData && !iaeaData) {
     return <Loader />;
+  }
+
+  // Check if allNewsData is empty
+  if (allNewsData.length === 0) {
+    return (
+      <div className="flex justify-center items-center h-64 text-white">
+        No data available
+      </div>
+    );
   }
 
   return (
     <div className="py-16 px-6 md:px-20 md:pb-20 md:pt-7 mt-20">
-      {/* <h2 className="uranium-news-headline flex items-center ml-[-2px] text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-9 font-semibold text-white capitalize">
-        <i className="ri-menu-4-fill text-lime2 text-bold text-xl mr-2"></i>
-        Global Uranium Chain Reaction
-      </h2> */}
-
-      {/* News items display in rows of 3 */}
       <div className="flex flex-wrap justify-between">
-        {allNewsData.map((newsItem, index) => (
+        {allNewsData.map((newsItem) => (
           <div
             key={newsItem.id}
             className="trending-block mb-6 w-full sm:w-[48%] lg:w-[30%] group"

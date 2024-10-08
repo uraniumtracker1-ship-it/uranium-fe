@@ -13,6 +13,16 @@ const formatDate = (dateString) => {
 };
 
 const NewsTrending = ({ newsData }) => {
+  // Check if newsData is null, undefined, or an empty array
+  if (!newsData || (Array.isArray(newsData) && newsData.length === 0)) {
+    return (
+      <div className="pb-28 mt-5 w-full text-center text-white">
+        <h2 className="text-lg font-semibold">No Data Available</h2>
+      </div>
+    );
+  }
+
+  // If newsData is still being loaded
   if (!newsData) {
     return <Loader />;
   }
@@ -28,7 +38,7 @@ const NewsTrending = ({ newsData }) => {
         {newsData.map((newsItem) => (
           <div
             key={newsItem.id}
-            className="trending-block group flex gap-x-4 items-start  transition-all duration-300"
+            className="trending-block group flex gap-x-4 items-start transition-all duration-300"
           >
             <Link
               to={`/news/${newsItem.site_name}/${newsItem.id}`}
@@ -37,7 +47,7 @@ const NewsTrending = ({ newsData }) => {
               {/* Image Section */}
               <div className="w-[30%] md:w-[25%] flex-shrink-0">
                 <img
-                  className="w-full h-full object-cover  transition-all duration-300 scale-105 group-hover:opacity-90"
+                  className="w-full h-full object-cover transition-all duration-300 scale-105 group-hover:opacity-90"
                   src={newsItem.image_url}
                   alt={newsItem.title}
                 />
@@ -45,7 +55,7 @@ const NewsTrending = ({ newsData }) => {
 
               {/* Text Section */}
               <div className="w-[70%] md:w-[75%]">
-                <h1 className="text-[14px] md:text-[17px] -mt-1 leading-snug capitalize text-white/90 font-semibold  hover:text-lime2 transition-colors duration-200">
+                <h1 className="text-[14px] md:text-[17px] -mt-1 leading-snug capitalize text-white/90 font-semibold hover:text-lime2 transition-colors duration-200">
                   {newsItem.title || "N/A"}
                 </h1>
                 <p className="text-[11px] md:text-[12px] lato font-medium text-white/40 mt-2">

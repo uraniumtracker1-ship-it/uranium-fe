@@ -2,9 +2,15 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 const NewsFissionFresh = ({ newsData, northernMinerData }) => {
-  if (!newsData || !northernMinerData) {
+  // Check if the data is valid
+  const isNewsDataValid = Array.isArray(newsData) && newsData.length > 0;
+  const isNorthernMinerDataValid = Array.isArray(northernMinerData) && northernMinerData.length > 0;
+
+  if (!isNewsDataValid && !isNorthernMinerDataValid) {
     return (
-      <div className="flex justify-center items-center h-64">Loading...</div>
+      <div className="flex justify-center items-center h-64 text-white">
+        No data available
+      </div>
     );
   }
 
@@ -29,12 +35,11 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
     }
   };
 
-  const firstNews = newsData[0];
-  const leftNews = newsData.slice(1, 3);
-  const rightNews = northernMinerData.slice(0, 2);
+  const firstNews = isNewsDataValid ? newsData[0] : null;
+  const leftNews = isNewsDataValid ? newsData.slice(1, 3) : [];
+  const rightNews = isNorthernMinerDataValid ? northernMinerData.slice(0, 2) : [];
 
   const LeftNewsItem = ({ news, index }) => {
-    // Function to truncate title to 3 words
     const truncateTitle = (title) => {
       const words = title.split(" ");
       return words.length > 3 ? `${words.slice(0, 3).join(" ")}...` : title;
@@ -97,18 +102,12 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
       </h2>
 
       <div className="grid grid-cols-1 lg:grid-cols-[0.7fr_1.5fr_0.7fr] gap-8">
-        {" "}
-        {/* Adjusted grid ratios */}
-        {/* Left side news items */}
         <div className="flex flex-col justify-between h-full">
-          {" "}
-          {/* Changed to justify-between for alignment */}
           {leftNews.map((news, index) => (
             <LeftNewsItem key={news.id} news={news} index={index} />
           ))}
         </div>
-        {/* Main large news item */}
-        <div className="uranium-news-background  relative h-[calc(100%+12px)] lg:h-auto overflow-hidden group shadow-md rounded-3xl rounded-tl-none">
+        <div className="uranium-news-background relative h-[calc(100%+12px)] lg:h-auto overflow-hidden group shadow-md rounded-3xl rounded-tl-none">
           {firstNews && (
             <Link to={`/news/${firstNews.site_name}/${firstNews.id}`}>
               <img
@@ -134,10 +133,7 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
             </Link>
           )}
         </div>
-        {/* Right side news items */}
         <div className="flex flex-col justify-between">
-          {" "}
-          {/* Changed to justify-between for alignment */}
           {rightNews.map((news) => (
             <RightNewsItem key={news.id} news={news} />
           ))}

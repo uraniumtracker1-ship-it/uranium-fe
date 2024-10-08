@@ -26,6 +26,7 @@ const News = () => {
     return <Loader />;
   }
 
+
   if (error) {
     return <div>Error: {error.message}</div>;
   }
@@ -53,6 +54,7 @@ const News = () => {
         newsData={worldNuclearData}
         northernMinerData={northernMinerData}
         informKzData={informKzData}
+        iaeaData={iaeaData}
       />
       <Footer />
     </div>
