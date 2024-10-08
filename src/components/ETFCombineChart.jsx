@@ -57,16 +57,11 @@ const ETFCombineChart = ({ data }) => {
         style: {
           colors: "#9ca3af87",
         },
+        formatter: (value) => value.toFixed(2), // Format Y-axis labels to 2 decimal places
       },
     },
     grid: {
-      borderColor: "#9ca3af46",
-      yaxis: {
-        lines: {
-          show: true,
-          color: "#FF0000",
-        },
-      },
+      borderColor: "#35353569", // Subtle dark grid lines
     },
     tooltip: {
       theme: "dark",
@@ -154,7 +149,7 @@ const ETFCombineChart = ({ data }) => {
         options={chartOptions}
         series={chartSeries}
         type="area"
-        height={360}
+        height={370}
       />
     </div>
   );
