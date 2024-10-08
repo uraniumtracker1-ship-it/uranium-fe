@@ -25,11 +25,11 @@ const DataETF = ({ etfData, etfChartData }) => {
       <div className="">
         {/* <TableETF /> */}
         {/* <ETFCharts data={etfChartData} /> */}
-        <div className="px-1 md:px-20 pb-10 md:pb-20">
+        <div className="px-1 md:px-20 pb-10 md:pb-28">
           <ETFCombineChart data={etfChartData} />
         </div>
 
-        <div className="bg-zinc-800/20 py-10 px-1 md:px-20">
+        <div className="bg-zinc-800/20 py-5 px-1 md:px-20">
           <Data4ETFChart data={etfData} />
         </div>
       </div>
