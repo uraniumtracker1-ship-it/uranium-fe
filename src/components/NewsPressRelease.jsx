@@ -39,7 +39,8 @@ const NewsPressRelease = ({ newsData }) => {
                 </p>
 
                 <div className="flex mb-[2px] gap-x-2 items-center text-[11px] md:text-[12px] lato font-normal text-white/40">
-                  <p>{news.publisher || "N/A"}</p> | <p>{formatDate(news.date) || "N/A"}</p>
+                  <p>{news.publisher || "N/A"}</p> |{" "}
+                  <p>{formatDate(news.date) || "N/A"}</p>
                 </div>
               </div>
             </div>
