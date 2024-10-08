@@ -14,6 +14,9 @@ export const NewsProvider = ({ children }) => {
   const [informKzData, setInformKzData] = useState(null);
   const [northernMinerData, setNorthernMinerData] = useState(null);
   const [pressReleaseData, setPressReleaseData] = useState(null);
+  
+  // New state for the additional API
+  const [latestNewsData, setLatestNewsData] = useState(null);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -28,9 +31,6 @@ export const NewsProvider = ({ children }) => {
         const fetchNews = async (siteName, setData) => {
           try {
             const response = await axios.get(`${apiUrl}${siteName}`);
-
-            console.log("fetchNews --- response", response.data); // Add this line to inspect the data
-
             setData(response.data);
           } catch (err) {
             console.error(`Error fetching data for ${siteName}: `, err);
@@ -52,6 +52,15 @@ export const NewsProvider = ({ children }) => {
             .then((response) => setPressReleaseData(response.data))
             .catch((err) =>
               console.error("Error fetching press releases: ", err)
+            ),
+          // Fetch from the new API
+          axios
+            .get(
+              `https://web-production-d96b.up.railway.app/api/news-articles/?limit=3`
+            )
+            .then((response) => setLatestNewsData(response.data))
+            .catch((err) =>
+              console.error("Error fetching additional news data: ", err)
             ),
         ]);
 
@@ -76,6 +85,7 @@ export const NewsProvider = ({ children }) => {
         informKzData,
         northernMinerData,
         pressReleaseData,
+        latestNewsData, // Provide the new data to the context
         loading,
         error,
       }}
