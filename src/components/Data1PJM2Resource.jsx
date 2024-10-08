@@ -72,7 +72,7 @@ const Data1PJM2Resource = () => {
         labels: {
           style: {
             colors: "#9ca3afa2", // White X-axis labels
-            fontSize: 10,
+            fontSize: 7,
           },
         },
         axisBorder: {
