@@ -26,16 +26,16 @@ const LatestUraniumCompNews = ({ homeData }) => {
     if (timeDiffInMinutes < 60) {
       return `${timeDiffInMinutes} mins ago`;
     } else if (timeDiffInMinutes < 1440) {
-      // less than 24 hours
       const timeDiffInHours = Math.floor(timeDiffInMinutes / 60);
-      return `${timeDiffInHours} ${
-        timeDiffInHours === 1 ? "hour" : "hours"
-      } ago`;
+      return `${timeDiffInHours} ${timeDiffInHours === 1 ? "hour" : "hours"} ago`;
     } else {
       const timeDiffInDays = Math.floor(timeDiffInMinutes / 1440);
       return `${timeDiffInDays} ${timeDiffInDays === 1 ? "day" : "days"} ago`;
     }
   };
+
+  // Check if homeData is valid
+  const isDataValid = Array.isArray(homeData) && homeData.length > 0;
 
   return (
     <div className="w-full mt-8 lg:mt-0 lg:w-[30%]" id="uranium-news-section">
@@ -44,8 +44,8 @@ const LatestUraniumCompNews = ({ homeData }) => {
         Latest uranium company news
       </h2>
 
-      {/* Dynamically render each news item */}
-      {homeData.length > 0 ? (
+      {/* Dynamically render each news item or show error message */}
+      {isDataValid ? (
         homeData.map((news) => (
           <Link
             to={`/news/${news.site_name}/${news.id}`}

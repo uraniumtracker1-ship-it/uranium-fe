@@ -3,7 +3,7 @@ import { VideoContext } from "../context/VideoContext";
 import Loader from "../components/Loader";
 
 const YouTubeVideos = () => {
-  const { data, loading, error } = useContext(VideoContext); // Changed video to data
+  const { data, loading, error } = useContext(VideoContext);
 
   if (loading) {
     return <Loader />;
@@ -13,8 +13,23 @@ const YouTubeVideos = () => {
     return <div>Error: {error.message}</div>;
   }
 
-  const mainVideo = data?.videos[0];
-  const sideVideos = data?.videos.slice(1, 5);
+  // Check if data is valid
+  if (!data || !data.videos || !Array.isArray(data.videos) || data.videos.length === 0) {
+    return (
+      <div className="py-12 -mt-8 sm:py-16 md:py-18 px-4 sm:px-6 md:px-8 lg:px-20 overflow-x-hidden">
+        <div className="mb-8 py-4 lg:py-10 trending-section">
+          <h2 className="ml-0 flex items-center text-base sm:text-lg md:text-xl lg:text-2xl frank mb-4 sm:mb-0 font-semibold text-white capitalize">
+            <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i>
+            Latest Uranium Videos
+          </h2>
+          <p className="text-white">No videos available at the moment.</p>
+        </div>
+      </div>
+    );
+  }
+
+  const mainVideo = data.videos[0];
+  const sideVideos = data.videos.slice(1, 5);
 
   // Helper function to generate YouTube embed link
   const getYouTubeEmbedLink = (link) => {

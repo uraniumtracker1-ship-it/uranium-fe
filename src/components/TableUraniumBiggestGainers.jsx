@@ -33,9 +33,18 @@ const UraniumTableGainers = ({ homeData }) => {
     );
     return country ? country.svg : countryName;
   };
-  // Make sure that homeData and homeData.top_gainers exist
-  if (!homeData || !homeData.top_gainers) {
-    return <p>Loading...</p>;
+
+  // Check if homeData and top_gainers are valid
+  if (!homeData || !homeData.top_gainers || homeData.top_gainers.length === 0) {
+    return (
+      <div className="w-full lg:w-[60%] mb-10 lg:mb-0" id="uranium-table-section">
+        <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-12 font-medium text-white capitalize">
+          <i className="ri-menu-4-fill text-lime1 text-bold text-xl mr-2"></i>
+          Uranium top gainers today
+        </h2>
+        <p className="text-white">Data is not available.</p>
+      </div>
+    );
   }
 
   return (
@@ -90,9 +99,7 @@ const UraniumTableGainers = ({ homeData }) => {
                     dangerouslySetInnerHTML={{
                       __html: getCountryFlag(data.country_name),
                     }}
-                  >
-                    {/* {data.country_name} */}
-                  </td>
+                  />
                   <td className="px-5 py-[16px] font-semibold">
                     {data.symbols}
                   </td>
@@ -105,10 +112,10 @@ const UraniumTableGainers = ({ homeData }) => {
                   </td>
                   <td
                     className={`px-4 py-[16px] ${getColorClass(
-                      parseFloat(data.chnage_1d)
+                      parseFloat(data.change_1d)
                     )}`}
                   >
-                    {parseFloat(data.chnage_1d).toFixed(2)}%
+                    {parseFloat(data.change_1d).toFixed(2)}%
                   </td>
                   <td className="px-4 py-[16px]">
                     {parseInt(data.volume).toLocaleString()}

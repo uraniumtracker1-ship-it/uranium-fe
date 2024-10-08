@@ -14,9 +14,9 @@ const UraniumTableLosers = ({ homeData }) => {
     return country ? country.svg : countryName; // Return SVG if found, otherwise return the country name
   };
 
-  // Make sure that homeData and homeData.top_losers exist
-  if (!homeData || !homeData.top_losers) {
-    return <p>Loading...</p>;
+  // Ensure that homeData, homeData.top_losers exist and are valid
+  if (!homeData || !homeData.top_losers || homeData.top_losers.length === 0) {
+    return <p className="text-white">No data available</p>;
   }
 
   return (
@@ -61,9 +61,9 @@ const UraniumTableLosers = ({ homeData }) => {
               </tr>
             </thead>
             <tbody className="bg-bg text-gray-300">
-              {homeData.top_losers.map((data) => (
+              {homeData.top_losers.map((data, index) => (
                 <tr
-                  key={data.id}
+                  key={data.id || index} // Use index as fallback if id is missing
                   className="hover:bg-zinc-800/30 py-2 border-b border-white/10 text-[13px] text-start"
                 >
                   <td
@@ -71,42 +71,42 @@ const UraniumTableLosers = ({ homeData }) => {
                     dangerouslySetInnerHTML={{
                       __html: getCountryFlag(data.country_name),
                     }}
-                  >
-                    {/* {data.country_name} */}
-                  </td>
+                  ></td>
                   <td className="px-5 py-[16px] font-semibold">
-                    {data.symbols}
+                    {data.symbols || "N/A"}
                   </td>
-                  <td className="px-5 py-[16px] text-[14px]">{data.name}</td>
-                  <td className="px-4 py-[16px]">
-                    ${parseFloat(data.current_price).toFixed(2)}
+                  <td className="px-5 py-[16px] text-[14px]">
+                    {data.name || "N/A"}
                   </td>
                   <td className="px-4 py-[16px]">
-                    ${parseFloat(data.last_price).toFixed(2)}
+                    ${parseFloat(data.current_price || 0).toFixed(2)}
+                  </td>
+                  <td className="px-4 py-[16px]">
+                    ${parseFloat(data.last_price || 0).toFixed(2)}
                   </td>
                   <td
                     className={`px-4 py-[16px] ${getColorClass(
-                      parseFloat(data.chnage_1d)
+                      parseFloat(data.change_1d || 0)
                     )}`}
                   >
-                    {parseFloat(data.chnage_1d).toFixed(2)}%
+                    {parseFloat(data.change_1d || 0).toFixed(2)}%
                   </td>
                   <td className="px-4 py-[16px]">
-                    {parseInt(data.volume).toLocaleString()}
+                    {parseInt(data.volume || 0).toLocaleString()}
                   </td>
                   <td
                     className={`px-4 py-[16px] ${getColorClass(
-                      parseFloat(data.change_1m)
+                      parseFloat(data.change_1m || 0)
                     )}`}
                   >
-                    {parseFloat(data.change_1m).toFixed(2)}%
+                    {parseFloat(data.change_1m || 0).toFixed(2)}%
                   </td>
                   <td
                     className={`px-4 py-[16px] ${getColorClass(
-                      parseFloat(data.change_1y)
+                      parseFloat(data.change_1y || 0)
                     )}`}
                   >
-                    {parseFloat(data.change_1y).toFixed(2)}%
+                    {parseFloat(data.change_1y || 0).toFixed(2)}%
                   </td>
                 </tr>
               ))}

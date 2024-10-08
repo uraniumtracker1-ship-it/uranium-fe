@@ -35,13 +35,22 @@ const HomeHero = ({ homeData }) => {
         "-=0.8"
       );
 
-    //   // Subtle zoom-in effect for background video
+    // Subtle zoom-in effect for background video
     gsap.from(videoRef.current, {
       scale: 1.1,
       duration: 1.5,
       ease: "power2.out",
     });
   }, []);
+
+  // Check if homeData is valid
+  if (!homeData || Object.keys(homeData).length === 0) {
+    return (
+      <div className="relative overflow-hidden px-5 sm:px-8 md:px-20 lg:px-32 xl:px-40 w-full h-fit py-20 md:h-[78vh] flex items-center justify-center bg-black mb-14">
+        <h2 className="text-white text-xl">No data available</h2>
+      </div>
+    );
+  }
 
   return (
     <div

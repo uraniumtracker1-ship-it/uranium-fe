@@ -1,5 +1,3 @@
-// import { useEffect } from "react";
-// import gsap from "gsap";
 import { Link } from "react-router-dom";
 
 const HomeStaticNews = ({ informKZNewsData }) => {
@@ -13,14 +11,15 @@ const HomeStaticNews = ({ informKZNewsData }) => {
       return `${timeDiffInMinutes} mins ago`;
     } else if (timeDiffInMinutes < 1440) {
       const timeDiffInHours = Math.floor(timeDiffInMinutes / 60);
-      return `${timeDiffInHours} ${
-        timeDiffInHours === 1 ? "hour" : "hours"
-      } ago`;
+      return `${timeDiffInHours} ${timeDiffInHours === 1 ? "hour" : "hours"} ago`;
     } else {
       const timeDiffInDays = Math.floor(timeDiffInMinutes / 1440);
       return `${timeDiffInDays} ${timeDiffInDays === 1 ? "day" : "days"} ago`;
     }
   };
+
+  // Check if informKZNewsData is valid
+  const isDataValid = Array.isArray(informKZNewsData) && informKZNewsData.length > 0;
 
   return (
     <div className="w-full mt-8 lg:mt-0 lg:w-[30%]" id="uranium-news-section">
@@ -29,8 +28,8 @@ const HomeStaticNews = ({ informKZNewsData }) => {
         Latest uranium news
       </h2>
 
-      {/* Dynamically render each news item from informKZNewsData */}
-      {informKZNewsData && informKZNewsData.length > 0 ? (
+      {/* Dynamically render each news item or show error message */}
+      {isDataValid ? (
         informKZNewsData.map((news) => (
           <Link
             to={`/news/${news.site_name}/${news.id}`}
