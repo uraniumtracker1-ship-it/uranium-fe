@@ -2,155 +2,70 @@ import React, { useState } from "react";
 import Chart from "react-apexcharts";
 
 const ETFCombineChart = ({ data }) => {
-  if (
-    !data ||
-    !data[0] ||
-    !data[0].three_year_returns ||
-    !data[0].intraday_returns
-  ) {
-    // Display a message when data is missing or invalid
+  if (!data || !data[0] || !data[0].three_year_returns || !data[0].intraday_returns) {
     return <div className="text-center text-gray-300">Data not available.</div>;
   }
 
-  const [chartOptions, setChartOptions] = useState({
+  const [chartOptions] = useState({
     chart: {
-      type: "area",
-      background: "#", // Dark background
-      toolbar: {
-        show: false,
-        tools: {
-          zoom: true,
-          pan: true,
-          reset: true,
-        },
-      },
-      zoom: {
-        enabled: false,
-      },
+      type: "line",
+      background: "#",
+      toolbar: { show: false },
+      zoom: { enabled: false },
     },
     colors: ["#00E396", "#0090FF", "#FEB019", "#FF4560"],
-    theme: {
-      mode: "dark",
-    },
-    stroke: {
-      curve: "smooth",
-      width: 2,
-    },
+    theme: { mode: "dark" },
+    stroke: { curve: "smooth", width: 2 },
     xaxis: {
       type: "datetime",
-      labels: {
-        style: {
-          colors: "#9ca3af87",
-        },
-      },
-      axisBorder: {
-        show: true,
-        color: "#9ca3af46", // Desired color for the X-axis line
-      },
-      axisTicks: {
-        show: true,
-        color: "#9ca3af46", // Desired color for the tick marks
-      },
+      labels: { style: { colors: "#9ca3af87" } },
+      axisBorder: { show: true, color: "#9ca3af46" },
+      axisTicks: { show: true, color: "#9ca3af46" },
     },
     yaxis: {
-      labels: {
-        style: {
-          colors: "#9ca3af87",
-        },
-        formatter: (value) => value.toFixed(2), // Format Y-axis labels to 2 decimal places
-      },
+      labels: { style: { colors: "#9ca3af87" }, formatter: (value) => value.toFixed(2) },
     },
-    grid: {
-      borderColor: "#35353569", // Subtle dark grid lines
-    },
+    grid: { borderColor: "#35353569" },
     tooltip: {
       theme: "dark",
-    },
-    legend: {
-      labels: {
-        colors: "#9ca3af87",
+      shared: true,
+      intersect: false,
+      formatter: (series) => {
+        let tooltipContent = `<div style="text-align: left;">`;
+        series.forEach((item) => {
+          tooltipContent += `${item.seriesName}: ${item.dataPoint.y.toFixed(2)}<br>`;
+        });
+        tooltipContent += `</div>`;
+        return tooltipContent;
       },
     },
-    dataLabels: {
-      enabled: false,
-    },
+    legend: { labels: { colors: "#9ca3af87" } },
+    dataLabels: { enabled: false },
   });
 
   const chartSeries = [
-    {
-      name: "URA - 3Y",
-      data: data[0].three_year_returns.URA.map((item) => ({
+    // Combine intraday data with 3-year returns to ensure consistent structure
+    ...Object.keys(data[0].three_year_returns).map(key => ({
+      name: key + " - 3Y",
+      data: data[0].three_year_returns[key].map(item => ({
         x: new Date(item.date).getTime(),
         y: item.return,
       })),
-    },
-    {
-      name: "URNJ - 3Y",
-      data: data[0].three_year_returns.URNJ.map((item) => ({
-        x: new Date(item.date).getTime(),
-        y: item.return,
-      })),
-    },
-    {
-      name: "URNM - 3Y",
-      data: data[0].three_year_returns.URNM.map((item) => ({
-        x: new Date(item.date).getTime(),
-        y: item.return,
-      })),
-    },
-    {
-      name: "HURA.TO - 3Y",
-      data: data[0].three_year_returns["HURA.TO"].map((item) => ({
-        x: new Date(item.date).getTime(),
-        y: item.return,
-      })),
-    },
-    {
-      name: "URA - Intraday",
+    })),
+    ...Object.keys(data[0].intraday_returns).map(key => ({
+      name: key + " - Intraday",
       data: [
         {
-          x: new Date(data[0].intraday_returns.URA.date).getTime(),
-          y: data[0].intraday_returns.URA.return,
+          x: new Date(data[0].intraday_returns[key].date).getTime(),
+          y: data[0].intraday_returns[key].return,
         },
       ],
-    },
-    {
-      name: "URNJ - Intraday",
-      data: [
-        {
-          x: new Date(data[0].intraday_returns.URNJ.date).getTime(),
-          y: data[0].intraday_returns.URNJ.return,
-        },
-      ],
-    },
-    {
-      name: "URNM - Intraday",
-      data: [
-        {
-          x: new Date(data[0].intraday_returns.URNM.date).getTime(),
-          y: data[0].intraday_returns.URNM.return,
-        },
-      ],
-    },
-    {
-      name: "HURA.TO - Intraday",
-      data: [
-        {
-          x: new Date(data[0].intraday_returns["HURA.TO"].date).getTime(),
-          y: data[0].intraday_returns["HURA.TO"].return,
-        },
-      ],
-    },
+    })),
   ];
 
   return (
     <div className="borde border-[#373535] rounded-lg shadow-md p-">
-      <Chart
-        options={chartOptions}
-        series={chartSeries}
-        type="area"
-        height={370}
-      />
+      <Chart options={chartOptions} series={chartSeries} type="line" height={370} />
     </div>
   );
 };
