@@ -131,7 +131,7 @@ const Data1EnrichmentConversion = () => {
       <div className="-ml-[16px] pr-2">
         <Chart options={options} series={series} type="line" height={240} />
       </div>
-      <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
+      <h1 className="font-medium w-[99%] text-white text-lg lg:text-xl mt-2">
         Enrichment And Conversion Prices Continue To Rise
       </h1>
     </div>

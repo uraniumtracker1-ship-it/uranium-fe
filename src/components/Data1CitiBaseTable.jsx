@@ -3,7 +3,7 @@ import CitiBaseTable from "./citiBasetable";
 
 const Data1CitiBaseTable = () => {
   return (
-    <div>
+    <div className="bg-zinc-800/20 py-20 pb-28 px-1 md:px-20">
       <CitiBaseTable />
     </div>
   );

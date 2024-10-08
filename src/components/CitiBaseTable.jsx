@@ -12,24 +12,24 @@ const CitiBaseTable = () => {
   ];
 
   return (
-    <div className="py-20 px-1 md:px-20">
+    <div className="">
       {/* Heading */}
-      <h1 className="font-semibold frank text-white text-start text-[16px] md:text-[24px] mt-3 py-1 w-fit">
-        CitiBase Data Table
+      <h1 className="font-bold frank text-white/95 text-start text-[16px] md:text-[25px] mt-3 py-1 w-fit">
+        Citi Base Case Uranium Supply/Demand Model
       </h1>
 
       {/* Table */}
-      <div className="overflow-x-auto bg-zinc-800/20 border border-[#373535] p-6 rounded-lg w-full mt-7">
+      <div className="overflow-x-auto bg-black1 borde border-[#373535] p-6 pb-10 rounded-lg w-full mt-6">
         <table className="min-w-full border-collapse text-start border-b border-white/5">
           <thead>
             <tr>
-              <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+              <th className="text-start border-b border-white/5 px-4 py-3 uppercase text-[13px]">
                 Category
               </th>
               {Year.map((year, index) => (
                 <th
                   key={index}
-                  className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]"
+                  className="text-start border-b border-white/5 px-4 py-3 uppercase text-[13px]"
                 >
                   {year}
                 </th>
@@ -52,17 +52,17 @@ const CitiBaseTable = () => {
                     ${
                       isTotalProductionOrDemand
                         ? "text-lime2 font-bold"
-                        : "text-white/80"
+                        : "text-white/60"
                     }
                   `}
                 >
-                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] font-light">
+                  <td className="text-start border-b border-white/5 px-4 py-3 text-[13px] font-light">
                     {category}
                   </td>
                   {data[category].map((value, colIndex) => (
                     <td
                       key={colIndex}
-                      className="text-start border-b border-white/5 px-4 py-2 text-[13px]"
+                      className="text-start border-b border-white/5 px-4 py-3 text-[13px]"
                     >
                       {value}
                     </td>
