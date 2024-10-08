@@ -26,31 +26,31 @@ const Data3DrivingForcesNuclearUses = () => {
         </h2>
         <div className="flex flex-col space-y-4 justify-start">
           <div className="flex items-center">
-            <div className="w-20 h-4 bg-yellow-500 rounded-full"></div>
+            <div className="w-20 h-4 bg-[#1DA77C] rounded-full"></div>
             <p className="ml-2 text-white/40 text-sm">
               Nuclear: 469 Square Miles
             </p>
           </div>
           <div className="flex items-center">
-            <div className="w-20 h-4 bg-purple-500 rounded-full"></div>
+            <div className="w-20 h-4 bg-[#20634e] rounded-full"></div>
             <p className="ml-2 text-white/40 text-sm">
               Natural Gas: 1,564 Square Miles
             </p>
           </div>
           <div className="flex items-center">
-            <div className="w-20 h-4 bg-gray-500 rounded-full"></div>
+            <div className="w-20 h-4 bg-[#64cfad] rounded-full"></div>
             <p className="ml-2 text-white/40 text-sm">
               Coal: 23,456 Square Miles
             </p>
           </div>
           <div className="flex items-center">
-            <div className="w-20 h-4 bg-blue-500 rounded-full"></div>
+            <div className="w-20 h-4 bg-[#104937] rounded-full"></div>
             <p className="ml-2 text-white/40 text-sm">
               Wind: 154,008 Square Miles
             </p>
           </div>
           <div className="flex items-center">
-            <div className="w-20 h-4 bg-green-500 rounded-full"></div>
+            <div className="w-20 h-4 bg-[#96c4b6] rounded-full"></div>
             <p className="ml-2 text-white/40 text-sm">
               Solar: 29,711 Square Miles
             </p>

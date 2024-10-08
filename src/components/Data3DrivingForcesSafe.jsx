@@ -71,7 +71,7 @@ const Data3DrivingForcesSafe = () => {
       grid: {
         borderColor: "#444", // Dark grid lines for subtle contrast
       },
-      colors: ["#8884d8"], // Keep the same color for the line
+      colors: ["#1DA77C"], // Keep the same color for the line
       legend: {
         labels: {
           colors: "#ffffff", // White legend text for dark theme
