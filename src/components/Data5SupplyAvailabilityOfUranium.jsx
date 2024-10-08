@@ -1,9 +1,24 @@
 import React from "react";
 import { Radar } from "react-chartjs-2";
-import { Chart as ChartJS, RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend } from "chart.js";
+import {
+  Chart as ChartJS,
+  RadialLinearScale,
+  PointElement,
+  LineElement,
+  Filler,
+  Tooltip,
+  Legend,
+} from "chart.js";
 import availabilityOfUranium from "../availability_of_uranium"; // Import your JSON data
 
-ChartJS.register(RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend);
+ChartJS.register(
+  RadialLinearScale,
+  PointElement,
+  LineElement,
+  Filler,
+  Tooltip,
+  Legend
+);
 
 const Data5SupplyAvailabilityOfUranium = () => {
   // Extract country names and percentages from the JSON data
@@ -100,10 +115,10 @@ const Data5SupplyAvailabilityOfUranium = () => {
             <tbody>
               {countries.map((country, index) => (
                 <tr key={index} className="text-start border-b border-white/5">
-                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/40 font-light">
+                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
                     {country}
                   </td>
-                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/40 font-light">
+                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
                     {percentages[index]}%
                   </td>
                 </tr>
