@@ -53,6 +53,7 @@ import Data2ODFGlobalP from "./pages/data_subpages/Data2ODFGlobalP";
 import Data2ODFAiData from "./pages/data_subpages/Data2ODFAiData";
 import Data2AgeOfR from "./pages/data_subpages/Data2AgeOfR";
 import Data1EC from "./pages/data_subpages/Data1EC";
+import Profile from "./pages/Profile";
 const App = () => {
   useEffect(() => {
     // Prefetch other pages after Home is loaded
@@ -290,6 +291,7 @@ const App = () => {
           <Route path="/signup" element={<SignUp />} />
           <Route path="/login" element={<LogIn />} />
           <Route path="/forgetpassword" element={<ForgotPassword />} />
+          <Route path="/profile" element={<Profile />} />
           <Route
             path="/videos"
             element={

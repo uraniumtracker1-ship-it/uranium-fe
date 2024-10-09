@@ -3,8 +3,8 @@ import gsap from "gsap";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import useLogout from "../hooks/useLogout";
+import { FaUserCircle } from "react-icons/fa"; // Import profile icon
 import logo from "../assets/logo.png";
-// Import AuthContext
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -88,10 +88,6 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-[10000] bg-black1 py-6 px-4 md:px-12 flex justify-between items-center shadow-lg">
       <a href="/">
-        {/* <h1 className="play font-semibold text-white frank text-[22px] md:text-2xl flex items-center">
-          <i className="ri-compass-fill text-[15px] md:text-[19px] text-black1 bg-lime1 flex justify-center items-center pt-[2px] w-6 h-6 md:w-7 md:h-7 rounded-full mr-2"></i>
-          UraniumTracker
-        </h1> */}
         <img
           className="w-auto h-12 pl-5 scale-[1.6]"
           src={logo}
@@ -126,6 +122,7 @@ const Navbar = () => {
           >
             News
           </NavLink>
+          {/* Add other NavLinks here */}
           <NavLink
             to="/investments"
             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
@@ -166,24 +163,31 @@ const Navbar = () => {
         </ul>
 
         {auth?.user ? (
-          <button
-            onClick={handleLogout}
-            className="bg-lime1 text-[15px] text-black font-semibold ml-14 md:ml-0 px-3 py-1 hover:bg-lime2 hover:text-black transition-all duration-300 lato"
-          >
-            Logout
-          </button>
+          <div className="flex items-center gap-x-4">
+            <button
+              onClick={handleLogout}
+              className="bg-lime1 text-[15px] text-black font-semibold px-3 py-1 hover:bg-lime2 hover:text-black transition-all duration-300 lato"
+            >
+              Logout
+            </button>
+            <NavLink
+              to="/profile"
+              className="text-white text-2xl hover:text-lime2 transition-all duration-300"
+            >
+              <FaUserCircle />
+            </NavLink>
+          </div>
         ) : (
           <div className="flex items-center gap-x-1">
             <NavLink
               to="/login"
-              className="bg-lime1 text-[15px] text-black font-semibold ml-14 md:ml-0 px-3 py-1 hover:bg-lime2 hover:text-black transition-all duration-300 lato"
+              className="bg-lime1 text-[15px] text-black font-semibold px-3 py-1 hover:bg-lime2 hover:text-black transition-all duration-300 lato"
             >
               Log in
             </NavLink>
-
             <NavLink
               to="/signup"
-              className="bg-lime1 text-[15px] text-black font-semibold ml-2 md:ml-0 px-3 py-1 hover:bg-lime2 hover:text-black transition-all duration-300 lato"
+              className="bg-lime1 text-[15px] text-black font-semibold px-3 py-1 hover:bg-lime2 hover:text-black transition-all duration-300 lato"
             >
               Sign Up
             </NavLink>
