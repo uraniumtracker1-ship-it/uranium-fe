@@ -1,126 +1,43 @@
 import React from "react";
-import Chart from "react-apexcharts";
 
-const Data2ReactorTopGeneration = ({ data }) => {
-  // Prepare the generation data
-  const generationData = data.Top_Generation_2023.map((reactor) =>
-    parseFloat(reactor.Total_Generation_TWh)
-  );
-
-  // Prepare chart data
-  const chartData = {
-    labels: data.Top_Generation_2023.map((reactor) => reactor.Reactor_Name), // Reactor names
-    series: [
-      {
-        name: "Total Generation (TWh)",
-        data: generationData, // Total generation in TWh
-      },
-    ],
-  };
-
-  // Chart options
-  const chartOptions = {
-    chart: {
-      type: "bar", // Set chart type to bar
-      height: "100%",
-      toolbar: {
-        show: false,
-      },
-      zoom: {
-        enabled: false,
-      },
-    },
-    grid: {
-      borderColor: "#2727274b", // Grid line color
-    },
-    title: {
-      // text: "Top Generation Reactors 2023", // Chart title
-      align: "left",
-      style: {
-        color: "#9ca3afa2", // Title color
-      },
-    },
-    plotOptions: {
-      bar: {
-        horizontal: false,
-        borderRadius: 2,
-        dataLabels: {
-          enabled: false, // Disable data labels
-          position:'top',
-        },
-      },
-    },
-    xaxis: {
-      categories: chartData.labels,
-      labels: {
-        style: {
-          colors: "#9ca3afa2", // X-axis label color
-          fontSize: "10px",
-        },
-      },
-      axisBorder: {
-        show: true,
-        color: "#9ca3afa2", // Change this to the desired color for the X-axis line
-      },
-      axisTicks: {
-        show: true,
-        color: "#9ca3afa2", // Change this to the desired color for the tick marks
-      },
-    },
-    yaxis: {
-      title: {
-        // text: "Generation (TWh)", // Y-axis title
-        style: {
-          color: "#9ca3afa2", // Y-axis title color
-        },
-      },
-      labels: {
-        style: {
-          colors: "#9ca3afa2", // Y-axis label color
-        },
-      },
-      min: 0, // Y-axis minimum value
-    },
-    legend: {
-      position: "top",
-      horizontalAlign: "center",
-      labels: {
-        colors: "#9ca3afa2", // Legend text color
-      },
-    },
-    tooltip: {
-      enabled: true, // Enable tooltips
-      theme: "dark", // Tooltip theme
-      style: {
-        fontSize: "12px", // Tooltip font size
-        color: "#9ca3afa2", // Tooltip text color
-      },
-      x: {
-        show: true, // Show x value
-      },
-      y: {
-        formatter: (value) => `${value}`, // Format y-axis values
-      },
-    },
-    colors: ["#1DBF8D"], // Bar color
-  };
-
+const Data2ReactorTopGenerationTable = ({ data }) => {
   return (
     <div className="bg-zinc-800/4 borde border-[#373535] rounded-lg shadow-md p- px-">
       <div className="-ml-[16px] pr-2">
-        {/* ApexCharts Bar Chart */}
-        <Chart
-          options={chartOptions}
-          series={chartData.series}
-          type="bar"
-          height={260}
-        />
+        {/* Scrollable container for the table */}
+        <div className="w-[90%] h-[20rem] overflow-y-scroll border border-[#373535] p-2 rounded-md">
+          {/* Table displaying Top Generation Reactors */}
+          <table className="w-full text-[10.2px] text-left text-white/60">
+            <thead className="text-white/90 border-b border-white/10">
+              <tr>
+                <th className="px-2 py-2">Reactor Name</th>
+                <th className="px-2 py-2">Model</th>
+                <th className="px-2 py-2">Process</th>
+                <th className="px-2 py-2">Net Capacity (MWe)</th>
+                <th className="px-2 py-2">Total Generation (TWh)</th>
+                <th className="px-2 py-2">Location</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.Top_Generation_2023.map((reactor, index) => (
+                <tr key={index} className="text-white/60 border-b border-white/10">
+                  <td className="px-2 py-2">{reactor.Reactor_Name}</td>
+                  <td className="px-2 py-2">{reactor.Model}</td>
+                  <td className="px-2 py-2">{reactor.Process}</td>
+                  <td className="px-2 py-2">{reactor.Net_Capacity_MWe}</td>
+                  <td className="px-2 py-2">{reactor.Total_Generation_TWh}</td>
+                  <td className="px-2 py-2">{reactor.Location}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      <h1 className="font-medium text-white/60 text-start text-[14px] lg:text-[16px] mt-2">
+      <h1 className="font-medium text-white/80 text-start text-[14px] lg:text-[16px] mt-2 -ml-4">
         Top Generation 2023
       </h1>
-      <p className="mt-1 font-light text-white/70 text-sm">
+      <p className="mt-1 font-light text-white/70 text-sm -ml-4">
         source:{" "}
         <a
           target="_blank"
@@ -134,4 +51,4 @@ const Data2ReactorTopGeneration = ({ data }) => {
   );
 };
 
-export default Data2ReactorTopGeneration;
+export default Data2ReactorTopGenerationTable;

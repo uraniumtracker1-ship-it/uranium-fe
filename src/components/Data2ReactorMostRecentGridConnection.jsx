@@ -1,110 +1,43 @@
 import React from "react";
-import Chart from "react-apexcharts";
 
-const Data2ReactorMostRecentGridConnection = ({ data }) => {
-  // Prepare chart data
-  const chartData = {
-    labels: data.Most_Recent_Grid_Connections.map(
-      (connection) => connection.Reactor_Name
-    ), // Reactor names
-    series: [
-      {
-        name: "Net Capacity (MWe)",
-        data: data.Most_Recent_Grid_Connections.map((connection) =>
-          parseInt(connection.Net_Capacity_MWe)
-        ), // Net Capacity
-      },
-    ],
-  };
-
-  // Chart options
-  const chartOptions = {
-    chart: {
-      type: "bar",
-      height: "100%",
-      toolbar: {
-        show: false,
-      },
-      zoom: {
-        enabled: false,
-      },
-    },
-    grid: {
-      borderColor: "#2727274b",
-    },
-    title: {
-      align: "left",
-      style: {
-        color: "#9ca3afa2", // Title color
-      },
-    },
-    plotOptions: {
-      bar: {
-        horizontal: false,
-        borderRadius: 2,
-        dataLabels: {
-          position:'top',
-          enabled: false, // Ensure data labels are disabled
-          
-        },
-      },
-    },
-    xaxis: {
-      categories: chartData.labels,
-      labels: {
-        style: {
-          colors: "#9ca3afa2", // X-axis labels color
-          fontSize: 10,
-        },
-      },
-    },
-    yaxis: {
-      title: {
-        text: undefined,
-      },
-      labels: {
-        style: {
-          colors: "#9ca3afa2", // Y-axis labels color
-        },
-      },
-      min: 0, // Ensure the y-axis starts from 0
-    },
-    legend: {
-      show:false,
-    },
-    tooltip: {
-      enabled: true, // Enable tooltips
-      theme: "dark", // Tooltip theme
-      style: {
-        fontSize: "12px", // Tooltip font size
-        color: "#9ca3afa2", // Tooltip text color
-      },
-      x: {
-        show: true, // Show x value
-      },
-      y: {
-        formatter: (value) => `${value}`, // Custom format for y-axis values
-      },
-    },
-    colors: ["#1DBF8D"], // Bar color
-  };
-
+const Data2ReactorMostRecentGridConnectionTable = ({ data }) => {
   return (
     <div className="bg-zinc-800/4 borde border-[#373535] rounded-lg shadow-md p- px-">
       <div className="-ml-[16px] pr-2">
-        {/* ApexCharts Bar Chart */}
-        <Chart
-          options={chartOptions}
-          series={chartData.series}
-          type="bar"
-          height={260}
-        />
+        {/* Scrollable container for the table */}
+        <div className="w-[90%] h-[20rem] overflow-y-scroll border border-[#373535] p-2 rounded-md">
+          {/* Table displaying Most Recent Grid Connections */}
+          <table className="w-full text-[10.2px] text-left text-white/60">
+            <thead className="text-white/90 border-b border-white/10">
+              <tr>
+                <th className="px-2 py-2">Reactor Name</th>
+                <th className="px-2 py-2">Model</th>
+                <th className="px-2 py-2">Process</th>
+                <th className="px-2 py-2">Net Capacity (MWe)</th>
+                <th className="px-2 py-2">Grid Connection Date</th>
+                <th className="px-2 py-2">Location</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.Most_Recent_Grid_Connections.map((connection, index) => (
+                <tr key={index} className="text-white/60 border-b border-white/10">
+                  <td className="px-2 py-2">{connection.Reactor_Name}</td>
+                  <td className="px-2 py-2">{connection.Model}</td>
+                  <td className="px-2 py-2">{connection.Process}</td>
+                  <td className="px-2 py-2">{connection.Net_Capacity_MWe}</td>
+                  <td className="px-2 py-2">{connection.Grid_Connection_Date}</td>
+                  <td className="px-2 py-2">{connection.Location}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      <h1 className="font-medium text-white/60 text-start text-[14px] lg:text-[16px] mt-2">
+      <h1 className="font-medium text-white/80 text-start text-[14px] lg:text-[16px] mt-2 -ml-4">
         Most Recent Grid Connections
       </h1>
-      <p className="mt-1 font-light text-white/70 text-sm">
+      <p className="mt-1 font-light text-white/70 text-sm -ml-4">
         source:{" "}
         <a
           target="_blank"
@@ -118,4 +51,4 @@ const Data2ReactorMostRecentGridConnection = ({ data }) => {
   );
 };
 
-export default Data2ReactorMostRecentGridConnection;
+export default Data2ReactorMostRecentGridConnectionTable;

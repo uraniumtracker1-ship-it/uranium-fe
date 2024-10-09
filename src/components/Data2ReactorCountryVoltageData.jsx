@@ -35,7 +35,7 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
         // columnWidth: "76%",
       },
     },
-   
+
     xaxis: {
       categories: chartData.labels,
       labels: {
@@ -57,7 +57,7 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
       labels: {
         style: {
           colors: "#9ca3afa2", // Y-axis label color
-          fontSize: "10px", // Font size
+          fontSize: "9px", // Font size
         },
       },
     },
@@ -85,21 +85,21 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
   };
 
   return (
-    <div className="bg-zinc-800/4 borde border-[#373535] rounded-lg shadow-md p- px-">
+    <div className="bg-zinc-800/4 borde border-[#373535]">
       {/* Responsive chart container */}
-      <div className="-ml-[16px] pr-2">
+      <div className="-ml-[35px] pr-3">
         <Chart
           options={chartOptions}
           series={chartData.series}
           type="bar"
-          height={257} // Adjust height as necessary
+          height={305} // Adjust height as necessary
         />
       </div>
 
-      <h1 className="font-medium text-white/60 text-start text-[14px] lg:text-[16px] mt-2">
+      <h1 className="font-medium text-white/80 text-start text-[14px] lg:text-[16px] mt-2 -ml-4">
         Total Operable Reactor Net Capacity (Top 10)
       </h1>
-      <p className="mt-1 font-light text-white/70 text-sm">
+      <p className="mt-1 font-light text-white/70 text-sm -ml-4">
         source:{" "}
         <a
           target="_blank"
