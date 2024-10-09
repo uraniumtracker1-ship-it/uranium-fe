@@ -10,6 +10,9 @@ const Data2ODFGlobalPolicy = ({ data }) => {
       <p className="text-white/35 text-[14px] mt-2">
         {data.nuclearPolicyChart.introduction}
       </p>
+      <p className="mt-1 font-light text-white/70 text-sm">
+        source:{" "} World Nuclear News, Bloomberg, Sprott Asset Management LP; WMC Energy
+      </p>
 
       <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 gap-7 ">
         <Data2ODFGlobalPolicyCards data={data} />

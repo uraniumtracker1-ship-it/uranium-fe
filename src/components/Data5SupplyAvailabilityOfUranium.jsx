@@ -92,9 +92,19 @@ const Data5SupplyAvailabilityOfUranium = () => {
   return (
     <div className="w-full pb-20 px-1 md:px-20">
       {/* Heading */}
-      <h1 className="font-semibold frank text-white text-start text-[16px] md:text-[24px] mt- py-1 w-fit">
+      <h1 className="font-semibold frank text-white text-start text-[16px] md:text-[24px] mt- pt-1 w-fit">
         Availability Of Uranium
       </h1>
+      <p className="mt-1 font-light text-white/70 text-sm">
+        source:{" "}
+        <a
+          target="_blank"
+          className="text-white/50 hover:text-lime2 transition-all duration-200"
+          href="https://world-nuclear.org/"
+        >
+          world-nuclear.org
+        </a>
+      </p>
 
       {/* Flex container for chart and table */}
       <div className=" w-full mt-5">

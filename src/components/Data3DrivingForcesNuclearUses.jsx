@@ -3,7 +3,9 @@ import React from "react";
 const Data3DrivingForcesNuclearUses = () => {
   return (
     <div className=" border border-[#373535] rounded-lg shadow-md p-5 mt-10">
-      <h1 className="font-bold text-white  text-lg lg:text-xl mt-4">4. Nuclear Uses Less Land</h1>
+      <h1 className="font-bold text-white  text-lg lg:text-xl mt-4">
+        4. Nuclear Uses Less Land
+      </h1>
       <ul className="text-white/35 text-[14px] mt-1 list-disc pl-4">
         <li>
           Nuclear energy uses the least land relative to the amount of energy
@@ -14,6 +16,16 @@ const Data3DrivingForcesNuclearUses = () => {
           the size of Texas
         </li>
       </ul>
+      <p className="mt-1 font-light text-white/70 text-sm">
+        source:{" "}
+        <a
+          target="_blank"
+          className="text-white/50 hover:text-lime2 transition-all duration-200"
+          href="https://www.washingtonpost.com/climate-environment/interactive/2023/renewable-energy-land-use-wind-solar/"
+        >
+          washingtonpost.com
+        </a>
+      </p>
 
       {/* Horizontal Bar Chart */}
       <div className="flex flex-col items-start justify-center p-7 mt-6 bg-black1  w-fit ">

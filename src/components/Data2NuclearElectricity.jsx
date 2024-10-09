@@ -130,7 +130,7 @@ const Data2NuclearElectricity = () => {
       min: 0,
     },
     legend: {
-      show: false
+      show: false,
     },
     tooltip: {
       theme: "dark",
@@ -160,6 +160,15 @@ const Data2NuclearElectricity = () => {
         up 58 TWh from 2544 TWh in 2022, but still down 51 TWh on the 2653 TWh
         generated in 2021. A key contributor to the recovery in 2023 was the 42
         TWh increase in generation in France.
+      </p>
+      <p className="mt-2 font-light text-white/70 text-sm">
+        source:{" "}
+        <a target="_blank"
+          className="text-white/50 hover:text-lime2 transition-all duration-200"
+          href="https://world-nuclear.org/"
+        >
+          world-nuclear.org
+        </a>
       </p>
     </div>
   );

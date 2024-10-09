@@ -8,9 +8,19 @@ const Data5SupplyUraniumProduction = () => {
   return (
     <div className="bg-zinc-800/20 py-16 md:py-22 md:pb-24 px-1 md:px-20">
       {/* Heading */}
-      <h1 className="font-semibold frank text-white text-start text-[16px] md:text-[24px] mt-3 py-1 w-fit">
+      <h1 className="font-semibold frank text-white text-start text-[16px] md:text-[24px] mt-3 pt-1 w-fit">
         Uranium Production
       </h1>
+      <p className="mt-1 font-light text-white/70 text-sm">
+        source:{" "}
+        <a
+          target="_blank"
+          className="text-white/50 hover:text-lime2 transition-all duration-200"
+          href="https://world-nuclear.org/"
+        >
+          world-nuclear.org
+        </a>
+      </p>
 
       {/* Table */}
       <div className="overflow-x-auto bg-zinc-800/2 border border-[#373535] p-6 rounded-lg w-full mt-7">

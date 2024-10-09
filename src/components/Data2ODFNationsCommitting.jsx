@@ -145,6 +145,16 @@ const Data2ODFNationsCommitting = ({ data }) => {
             {percentageCovered}% of global emissions are covered by these
             targets.
           </p>
+          <p className="mt-1 text-center font-light text-white/70 text-sm">
+            source:{" "}
+            <a
+              target="_blank"
+              className="text-white/50 hover:text-lime2 transition-all duration-200"
+              href="https://www.climatewatchdata.org/"
+            >
+              climatewatchdata.org
+            </a>
+          </p>
         </div>
       </div>
     </div>

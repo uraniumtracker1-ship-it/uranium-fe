@@ -93,6 +93,10 @@ const Data2ODFElectricityDemand = ({ data }) => {
     <div className="border border-[#373535] rounded-lg shadow-md p-7 px-7">
       <h1 className="font-bold text-white text-lg mt-3">1. {data.title}</h1>
       <p className="text-white/35 text-[14px] mt-2">{data.headline}</p>
+      <p className="mt-1 font-light text-white/70 text-sm">
+        source:{" "} IEA World Energy Outlook 2023 Net Zero Emissions Scenario
+       
+      </p>
 
       {/* Chart container */}
       <div className="py-1 mt-12 w-full" style={{ width: "100%" }}>

@@ -125,6 +125,16 @@ const Data2NuclearReactor = ({ data }) => {
         number of operational, under-construction, and planned reactors across
         regions, using teal, orange, and purple colors for easy comparison.
       </p>
+      <p className="mt-2 font-light text-white/70 text-sm">
+        source:{" "}
+        <a
+          target="_blank"
+          className="text-white/50 hover:text-lime2 transition-all duration-200"
+          href="https://world-nuclear.org/"
+        >
+          world-nuclear.org
+        </a>
+      </p>
     </div>
   );
 };

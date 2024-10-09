@@ -117,9 +117,19 @@ const Data2ReactorTopGeneration = ({ data }) => {
         />
       </div>
 
-      <h1 className="font-medium text-white/60 text-center text-[14px] lg:text-[16px] mt-2">
+      <h1 className="font-medium text-white/60 text-start text-[14px] lg:text-[16px] mt-2">
         Top Generation 2023
       </h1>
+      <p className="mt-1 font-light text-white/70 text-sm">
+        source:{" "}
+        <a
+          target="_blank"
+          className="text-white/50 hover:text-lime2 transition-all duration-200"
+          href="https://world-nuclear.org/"
+        >
+          world-nuclear.org
+        </a>
+      </p>
     </div>
   );
 };

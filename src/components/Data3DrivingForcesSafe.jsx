@@ -104,6 +104,16 @@ const Data3DrivingForcesSafe = () => {
           years
         </li>
       </ul>
+      <p className="mt-1 font-light text-white/70 text-sm">
+        source:{" "}
+        <a
+          target="_blank"
+          className="text-white/50 hover:text-lime2 transition-all duration-200"
+          href="https://ourworldindata.org/nuclear-energy"
+        >
+          ourworldindata.org/nuclear-energy
+        </a>
+      </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
         {/* Mortality Rate Table */}

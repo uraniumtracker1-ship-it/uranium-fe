@@ -81,6 +81,16 @@ const Data3DrivingForcesClean = () => {
         energy forms, helping solidify its place in global decarbonization
         goals.
       </p>
+      <p className="mt-1 font-light text-white/70 text-sm">
+        source:{" "}
+        <a
+          target="_blank"
+          className="text-white/50 hover:text-lime2 transition-all duration-200"
+          href="https://ourworldindata.org/nuclear-energy"
+        >
+          ourworldindata.org/nuclear-energy
+        </a>
+      </p>
       {/* Horizontal Bar Chart */}
       <div className="py-1 w-full min-h-[300px]">
         <Chart
