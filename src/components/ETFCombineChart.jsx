@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import Chart from "react-apexcharts";
 
 const ETFCombineChart = ({ data }) => {
-  if (!data || !data[0] || !data[0].three_year_returns || !data[0].intraday_returns) {
+  if (!data || !data[0] || !data[0].three_year_returns) {
     return <div className="text-center text-gray-300">Data not available.</div>;
   }
 
@@ -43,28 +43,16 @@ const ETFCombineChart = ({ data }) => {
     dataLabels: { enabled: false },
   });
 
-  const chartSeries = [
-    // Combine intraday data with 3-year returns to ensure consistent structure
-    ...Object.keys(data[0].three_year_returns).map(key => ({
-      name: key + " - 3Y",
-      data: data[0].three_year_returns[key].map(item => ({
-        x: new Date(item.date).getTime(),
-        y: item.return,
-      })),
+  const chartSeries = Object.keys(data[0].three_year_returns).map(key => ({
+    name: `${key} - 3Y`,
+    data: data[0].three_year_returns[key].map(item => ({
+      x: new Date(item.date).getTime(),
+      y: item.return,
     })),
-    ...Object.keys(data[0].intraday_returns).map(key => ({
-      name: key + " - Intraday",
-      data: [
-        {
-          x: new Date(data[0].intraday_returns[key].date).getTime(),
-          y: data[0].intraday_returns[key].return,
-        },
-      ],
-    })),
-  ];
+  }));
 
   return (
-    <div className="borde border-[#373535] rounded-lg shadow-md p-">
+    <div className="border border-[#373535] rounded-lg shadow-md p-4">
       <Chart options={chartOptions} series={chartSeries} type="line" height={370} />
     </div>
   );
