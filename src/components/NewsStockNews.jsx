@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const NewsStockNews = ({ newsData }) => {
   // Function to format the date from API
   const formatDate = (dateString) => {
@@ -20,10 +22,11 @@ const NewsStockNews = ({ newsData }) => {
 
       <div className="text-white w-full lg:w-[98%]">
         <div className="mx-auto">
-          {newsData.slice(1,).map((item) => {
+          {newsData.slice(1).map((item) => {
             return (
               // Add return statement here
-              <div
+              <Link
+                to={item.news_link}
                 key={item.id}
                 className="flex group flex-col sm:flex-row py-7 border- border-white/10 news-card"
               >
@@ -61,7 +64,7 @@ const NewsStockNews = ({ newsData }) => {
                     &nbsp; | &nbsp; <span>{item.publisher || "Unknown"}</span>
                   </p>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>
