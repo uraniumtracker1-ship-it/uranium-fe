@@ -13,8 +13,8 @@ const NewsStockNews = ({ newsData }) => {
 
   return (
     <div className="bg-zinc-800/20 py-16 px-6 md:px-52 md:py-28 w-full h-full mb-10 featured-news overflow-x-hidden">
-      <h2 className="flex items-center text-[1rem] md:text-[1.6rem] font-semibold text-white capitalize mb-1">
-        <i className="ri-menu-4-fill text-lime1  mr-2"></i>
+      <h2 className="flex items-center text-[1rem] md:text-[1.6rem] font-medium text-white capitalize mb-1">
+        <i className="ri-menu-4-fill text-lime1  mr-2 -ml-1"></i>
         Uranium Stock News
       </h2>
 
