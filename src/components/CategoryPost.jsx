@@ -13,7 +13,6 @@ const fakeUser = {
     "https://cdn.pixabay.com/photo/2023/01/28/20/23/ai-generated-7751688_640.jpg",
 };
 
-// Function to get relative time (e.g., "2 min ago", "1 hour ago")
 const getRelativeTime = (timestamp) => {
   const now = new Date();
   const diffInSeconds = Math.floor((now - timestamp) / 1000);
@@ -25,6 +24,11 @@ const getRelativeTime = (timestamp) => {
   if (diffInHours < 24) return `${diffInHours} hours ago`;
   const diffInDays = Math.floor(diffInHours / 24);
   return `${diffInDays} day${diffInDays > 1 ? "s" : ""} ago`;
+};
+// Helper function to check if content has more than 20 words
+const hasMoreThan115Words = (content) => {
+  const wordCount = content.trim().split(/\s+/).length;
+  return wordCount > 115;
 };
 
 const CategoryPost = ({ categoryPosts }) => {
@@ -45,6 +49,7 @@ const CategoryPost = ({ categoryPosts }) => {
   }, [categoryPosts]);
 
   // Toggle comment box visibility for a specific post
+  // Handling the comments list in case of null or empty responses
   const handleCommentClick = async (postId) => {
     setCommentVisibility((prevVisibility) => ({
       ...prevVisibility,
@@ -53,7 +58,7 @@ const CategoryPost = ({ categoryPosts }) => {
 
     const responseFetchComments = await fetchComments(postId);
     console.log("responseFetchComments -------", responseFetchComments);
-    setComments(responseFetchComments) || [];
+    setComments(responseFetchComments || []);
   };
 
   const handleReadMoreCLick = async (postId) => {
@@ -63,6 +68,7 @@ const CategoryPost = ({ categoryPosts }) => {
     }));
   };
 
+  // Fetch comments with corrected string interpolation
   async function fetchComments(postId) {
     try {
       const response = await axiosInstance.get(`posts/${postId}/comments/`);
@@ -72,7 +78,6 @@ const CategoryPost = ({ categoryPosts }) => {
       return null;
     }
   }
-
   // Handle comment text change
   const handleCommentChange = (postId, text) => {
     setCommentText((prevComments) => ({
@@ -103,6 +108,7 @@ const CategoryPost = ({ categoryPosts }) => {
     }
   }
 
+  // Delete comment with corrected string interpolation
   async function deleteComment(commentIndex) {
     try {
       const response = await axiosInstance.delete(
@@ -197,7 +203,6 @@ const CategoryPost = ({ categoryPosts }) => {
           </div>
 
           {/* Post title */}
-
           <h1 className="text-white/95 mb-4 font-medium text-2xl">
             {post.title}
           </h1>
@@ -211,12 +216,15 @@ const CategoryPost = ({ categoryPosts }) => {
             {post.content}
           </p>
 
-          <button
-            onClick={() => handleReadMoreCLick(post.id)}
-            className="text-white/60 lato font-normal mb-2 px-5 text-sm w-full text-center"
-          >
-            {postVisibility[post.id] ? "Hide" : "Read More"}
-          </button>
+          {/* Conditional rendering for Read More button */}
+          {hasMoreThan115Words(post.content) && (
+            <button
+              onClick={() => handleReadMoreCLick(post.id)}
+              className="text-white/60 lato font-normal mb-2 px-5 text-sm w-full text-center"
+            >
+              {postVisibility[post.id] ? "Hide" : "Read More"}
+            </button>
+          )}
 
           {/* Post Image */}
           {post.image && (
@@ -257,69 +265,56 @@ const CategoryPost = ({ categoryPosts }) => {
                   <textarea
                     rows="2"
                     placeholder="Write a comment..."
-                    className="w-full p-2 rounded-sm bg-black1 text-white focus:outline-none focus:ring-1 focus:ring-gray-500/40 placeholder-white/20"
+                    className="w-full p-2 rounded-sm bg-black1 text-white/80 focus:outline-none"
                     value={commentText[post.id] || ""}
                     onChange={(e) =>
                       handleCommentChange(post.id, e.target.value)
                     }
-                  ></textarea>
-
+                  />
                   <button
-                    className="mt-2 px-2 py-1 bg-lime1 text-black  hover:bg-lime2"
                     onClick={() => handleAddComment(post.id)}
+                    className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded mt-2"
                   >
-                    Post Comment
+                    Add Comment
                   </button>
                 </>
               )}
-
-              {/* Display Comments */}
-
-              <div className="mt-4 space-y-3">
-                {comments &&
-                  comments.map((comment, commentIndex) => (
-                    <div
-                      key={commentIndex}
-                      className="bg-black1 p-3 rounded-md shadow-md"
-                    >
-                      <div className="flex items-start">
-                        <img
-                          src={
-                            comment.user_image
-                              ? GeneralHelpers.getImageUrl(comment.user.avatar)
-                              : GeneralHelpers.getAvatarPlaceholderUrl()
-                          }
-                          alt="User Avatar"
-                          className="w-8 h-8 rounded-full mr-3 object-cover"
-                        />
-                        <div className="text-white">
-                          <div className="flex items-center mb-1">
-                            <h3 className="font-semibold text-base text-white/95 mr-2">
-                              {comment.created_by}
-                            </h3>
-                            <span className="text-xs text-white/50">
-                              {GeneralHelpers.getTimeAgo(comment.created_at)}
-                            </span>
-                          </div>
-                          <p className="text-white/70 mb-2">
-                            {comment.content}
-                          </p>
-                        </div>
-                        <button
-                          className="ml-auto text-white/40 hover:text-red-400"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleDeleteComment(comment.id);
-                          }}
-                        >
-                          <i className="ri-delete-bin-line"></i>
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-              </div>
+              {!auth.user && (
+                <p className="text-red-500">Please log in to comment.</p>
+              )}
             </div>
           )}
+
+          {/* Comments List */}
+          <div className="mt-2">
+            {post.comments &&
+              post.comments.map((comment, commentIndex) => (
+                <div
+                  key={commentIndex}
+                  className="flex items-start mb-2 border-b border-white/10 pb-2"
+                >
+                  <img
+                    src={comment.user.avatar}
+                    alt="Commenter"
+                    className="w-8 h-8 rounded-full mr-2 object-cover"
+                  />
+                  <div>
+                    <p className="text-white/70">
+                      <strong>{comment.user.name}</strong> {comment.text}
+                    </p>
+                    <span className="text-sm text-white/40">
+                      {getRelativeTime(comment.timestamp)}
+                    </span>
+                    <button
+                      onClick={() => handleDeleteComment(post.id, commentIndex)}
+                      className="ml-2 text-red-500 hover:underline"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              ))}
+          </div>
         </div>
       ))}
     </div>
