@@ -1,5 +1,10 @@
+import { useState, useRef, useEffect } from "react";
+import { FaPlay } from "react-icons/fa6";
+
 const NewsVideoFeatured = ({ videos }) => {
-  console.log(videos);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [currentVideoUrl, setCurrentVideoUrl] = useState(null);
+  const modalRef = useRef(null);
 
   // Helper function to convert a normal YouTube URL to an embeddable URL
   const getEmbedUrl = (url) => {
@@ -7,38 +12,74 @@ const NewsVideoFeatured = ({ videos }) => {
     return `https://www.youtube.com/embed/${videoId}`;
   };
 
+  // Helper function to get YouTube thumbnail URL
+  const getThumbnailUrl = (url) => {
+    const videoId = url.split("v=")[1]?.split("&")[0];
+    return `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+  };
+
+  // Open modal and set current video URL
+  const openModal = (videoUrl) => {
+    setCurrentVideoUrl(videoUrl);
+    setIsModalOpen(true);
+  };
+
+  // Close modal
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setCurrentVideoUrl(null);
+  };
+
+  // Close modal if clicked outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (modalRef.current && !modalRef.current.contains(event.target)) {
+        closeModal();
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   return (
     <div className="bg-zinc-800/30 p-8 rounded-md mb-7">
-      <h2 className="frank text-[1rem] md:text-[1.25rem] lg:mb-6 font-semibold inter tracking-tight text-white">
+      <h2 className="text-[1rem] md:text-[1.25rem] lg:mb-6 font-semibold tracking-tight text-white">
         Featured
       </h2>
 
-      <div className="mt-7 flex flex-wrap gap-x-6 gap-y-6">
+      <div className="mt-7 flex flex-wrap gap-x-6 gap-y-8">
         {videos && videos.length > 0 ? (
           videos.map((item) => (
-            <div key={item.id} className="w-[225px]">
-              <div className="w-full h-[150px] mb-3">
-                {/* Embed YouTube video */}
-                <iframe
-                  width="100%"
-                  height="100%"
-                  src={getEmbedUrl(item.video_link)} // Convert URL to embeddable YouTube link
-                  title={item.title}
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                ></iframe>
+            <div
+              key={item.id}
+              className="w-[241px] cursor-pointer"
+              onClick={() => openModal(item.video_link)}
+            >
+              <div
+                className="w-full h-[133px] mb-3 bg-cover bg-center rounded-lg"
+                style={{
+                  backgroundImage: `url(${getThumbnailUrl(item.video_link)})`,
+                }}
+              >
+                {/* Optional overlay play icon */}
+                <div className="flex items-center justify-center w-full h-full bg-black1 bg-opacity-30 rounded-lg">
+                  <span className="text-white text-xl">
+                    <FaPlay />
+                  </span>
+                </div>
               </div>
               <div className="flex gap-x-2 items-center -mt-1">
                 <p className="text-[12px] text-white/30">
                   {item.channel_name || "Unknown Channel"}
                 </p>
-                <span className="mt-[-2px] text-white/30"> | </span>
+                <span className="mt-[-6px] text-white/30"> | </span>
                 <p className="text-[12px] text-white/30">
                   {item.date || "Unknown Date"}
                 </p>
               </div>
-              <h1 className="mt-1 text-[15px] leading-[24px] font-bold text-white/90">
+              <h1 className="mt-[3px] text-[15px] leading-[24px] font-medium text-white/90">
                 {item.title || "No Title Available"}
               </h1>
             </div>
@@ -47,6 +88,41 @@ const NewsVideoFeatured = ({ videos }) => {
           <p className="text-white/50">No Featured Videos Available</p>
         )}
       </div>
+
+      {isModalOpen && (
+        <div className="fixed inset-0 flex items-center justify-center bg-black1 bg-opacity-70 z-50">
+          <div
+            ref={modalRef}
+            className="relative w-[70vw] h-[70vh] bg-white p-1 rounded-lg"
+          >
+            <iframe
+              width="100%"
+              height="100%"
+              src={getEmbedUrl(currentVideoUrl)}
+              title="Video"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            ></iframe>
+            <button
+              onClick={closeModal}
+              className="absolute top-4 right-3 text-white text-sm font-bold"
+            >
+              ✕
+            </button>
+            <button
+              onClick={() =>
+                document.fullscreenElement
+                  ? document.exitFullscreen()
+                  : modalRef.current.requestFullscreen()
+              }
+              className="absolute top-2 left-2 text-black text-xl font-bold"
+            >
+              ⛶
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

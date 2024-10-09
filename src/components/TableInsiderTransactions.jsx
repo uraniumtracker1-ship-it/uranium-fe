@@ -4,7 +4,7 @@ const TableInsiderTransactions = ({ homeData, rows }) => {
   // Helper function to determine the color based on the value
   const getColorClass = (value) => {
     const num = parseFloat(value);
-    return isNaN(num) ? "" : num < 0 ? "text-red-500" : "text-green-500";
+    return isNaN(num) ? "" : num < 0 ? "text-red-500" : "text-lime1";
   };
 
   // Helper function to format large numbers with suffixes

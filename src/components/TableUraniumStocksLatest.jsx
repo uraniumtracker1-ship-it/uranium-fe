@@ -3,7 +3,7 @@ import { flags } from "../flagsData";
 const TableUraniumStocksLatest = ({ homeData }) => {
   // Helper function to determine the color based on the value
   const getColorClass = (value) => {
-    return value < 0 ? "text-red-500" : "text-green-500";
+    return value < 0 ? "text-red-500" : "text-lime1";
   };
 
   // Function to get the flag SVG based on country name
