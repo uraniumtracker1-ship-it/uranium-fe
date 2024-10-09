@@ -3,9 +3,9 @@ import React from "react";
 const Data2ReactorTopGenerationTable = ({ data }) => {
   return (
     <div className="bg-zinc-800/4 borde border-[#373535] rounded-lg shadow-md p- px-">
-      <div className="-ml-[16px] pr-2">
+      <div className="">
         {/* Scrollable container for the table */}
-        <div className="w-[90%] h-[20rem] overflow-y-scroll border border-[#373535] p-2 rounded-md">
+        <div className="w-[100%] h-[20rem] overflow-y-scroll  border border-[#373535] p-2 rounded-md custom-scrollbar">
           {/* Table displaying Top Generation Reactors */}
           <table className="w-full text-[10.2px] text-left text-white/60">
             <thead className="text-white/90 border-b border-white/10">
@@ -34,10 +34,10 @@ const Data2ReactorTopGenerationTable = ({ data }) => {
         </div>
       </div>
 
-      <h1 className="font-medium text-white/80 text-start text-[14px] lg:text-[16px] mt-2 -ml-4">
+      <h1 className="font-medium text-white/80 text-start text-[14px] md:text-[17px] mt-3">
         Top Generation 2023
       </h1>
-      <p className="mt-1 font-light text-white/70 text-sm -ml-4">
+      <p className="mt-1 font-light text-white/70 text-sm ">
         source:{" "}
         <a
           target="_blank"

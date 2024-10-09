@@ -85,21 +85,21 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
   };
 
   return (
-    <div className="bg-zinc-800/4 borde border-[#373535]">
+    <div className="bg-zinc-800/4 ">
       {/* Responsive chart container */}
-      <div className="-ml-[35px] pr-3">
+      <div className=" p-3 borde  border border-[#373535] rounded-md">
         <Chart
           options={chartOptions}
           series={chartData.series}
           type="bar"
-          height={305} // Adjust height as necessary
+          height={280} // Adjust height as necessary
         />
       </div>
 
-      <h1 className="font-medium text-white/80 text-start text-[14px] lg:text-[16px] mt-2 -ml-4">
+      <h1 className="font-medium text-white/80 text-start text-[14px] md:text-[17px] mt-3">
         Total Operable Reactor Net Capacity (Top 10)
       </h1>
-      <p className="mt-1 font-light text-white/70 text-sm -ml-4">
+      <p className="mt-1 font-light text-white/70 text-sm">
         source:{" "}
         <a
           target="_blank"
