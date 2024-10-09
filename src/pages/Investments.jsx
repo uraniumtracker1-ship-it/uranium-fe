@@ -62,7 +62,6 @@ const Investments = () => {
           setActiveTab={setActiveTab}
           tabs={tabs}
         />
-        
 
         {/* Content below tabs */}
         <div className="w-full overflow-y-auto mt-6">
@@ -122,7 +121,10 @@ const Investments = () => {
           {activeTab === "etf" && (
             <div className="mb-20">
               <ETFCombineChart data={etfChartData} />
-              <Data4ETFChart data={etfData} />
+
+              <div className="bg-zinc-800/20 mt-24 p-1 md:p-5">
+                <Data4ETFChart data={etfData} />
+              </div>
               {/* <InvestmentsETFTable /> */}
             </div>
           )}
