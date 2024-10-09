@@ -47,7 +47,7 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
 
     return (
       <div
-        className={`bg-zinc-800/40 shadow-lg overflow-hidden rounded-3xl rounded-tl-none ${
+        className={`bg-zinc-800/40 shadow-lg overflow-hidden rounded-lg ${
           index === 0 ? "mb-6" : ""
         }`}
       >
@@ -76,7 +76,7 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
   const RightNewsItem = ({ news }) => (
     <div className="mb-6">
       <Link to={`/news/${news.site_name}/${news.id}`}>
-        <div className="w-full h-40 overflow-hidden mb-2 rounded-3xl rounded-tl-none">
+        <div className="w-full h-40 overflow-hidden mb-2 rounded-lg">
           <img
             src={news.image_url}
             alt={news.title}
@@ -95,7 +95,7 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
   );
 
   return (
-    <div className="py-16 px-6 md:px-20 md:py-24 bg-zinc-800/20">
+    <div className="py-16 px-6 md:px-20 md:pb-28 md:pt-16 bg-zinc-800/2">
       <h2 className="uranium-news-headline flex items-center ml-[-2px] text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-9 font-semibold text-white capitalize">
         <i className="ri-menu-4-fill text-lime2 text-bold text-xl mr-2"></i>
         Fission Fresh Uranium News
@@ -107,7 +107,7 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
             <LeftNewsItem key={news.id} news={news} index={index} />
           ))}
         </div>
-        <div className="uranium-news-background relative h-[calc(100%+12px)] lg:h-auto overflow-hidden group shadow-md rounded-3xl rounded-tl-none">
+        <div className="uranium-news-background relative h-[calc(100%+12px)] lg:h-auto overflow-hidden group shadow-md rounded-lg ">
           {firstNews && (
             <Link to={`/news/${firstNews.site_name}/${firstNews.id}`}>
               <img
