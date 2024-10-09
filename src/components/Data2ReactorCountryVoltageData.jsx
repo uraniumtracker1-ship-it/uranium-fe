@@ -12,46 +12,45 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
     labels: data.Country_Voltage_Data.map((country) => country.Country), // Country names
     series: [
       {
-        name: "Net Capacity (MWe)",
+        // name: "Net Capacity (MWe)",
         data: voltageData, // Voltage (Net Capacity)
       },
     ],
   };
 
-  // Chart options
+  // Chart options for horizontal bar chart
   const chartOptions = {
     chart: {
-      type: "line", // Set chart type to line
+      type: "bar", // Set chart type to horizontal bar
       height: "100%",
       toolbar: {
         show: false,
       },
-      zoom: {
-        enabled: false,
+    },
+    plotOptions: {
+      bar: {
+        horizontal: true, // Display bars horizontally
+        barHeight: "80%", // Adjust bar height if needed
+        // borderRadius: 2,
+        // columnWidth: "76%",
       },
     },
-    grid: {
-      borderColor: "#2727274b", // Grid line color
-    },
-    stroke: {
-      curve: "smooth", // Smooth curve for better visual flow
-      width: 2, // Line width
-    },
+   
     xaxis: {
       categories: chartData.labels,
       labels: {
         style: {
           colors: "#9ca3afa2", // X-axis label color
-          fontSize: "12px", // Font size
+          fontSize: "2px", // Font size
         },
       },
       axisBorder: {
         show: true,
-        color: "#9ca3af4a", // Change this to the desired color for the X-axis line
+        color: "#9ca3af2e", // Change this to the desired color for the X-axis line
       },
       axisTicks: {
         show: true,
-        color: "#9ca3af4a", // Change this to the desired color for the tick marks
+        color: "#9ca3af2e", // Change this to the desired color for the tick marks
       },
     },
     yaxis: {
@@ -61,7 +60,9 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
           fontSize: "10px", // Font size
         },
       },
-      min: 0, // Y-axis minimum value
+    },
+    grid: {
+      borderColor: "#2727274b", // Grid line color
     },
     tooltip: {
       enabled: true, // Enable tooltips
@@ -74,22 +75,12 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
         show: true, // Show x value
       },
       y: {
-        formatter: (value) => `${value}`, // Custom y-axis formatting
-      },
-      marker: {
-        show: false, // No marker on tooltip
-      },
-      // Custom tooltip background
-      background: {
-        color: "#", // Dark background color for tooltip
+        formatter: (value) => `${value} MWe`, // Custom y-axis formatting
       },
     },
-    colors: ["#1DBF8D"], // Line color
+    colors: ["#1DBF8D"], // Bar color
     dataLabels: {
-      enabled: false, // Disable data labels on the line
-    },
-    markers: {
-      size: 0, // No markers on the line
+      enabled: false, // Disable data labels on bars
     },
   };
 
@@ -100,14 +91,24 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
         <Chart
           options={chartOptions}
           series={chartData.series}
-          type="line"
-          height={260}
+          type="bar"
+          height={257} // Adjust height as necessary
         />
       </div>
 
-      <h1 className="font-medium text-white/60 text-center text-[14px] lg:text-[16px] mt-2">
+      <h1 className="font-medium text-white/60 text-start text-[14px] lg:text-[16px] mt-2">
         Total Operable Reactor Net Capacity (Top 10)
       </h1>
+      <p className="mt-1 font-light text-white/70 text-sm">
+        source:{" "}
+        <a
+          target="_blank"
+          className="text-white/50 hover:text-lime2 transition-all duration-200"
+          href="https://world-nuclear.org/"
+        >
+          world-nuclear.org
+        </a>
+      </p>
     </div>
   );
 };
