@@ -9,6 +9,15 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
     return country ? country.svg : countryName;
   };
 
+  const formatMarketCap = (value) => {
+    if (value >= 1e9) {
+      return `${(value / 1e9).toFixed(2)}B`;
+    } else if (value >= 1e6) {
+      return `${(value / 1e6).toFixed(2)}M`;
+    }
+    return value ? value.toFixed(2) : "N/A";
+  };
+
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[600px] bg-black1">
@@ -51,23 +60,13 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
                 key={index}
                 className="hover:bg-zinc-800/30 border-b border-white/10 text-[13px]"
               >
-                {/* Data cells */}
                 <td className="px-4 py-[25px]">{stock.stock_type}</td>
                 <td className="px-4 py-[25px] font-semibold">{stock.ticker}</td>
                 <td className="px-4 py-[25px]">{stock.stock_exchange}</td>
-                {/* <td
-                  className="px-4 py-[25px]"
-                  dangerouslySetInnerHTML={{
-                    __html: getCountryFlag(stock.domiciled),
-                  }}
-                >
-                </td> */}
                 <td className="px-4 py-[25px]">{stock.domiciled}</td>
                 <td className="px-4 py-[25px]">{stock.mine_location}</td>
                 <td className="px-4 py-[25px]">
-                  {stock.marketcap && !isNaN(stock.marketcap)
-                    ? `${Number(stock.marketcap).toFixed(2)}`
-                    : "N/A"}
+                  {formatMarketCap(stock.marketcap)}
                 </td>
                 <td className="px-4 py-[25px]">{stock.stock_open}</td>
                 <td className="px-4 py-[25px]">{stock.stock_close}</td>
