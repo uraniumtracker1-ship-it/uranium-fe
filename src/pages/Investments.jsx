@@ -87,8 +87,8 @@ const Investments = () => {
           )} */}
           {activeTab === "performers" && (
             <div className="mb-40">
-              <InvestmentsTopPerformers stocksData={data} />
-              <InvestmentsTopLosers stocksData={data} />
+              {/* <InvestmentsTopPerformers stocksData={data} /> */}
+              {/* <InvestmentsTopLosers stocksData={data} /> */}
               <InvestmentsMostFollowed stocksData={data} />
             </div>
           )}
