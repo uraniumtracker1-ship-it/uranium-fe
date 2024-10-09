@@ -52,6 +52,7 @@ import Data2ODFProjectedElectricity from "./pages/data_subpages/Data2ODFProjecte
 import Data2ODFGlobalP from "./pages/data_subpages/Data2ODFGlobalP";
 import Data2ODFAiData from "./pages/data_subpages/Data2ODFAiData";
 import Data2AgeOfR from "./pages/data_subpages/Data2AgeOfR";
+import Data1EC from "./pages/data_subpages/Data1EC";
 const App = () => {
   useEffect(() => {
     // Prefetch other pages after Home is loaded
@@ -187,10 +188,10 @@ const App = () => {
             }
           />
           <Route
-            path="/nuclear-electricity"
+            path="/enrichment-conversion"
             element={
               <DataProvider>
-                <Data1NE />
+                <Data1EC />
               </DataProvider>
             }
           />

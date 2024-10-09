@@ -46,10 +46,8 @@ const DataPricePremiums = ({
         <a href="/swu">
           <Data1SWUOver data={swuData} />
         </a>
-        <a href="/nuclear-electricity">
-          <Data1NuclearElectricity data={nuclearElectricityData} />
-        </a>
-        <a href="">
+
+        <a href="/enrichment-conversion">
           <Data1EnrichmentConversion />
         </a>
       </div>
