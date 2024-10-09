@@ -97,11 +97,11 @@ const Data5SupplyAvailabilityOfUranium = () => {
       </h1>
 
       {/* Flex container for chart and table */}
-      <div className="flex flex-col lg:flex-row items-start lg:space-x-8 space-y-8 lg:space-y-0 w-full mt-5">
+      <div className=" w-full mt-5">
         {/* Table Section */}
-        <div className="overflow-x-auto bg-zinc-800/2 border border-[#373535] p-6 rounded-lg w-full lg:w-1/2">
+        <div className="overflow-x-auto bg-zinc-800/2 border border-[#373535] p-6 rounded-lg w-full">
           <h2 className="text-md font-semibold mb-4">Top Uranium Producers</h2>
-          <table className="min-w-full border-collapse text-start border-b border-white/5">
+          <table className="w-full border-collapse text-start border-b border-white/5">
             <thead>
               <tr>
                 <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
@@ -127,20 +127,7 @@ const Data5SupplyAvailabilityOfUranium = () => {
           </table>
         </div>
 
-        {/* Radar Chart Section */}
-        <div className="w-full lg:w-1/2 flex justify-center">
-          <div className="w-[95%] lg:w-[100%]">
-            {/* Centering the chart */}
-            <div className="mt-5 flex justify-center">
-              <Radar
-                data={chartData}
-                options={chartOptions}
-                width={500} // Adjusted width
-                height={500} // Adjusted height
-              />
-            </div>
-          </div>
-        </div>
+       
       </div>
     </div>
   );

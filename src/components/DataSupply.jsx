@@ -20,7 +20,7 @@ const DataSupply = () => {
       {/* charts */}
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-7">
         <Data5SupplyAvailabilityOfUranium />
-        <Data5SupplyPerformanceTable />
+        {/* <Data5SupplyPerformanceTable /> */}
         <Data5SupplyUraniumProduction />
         <Data5SupplyUraniumProjects />
       </div>
