@@ -14,9 +14,10 @@ export const NewsProvider = ({ children }) => {
   const [informKzData, setInformKzData] = useState(null);
   const [northernMinerData, setNorthernMinerData] = useState(null);
   const [pressReleaseData, setPressReleaseData] = useState(null);
-  
+
   // New state for the additional API
   const [latestNewsData, setLatestNewsData] = useState(null);
+  const [stockNews, setStockNews] = useState(null);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -60,7 +61,15 @@ export const NewsProvider = ({ children }) => {
             )
             .then((response) => setLatestNewsData(response.data))
             .catch((err) =>
-              console.error("Error fetching additional news data: ", err)
+              console.error("Error fetching latest news data: ", err)
+            ),
+
+          // Fetch from the new API
+          axios
+            .get(`https://web-production-d96b.up.railway.app/api/stocknews/`)
+            .then((response) => setStockNews(response.data))
+            .catch((err) =>
+              console.error("Error fetching stock news data: ", err)
             ),
         ]);
 
@@ -86,6 +95,7 @@ export const NewsProvider = ({ children }) => {
         northernMinerData,
         pressReleaseData,
         latestNewsData, // Provide the new data to the context
+        stockNews,
         loading,
         error,
       }}

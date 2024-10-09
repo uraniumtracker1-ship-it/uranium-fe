@@ -8,6 +8,7 @@ import { NewsContext } from "../context/NewsContext";
 import Loader from "../components/Loader";
 import { useContext } from "react";
 import NewsPressRelease from "../components/NewsPressRelease";
+import NewsStockNews from "../components/NewsStockNews";
 
 const News = () => {
   const {
@@ -19,6 +20,7 @@ const News = () => {
     pressReleaseData,
     informKzData,
     latestNewsData,
+    stockNews,
     loading,
     error,
   } = useContext(NewsContext); // Correct context usage
@@ -44,7 +46,7 @@ const News = () => {
           <NewsPressRelease newsData={pressReleaseData} />
         </div>
       </div>
-
+      <NewsStockNews newsData={stockNews} />
       <NewsFissionFresh
         newsData={miningComData}
         northernMinerData={northernMinerData}
