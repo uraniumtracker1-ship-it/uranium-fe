@@ -51,7 +51,7 @@ const HomeFeaturedNews = ({ homeData }) => {
                 <img
                   src={newsItem.image_url || "default-image-url.jpg"} // Use a default image if none is provided
                   alt={newsItem.title || "News Image"}
-                  className="w-52 h-32 md:h-[140px] object-cover hover:opacity-80 transition-all duration-200"
+                  className="w-52 h-32 md:h-[140px] rounded-lg object-cover hover:opacity-80 transition-all duration-200"
                   style={{ minWidth: "13rem" }}
                 />
                 <div className="mt-4 sm:mt-0 sm:ml-6 flex flex-col justify-between">

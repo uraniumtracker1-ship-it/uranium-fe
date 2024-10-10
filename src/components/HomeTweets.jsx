@@ -24,7 +24,7 @@ const HomeTweets = ({ tweetsData, loading }) => {
             return (
               <div
                 key={tweet.id}
-                className="bg-zinc-800/30 rounded-md p-5 w-full h-fit"
+                className="bg-zinc-800/30 rounded-lg p-5 w-full h-fit"
               >
                 {/* img username  */}
                 <div className="flex items-center gap-x-2">

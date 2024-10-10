@@ -57,7 +57,7 @@ const YouTubeVideos = () => {
         <div className="flex flex-col lg:flex-row lg:space-x-6">
           {/* Main Video */}
           {mainVideo && (
-            <div className="group block w-full lg:w-2/3 mb-6 lg:mb-0 relative cursor-pointer overflow-hidden main-video">
+            <div className="group rounded-lg block w-full lg:w-2/3 mb-6 lg:mb-0 relative cursor-pointer overflow-hidden main-video">
               <div className="relative">
                 <iframe
                   className="w-full h-[320px] md:h-80 lg:h-[535px] object-cover"
@@ -90,11 +90,11 @@ const YouTubeVideos = () => {
           )}
 
           {/* Side Videos */}
-          <div className="w-full lg:w-1/3 space-y-4 sm:space-y-7 side-videos mt-5 md:mt-0">
+          <div className="w-full lg:w-1/3 space-y-4 sm:space-y-7 side-videos mt-5 md:mt-0 rounded-lg">
             {sideVideos?.map((vid, index) => (
               <div
                 key={index}
-                className="relative flex flex-col sm:flex-row items-start sm:items-center sm:space-x-4 cursor-pointer group side-video"
+                className="relative flex flex-col sm:flex-row items-start sm:items-center sm:space-x-4 rounded-lg cursor-pointer group side-video"
               >
                 <div className="relative w-full sm:w-auto flex-shrink-0">
                   <iframe
