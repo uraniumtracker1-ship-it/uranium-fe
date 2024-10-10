@@ -236,7 +236,7 @@ const CategoryPost = ({ categoryPosts }) => {
             />
           )}
 
-          {/* Comments and Share Section */}
+          {/* Comments Section */}
           <div className="flex items-center justify-between text-sm text-white/60 mb-4">
             <div className="flex gap-2"></div>
             <div className="flex gap-3 font-normal text-white/50 items-center">
@@ -265,7 +265,7 @@ const CategoryPost = ({ categoryPosts }) => {
                   <textarea
                     rows="2"
                     placeholder="Write a comment..."
-                    className="w-full p-2 rounded-sm bg-black1 text-white/80 focus:outline-none"
+                    className="w-full p-2 rounded-sm bg-black1 text-white/80 focus:outline-none placeholder:text-white/40"
                     value={commentText[post.id] || ""}
                     onChange={(e) =>
                       handleCommentChange(post.id, e.target.value)
@@ -273,7 +273,7 @@ const CategoryPost = ({ categoryPosts }) => {
                   />
                   <button
                     onClick={() => handleAddComment(post.id)}
-                    className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded mt-2"
+                    className="bg-lime1 hover:bg-lime2 text-black1 font-semibold py-1 px-3  mt-2"
                   >
                     Add Comment
                   </button>
