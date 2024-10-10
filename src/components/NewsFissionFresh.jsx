@@ -35,9 +35,9 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
     }
   };
 
-  const firstNews = isNewsDataValid ? newsData[0] : null;
-  const leftNews = isNewsDataValid ? newsData.slice(1, 3) : [];
-  const rightNews = isNorthernMinerDataValid ? northernMinerData.slice(0, 2) : [];
+  const firstNews = isNewsDataValid ? newsData[7] : null;
+  const leftNews = isNewsDataValid ? newsData.slice(8, 11) : [];
+  const rightNews = isNorthernMinerDataValid ? northernMinerData.slice(12, 15) : [];
 
   const LeftNewsItem = ({ news, index }) => {
     const truncateTitle = (title) => {
@@ -47,12 +47,10 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
 
     return (
       <div
-        className={`bg-zinc-800/40 shadow-lg overflow-hidden rounded-lg ${
-          index === 0 ? "mb-6" : ""
-        }`}
+        className={`bg-zinc-800/40 shadow-lg overflow-hidden rounded-lg `}
       >
         <Link to={`/news/${news.site_name}/${news.id}`}>
-          <div className="relative w-full h-48 overflow-hidden">
+          <div className="relative w-full h-44 overflow-hidden">
             <img
               src={news.image_url}
               alt={news.title}
@@ -76,7 +74,7 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
   const RightNewsItem = ({ news }) => (
     <div className="mb-6">
       <Link to={`/news/${news.site_name}/${news.id}`}>
-        <div className="w-full h-40 overflow-hidden mb-2 rounded-lg">
+        <div className="w-full h-40 overflow-hidden rounded-lg">
           <img
             src={news.image_url}
             alt={news.title}
@@ -95,7 +93,7 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
   );
 
   return (
-    <div className="py-16 px-6 md:px-20 md:pb-28 md:pt-16 bg-zinc-800/2">
+    <div className="py-16 px-6 md:px-20 md:pb-28 md:pt-20 bg-zinc-800/2">
       <h2 className="uranium-news-headline flex items-center ml-[-2px] text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-9 font-semibold text-white capitalize">
         <i className="ri-menu-4-fill text-lime2 text-bold text-xl mr-2"></i>
         Fission Fresh Uranium News

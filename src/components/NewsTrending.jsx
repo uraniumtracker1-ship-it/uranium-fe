@@ -35,7 +35,7 @@ const NewsTrending = ({ newsData }) => {
       </h2>
 
       <div className="flex flex-col space-y-12">
-        {newsData.map((newsItem) => (
+        {newsData.slice(3,7).map((newsItem) => (
           <div
             key={newsItem.id}
             className="trending-block group flex gap-x-4 items-start transition-all duration-300"
@@ -47,7 +47,7 @@ const NewsTrending = ({ newsData }) => {
               {/* Image Section */}
               <div className="w-[30%] md:w-[25%] flex-shrink-0">
                 <img
-                  className="w-full h-full object-cover transition-all duration-300 scale-105 group-hover:opacity-90"
+                  className="w-full h-full rounded-lg object-cover transition-all duration-300 scale-105 group-hover:opacity-90"
                   src={newsItem.image_url}
                   alt={newsItem.title}
                 />

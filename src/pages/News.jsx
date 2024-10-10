@@ -40,7 +40,7 @@ const News = () => {
       {/* sec 1  */}
       <div className="flex flex-wrap justify-between px-6 md:px-20 mt-10">
         <div className="w-full md:w-[31%] md:sticky md:top-24 h-[calc(100vh-10px)]">
-          <NewsTrending newsData={nucnetData} />
+          <NewsTrending newsData={latestNewsData} />
         </div>
         <div className="w-full md:w-[62%] overflow-auto -mt-20 md:mt-0">
           <NewsPressRelease newsData={pressReleaseData} />
@@ -48,15 +48,15 @@ const News = () => {
       </div>
       <NewsStockNews newsData={stockNews} />
       <NewsFissionFresh
-        newsData={miningComData}
-        northernMinerData={northernMinerData}
+        newsData={latestNewsData}
+        northernMinerData={latestNewsData} //sending isNewsDataValid as northernMinerData
       />
 
       <NewsChainReaction
-        newsData={worldNuclearData}
-        northernMinerData={northernMinerData}
-        informKzData={informKzData}
-        iaeaData={iaeaData}
+        newsData={latestNewsData}
+        // northernMinerData={northernMinerData}
+        // informKzData={informKzData}
+        // iaeaData={iaeaData}
       />
       <Footer />
     </div>
