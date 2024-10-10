@@ -1,6 +1,7 @@
-import  { useState } from "react";
+import { useState } from "react";
 import TableInsiderTransactions from "./TableInsiderTransactions";
 import InsiderTransactionsFilters from "./InsiderTransactionsFilters";
+import Pagination from "./InvestmentsStockListPagination"; // Make sure to import your Pagination component
 
 const InvestmentsInsiderTransaction = ({ insiderTransactionsData }) => {
   // State for filters
@@ -11,6 +12,10 @@ const InvestmentsInsiderTransaction = ({ insiderTransactionsData }) => {
   const [selectedStartDate, setSelectedStartDate] = useState("");
   const [selectedEndDate, setSelectedEndDate] = useState("");
 
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10; // Set how many rows you want per page
+
   // Handlers for filter changes
   const handleInsiderNameChange = (e) => setSelectedInsiderName(e.target.value);
   const handleTradeTypeChange = (e) => setSelectedTradeType(e.target.value);
@@ -19,7 +24,7 @@ const InvestmentsInsiderTransaction = ({ insiderTransactionsData }) => {
   const handleStartDateChange = (e) => setSelectedStartDate(e.target.value);
   const handleEndDateChange = (e) => setSelectedEndDate(e.target.value);
 
-  // Function to filter the data based on selected filters
+  // Filter the data based on selected filters
   const filteredTransactions = insiderTransactionsData.filter((transaction) => {
     const insiderNameMatch =
       selectedInsiderName === "All" ||
@@ -33,8 +38,6 @@ const InvestmentsInsiderTransaction = ({ insiderTransactionsData }) => {
       selectedTradeType === "" ||
       transaction.trade_type?.toLowerCase().trim() ===
         selectedTradeType.toLowerCase().trim();
-
-  
 
     const countryMatch =
       selectedCountry === "All" ||
@@ -65,13 +68,28 @@ const InvestmentsInsiderTransaction = ({ insiderTransactionsData }) => {
     );
   });
 
+  // Calculate total pages based on filtered transactions
+  const totalPages = Math.ceil(filteredTransactions.length / itemsPerPage);
+
+  // Paginate data for the current page
+  const paginatedData = filteredTransactions.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
+  // Handle page changes
+  const handlePageChange = (pageNumber) => {
+    if (pageNumber >= 1 && pageNumber <= totalPages) {
+      setCurrentPage(pageNumber);
+    }
+  };
+
   return (
     <div className="bg-zinc-800/30 p-8 rounded-md mb-7">
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-white capitalize">
-        Uranium Insider Transactions
+        Uranium Insider Transactions - Canada
       </h2>
 
-      {/* Check if insiderTransactionsData is available and has data */}
       {insiderTransactionsData && insiderTransactionsData.length > 0 ? (
         <>
           <InsiderTransactionsFilters
@@ -89,7 +107,13 @@ const InvestmentsInsiderTransaction = ({ insiderTransactionsData }) => {
             handleEndDateChange={handleEndDateChange}
           />
 
-          <TableInsiderTransactions homeData={filteredTransactions} rows={-1} />
+          <TableInsiderTransactions homeData={paginatedData} rows={-1} />
+
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+          />
         </>
       ) : (
         <p className="text-center text-gray-300">Data not available.</p>
