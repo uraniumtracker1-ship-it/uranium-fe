@@ -22,7 +22,7 @@ const NewsStockNews = ({ newsData }) => {
 
       <div className="text-white w-full lg:w-[98%]">
         <div className="mx-auto">
-          {newsData.slice(1).map((item) => {
+          {newsData.map((item) => {
             return (
               // Add return statement here
               <Link
@@ -31,7 +31,11 @@ const NewsStockNews = ({ newsData }) => {
                 className="flex group flex-col sm:flex-row py-7 border- border-white/10 news-card"
               >
                 <img
-                  src={item.image_url || "default-image-url.jpg"}
+                  src={
+                    item.image_url === ""
+                      ? "https://artsmidnorthcoast.com/wp-content/uploads/2014/05/no-image-available-icon-6-300x188.png"
+                      : item.image_url
+                  }
                   alt={"News Image"}
                   className="w-52 h-32 md:h-[210px] object-cover group-hover:opacity-80 transition-all duration-200 rounded-lg"
                   style={{ minWidth: "20rem" }}

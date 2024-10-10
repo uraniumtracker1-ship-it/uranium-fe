@@ -57,7 +57,7 @@ export const NewsProvider = ({ children }) => {
           // Fetch from the new API
           axios
             .get(
-              `https://web-production-d96b.up.railway.app/api/news-articles/?limit=3`
+              `https://web-production-d96b.up.railway.app/api/news-articles/?limit=56`
             )
             .then((response) => setLatestNewsData(response.data))
             .catch((err) =>

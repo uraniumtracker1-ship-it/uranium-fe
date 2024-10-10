@@ -99,7 +99,7 @@ export const HomeProvider = ({ children }) => {
             ),
             fetchAPI("uranium-stocks/latest/", setMarqueeData, "marqueeData"),
             fetchAPI(
-              "insider-transactions/",
+              "canada-insider-transactions/",
               setInsiderTransactionsData,
               "insiderTransactionsData"
             ),

@@ -37,10 +37,10 @@ const NewsChainReaction = ({ newsData, northernMinerData, informKzData, iaeaData
   return (
     <div className="py-16 bg-zinc-800/20 px-6 md:px-20 md:py-20 md:pt-7 mt">
       <div className="flex flex-wrap justify-between mt-16 md:mt-28">
-        {allNewsData.map((newsItem) => (
+        {allNewsData.slice(15,).map((newsItem) => (
           <div
             key={newsItem.id}
-            className="trending-block mb-8 w-full sm:w-[48%] lg:w-[22%] group"
+            className="trending-block mb-10 w-full sm:w-[48%] lg:w-[22%] group"
           >
             <div className="w-full h-[170px] overflow-hidden rounded-lg">
               <Link to={`/news/${newsItem.site_name}/${newsItem.id}`}>
@@ -54,7 +54,7 @@ const NewsChainReaction = ({ newsData, northernMinerData, informKzData, iaeaData
 
             <div className="py-2">
               <Link to={`/news/${newsItem.site_name}/${newsItem.id}`}>
-                <h1 className="text-[15px] md:text-lg leading-[20px] text-white/90 font-semibold truncate-2-lines group-hover:text-lime1">
+                <h1 className="text-[15px] md:text-lg leading-[18px] text-white/90 font-semibold truncate-2-lines group-hover:text-lime1">
                   {newsItem.title}
                 </h1>
                 <span className="text-[11px] md:text-[12px] lato font-medium text-white/40 mt-1">

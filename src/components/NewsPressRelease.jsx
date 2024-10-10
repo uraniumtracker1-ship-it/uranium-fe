@@ -28,7 +28,7 @@ const NewsPressRelease = ({ newsData }) => {
           <Link to={`/news/press-release/${news.id}`} key={news.id}>
             <div className="relative flex flex-col sm:flex-row overflow-hidden group transition-all duration-300 transform rounded-sm">
               {/* Card content */}
-              <div className="border-b border-white/10 py-6">
+              <div className="border-b border-white/10 py-6 w-full">
                 <h3 className="text-[16px] md:text-xl leading-[25px] capitalize text-white/90 font-semibold group-hover:text-lime2 mb-4">
                   {news.title || "N/A"}
                 </h3>

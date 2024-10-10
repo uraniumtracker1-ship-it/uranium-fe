@@ -1,6 +1,16 @@
+import React, { useState } from "react";
 import { flags } from "../flagsData";
+import Pagination from "./InvestmentsStockListPagination"; // Adjust the path if needed
 
 const TableInsiderTransactions = ({ homeData, rows }) => {
+  const [currentPage, setCurrentPage] = useState(1);
+
+  // Number of rows per page
+  const rowsPerPage = rows || 10;
+
+  // Total pages
+  const totalPages = Math.ceil(homeData.length / rowsPerPage);
+
   // Helper function to determine the color based on the value
   const getColorClass = (value) => {
     const num = parseFloat(value);
@@ -40,8 +50,10 @@ const TableInsiderTransactions = ({ homeData, rows }) => {
     return <p>No data available</p>;
   }
 
-  // Prepare data to show, limit by rows if provided
-  const dataToShow = rows && rows > 0 ? homeData.slice(0, rows) : homeData;
+  // Calculate current page data
+  const startIndex = (currentPage - 1) * rowsPerPage;
+  const endIndex = startIndex + rowsPerPage;
+  const dataToShow = homeData.slice(startIndex, endIndex);
 
   return (
     <div className="w-full mb-10 lg:mb-0" id="uranium-table-section">
@@ -70,44 +82,44 @@ const TableInsiderTransactions = ({ homeData, rows }) => {
             </tr>
           </thead>
           <tbody className="bg-bg text-gray-300">
-            {dataToShow.map((data) => {
-              // Check if each data entry is valid before rendering
-              if (!data || typeof data !== 'object') {
-                return null; // or return a placeholder row
-              }
-
-              return (
-                <tr
-                  key={data.id}
-                  className="hover:bg-zinc-800/30 py-2 border-b border-white/10 text-[13px] text-start"
-                >
-                  <td
-                    className="px-4 py-[16px]"
-                    dangerouslySetInnerHTML={{
-                      __html: getCountryFlag(data.country),
-                    }}
-                  />
-                  <td className="px-5 py-[16px] font-semibold">{data.ticker || 'N/A'}</td>
-                  <td className="px-4 py-[16px]">{data.insider_name || 'N/A'}</td>
-                  <td className="px-5 py-[16px] text-[14px]">{data.title || 'N/A'}</td>
-                  <td className="px-5 py-[16px] text-[14px]">
-                    {data.trade_type || 'N/A'}
-                  </td>
-                  <td className="px-4 py-[16px]">
-                    {formatLargeNumber(data.price || '0')}
-                  </td>
-                  <td className={`px-4 py-[16px] ${getColorClass(data.qty)}`}>
-                    {formatLargeNumber(data.qty || '0')}
-                  </td>
-                  <td className={`px-4 py-[16px]`}>
-                    {formatLargeNumber(data.owned || '0')}
-                  </td>
-                  <td className="px-4 py-[16px]">{data.transaction_date || 'N/A'}</td>
-                </tr>
-              );
-            })}
+            {dataToShow.map((data) => (
+              <tr
+                key={data.id}
+                className="hover:bg-zinc-800/30 py-2 border-b border-white/10 text-[13px] text-start"
+              >
+                <td
+                  className="px-4 py-[16px]"
+                  dangerouslySetInnerHTML={{
+                    __html: getCountryFlag(data.country),
+                  }}
+                />
+                <td className="px-5 py-[16px] font-semibold">{data.ticker || 'N/A'}</td>
+                <td className="px-4 py-[16px]">{data.insider_name || 'N/A'}</td>
+                <td className="px-5 py-[16px] text-[14px]">{data.title || 'N/A'}</td>
+                <td className="px-5 py-[16px] text-[14px]">
+                  {data.trade_type || 'N/A'}
+                </td>
+                <td className="px-4 py-[16px]">
+                  {formatLargeNumber(data.price || '0')}
+                </td>
+                <td className={`px-4 py-[16px] ${getColorClass(data.qty)}`}>
+                  {formatLargeNumber(data.qty || '0')}
+                </td>
+                <td className={`px-4 py-[16px]`}>
+                  {formatLargeNumber(data.owned || '0')}
+                </td>
+                <td className="px-4 py-[16px]">{data.transaction_date || 'N/A'}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
+
+        {/* Pagination
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={setCurrentPage}
+        /> */}
       </div>
     </div>
   );

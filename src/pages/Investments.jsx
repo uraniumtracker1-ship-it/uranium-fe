@@ -15,6 +15,7 @@ import { DataContext } from "../context/DataContext";
 import Data4ETFChart from "../components/Data4ETFChart";
 import ETFCombineChart from "../components/ETFCombineChart";
 import PerformanceTable from "../components/Performancetable";
+import InvestmentsInsiderTransaction2 from "../components/InvestmentsInsiderTransaction2";
 
 const Investments = () => {
   const {
@@ -22,6 +23,8 @@ const Investments = () => {
     // uraniumStocksTable,
     stocksInvestmentsTable,
     insiderTransactionsData,
+    insiderTransactions2Data,
+    mostFollowedSrocksdata,
     loading,
     error,
   } = useContext(InvestmentContext);
@@ -88,7 +91,7 @@ const Investments = () => {
             <div className="mb-40">
               {/* <InvestmentsTopPerformers stocksData={data} /> */}
               {/* <InvestmentsTopLosers stocksData={data} /> */}
-              <InvestmentsMostFollowed stocksData={data} />
+              <InvestmentsMostFollowed stocksData={mostFollowedSrocksdata} />
             </div>
           )}
           {/* {activeTab === "topLosers" && (
@@ -104,10 +107,15 @@ const Investments = () => {
               />
             </div>
           )}
+
           {activeTab === "insiderTransactions" && (
             <div className="mb-40">
               <InvestmentsInsiderTransaction
                 insiderTransactionsData={insiderTransactionsData}
+              />
+
+              <InvestmentsInsiderTransaction2
+                insiderTransactionsData={insiderTransactions2Data}
               />
             </div>
           )}
