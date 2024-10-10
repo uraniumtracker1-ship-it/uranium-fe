@@ -1,21 +1,66 @@
 const HomeTweets = ({ tweetsData }) => {
   // console.log("tweetsData", tweetsData);
 
+  // Function to format the date from API
+  const formatDate = (dateString) => {
+    const date = new Date(dateString); // Create a Date object from the API date string
+    return date.toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+  };
+
   return (
-    <div className="w-full lg:w-[40%] h-full tweets overflow-hidden">
+    <div className="w-full lg:w-[42%] h-full tweets overflow-hidden">
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-12 font-medium text-white capitalize">
         <i className="ri-menu-4-fill text-lime1 text-bold text-xl mr-2"></i>
         Latest Uranium Tweets
       </h2>
 
+      <div className="flex flex-col gap-y-4">
+        {tweetsData.slice(0, 5).map((tweet) => {
+          return (
+            <div
+              key={tweet.id}
+              className="bg-zinc-800/30 rounded-md p-5 w-full h-fit"
+            >
+              {/* img username  */}
+              <div className="flex items-center gap-x-2">
+                <img
+                  src={
+                    tweet.images == null
+                      ? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQNvWDvQb_rCtRL-p_w329CtzHmfzfWP0FIw&s"
+                      : tweet.images
+                  }
+                  className="w-8 h-8 object-cover rounded-full"
+                  alt=""
+                />
+                <p className="text-[13px] text-white/60">@{tweet.user_id}</p>
+              </div>
+
+              {/* tweet  */}
+              <h1 className="mt-3 text-[16px] lato text-white/95">
+                {tweet.tweet}
+              </h1>
+
+              {/* post_date  */}
+              <p className="mt-3 text-white/30 text-[12px]">
+                {formatDate(tweet.post_date)}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+
       <div className="flex flex-col gap-y-4 tweet-cards">
         <h4 className="flex justify-end mr-[-4px]">
-          <a
+          {/* <a
             href="#"
             className="text-white/40 lato hover:text-lime1 text-[11px] md:text-[13.4px] flex items-center"
           >
             More Tweets<i className="ri-arrow-right-s-line ml-1 text-lg"></i>
-          </a>
+          </a> */}
         </h4>
       </div>
     </div>
