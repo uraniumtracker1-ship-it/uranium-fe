@@ -72,12 +72,18 @@ const CategoryPost = ({ categoryPosts }) => {
   async function fetchComments(postId) {
     try {
       const response = await axiosInstance.get(`posts/${postId}/comments/`);
+      console.log(response.data);
       return response.data;
     } catch (error) {
       console.log(error);
       return null;
     }
   }
+
+  const handleCommentsClick = async (postId) => {
+    const comments = await fetchComments(postId); // Call your existing fetchComments function
+    console.log("Fetched comments:", comments); // Log the fetched comments
+  };
   // Handle comment text change
   const handleCommentChange = (postId, text) => {
     setCommentText((prevComments) => ({
@@ -237,12 +243,41 @@ const CategoryPost = ({ categoryPosts }) => {
           )}
 
           {/* Comments Section */}
-          <div className="flex items-center justify-between text-sm text-white/60 mb-4">
+          {/* <div className="flex items-center justify-between text-sm text-white/60 mb-4">
             <div className="flex gap-2"></div>
             <div className="flex gap-3 font-normal text-white/50 items-center">
               <span>{post.stats.comments} Comments</span>
             </div>
+          </div> */}
+          {/* Comments Section */}
+          <div className="flex items-center justify-between text-sm text-white/60 mb-4">
+            <div className="flex gap-2"></div>
+            <div className="flex gap-3 font-normal text-white/50 items-center">
+              <span onClick={() => handleCommentsClick(post.id)}>
+                {" "}
+                {/* Updated click handler */}
+                {post.stats.comments} Comments
+              </span>
+            </div>
           </div>
+
+          {/* Display Comments */}
+          {comments.length > 0 && (
+            <div className="mt-4">
+              {comments.map((comment) => (
+                <div
+                  key={comment.id}
+                  className="mb-2 p-2 border-b border-white/20"
+                >
+                  <p className="font-semibold">{comment.created_by_name}</p>
+                  <p>{comment.content}</p>
+                  <p className="text-xs text-white/60">
+                    {new Date(comment.created_at).toLocaleString()}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
 
           {/* Divider */}
           <hr className="my-4 border-white/10" />
