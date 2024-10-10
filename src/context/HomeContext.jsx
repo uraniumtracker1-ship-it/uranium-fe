@@ -25,7 +25,7 @@ export const HomeProvider = ({ children }) => {
     JSON.parse(localStorage.getItem("latestCompanyNewsData")) || null
   );
   const [informKZNewsData, setInformKZNewsData] = useState(
-    JSON.parse(localStorage.getItem("informKZNewsData")) || null // New state variable for INFORM_KZ news
+    JSON.parse(localStorage.getItem("informKZNewsData")) || null
   );
   const [newsArticlesData, setNewsArticlesData] = useState(
     JSON.parse(localStorage.getItem("newsArticlesData")) || null
@@ -39,6 +39,9 @@ export const HomeProvider = ({ children }) => {
   const [insiderTransactionsData, setInsiderTransactionsData] = useState(
     JSON.parse(localStorage.getItem("insiderTransactionsData")) || null
   );
+  const [tweetsData, setTweetsData] = useState(
+    JSON.parse(localStorage.getItem("tweetsData")) || null
+  );
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -49,10 +52,10 @@ export const HomeProvider = ({ children }) => {
     const fetchData = async () => {
       const cacheTimestamp = localStorage.getItem("cacheTimestamp");
 
-      // Check if data is expired or not available in localStorage
       if (!cacheTimestamp || isDataExpired(cacheTimestamp)) {
         try {
           setLoading(true);
+          setError(null);
 
           const fetchAPI = async (endpoint, setData, localStorageKey) => {
             try {
@@ -63,7 +66,11 @@ export const HomeProvider = ({ children }) => {
                 JSON.stringify(response.data)
               );
             } catch (err) {
-              console.error(`Error fetching data from ${endpoint}: `, err);
+              console.error(`Error fetching data from ${endpoint}:`, err);
+              setError(
+                `Failed to load data for ${endpoint}. Please try again later.`
+              );
+              throw err; // Throw error to stop further execution if needed
             }
           };
 
@@ -80,11 +87,10 @@ export const HomeProvider = ({ children }) => {
               "latestCompanyNewsData"
             ),
             fetchAPI(
-              "news-articles/?limit=4&site_name=INFORM_KZ", // New API call for INFORM_KZ news
+              "news-articles/?limit=4&site_name=INFORM_KZ",
               setInformKZNewsData,
-              "informKZNewsData" // New localStorage key
+              "informKZNewsData"
             ),
-
             fetchAPI("news-articles/", setNewsArticlesData, "newsArticlesData"),
             fetchAPI(
               "uranium-stocks/latest/",
@@ -97,17 +103,18 @@ export const HomeProvider = ({ children }) => {
               setInsiderTransactionsData,
               "insiderTransactionsData"
             ),
+            fetchAPI("twitter-data/", setTweetsData, "tweetsData"),
           ]);
 
-          // Update the cache timestamp after fetching fresh data
           localStorage.setItem("cacheTimestamp", new Date().getTime());
           setLoading(false);
         } catch (err) {
-          setError(err);
+          console.error("Error during data fetching:", err);
+          setError("An error occurred while fetching data.");
           setLoading(false);
         }
       } else {
-        setLoading(false); // Use cached data
+        setLoading(false);
       }
     };
 
@@ -120,11 +127,12 @@ export const HomeProvider = ({ children }) => {
         pricesData,
         gainersLosersData,
         latestCompanyNewsData,
-        informKZNewsData, // Expose the new state variable
+        informKZNewsData,
         newsArticlesData,
         uraniumStocksLatestData,
         marqueeData,
         insiderTransactionsData,
+        tweetsData,
         loading,
         error,
       }}

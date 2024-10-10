@@ -27,6 +27,7 @@ const Home = () => {
     newsArticlesData,
     uraniumStocksLatestData,
     insiderTransactionsData,
+    tweetsData,
     loading,
     error,
   } = useContext(HomeContext); // Changed homeData to data
@@ -38,7 +39,6 @@ const Home = () => {
   if (error) {
     return <div>Error: {error.message}</div>;
   }
-
   
   return (
     <div>
@@ -66,7 +66,7 @@ const Home = () => {
       <DidYouKnow />
       <HomeFeaturedNewsTweets
         newsArticlesData={newsArticlesData}
-        homeData={newsArticlesData} // change this to tweet data
+        tweetsData={tweetsData} // change this to tweet data
       />
       {/* <HomeUraniumBlogs /> */}
       <VideoProvider>
