@@ -1,6 +1,7 @@
 import Navbar from "../components/Navbar";
 import CateogryCreatePost from "../components/CateogryCreatePost";
-import CategoryPost from "../components/CategoryPost";
+// import CategoryPost from "../components/CategoryPost";
+import ForumPostList from "../components/ForumPostList"; // Update this import
 import Footer from "../components/Footer";
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
@@ -49,9 +50,7 @@ const ForumCategory = () => {
         visibility: post.visibility,
       },
       content: post.post_content,
-      image: post.post_image
-        ? GeneralHelpers.getImageUrl(post.post_image)
-        : "",
+      image: post.post_image ? GeneralHelpers.getImageUrl(post.post_image) : "",
       stats: {
         likes: post.likes_count,
         comments: post.comment_count,
@@ -78,7 +77,7 @@ const ForumCategory = () => {
                 fetchCategoryPosts={fetchCategoryPosts}
               />
             )} */}
-            <CategoryPost categoryPosts={posts} />
+            <ForumPostList categoryPosts={posts} /> {/* Update this line */}
           </div>
           {/*right side part */}
         </div>
