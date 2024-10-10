@@ -22,6 +22,7 @@ const Investments = () => {
     // uraniumStocksTable,
     stocksInvestmentsTable,
     insiderTransactionsData,
+    mostFollowedSrocksdata,
     loading,
     error,
   } = useContext(InvestmentContext);
@@ -88,7 +89,7 @@ const Investments = () => {
             <div className="mb-40">
               {/* <InvestmentsTopPerformers stocksData={data} /> */}
               {/* <InvestmentsTopLosers stocksData={data} /> */}
-              <InvestmentsMostFollowed stocksData={data} />
+              <InvestmentsMostFollowed stocksData={mostFollowedSrocksdata} />
             </div>
           )}
           {/* {activeTab === "topLosers" && (
