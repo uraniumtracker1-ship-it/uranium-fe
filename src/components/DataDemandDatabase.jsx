@@ -1,5 +1,6 @@
 import Data2AgeOfReactors from "./Data2AgeOfReactors";
 import Data2NuclearElectricity from "./Data2NuclearElectricity";
+import Data2NuclearElectricity2 from "./Data2NuclearElectricity2";
 import Data2NuclearReactor from "./Data2NuclearReactor";
 import Data2OtherDemandFactors from "./Data2OtherDemandFactors";
 import Data2Reactors from "./Data2Reactors";
@@ -28,7 +29,7 @@ const DataDemandDatabase = ({
         A detailed overview of key nuclear energy metrics and reactor data. It
         features several charts, including global Nuclear Electricity
         Generation, showing a modest recovery in 2023 after previous declines,
-        with France's contribution highlighted. 
+        with France's contribution highlighted.
       </p>
 
       {/* charts */}
@@ -36,6 +37,7 @@ const DataDemandDatabase = ({
         <div className="grid grid-cols-1  sm:grid-cols-2 gap-6 sm:gap-20 px-1 md:px-20">
           <a href="/demand-nuclear-electricity">
             <Data2NuclearElectricity />
+            {/* <Data2NuclearElectricity2 /> */}
           </a>
 
           <a href="/demand-nuclear-reactor">
