@@ -9,13 +9,28 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
     return country ? country.svg : countryName;
   };
 
+  // const formatMarketCap = (value) => {
+  //   if (value >= 1e9) {
+  //     return `${(value / 1e9).toFixed(2)}B`;
+  //   } else if (value >= 1e6) {
+  //     return `${(value / 1e6).toFixed(2)}M`;
+  //   }
+  //   return value ? value.toFixed(2) : "N/A";
+  // };
   const formatMarketCap = (value) => {
-    if (value >= 1e9) {
-      return `${(value / 1e9).toFixed(2)}B`;
-    } else if (value >= 1e6) {
-      return `${(value / 1e6).toFixed(2)}M`;
+    // Check if value is a number or can be converted to a number
+    const numericValue = parseFloat(value);
+
+    if (!isNaN(numericValue)) {
+      if (numericValue >= 1e9) {
+        return `${(numericValue / 1e9).toFixed(2)}B`;
+      } else if (numericValue >= 1e6) {
+        return `${(numericValue / 1e6).toFixed(2)}M`;
+      }
+      return numericValue.toFixed(2); // Assuming you want to always show two decimals
     }
-    return value ? value.toFixed(2) : "N/A";
+
+    return "N/A"; // Return "N/A" if value is not valid or cannot be parsed as a number
   };
 
   return (
