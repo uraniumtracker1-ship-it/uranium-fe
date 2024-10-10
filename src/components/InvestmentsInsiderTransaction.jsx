@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import  { useState } from "react";
 import TableInsiderTransactions from "./TableInsiderTransactions";
 import InsiderTransactionsFilters from "./InsiderTransactionsFilters";
 
@@ -6,20 +6,18 @@ const InvestmentsInsiderTransaction = ({ insiderTransactionsData }) => {
   // State for filters
   const [selectedInsiderName, setSelectedInsiderName] = useState("");
   const [selectedTradeType, setSelectedTradeType] = useState("");
-  const [selectedTransactionDate, setSelectedTransactionDate] = useState("");
+  const [selectedCountry, setSelectedCountry] = useState("");
+  const [selectedSymbol, setSelectedSymbol] = useState("");
+  const [selectedStartDate, setSelectedStartDate] = useState("");
+  const [selectedEndDate, setSelectedEndDate] = useState("");
 
   // Handlers for filter changes
-  const handleInsiderNameChange = (e) => {
-    setSelectedInsiderName(e.target.value);
-  };
-
-  const handleTradeTypeChange = (e) => {
-    setSelectedTradeType(e.target.value);
-  };
-
-  const handleTransactionDateChange = (e) => {
-    setSelectedTransactionDate(e.target.value);
-  };
+  const handleInsiderNameChange = (e) => setSelectedInsiderName(e.target.value);
+  const handleTradeTypeChange = (e) => setSelectedTradeType(e.target.value);
+  const handleCountryChange = (e) => setSelectedCountry(e.target.value);
+  const handleSymbolChange = (e) => setSelectedSymbol(e.target.value);
+  const handleStartDateChange = (e) => setSelectedStartDate(e.target.value);
+  const handleEndDateChange = (e) => setSelectedEndDate(e.target.value);
 
   // Function to filter the data based on selected filters
   const filteredTransactions = insiderTransactionsData.filter((transaction) => {
@@ -36,11 +34,35 @@ const InvestmentsInsiderTransaction = ({ insiderTransactionsData }) => {
       transaction.trade_type?.toLowerCase().trim() ===
         selectedTradeType.toLowerCase().trim();
 
-    const transactionDateMatch =
-      selectedTransactionDate === "" ||
-      transaction.transaction_date === selectedTransactionDate;
+  
 
-    return insiderNameMatch && tradeTypeMatch && transactionDateMatch;
+    const countryMatch =
+      selectedCountry === "All" ||
+      selectedCountry === "" ||
+      transaction.country?.toLowerCase().trim() ===
+        selectedCountry.toLowerCase().trim();
+
+    const symbolMatch =
+      selectedSymbol === "All" ||
+      selectedSymbol === "" ||
+      transaction.ticker?.toLowerCase().trim() ===
+        selectedSymbol.toLowerCase().trim();
+
+    const transactionDate = new Date(transaction.transaction_date);
+    const startDate = selectedStartDate ? new Date(selectedStartDate) : null;
+    const endDate = selectedEndDate ? new Date(selectedEndDate) : null;
+
+    const dateRangeMatch =
+      (!startDate || transactionDate >= startDate) &&
+      (!endDate || transactionDate <= endDate);
+
+    return (
+      insiderNameMatch &&
+      tradeTypeMatch &&
+      countryMatch &&
+      symbolMatch &&
+      dateRangeMatch
+    );
   });
 
   return (
@@ -55,10 +77,16 @@ const InvestmentsInsiderTransaction = ({ insiderTransactionsData }) => {
           <InsiderTransactionsFilters
             selectedInsiderName={selectedInsiderName}
             selectedTradeType={selectedTradeType}
-            selectedTransactionDate={selectedTransactionDate}
+            selectedCountry={selectedCountry}
+            selectedSymbol={selectedSymbol}
+            selectedStartDate={selectedStartDate}
+            selectedEndDate={selectedEndDate}
             handleInsiderNameChange={handleInsiderNameChange}
             handleTradeTypeChange={handleTradeTypeChange}
-            handleTransactionDateChange={handleTransactionDateChange}
+            handleCountryChange={handleCountryChange}
+            handleSymbolChange={handleSymbolChange}
+            handleStartDateChange={handleStartDateChange}
+            handleEndDateChange={handleEndDateChange}
           />
 
           <TableInsiderTransactions homeData={filteredTransactions} rows={-1} />
