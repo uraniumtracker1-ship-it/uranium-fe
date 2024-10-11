@@ -26,7 +26,7 @@ const NewsStockNews = ({ newsData }) => {
             return (
               // Add return statement here
               <Link
-                to={item.news_link}
+                to={`/news/stocknews/${item.id}`}
                 key={item.id}
                 className="flex group flex-col sm:flex-row py-7 border- border-white/10 news-card"
               >
