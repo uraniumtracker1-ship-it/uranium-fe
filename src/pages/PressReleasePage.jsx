@@ -68,7 +68,7 @@ const PressReleasePage = () => {
   return (
     <div>
       <Navbar />
-      <div className="bg-black1 min-h-screen mt-[86px] sec-1">
+      <div className="bg-black1 min-h-screen mt-[86px] sec-1 w-full md:w-[82%] mx-auto">
         {/* Content Section */}
         <div className="flex flex-col md:flex-row px-6 md:px-20 mt-6 space-y-6 md:space-y-0 md:space-x-14">
           {/* Left Side */}
@@ -77,32 +77,40 @@ const PressReleasePage = () => {
             <div className="pb-4 flex-1 space-y-4">
               {/* Category and Title */}
               <p className="px-3 py-1 bg-lime2 w-fit text-black1 font-semibold uppercase text-[13px]">
-                {newsItem.ticker_symbol}
+                {newsItem.ticker_symbol ? newsItem.ticker_symbol : 'N/A'}
               </p>
-              <p className=" py-1 w-fit text-lime1 font-semibold tracking-wide uppercase text-[13px]">
+              {/* <p className=" py-1 w-fit text-lime1 font-semibold tracking-wide uppercase text-[13px]">
                 FISSION URANIUM HAS RELEASED AN UPDATE
-              </p>
+              </p> */}
               <h1 className="text-[25px] sm:text-[30px] font-extrabold leading-[34px] sm:leading-[40px] text-white/90">
                 {newsItem.title}
               </h1>
               {/* Author Info */}
               <div className="flex gap-x-4 items-center text-sm flex-wrap space-y-2 sm:space-y-0">
-                <p className="flex items-center text-white/60">
-                  <User size={16} className="mr-1" /> {/* User icon */}
-                  Publisher:{" "}
-                  <span className="font-semibold">{newsItem.publisher}</span>
-                </p>
-                <p className="flex items-center text-white/60">
-                  <Calendar size={16} className="mr-1" />
-                  {"  "}
-                  {/* Calendar icon */}
-                  Published on:{" "}
-                  {new Date(newsItem.date).toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "short",
-                    day: "numeric",
-                  })}
-                </p>
+              <p className="flex items-center font-medium text-white/80">
+                      {/* <User size={16} className="mr-1 font-medium" /> */}
+                      Publisher:{" "}
+                      <span className="font-normal text-white/60 ml-1">
+                        {newsItem.publisher}
+                      </span>
+                    </p>
+                    <p className="flex items-center text-white/80 font-medium">
+                      {/* <Calendar size={15} className="mr-1 -mt-1" /> */}
+                      {"  "}
+                      {/* Calendar icon */}
+                      Published on:{" "}
+                      <span className="font-normal text-white/60 ml-1">
+                        {" "}
+                        {new Date(newsItem.publish_date).toLocaleDateString(
+                          "en-US",
+                          {
+                            year: "numeric",
+                            month: "short",
+                            day: "numeric",
+                          }
+                        )}{" "}
+                      </span>
+                    </p>
               </div>
             </div>
             <hr className="border-white/10" />
