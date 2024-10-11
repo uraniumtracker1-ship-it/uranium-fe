@@ -4,7 +4,7 @@ import { GiReactor } from "react-icons/gi";
 
 const Data2ReactorDatabase = () => {
   return (
-    <div className=" mt-7 md:mt-20 ">
+    <div className=" mt-5 ">
       <h2 className="font-bold frank text-white text-start text-[16px] md:text-[25px] mt-3 py-1 w-fit">
         {/* Reactor Database */}
       </h2>

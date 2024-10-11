@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 const InsiderTransactionsFilters = ({
   selectedInsiderName,
@@ -28,17 +28,18 @@ const InsiderTransactionsFilters = ({
   ];
 
   // List of trade types
-  const tradeTypes = ["All", "S - Sale+OE", "P - Purchase", "S - Sale"];
-
-  // Add lists for Country and Symbol options (Replace with actual data)
-  const countries = ["All", "US", "Canada"];
-  const symbols = [
+  const tradeTypes = [
     "All",
-    "UUUU",
-    "UEC",
-    "URG",
-    "LEU",
-    "LTBR",
+    "P - Purchase",
+    "S - Sale",
+    "S - Sale+OE",
+    "O - Other",
+  ];
+
+  // Add lists for Country and Symbol options
+  const countries = ["All", "US", "Canada"];
+  const us_symbol = ["UUUU", "UEC", "URG", "LEU"];
+  const canada_symbol = [
     "CCO",
     "NXE",
     "DML",
@@ -60,31 +61,28 @@ const InsiderTransactionsFilters = ({
     "CVV",
   ];
 
+  // State to track selected country
+  const [selectedCountry, setSelectedCountry] = useState("All");
+
+  // Determine symbols to display based on selected country
+  const symbols = ["All"].concat(
+    selectedCountry === "All"
+      ? [...us_symbol, ...canada_symbol]
+      : selectedCountry === "US"
+      ? us_symbol
+      : canada_symbol
+  );
+
+  // Handle country change and update state
+  const handleCountrySelection = (event) => {
+    const country = event.target.value;
+    setSelectedCountry(country);
+    handleCountryChange(event); // Call the passed-in handler
+  };
+
   return (
     <div className="overflow-x-auto pb-2">
       <div className="flex gap-x-4 flex-nowrap mt-3">
-        {/* Filter by Insider Name */}
-        {/* <div className="relative w-48 flex flex-col mb-6">
-          <label
-            htmlFor="insiderName"
-            className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
-          >
-            Insider Name
-          </label>
-          <select
-            id="insiderName"
-            value={selectedInsiderName}
-            onChange={handleInsiderNameChange}
-            className="p-2 bg-black1 text-white rounded border border-gray-400/10 focus:outline-none"
-          >
-            {insiderNames.map((name) => (
-              <option key={name} value={name}>
-                {name}
-              </option>
-            ))}
-          </select>
-        </div> */}
-
         {/* Filter by Country */}
         <div className="relative w-48 flex flex-col mb-6">
           <label
@@ -95,7 +93,7 @@ const InsiderTransactionsFilters = ({
           </label>
           <select
             id="country"
-            onChange={handleCountryChange}
+            onChange={handleCountrySelection}
             className="p-2 bg-black1 text-white rounded border border-gray-400/10 focus:outline-none"
           >
             {countries.map((country) => (

@@ -2,8 +2,9 @@ import { useContext } from "react";
 import Loader from "./Loader";
 import { InvestmentContext } from "../context/InvestmentContext";
 
-const PerformanceTable = () => {
-  const { performanceTableData, loading, error } = useContext(InvestmentContext);
+const PerformanceTableYCPT = () => {
+  const { performanceTableData, loading, error } =
+    useContext(InvestmentContext);
 
   if (loading) {
     return <Loader />;
@@ -14,7 +15,7 @@ const PerformanceTable = () => {
   }
 
   // Destructuring data for easier reference
-  const data = performanceTableData?.data; // Using optional chaining
+  const data = performanceTableData?.yellow_cake_plc_trust; // Using optional chaining
 
   // Check if data is null, undefined, or empty
   if (!data || Object.keys(data).length === 0) {
@@ -29,8 +30,12 @@ const PerformanceTable = () => {
   ];
 
   return (
-    <div className="overflow-x-auto bg-black1 p-6 px-8 rounded-lg w-full">
-      <table className="min-w-full table-auto">
+    <div className="overflow-x-auto bg-zinc-800/2 border-zinc-700/40 border mt-10 p-8  rounded-lg w-full">
+      <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-lime1 capitalize">
+        Yellow Cake Plc Trust
+      </h2>
+
+      <table className="min-w-full table-auto mt-9">
         <tbody>
           {Object.keys(data).map((key, index) => (
             <tr
@@ -55,4 +60,4 @@ const PerformanceTable = () => {
   );
 };
 
-export default PerformanceTable;
+export default PerformanceTableYCPT;

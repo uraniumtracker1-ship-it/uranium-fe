@@ -2,39 +2,8 @@ import React from "react";
 
 const Data2ReactorMostRecentGridConnectionTable = ({ data }) => {
   return (
-    <div className="bg-zinc-800/4 borde border-[#373535] rounded-lg shadow-md p- px-">
-      <div className="">
-        {/* Scrollable container for the table */}
-        <div className="w-full h-[20rem] overflow-y-scroll border  border-[#373535] p-2 rounded-md custom-scrollbar">
-          {/* Table displaying Most Recent Grid Connections */}
-          <table className="w-full text-[10.2px] text-left text-white/60">
-            <thead className="text-white/90 border-b border-white/10">
-              <tr>
-                <th className="px-2 py-2">Reactor Name</th>
-                <th className="px-2 py-2">Model</th>
-                <th className="px-2 py-2">Process</th>
-                <th className="px-2 py-2">Net Capacity (MWe)</th>
-                <th className="px-2 py-2">Grid Connection Date</th>
-                <th className="px-2 py-2">Location</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.Most_Recent_Grid_Connections.map((connection, index) => (
-                <tr key={index} className="text-white/60 border-b border-white/10">
-                  <td className="px-2 py-2">{connection.Reactor_Name}</td>
-                  <td className="px-2 py-2">{connection.Model}</td>
-                  <td className="px-2 py-2">{connection.Process}</td>
-                  <td className="px-2 py-2">{connection.Net_Capacity_MWe}</td>
-                  <td className="px-2 py-2">{connection.Grid_Connection_Date}</td>
-                  <td className="px-2 py-2">{connection.Location}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <h1 className="font-medium text-white/80 text-start text-[14px] md:text-[17px] mt-3">
+    <div className=" rounded-lg shadow-md p- px-">
+      <h1 className="font-medium text-white/80 text-start text-[15px] md:text-[20px]">
         Most Recent Grid Connections
       </h1>
       <p className="mt-1 font-light text-white/70 text-sm">
@@ -47,6 +16,60 @@ const Data2ReactorMostRecentGridConnectionTable = ({ data }) => {
           world-nuclear.org
         </a>
       </p>
+      <div className="mt-4">
+        {/* Scrollable container for the table */}
+        <div className="w-full overflow-y-scroll bg-black1 borde  border-[#373535] p-2 rounded-md">
+          {/* Table displaying Most Recent Grid Connections */}
+          <table className="w-full text-[10.2px] text-left text-white/60">
+            <thead className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+              <tr>
+                <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                  Reactor Name
+                </th>
+                <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                  Model
+                </th>
+                <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                  Process
+                </th>
+                <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                  Net Capacity (MWe)
+                </th>
+                <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                  Grid Connection Date
+                </th>
+                <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                  Location
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.Most_Recent_Grid_Connections.map((connection, index) => (
+                <tr key={index} className="">
+                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
+                    {connection.Reactor_Name}
+                  </td>
+                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
+                    {connection.Model}
+                  </td>
+                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
+                    {connection.Process}
+                  </td>
+                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
+                    {connection.Net_Capacity_MWe}
+                  </td>
+                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
+                    {connection.Grid_Connection_Date}
+                  </td>
+                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
+                    {connection.Location}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 };
