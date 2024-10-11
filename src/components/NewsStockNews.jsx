@@ -37,7 +37,7 @@ const NewsStockNews = ({ newsData }) => {
                       : item.image_url
                   }
                   alt={"News Image"}
-                  className="w-52 h-32 md:h-[210px] object-cover group-hover:opacity-80 transition-all duration-200 rounded-lg"
+                  className="w-52 h-32 md:h-[180px] object-cover group-hover:opacity-80 transition-all duration-200 rounded-lg"
                   style={{ minWidth: "20rem" }}
                 />
                 <div className="mt-4 sm:mt-0 sm:ml-8 flex flex-col justify-between">
@@ -53,12 +53,12 @@ const NewsStockNews = ({ newsData }) => {
                       <h2 className="text-lg md:text-[1.35rem] font-semibold text-white/90 mt-2 tracking-[0.5px] group-hover:text-lime1 transition-all duration-200">
                         {item.title || "Untitled"}
                       </h2>
-                      <p className="mt-2 text-white/60 text-[15px] font-normal">
+                      {/* <p className="mt-2 text-white/60 text-[15px] font-normal">
                         Lorem ipsum dolor sit amet, consectetur adipisicing
                         elit. Autem reprehenderit quod iste earum consectetur
                         at, reiciendis obcaecati doloribus nesciunt blanditiis
                         nostrum porro. Odio earum ea quibusdam.
-                      </p>
+                      </p> */}
                     </a>
                   </div>
                   <p className="text-xs mt-2 md:mb-[11px] md:text-[12px] font-medium text-white/25">
