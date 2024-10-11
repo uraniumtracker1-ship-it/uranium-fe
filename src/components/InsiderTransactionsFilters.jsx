@@ -86,7 +86,7 @@ const InsiderTransactionsFilters = ({
         </div> */}
 
         {/* Filter by Country */}
-        {/* <div className="relative w-48 flex flex-col mb-6">
+        <div className="relative w-48 flex flex-col mb-6">
           <label
             htmlFor="country"
             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -104,7 +104,7 @@ const InsiderTransactionsFilters = ({
               </option>
             ))}
           </select>
-        </div> */}
+        </div>
 
         {/* Filter by Symbol */}
         <div className="relative w-48 flex flex-col mb-6">
