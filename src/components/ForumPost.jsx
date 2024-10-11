@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import axiosInstance from "../api/axios";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -40,19 +40,23 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
 
   const handleCommentListClick = async () => {
     setCommentListVisibility(!commentListVisibility);
-
-    if (postComments.length === 0) {
-      try {
-        const responseFetchComments = await fetchComments(post.id);
-        setPostComments(responseFetchComments || []);
-      } catch (error) {
-        toast.error("Failed to fetch comments");
-      }
+    if (!commentListVisibility) {
+      await fetchAndSetComments();
     }
   };
 
   const handleReadMoreClick = () => {
     setPostVisibility(!postVisibility);
+  };
+
+  const fetchAndSetComments = async () => {
+    try {
+      const responseFetchComments = await fetchComments(post.id);
+      setPostComments(responseFetchComments || []);
+      updatePostCommentCount(responseFetchComments.length);
+    } catch (error) {
+      toast.error("Failed to fetch comments");
+    }
   };
 
   async function fetchComments(postId) {
@@ -82,6 +86,22 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
     }
   }
 
+  const updatePostCommentCount = (count) => {
+    setPostsState((prevPosts) =>
+      prevPosts.map((p) =>
+        p.id === post.id
+          ? {
+              ...p,
+              stats: {
+                ...p.stats,
+                comments: count,
+              },
+            }
+          : p
+      )
+    );
+  };
+
   const handleAddComment = async () => {
     if (!commentText.trim()) {
       toast.error("Please enter a comment");
@@ -100,34 +120,9 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
       const response = await addComment(post.id);
 
       if (response && response.data) {
-        const newComment = {
-          id: response.data.id,
-          content: response.data.content,
-          created_at: response.data.created_at,
-          created_by_name: auth.user.name,
-          user: {
-            name: auth.user.name,
-            avatar: auth.user.avatar || "default_avatar_url",
-          },
-        };
-
-        setPostComments((prevComments) => [...prevComments, newComment]);
-        setCommentListVisibility(true);
+        await fetchAndSetComments();
         setCommentText("");
-
-        setPostsState((prevPosts) =>
-          prevPosts.map((p) =>
-            p.id === post.id
-              ? {
-                  ...p,
-                  stats: {
-                    ...p.stats,
-                    comments: (p.stats.comments || 0) + 1,
-                  },
-                }
-              : p
-          )
-        );
+        setCommentListVisibility(true);
 
         toast.update(toastId, {
           render: "Comment added successfully",
@@ -150,6 +145,12 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
       setIsLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (commentListVisibility) {
+      fetchAndSetComments();
+    }
+  }, [commentListVisibility]);
 
   return (
     <div
