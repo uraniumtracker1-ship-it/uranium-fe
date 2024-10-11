@@ -3,7 +3,7 @@ import Data2ReactorOperable from "./Data2ReactorOperable";
 
 const Data2Reactors = ({ reactorOperableData }) => {
   return (
-    <div className="bg-zinc-800/20 px-1 md:px-20 py-24  rounded-sm w-full mt-20">
+    <div className="bg-zinc-800/20 px-1 md:px-20 pt-20  rounded-sm w-full mt-20">
       <h1 className="font-bold frank text-white text-start text-[16px] md:text-[25px] mt-3 py-1 w-fit">
         Reactor
       </h1>

@@ -45,19 +45,19 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
         },
       },
       axisBorder: {
-        show: true,
-        color: "#9ca3af2e", // Change this to the desired color for the X-axis line
+        show: false,
+        color: "#9ca3af18", // Change this to the desired color for the X-axis line
       },
       axisTicks: {
         show: true,
-        color: "#9ca3af2e", // Change this to the desired color for the tick marks
+        color: "#9ca3af18", // Change this to the desired color for the tick marks
       },
     },
     yaxis: {
       labels: {
         style: {
           colors: "#9ca3afa2", // Y-axis label color
-          fontSize: "9px", // Font size
+          fontSize: "10px", // Font size
         },
       },
     },
@@ -86,17 +86,7 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
 
   return (
     <div className="bg-zinc-800/4 ">
-      {/* Responsive chart container */}
-      <div className=" p-3 borde  border border-[#373535] rounded-md">
-        <Chart
-          options={chartOptions}
-          series={chartData.series}
-          type="bar"
-          height={280} // Adjust height as necessary
-        />
-      </div>
-
-      <h1 className="font-medium text-white/80 text-start text-[14px] md:text-[17px] mt-3">
+      <h1 className="font-medium text-white/80 text-start text-[15px] md:text-[20px] mt-2">
         Total Operable Reactor Net Capacity (Top 10)
       </h1>
       <p className="mt-1 font-light text-white/70 text-sm">
@@ -109,6 +99,15 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
           world-nuclear.org
         </a>
       </p>
+      {/* Responsive chart container */}
+      <div className=" p- bg- borde border-[#373535] rounded-md mt-2">
+        <Chart
+          options={chartOptions}
+          series={chartData.series}
+          type="bar"
+          height={380} // Adjust height as necessary
+        />
+      </div>
     </div>
   );
 };
