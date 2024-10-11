@@ -110,12 +110,13 @@ const Investments = () => {
 
           {activeTab === "insiderTransactions" && (
             <div className="mb-40">
-              <InvestmentsInsiderTransaction
+              {/* <InvestmentsInsiderTransaction
                 insiderTransactionsData={insiderTransactionsData}
-              />
+              /> */}
 
               <InvestmentsInsiderTransaction2
                 insiderTransactionsData={insiderTransactions2Data}
+                insiderTransactions2Data={insiderTransactionsData}
               />
             </div>
           )}
