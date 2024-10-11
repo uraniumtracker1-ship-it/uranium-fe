@@ -136,8 +136,6 @@ const Data5SupplyAvailabilityOfUranium = () => {
             </tbody>
           </table>
         </div>
-
-       
       </div>
     </div>
   );

@@ -14,8 +14,9 @@ import InvestmentsInsiderTransaction from "../components/InvestmentsInsiderTrans
 import { DataContext } from "../context/DataContext";
 import Data4ETFChart from "../components/Data4ETFChart";
 import ETFCombineChart from "../components/ETFCombineChart";
-import PerformanceTable from "../components/Performancetable";
 import InvestmentsInsiderTransaction2 from "../components/InvestmentsInsiderTransaction2";
+import PerformanceTableSPUT from "../components/PerformanceTableSPUT";
+import PerformanceTableYCPT from "../components/PerformanceTableYCPT";
 
 const Investments = () => {
   const {
@@ -44,7 +45,7 @@ const Investments = () => {
     { id: "insiderTransactions", label: "INSIDER TRANSACTIONS" },
     // { id: "uranium", label: "URANIUM STOCKS" },
     { id: "etf", label: "ETF/TRUST HOLDINGS" },
-    { id: "sputTracker", label: "SPUT TRACKER" },
+    // { id: "sputTracker", label: "SPUT TRACKER" },
   ];
 
   if (loading) {
@@ -135,15 +136,10 @@ const Investments = () => {
                 <Data4ETFChart data={etfData} />
               </div>
               {/* <InvestmentsETFTable /> */}
-            </div>
-          )}
-          {activeTab === "sputTracker" && (
-            <div className="bg-zinc-800/30 p-8 rounded-md mb-40">
-              <h1 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-white capitalize">
-                Sput Tracker
-              </h1>
-              <div className="bg-black1 border-none">
-                <PerformanceTable />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <PerformanceTableSPUT />
+                <PerformanceTableYCPT />
               </div>
             </div>
           )}
