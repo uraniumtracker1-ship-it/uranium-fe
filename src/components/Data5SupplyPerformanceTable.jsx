@@ -1,5 +1,4 @@
-import PerformanceTable from "./Performancetable";
-
+import PerformanceTableSPUT from "./PerformanceTableSPUT";
 
 const Data5SupplyPerformanceTable = () => {
   return (
@@ -10,7 +9,7 @@ const Data5SupplyPerformanceTable = () => {
       </h1>
 
       <div className="mt-5">
-      <PerformanceTable/>
+        <PerformanceTableSPUT />
       </div>
     </div>
   );
