@@ -8,7 +8,7 @@ const PAGE_SIZE = 15;
 const InvestmentsStocksList = ({ stocksInvestmentsTable }) => {
   // If stocksInvestmentsTable is null, undefined, or empty, provide a fallback value
   const safeStocksInvestmentsTable = stocksInvestmentsTable || [];
-  
+
   const {
     filteredByAllCriteria,
     currentPage,
@@ -33,8 +33,7 @@ const InvestmentsStocksList = ({ stocksInvestmentsTable }) => {
     currentPage * PAGE_SIZE
   );
 
-  const getColorClass = (value) =>
-    value < 0 ? "text-red-500" : "text-lime1";
+  const getColorClass = (value) => (value < 0 ? "text-red-500" : "text-lime1");
 
   return (
     <div id="investment" className="w-full bg-zinc-800/30 p-8 rounded-md mb-24">
