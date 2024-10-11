@@ -54,6 +54,7 @@ import Data2ODFAiData from "./pages/data_subpages/Data2ODFAiData";
 import Data2AgeOfR from "./pages/data_subpages/Data2AgeOfR";
 import Data1EC from "./pages/data_subpages/Data1EC";
 import Profile from "./pages/Profile";
+import StockNewsPage from "./pages/StockNewsPage";
 const App = () => {
   useEffect(() => {
     // Prefetch other pages after Home is loaded
@@ -112,6 +113,10 @@ const App = () => {
           <Route
             path="/news/press-release/:id"
             element={<PressReleasePage />}
+          />
+          <Route
+            path="/news/stocknews/:id"
+            element={<StockNewsPage />}
           />
           {/* <Route
             path="/investments"
