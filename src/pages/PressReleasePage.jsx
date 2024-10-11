@@ -101,7 +101,7 @@ const PressReleasePage = () => {
                       Published on:{" "}
                       <span className="font-normal text-white/60 ml-1">
                         {" "}
-                        {new Date(newsItem.publish_date).toLocaleDateString(
+                        {new Date(newsItem.date).toLocaleDateString(
                           "en-US",
                           {
                             year: "numeric",
