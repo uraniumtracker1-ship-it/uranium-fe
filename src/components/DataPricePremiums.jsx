@@ -31,11 +31,12 @@ const DataPricePremiums = ({
       </p>
 
       {/* charts */}
-      <div className="md:px-20 px-1 pb-28 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-16 ">
-        {/* The first 3 charts */}
-        <a href="/uranium-spot-price">
+      <div className="w-full md:px-20 px-1 pb-6 md:pb-16">
+        {/* <a href="/uranium-spot-price"> */}
           <Data1UraniumSpotPrice data={spotPriceData} />
-        </a>
+        {/* </a> */}
+      </div>
+      <div className="md:px-20 px-1 pb-28 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-16 ">
         <a href="/bull-market">
           <Data1BullMarket data={bullMarketData} />
         </a>
