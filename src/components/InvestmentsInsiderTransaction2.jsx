@@ -1,13 +1,17 @@
-import { useState } from "react";
-import TableInsiderTransactions from "./TableInsiderTransactions";
+import { useState, useEffect } from "react";
 import InsiderTransactionsFilters from "./InsiderTransactionsFilters";
 import Pagination from "./InvestmentsStockListPagination"; // Make sure to import your Pagination component
 import TableInsiderTransactions2 from "./TableInsiderTransactions2";
 
-const InvestmentsInsiderTransaction2 = ({
-  insiderTransactionsData,
-  insiderTransactions2Data,
-}) => {
+const InvestmentsInsiderTransaction2 = () => {
+  // State for data
+  const [insiderTransactionsData, setInsiderTransactionsData] = useState([]);
+  const [insiderTransactions2Data, setInsiderTransactions2Data] = useState([]);
+
+  // State for loading and error
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
   // Combine data arrays into one array
   const homeData = [...insiderTransactionsData, ...insiderTransactions2Data];
 
@@ -22,6 +26,34 @@ const InvestmentsInsiderTransaction2 = ({
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10; // Set how many rows you want per page
+
+  // Fetch data from the API
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response1 = await fetch(
+          "https://web-production-d96b.up.railway.app/api/us-insider-transactions/"
+        );
+        if (!response1.ok) throw new Error(`Error: ${response1.status}`);
+        const data1 = await response1.json();
+        setInsiderTransactionsData(data1);
+
+        const response2 = await fetch(
+          "https://web-production-d96b.up.railway.app/api/canada-insider-transactions/"
+        );
+        if (!response2.ok) throw new Error(`Error: ${response2.status}`);
+        const data2 = await response2.json();
+        setInsiderTransactions2Data(data2);
+
+        setLoading(false);
+      } catch (err) {
+        setError(err);
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
 
   // Handlers for filter changes
   const handleInsiderNameChange = (e) => setSelectedInsiderName(e.target.value);
@@ -90,6 +122,15 @@ const InvestmentsInsiderTransaction2 = ({
       setCurrentPage(pageNumber);
     }
   };
+
+  // Handle loading and error states
+  if (loading) {
+    return <p>Loading...</p>;
+  }
+
+  if (error) {
+    return <p>Error fetching data: {error.message}</p>;
+  }
 
   return (
     <div className="bg-zinc-800/30 p-8 rounded-md mb-7">
