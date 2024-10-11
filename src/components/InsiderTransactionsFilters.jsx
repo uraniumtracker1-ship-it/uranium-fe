@@ -28,7 +28,13 @@ const InsiderTransactionsFilters = ({
   ];
 
   // List of trade types
-  const tradeTypes = ["All", "S - Sale+OE", "P - Purchase", "S - Sale"];
+  const tradeTypes = [
+    "All",
+    "P - Purchase",
+    "S - Sale",
+    "S - Sale+OE",
+    "O - Other",
+  ];
 
   // Add lists for Country and Symbol options (Replace with actual data)
   const countries = ["All", "US", "Canada"];
