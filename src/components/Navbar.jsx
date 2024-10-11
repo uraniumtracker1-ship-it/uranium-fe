@@ -80,10 +80,10 @@ const Navbar = () => {
     };
   }, [isMenuOpen]);
 
-  const handleLogout = async () => {
-    await logout();
-    navigate("/login");
-  };
+  // const handleLogout = async () => {
+  //   await logout();
+  //   navigate("/login");
+  // };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-[10000] bg-black1 py-6 px-4 md:px-12 flex justify-between items-center shadow-lg">
@@ -164,12 +164,12 @@ const Navbar = () => {
 
         {auth?.user ? (
           <div className="flex items-center gap-x-4">
-            <button
+            {/* <button
               onClick={handleLogout}
               className="bg-lime1 text-[15px] text-black font-semibold px-3 py-1 hover:bg-lime2 hover:text-black transition-all duration-300 lato"
             >
               Logout
-            </button>
+            </button> */}
             <NavLink
               to="/profile"
               className="text-white text-2xl hover:text-lime2 transition-all duration-300"
@@ -185,12 +185,12 @@ const Navbar = () => {
             >
               Log in
             </NavLink>
-            <NavLink
+            {/* <NavLink
               to="/signup"
               className="bg-lime1 text-[15px] text-black font-semibold px-3 py-1 hover:bg-lime2 hover:text-black transition-all duration-300 lato"
             >
               Sign Up
-            </NavLink>
+            </NavLink> */}
           </div>
         )}
       </div>
