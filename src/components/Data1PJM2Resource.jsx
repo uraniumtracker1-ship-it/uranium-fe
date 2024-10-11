@@ -1,5 +1,3 @@
-
-
 import { useState } from "react";
 import Chart from "react-apexcharts";
 
@@ -71,9 +69,13 @@ const Data1PJM2Resource = () => {
         ], // Updated years
         labels: {
           style: {
-            colors: "#9ca3afa2", // White X-axis labels
-            fontSize: 7,
+            colors: "#9ca3afa2",
+            fontSize: 11,
           },
+          rotate: -90, // Rotate labels to vertical
+          trim: true,
+          offsetX: 0,
+          offsetY: 3,
         },
         axisBorder: {
           show: true,
