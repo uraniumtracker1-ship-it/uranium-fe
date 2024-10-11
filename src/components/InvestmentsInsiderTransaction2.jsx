@@ -4,7 +4,13 @@ import InsiderTransactionsFilters from "./InsiderTransactionsFilters";
 import Pagination from "./InvestmentsStockListPagination"; // Make sure to import your Pagination component
 import TableInsiderTransactions2 from "./TableInsiderTransactions2";
 
-const InvestmentsInsiderTransaction2 = ({ insiderTransactionsData }) => {
+const InvestmentsInsiderTransaction2 = ({
+  insiderTransactionsData,
+  insiderTransactions2Data,
+}) => {
+  // Combine data arrays into one array
+  const homeData = [...insiderTransactionsData, ...insiderTransactions2Data];
+
   // State for filters
   const [selectedInsiderName, setSelectedInsiderName] = useState("");
   const [selectedTradeType, setSelectedTradeType] = useState("");
@@ -25,8 +31,8 @@ const InvestmentsInsiderTransaction2 = ({ insiderTransactionsData }) => {
   const handleStartDateChange = (e) => setSelectedStartDate(e.target.value);
   const handleEndDateChange = (e) => setSelectedEndDate(e.target.value);
 
-  // Filter the data based on selected filters
-  const filteredTransactions = insiderTransactionsData.filter((transaction) => {
+  // Filter the combined data based on selected filters
+  const filteredTransactions = homeData.filter((transaction) => {
     const insiderNameMatch =
       selectedInsiderName === "All" ||
       selectedInsiderName === "" ||
@@ -88,10 +94,10 @@ const InvestmentsInsiderTransaction2 = ({ insiderTransactionsData }) => {
   return (
     <div className="bg-zinc-800/30 p-8 rounded-md mb-7">
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-white capitalize">
-        Uranium Insider Transactions - US
+        Uranium Insider Transactions
       </h2>
 
-      {insiderTransactionsData && insiderTransactionsData.length > 0 ? (
+      {homeData && homeData.length > 0 ? (
         <>
           <InsiderTransactionsFilters
             selectedInsiderName={selectedInsiderName}
@@ -108,7 +114,7 @@ const InvestmentsInsiderTransaction2 = ({ insiderTransactionsData }) => {
             handleEndDateChange={handleEndDateChange}
           />
 
-          <TableInsiderTransactions2 homeData={paginatedData} rows={-1} />
+          <TableInsiderTransactions2 homeData={paginatedData} rows={12} />
 
           <Pagination
             currentPage={currentPage}
