@@ -121,6 +121,10 @@ const StockFilterHandlers = (stocksInvestmentsTable) => {
   const [selectedMineCountries, setSelectedMineCountries] = useState(["All"]);
   const [selectedMarketCap, setSelectedMarketCap] = useState("All");
   const [selectedYTD, setSelectedYTD] = useState("All");
+  const [urnmFilter, setUrnmFilter] = useState("");
+  const [urnjFilter, setUrnjFilter] = useState("");
+  const [uraFilter, setUraFilter] = useState("");
+  const [geigerFilter, setGeigerFilter] = useState("");
 
   useEffect(() => {
     if (
@@ -182,6 +186,31 @@ const StockFilterHandlers = (stocksInvestmentsTable) => {
     }
     setCurrentPage(1);
   };
+  const handleUrnmFilterChange = (event) => {
+    setUrnmFilter(event.target.value);
+    setCurrentPage(1);
+  };
+
+  const handleUrnjFilterChange = (event) => {
+    setUrnjFilter(event.target.value);
+    setCurrentPage(1);
+  };
+
+  const handleUraFilterChange = (event) => {
+    setUraFilter(event.target.value);
+    setCurrentPage(1);
+  };
+
+  const handleGeigerFilterChange = (event) => {
+    setGeigerFilter(event.target.value);
+    setCurrentPage(1);
+  };
+
+  const formatField = (value) => {
+    if (value === "X") return "Y";
+    if (value === "") return "N";
+    return value;
+  };
 
   const filteredByAllCriteria = filteredData.filter((stock) => {
     const typeMatch =
@@ -209,13 +238,25 @@ const StockFilterHandlers = (stocksInvestmentsTable) => {
         stock.ytd >= selectedYTD[0] &&
         stock.ytd <= selectedYTD[1]);
 
+    const urnmMatch =
+      urnmFilter === "" || formatField(stock.urnm) === urnmFilter;
+    const urnjMatch =
+      urnjFilter === "" || formatField(stock.urnj) === urnjFilter;
+    const uraMatch = uraFilter === "" || formatField(stock.ura) === uraFilter;
+    const geigerMatch =
+      geigerFilter === "" || formatField(stock.geiger) === geigerFilter;
+
     return (
       typeMatch &&
       exchangeMatch &&
       countryMatch &&
       mineLocationMatch &&
       marketCapMatch &&
-      ytdMatch
+      ytdMatch &&
+      urnmMatch &&
+      urnjMatch &&
+      uraMatch &&
+      geigerMatch
     );
   });
 
@@ -235,6 +276,14 @@ const StockFilterHandlers = (stocksInvestmentsTable) => {
     handleMineLocationChange,
     handleMarketCapChange,
     handleYTDChange,
+    urnmFilter,
+    urnjFilter,
+    uraFilter,
+    geigerFilter,
+    handleUrnmFilterChange,
+    handleUrnjFilterChange,
+    handleUraFilterChange,
+    handleGeigerFilterChange,
   };
 };
 
