@@ -234,7 +234,9 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
       <div className={`mt-4 ${commentListVisibility ? "" : "hidden"}`}>
         {/* Show login message if user is not logged in */}
         {!auth.user && (
-          <p className="text-red-500 mt-4 mb-4">Please log in to comment.</p>
+          <p className="text-red-500 mt-4 mb-4  border border-red-600 inline-block p-2 rounded-sm">
+            Please log in to comment
+          </p>
         )}
 
         {/* Show comment input for logged-in users */}
