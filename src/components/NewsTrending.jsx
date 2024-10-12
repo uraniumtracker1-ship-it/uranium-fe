@@ -34,8 +34,8 @@ const NewsTrending = ({ newsData }) => {
         Trending News
       </h2>
 
-      <div className="flex flex-col space-y-12">
-        {newsData.slice(5,9).map((newsItem) => (
+      <div className="flex flex-col space-y-8">
+        {newsData.slice(5, 10).map((newsItem) => (
           <div
             key={newsItem.id}
             className="trending-block group flex gap-x-4 items-start transition-all duration-300"
@@ -45,7 +45,7 @@ const NewsTrending = ({ newsData }) => {
               className="flex gap-x-4 items-start"
             >
               {/* Image Section */}
-              <div className="w-[30%] md:w-[25%] flex-shrink-0">
+              <div className="w-[30%] h-[70px] md:w-[25%] flex-shrink-0">
                 <img
                   className="w-full h-full rounded-lg object-cover transition-all duration-300 scale-105 group-hover:opacity-90"
                   src={newsItem.image_url}
@@ -55,8 +55,13 @@ const NewsTrending = ({ newsData }) => {
 
               {/* Text Section */}
               <div className="w-[70%] md:w-[75%]">
-                <h1 className="text-[14px] md:text-[17px] -mt-1 leading-snug capitalize text-white/90 font-semibold hover:text-lime2 transition-colors duration-200">
-                  {newsItem.title || "N/A"}
+                <h1 className="text-[14px] md:text-[16.5px] mt-[2px] leading-snug capitalize text-white/90 font-medium hover:text-lime2 transition-colors duration-200">
+                  {/* {newsItem.title || "N/A"} */}
+                  {newsItem.title
+                    ? `${newsItem.title.substring(0, 65)}${
+                        newsItem.title.length > 65 ? "..." : ""
+                      }`
+                    : "Untitled"}
                 </h1>
                 <p className="text-[11px] md:text-[12px] lato font-medium text-white/40 mt-2">
                   <span>{formatDate(newsItem.publish_date) || "N/A"}</span>
