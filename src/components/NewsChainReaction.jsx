@@ -42,7 +42,7 @@ const NewsChainReaction = ({
   return (
     <div className="py-16 bg-zinc-800/20 px-6 md:px-20 md:py-20 md:pt-7 mt">
       <div className="flex flex-wrap justify-between mt-16 md:mt-28">
-        {allNewsData.slice(15).map((newsItem) => (
+        {allNewsData.slice(18).map((newsItem) => (
           <div
             key={newsItem.id}
             className="trending-block mb-10 w-full sm:w-[48%] lg:w-[22%] group"

@@ -36,10 +36,10 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
     }
   };
 
-  const firstNews = isNewsDataValid ? newsData[9] : null;
-  const leftNews = isNewsDataValid ? newsData.slice(10, 13) : [];
+  const firstNews = isNewsDataValid ? newsData[10] : null;
+  const leftNews = isNewsDataValid ? newsData.slice(11, 14) : [];
   const rightNews = isNorthernMinerDataValid
-    ? northernMinerData.slice(14, 17)
+    ? northernMinerData.slice(15, 18)
     : [];
 
   const LeftNewsItem = ({ news, index }) => {
