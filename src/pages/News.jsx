@@ -9,6 +9,7 @@ import Loader from "../components/Loader";
 import { useContext } from "react";
 import NewsPressRelease from "../components/NewsPressRelease";
 import NewsStockNews from "../components/NewsStockNews";
+import NewsHero2 from "../components/NewsHero2";
 
 const News = () => {
   const {
@@ -36,7 +37,8 @@ const News = () => {
   return (
     <div>
       <Navbar />
-      <NewsHero newsData={latestNewsData} />
+      {/* <NewsHero newsData={latestNewsData} /> */}
+      <NewsHero2 newsData={latestNewsData} />
       {/* sec 1  */}
       <div className="flex flex-wrap justify-between px-6 md:px-20 mt-10">
         <div className="w-full md:w-[31%] md:sticky md:top-24 h-[calc(100vh-10px)]">
