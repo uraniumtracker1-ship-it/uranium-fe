@@ -35,7 +35,7 @@ const NewsTrending = ({ newsData }) => {
       </h2>
 
       <div className="flex flex-col space-y-12">
-        {newsData.slice(3,7).map((newsItem) => (
+        {newsData.slice(5,9).map((newsItem) => (
           <div
             key={newsItem.id}
             className="trending-block group flex gap-x-4 items-start transition-all duration-300"
