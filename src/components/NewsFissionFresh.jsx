@@ -4,7 +4,8 @@ import { Link } from "react-router-dom";
 const NewsFissionFresh = ({ newsData, northernMinerData }) => {
   // Check if the data is valid
   const isNewsDataValid = Array.isArray(newsData) && newsData.length > 0;
-  const isNorthernMinerDataValid = Array.isArray(northernMinerData) && northernMinerData.length > 0;
+  const isNorthernMinerDataValid =
+    Array.isArray(northernMinerData) && northernMinerData.length > 0;
 
   if (!isNewsDataValid && !isNorthernMinerDataValid) {
     return (
@@ -35,20 +36,20 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
     }
   };
 
-  const firstNews = isNewsDataValid ? newsData[7] : null;
-  const leftNews = isNewsDataValid ? newsData.slice(8, 11) : [];
-  const rightNews = isNorthernMinerDataValid ? northernMinerData.slice(12, 15) : [];
+  const firstNews = isNewsDataValid ? newsData[9] : null;
+  const leftNews = isNewsDataValid ? newsData.slice(10, 13) : [];
+  const rightNews = isNorthernMinerDataValid
+    ? northernMinerData.slice(14, 17)
+    : [];
 
   const LeftNewsItem = ({ news, index }) => {
     const truncateTitle = (title) => {
       const words = title.split(" ");
-      return words.length > 3 ? `${words.slice(0, 3).join(" ")}...` : title;
+      return words.length > 3 ? `${words.slice(0, 8).join(" ")}...` : title;
     };
 
     return (
-      <div
-        className={`bg-zinc-800/40 shadow-lg overflow-hidden rounded-lg `}
-      >
+      <div className={`bg-zinc-800/40 shadow-lg overflow-hidden rounded-lg `}>
         <Link to={`/news/${news.site_name}/${news.id}`}>
           <div className="relative w-full h-44 overflow-hidden">
             <img
@@ -61,10 +62,10 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
             <h3 className="text-[1.1rem] font-semibold text-white/90 hover:text-lime1 transition-all duration-200">
               {truncateTitle(news.title)}
             </h3>
-            <p className="text-xs roboto font-medium text-white/50 mt-1">
+            {/* <p className="text-xs roboto font-medium text-white/50 mt-1">
               <i className="ri-time-line mr-1"></i>
               {timeAgo(news.publish_date)}
-            </p>
+            </p> */}
           </div>
         </Link>
       </div>
@@ -72,16 +73,16 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
   };
 
   const RightNewsItem = ({ news }) => (
-    <div className="mb-6">
+    <div className="mb-">
       <Link to={`/news/${news.site_name}/${news.id}`}>
-        <div className="w-full h-40 overflow-hidden rounded-lg">
+        <div className="w-full h-[10.5rem] overflow-hidden rounded-lg">
           <img
             src={news.image_url}
             alt={news.title}
             className="w-full h-full object-cover hover:opacity-80 transition-all duration-200"
           />
         </div>
-        <h3 className="text-[1.1rem] font-semibold text-white/90 hover:text-lime1 transition-all duration-200">
+        <h3 className="text-[1.1rem] mt-2 leading-[25px] font-semibold text-white/90 hover:text-lime1 transition-all duration-200">
           {news.title}
         </h3>
         <p className="text-xs roboto font-medium text-white/50 mt-1">
@@ -100,7 +101,7 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
       </h2>
 
       <div className="grid grid-cols-1 lg:grid-cols-[0.7fr_1.5fr_0.7fr] gap-8">
-        <div className="flex flex-col justify-between h-full">
+        <div className="flex flex-col justify-between gap-4 h-full">
           {leftNews.map((news, index) => (
             <LeftNewsItem key={news.id} news={news} index={index} />
           ))}
