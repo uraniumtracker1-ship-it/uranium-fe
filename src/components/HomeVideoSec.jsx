@@ -3,6 +3,16 @@ import { VideoContext } from "../context/VideoContext";
 import Loader from "../components/Loader";
 import { FaPlay } from "react-icons/fa6";
 
+const LiveIndicator = () => (
+  <div className="inline-flex items-center bg-red-600 rounded-sm py-2 px-4 shadow-md">
+    <span className="text-white font-semibold text-xs mr-1.5">LIVE</span>
+    <span className="relative flex h-2 w-2">
+      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+      <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+    </span>
+  </div>
+);
+
 const YouTubeVideos = () => {
   const { data, loading, error } = useContext(VideoContext);
   const [modalOpen, setModalOpen] = useState(false);
@@ -13,7 +23,7 @@ const YouTubeVideos = () => {
     return <Loader />;
   }
 
-  // If there’s an error or no data, treat it as no data available
+  // If there's an error or no data, treat it as no data available
   if (
     error ||
     !data ||
@@ -64,6 +74,11 @@ const YouTubeVideos = () => {
     }
   };
 
+  // Function to check if the video is live
+  const isLive = (publish_time, duration) => {
+    return publish_time === 0 && duration === 0;
+  };
+
   return (
     <div className="py-12 -mt-8 sm:py-16 md:py-18 px-4 sm:px-6 md:px-8 lg:px-20 overflow-x-hidden">
       <div className="mb-8 py-4 lg:py-10 trending-section">
@@ -83,14 +98,15 @@ const YouTubeVideos = () => {
                   className="w-full h-[320px] md:h-80 lg:h-[535px] rounded-lg object-cover"
                   src={getYouTubeThumbnailLink(mainVideo.link)}
                   alt={mainVideo.title}
-                  onClick={() => openModal(mainVideo.link)} // Open modal on click
+                  onClick={() => openModal(mainVideo.link)}
                 />
                 <button
                   onClick={() => openModal(mainVideo.link)}
                   className="absolute inset-0 flex justify-center items-center bg-black1 bg-opacity-30"
                 >
-                  <span className="text-white text-4xl"><FaPlay/></span>{" "}
-                  {/* Play button */}
+                  <span className="text-white text-4xl">
+                    <FaPlay />
+                  </span>
                 </button>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-black1/60 to-transparent pointer-events-none"></div>
                 <div className="absolute bottom-0 left-0 right-0 p-4 bg-opacity-75 text-content">
@@ -100,9 +116,17 @@ const YouTubeVideos = () => {
                   <h2 className="text-xl md:text-2xl font-medium md:font-semibold pr-6 mt-4 leading-[22px] md:leading-[35px] hover:text-lime1 transition-colors duration-300">
                     {mainVideo.title}
                   </h2>
-                  <p className="text-[12.5px] md:text-[13.5px] lato text-white/80 mt-5 pointer-events-none">
-                    {mainVideo.publish_time} | {mainVideo.views}
-                  </p>
+
+                  {/* Updated LIVE indicator for main video */}
+                  {isLive(mainVideo.publish_time, mainVideo.duration) ? (
+                    <div className="mt-4">
+                      <LiveIndicator />
+                    </div>
+                  ) : (
+                    <p className="text-[12.5px] md:text-[13.5px] lato text-white/80 mt-5 pointer-events-none">
+                      {mainVideo.publish_time} | {mainVideo.views}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
@@ -120,25 +144,32 @@ const YouTubeVideos = () => {
                     className="w-full rounded-lg sm:w-24 sm:h-20 md:w-32 md:h-[112px] opacity-70 object-cover group-hover:opacity-40 transition-all duration-500"
                     src={getYouTubeThumbnailLink(vid.link)}
                     alt={vid.title}
-                    onClick={() => openModal(vid.link)} // Open modal on click
+                    onClick={() => openModal(vid.link)}
                   />
                   <button
                     onClick={() => openModal(vid.link)}
                     className="absolute inset-0 flex justify-center items-center bg-black1 bg-opacity-50"
                   >
-                    <span className="text-white text-xl"><FaPlay/></span>{" "}
-                    {/* Play button */}
+                    <span className="text-white text-xl">
+                      <FaPlay />
+                    </span>
                   </button>
                 </div>
                 <div className="mt-2 sm:mt-0 sm:ml-4 flex-1 space-y-2">
                   <h4 className="text-[13px] sm:text-base md:text-[16px] font-medium md:font-semibold leading-tight line-clamp-2 frank text-white/90 hover:text-lime1 transition-colors duration-300">
                     {vid.title}
                   </h4>
-                  <div className="flex items-center text-[10px] md:text-xs text-gray-500 space-x-2">
-                    <span>{vid.channel}</span>
-                    <span>|</span>
-                    <span>{vid.publish_time}</span>
-                  </div>
+
+                  {/* Updated LIVE indicator for side videos */}
+                  {isLive(vid.publish_time, vid.duration) ? (
+                    <LiveIndicator />
+                  ) : (
+                    <div className="flex items-center text-[10px] md:text-xs text-gray-500 space-x-2">
+                      <span>{vid.channel}</span>
+                      <span>|</span>
+                      <span>{vid.publish_time}</span>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
@@ -147,13 +178,16 @@ const YouTubeVideos = () => {
 
         {/* Modal */}
         {modalOpen && (
-          <div className="fixed inset-0 flex items-center justify-center z-50 bg-black1 bg-opacity-70" onClick={handleOutsideClick}>
+          <div
+            className="fixed inset-0 flex items-center justify-center z-50 bg-black1 bg-opacity-70"
+            onClick={handleOutsideClick}
+          >
             <div className="relative w-[90%] md:w-[60%] lg:w-[70%] h-[60%] md:h-[70%]">
               <button
                 onClick={closeModal}
                 className="absolute top-2 right-2 text-white text-2xl"
               >
-                &times; {/* Close button */}
+                &times;
               </button>
               <iframe
                 className="w-full h-full"
