@@ -95,7 +95,7 @@ const Profile = () => {
           <h2 className="text-2xl sm:text-3xl mt-5 font-semibold">
             {auth.user?.name || "User Name"}
           </h2>
-          <p className="text-gray-500">@{auth.user?.username || "username"}</p>
+          {/* <p className="text-gray-500">@{auth.user?.username || "username"}</p> */}
           <p className="flex gap-x-2 items-center text-white/80 mt-4">
             <MdEmail /> {auth.user?.email || "user@example.com"}
           </p>
