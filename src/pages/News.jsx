@@ -1,5 +1,5 @@
 import Navbar from "../components/Navbar";
-import NewsHero from "../components/NewsHero";
+// import NewsHero from "../components/NewsHero";
 import NewsTrending from "../components/NewsTrending";
 import NewsFissionFresh from "../components/NewsFissionFresh";
 import NewsChainReaction from "../components/NewsChainReaction";
@@ -13,13 +13,6 @@ import NewsHero2 from "../components/NewsHero2";
 
 const News = () => {
   const {
-    iaeaData,
-    nucnetData,
-    worldNuclearData,
-    miningComData,
-    northernMinerData,
-    pressReleaseData,
-    informKzData,
     latestNewsData,
     stockNews,
     loading,
@@ -45,7 +38,7 @@ const News = () => {
           <NewsTrending newsData={latestNewsData} />
         </div>
         <div className="w-full md:w-[60%] overflow-auto -mt-20 md:mt-0">
-          <NewsPressRelease newsData={pressReleaseData} />
+          <NewsPressRelease />
         </div>
       </div>
       <NewsStockNews newsData={stockNews} />
@@ -56,9 +49,6 @@ const News = () => {
 
       <NewsChainReaction
         newsData={latestNewsData}
-        // northernMinerData={northernMinerData}
-        // informKzData={informKzData}
-        // iaeaData={iaeaData}
       />
       <Footer />
     </div>
