@@ -1,8 +1,31 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import gsap from "gsap";
 import { Link } from "react-router-dom";
 
-const LatestUraniumCompNews = ({ homeData }) => {
+const LatestUraniumCompNews = () => {
+  const [homeData, setHomeData] = useState([]); // State for storing fetched news data
+  const [loading, setLoading] = useState(true); // State for loading status
+  const [error, setError] = useState(null); // State for error handling
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("https://web-production-d96b.up.railway.app/api/news-articles/?limit=20"); // Replace with your actual API endpoint
+        if (!response.ok) {
+          throw new Error("Failed to fetch data");
+        }
+        const data = await response.json();
+        setHomeData(data); // Set the fetched data to state
+      } catch (err) {
+        setError(err.message); // Set error message if fetching fails
+      } finally {
+        setLoading(false); // Set loading to false after data fetch attempt
+      }
+    };
+
+    fetchData(); // Call the fetch function
+  }, []); // Run once on component mount
+
   useEffect(() => {
     gsap.from("#uranium-news-section", {
       scrollTrigger: {
@@ -34,6 +57,14 @@ const LatestUraniumCompNews = ({ homeData }) => {
     }
   };
 
+  if (loading) {
+    return <p className="text-white">Loading...</p>; // Display loading message
+  }
+
+  if (error) {
+    return <p className="text-white">Error: {error}</p>; // Display error message if fetching fails
+  }
+
   // Check if homeData is valid
   const isDataValid = Array.isArray(homeData) && homeData.length > 0;
 
@@ -46,7 +77,7 @@ const LatestUraniumCompNews = ({ homeData }) => {
 
       {/* Dynamically render each news item or show error message */}
       {isDataValid ? (
-        homeData.map((news) => (
+        homeData.slice(5,11).map((news) => (
           <Link
             to={`/news/${news.site_name}/${news.id}`}
             key={news.id}

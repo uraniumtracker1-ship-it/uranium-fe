@@ -22,15 +22,6 @@ export const HomeProvider = ({ children }) => {
   const [gainersLosersData, setGainersLosersData] = useState(
     JSON.parse(localStorage.getItem("gainersLosersData")) || null
   );
-  const [latestCompanyNewsData, setLatestCompanyNewsData] = useState(
-    JSON.parse(localStorage.getItem("latestCompanyNewsData")) || null
-  );
-  const [informKZNewsData, setInformKZNewsData] = useState(
-    JSON.parse(localStorage.getItem("informKZNewsData")) || null
-  );
-  const [newsArticlesData, setNewsArticlesData] = useState(
-    JSON.parse(localStorage.getItem("newsArticlesData")) || null
-  );
   const [uraniumStocksLatestData, setUraniumStocksLatestData] = useState(
     JSON.parse(localStorage.getItem("uraniumStocksLatestData")) || null
   );
@@ -86,17 +77,7 @@ export const HomeProvider = ({ children }) => {
               setGainersLosersData,
               "gainersLosersData"
             ),
-            fetchAPI(
-              "news-articles/?limit=4&site_name=MINING.COM",
-              setLatestCompanyNewsData,
-              "latestCompanyNewsData"
-            ),
-            fetchAPI(
-              "news-articles/?limit=4&site_name=INFORM_KZ",
-              setInformKZNewsData,
-              "informKZNewsData"
-            ),
-            fetchAPI("news-articles/", setNewsArticlesData, "newsArticlesData"),
+
             fetchAPI(
               "uranium-stocks/latest/",
               setUraniumStocksLatestData,
@@ -136,9 +117,6 @@ export const HomeProvider = ({ children }) => {
       value={{
         pricesData,
         gainersLosersData,
-        latestCompanyNewsData,
-        informKZNewsData,
-        newsArticlesData,
         uraniumStocksLatestData,
         marqueeData,
         insiderTransactionsData,

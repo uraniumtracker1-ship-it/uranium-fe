@@ -22,11 +22,7 @@ const Home = () => {
     pricesData,
     gainersLosersData,
     marqueeData,
-    latestCompanyNewsData,
-    informKZNewsData, // Add informKZNewsData here
-    newsArticlesData,
-    uraniumStocksLatestData,
-    insiderTransactionsData,homeInsiderTransactionsData,
+    homeInsiderTransactionsData,
     tweetsData,
     loading,
     error,
@@ -39,7 +35,7 @@ const Home = () => {
   if (error) {
     return <div>Error: {error.message}</div>;
   }
-  console.log('homeInsiderTransactionsData: ', homeInsiderTransactionsData)
+  console.log("homeInsiderTransactionsData: ", homeInsiderTransactionsData);
 
   return (
     <div>
@@ -48,14 +44,8 @@ const Home = () => {
       <HomeHero homeData={pricesData} />
 
       <HomePriceChart homeData={pricesData} />
-      <HomeTableNews
-        gainersLosersData={gainersLosersData}
-        latestCompanyNewsData={latestCompanyNewsData}
-      />
-      <HomeLosarsTableSec
-        gainersLosersData={gainersLosersData}
-        informKZNewsData={informKZNewsData} // Pass the new data here
-      />
+      <HomeTableNews gainersLosersData={gainersLosersData} />
+      <HomeLosarsTableSec gainersLosersData={gainersLosersData} />
 
       {/* <HomeUraniumStocksLatest
         uraniumStocksLatestData={uraniumStocksLatestData}
@@ -66,7 +56,6 @@ const Home = () => {
       <UraniumElementOfOpp />
       <DidYouKnow />
       <HomeFeaturedNewsTweets
-        newsArticlesData={newsArticlesData}
         tweetsData={tweetsData} // change this to tweet data
       />
       {/* <HomeUraniumBlogs /> */}
