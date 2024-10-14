@@ -85,7 +85,7 @@ const Data1PJM2Resource = () => {
 
   return (
     <div className="bg-zinc-800/4 border md:border-none border-[#373535] rounded-lg shadow-md p-4">
-      <div className="-ml-[16px] pr-2 w-full">
+      <div className="md:-ml-[16px] ml-0 pr-0 md:pr-2">
         <Chart
           options={chartData.options}
           series={chartData.series}

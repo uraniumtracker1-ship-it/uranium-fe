@@ -43,7 +43,7 @@ const Data1BullMarket = ({ data }) => {
 
   return (
     <div className="bg-zinc-800/4 border md:border-none border-[#373535] rounded-lg shadow-md p-4 overflow-x-auto">
-      <div className="-ml-[16px] pr-2">
+      <div className="ml-0 md:-ml-[16px] pr-0 md:pr-2">
         <ReactApexChart
           options={options}
           series={series}
