@@ -36,7 +36,7 @@ const NewsHero2 = ({ newsData }) => {
 
   // Check if newsData is empty or has insufficient items
   if (!newsData || newsData.length < 3) {
-    return <p>No data available</p>; // Display this message when no data is available
+    return <p className="mt-10 font-normal">No data available</p>; // Display this message when no data is available
   }
   return (
     <div className="py-16 px-1 md:px-4 md:py-20 mt-5">
