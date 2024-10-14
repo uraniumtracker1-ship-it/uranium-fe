@@ -2,102 +2,47 @@ import React from "react";
 import ReactApexChart from "react-apexcharts";
 
 const Data1BullMarket = ({ data }) => {
-  // Extracting data for the chart
   const years = Object.keys(data.uranium_prices);
   const prices = Object.values(data.uranium_prices).map(
-    (price) => parseFloat(price.slice(1)) // Removing the dollar sign and converting to number
+    (price) => parseFloat(price.slice(1))
   );
 
-  // ApexCharts options and series
   const options = {
     chart: {
       type: "line",
       height: 350,
-      background: "#", // Dark background (tailwind black-900)
-      toolbar: {
-        show: false, // Remove hamburger menu
-      },
-      zoom: {
-        enabled: false, // Disable zooming when scrolling
-      },
-    },
-    title: {
-      // text: "Uranium Prices Over the Years",
-      align: "center",
-      style: {
-        color: "#F9FAFB", // Light text for contrast
-      },
+      background: "#",
+      toolbar: { show: false },
+      zoom: { enabled: false },
     },
     xaxis: {
-      categories: years, // X-axis labels (Years)
-      title: {
-        // text: "Year",
-        style: {
-          color: "#161616", // Light text for X-axis title
-        },
-      },
-      labels: {
-        style: {
-          colors: "#9ca3afa2", // Light labels for X-axis
-        },
-      },
-      axisBorder: {
-        show: true,
-        color: "#9ca3afa2", // Change this to the desired color for the X-axis line
-      },
-      axisTicks: {
-        show: true,
-        color: "#9ca3afa2", // Change this to the desired color for the tick marks
-      },
+      categories: years,
+      labels: { style: { colors: "#9ca3afa2" } },
+      axisBorder: { show: true, color: "#9ca3afa2" },
+      axisTicks: { show: true, color: "#9ca3afa2" },
     },
     yaxis: {
-      title: {
-        // text: "Price in USD",
-        style: {
-          color: "#9ca3afa2", // Light text for Y-axis title
-        },
-      },
-      labels: {
-        style: {
-          colors: "#9ca3afa2", // Light labels for Y-axis
-        },
-      },
+      labels: { style: { colors: "#9ca3afa2" } },
     },
-    stroke: {
-      curve: "smooth", // Smooth curve for the line
-      width: 3,
-    },
-    grid: {
-      borderColor: "#2727274b", // Subtle dark grid lines
-    },
-    animations: {
-      enabled: false, // Disable animations that might cause interference
-    },
-    fill: {
-      type: "solid", // Changed from gradient to solid
-    },
+    stroke: { curve: "smooth", width: 3 },
+    grid: { borderColor: "#2727274b" },
     tooltip: {
-      theme: "dark", // Dark-themed tooltips
-      x: {
-        format: "yyyy", // Format for x-axis tooltip
-      },
-      style: {
-        fontSize: "12px",
-        color: "#9ca3afa2",
-      },
+      theme: "dark",
+      x: { format: "yyyy" },
+      style: { fontSize: "12px", color: "#9ca3afa2" },
     },
-    colors: ["#08c089"], // Solid green line color
+    colors: ["#08c089"],
   };
 
   const series = [
     {
       name: "Uranium Prices (USD)",
-      data: prices, // Y-axis data (Uranium prices)
+      data: prices,
     },
   ];
 
   return (
-    <div className="bg-zinc-800/4 borde border-[#373535] rounded-lg shadow-md p- px-">
+    <div className="bg-zinc-800/4 border md:border-none border-[#373535] rounded-lg shadow-md p-4 overflow-x-auto">
       <div className="-ml-[16px] pr-2">
         <ReactApexChart
           options={options}

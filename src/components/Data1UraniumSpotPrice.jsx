@@ -2,33 +2,18 @@ import React, { useState } from "react";
 import ReactApexChart from "react-apexcharts";
 
 const Data1UraniumSpotPrice = ({ data }) => {
-  // Extract the relevant data for the chart
   const chartData = data[0];
   const allMonths = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
-  ]; // Include all months
-  const years = Object.keys(chartData.spot_price["Jan"]); // Get all available years
-
-  // State to manage selected year
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", 
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+  ]; 
+  const years = Object.keys(chartData.spot_price["Jan"]);
   const [selectedYear, setSelectedYear] = useState("All");
 
-  // Create an array of dates in ascending order for all months
   const dates = years.flatMap((year) =>
     allMonths.map((month) => `${month} ${year}`)
   );
 
-  // Prepare series data for the chart
   const spotPrices = dates.map((date) => {
     const [month, year] = date.split(" ");
     return parseFloat(chartData.spot_price[month][year]) || null;
@@ -39,7 +24,6 @@ const Data1UraniumSpotPrice = ({ data }) => {
     return parseFloat(chartData.long_term_price[month][year]) || null;
   });
 
-  // Filter data based on selected year
   const filteredSpotPrices =
     selectedYear === "All"
       ? spotPrices
@@ -60,7 +44,6 @@ const Data1UraniumSpotPrice = ({ data }) => {
             return parseFloat(chartData.long_term_price[month][year]) || null;
           });
 
-  // Configure the chart options
   const chartOptions = {
     chart: {
       type: "line",
@@ -68,62 +51,41 @@ const Data1UraniumSpotPrice = ({ data }) => {
       toolbar: { show: false },
       zoom: { enabled: false },
     },
-    colors: ["#087d5a", "#5ad8b3"], // Colors for spot and long-term price lines
+    colors: ["#087d5a", "#5ad8b3"],
     xaxis: {
       categories:
         selectedYear === "All"
           ? dates
           : dates.filter((date) => date.includes(selectedYear)),
-      // title: { text: "Date" },
       labels: { style: { colors: "#9ca3afa2", fontSize: 10 } },
-      axisBorder: {
-        show: true,
-        color: "#9ca3afa2", // Change this to the desired color for the X-axis line
-      },
-      axisTicks: {
-        show: true,
-        color: "#9ca3afa2", // Change this to the desired color for the tick marks
-      },
+      axisBorder: { show: true, color: "#9ca3afa2" },
+      axisTicks: { show: true, color: "#9ca3afa2" },
     },
     yaxis: {
-      // title: { text: "Price" },
       labels: { style: { colors: "#9ca3afa2", fontSize: 10 } },
-
-      min: 0, // Set minimum value
-      max: 125, // Set maximum value
-      tickAmount: 5, // Number of ticks (0, 25, 50, 75, 100)
+      min: 0,
+      max: 125,
+      tickAmount: 5,
     },
-    tooltip: {
-      theme: "dark",
-      shared: true,
-      intersect: false,
-    },
-    stroke: {
-      curve: "smooth",
-      width: 2.1,
-    },
-    grid: {
-      borderColor: "#3333339f", // Darker grid lines
-    },
-    legend: {
-      labels: { colors: "#9ca3afa2" },
-      show: false,
-    },
+    tooltip: { theme: "dark", shared: true, intersect: false },
+    stroke: { curve: "smooth", width: 2.1 },
+    grid: { borderColor: "#3333339f" },
+    legend: { labels: { colors: "#9ca3afa2" }, show: false },
   };
 
-  // Define the series for the chart
   const series = [
     { name: "Spot Price", data: filteredSpotPrices },
     { name: "Long Term Price", data: filteredLongTermPrices },
   ];
 
   return (
-    <div className="bg-zinc-800/20 borde border-zinc-700 rounded-lg p-4 py-5">
-      <div className="flex justify-start items-center mb-5 ml-4">
-        <label htmlFor="" className="text-gray-300 text-sm">
+    <div className="bg-zinc-800/20 borde border-zinc-700 rounded-lg p-4 py-5 mt-10 md:mt-0">
+      <div className="flex justify-start w-[8rem] items-center mb-5 ml-4">
+        <label htmlFor="year" className="text-gray-300 text-sm">
           Year
         </label>
         <select
+          id="year"
           value={selectedYear}
           onChange={(e) => setSelectedYear(e.target.value)}
           className="ml-2 p-1 rounded border border-[#373535] bg-black1 text-gray-300 text-[12.2px] w-full md:w-auto"
@@ -136,15 +98,17 @@ const Data1UraniumSpotPrice = ({ data }) => {
           ))}
         </select>
       </div>
-      <div className="">
-        <ReactApexChart
-          options={chartOptions}
-          series={series}
-          type="line"
-          height={350}
-        />
+      <div className="w-full">
+        <div className="min-w-[300px]">
+          <ReactApexChart
+            options={chartOptions}
+            series={series}
+            type="line"
+            height={360}
+          />
+        </div>
       </div>
-      <a href="/uranium-spot-price" className="">
+      <a href="/uranium-spot-price">
         <h1 className="font-medium text-white text-lg lg:text-xl px-4">
           Uranium Spot Prices
         </h1>
