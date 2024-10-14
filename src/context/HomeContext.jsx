@@ -5,8 +5,8 @@ import axios from "axios";
 export const HomeContext = createContext();
 
 // Expiration time in milliseconds (e.g., 1 hour = 3600000ms)
-// const EXPIRATION_TIME = 60 * 60 * 1000; // 1 hour
-const EXPIRATION_TIME = 30 * 1000; // 30 seconds
+const EXPIRATION_TIME = 60 * 60 * 1000; // 1 hour
+// const EXPIRATION_TIME = 30 * 1000; // 30 seconds
 
 // Function to check if cached data has expired
 const isDataExpired = (timestamp) => {
