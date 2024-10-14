@@ -15,7 +15,6 @@ const Data1USP = () => {
     return <div>Error: {error.message}</div>;
   }
 
-  // Assuming `spotPriceData` is an array, and taking the first item as example
   const data = spotPriceData[0] || {};
   const { spot_price, long_term_price } = data;
 
@@ -26,60 +25,62 @@ const Data1USP = () => {
         title={"Uranium Spot Price"}
       />
 
-      <div className='"py-16 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8'>
-        {/* chart */}
-        <div className="mt-[3.9rem]">
+      <div className="py-16 px-4 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
+        {/* Chart */}
+        <div className="md:mt-[3.9rem]">
           <Data1UraniumSpotPrice data={spotPriceData} />
         </div>
 
-        {/* detail */}
+        {/* Detail */}
         <div className="mt-12">
-          {/* tables */}
+          {/* Tables */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-14 mb-16">
             {/* Spot Price Table */}
             <div>
               <h2 className="text-[17px] font-medium mb-4 mt-3">Spot Price</h2>
-              <table className="w-full border-collapse text-start border-b border-white/5 bg-zinc-800/20 rounded-md p-3">
-                <thead>
-                  <tr>
-                    <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                      Month
-                    </th>
-                    <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                      2020
-                    </th>
-                    <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                      2021
-                    </th>
-                    <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                      2022
-                    </th>
-                    <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                      2023
-                    </th>
-                    <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                      2024
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {Object.keys(spot_price || {}).map((month) => (
-                    <tr key={month}>
-                      <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
-                        {month}
-                      </td>
-                      {Object.values(spot_price[month]).map((price, index) => (
-                        <td
-                          key={index}
-                          className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light"
-                        >
-                          {price}
-                        </td>
-                      ))}
+              <div className="overflow-x-auto">
+                <table className="min-w-full border-collapse text-start border-b border-white/5 bg-zinc-800/20 rounded-md p-3">
+                  <thead>
+                    <tr>
+                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                        Month
+                      </th>
+                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                        2020
+                      </th>
+                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                        2021
+                      </th>
+                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                        2022
+                      </th>
+                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                        2023
+                      </th>
+                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                        2024
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {Object.keys(spot_price || {}).map((month) => (
+                      <tr key={month}>
+                        <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
+                          {month}
+                        </td>
+                        {Object.values(spot_price[month]).map((price, index) => (
+                          <td
+                            key={index}
+                            className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light"
+                          >
+                            {price}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
 
             {/* Long Term Price Table */}
@@ -87,49 +88,49 @@ const Data1USP = () => {
               <h2 className="text-[17px] font-medium mb-4 mt-3">
                 Long Term Price
               </h2>
-              <table className="w-full border-collapse text-start border-b border-white/5 bg-zinc-800/20 rounded-md p-3">
-                <thead>
-                  <tr>
-                    <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                      Month
-                    </th>
-                    <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                      2020
-                    </th>
-                    <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                      2021
-                    </th>
-                    <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                      2022
-                    </th>
-                    <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                      2023
-                    </th>
-                    <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                      2024
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {Object.keys(long_term_price || {}).map((month) => (
-                    <tr key={month}>
-                      <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
-                        {month}
-                      </td>
-                      {Object.values(long_term_price[month]).map(
-                        (price, index) => (
+              <div className="overflow-x-auto">
+                <table className="min-w-full border-collapse text-start border-b border-white/5 bg-zinc-800/20 rounded-md p-3">
+                  <thead>
+                    <tr>
+                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                        Month
+                      </th>
+                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                        2020
+                      </th>
+                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                        2021
+                      </th>
+                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                        2022
+                      </th>
+                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                        2023
+                      </th>
+                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                        2024
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {Object.keys(long_term_price || {}).map((month) => (
+                      <tr key={month}>
+                        <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
+                          {month}
+                        </td>
+                        {Object.values(long_term_price[month]).map((price, index) => (
                           <td
                             key={index}
                             className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light"
                           >
                             {price}
                           </td>
-                        )
-                      )}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
 
