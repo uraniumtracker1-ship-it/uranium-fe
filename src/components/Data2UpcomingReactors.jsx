@@ -2,7 +2,7 @@ import Data2ReactorNuclear from "./Data2ReactorNuclear";
 
 const Data2UpcomingReactors = ({ reactorNuclearData }) => {
   return (
-    <div className="bg-black1 px-1 md:px-20  rounded-sm w-full mt-20">
+    <div className="bg-black1 px-6 md:px-20  rounded-sm w-full mt-20">
       <h1 className="font-bold frank text-white text-start text-[16px] md:text-[25px] mt-3 py-1 w-fit">
         Upcoming Reactor
       </h1>
