@@ -28,14 +28,18 @@ const News = () => {
       {/* <NewsHero newsData={latestNewsData} /> */}
       <NewsHero2 newsData={latestNewsData} />
       {/* sec 1  */}
-      <div className="flex flex-wrap justify-between px-6 md:px-20 mt-10">
-        <div className="w-full md:w-[31%] md:sticky md:top-24 h-[calc(100vh-10px)]">
+      <div className="flex flex-col md:flex-row flex-wrap justify-between px-6 md:px-20 mt-10">
+        {/* Trending News Section */}
+        <div className="w-full md:w-[31%] mb-10 md:mb-0 md:sticky md:top-24 h-auto md:h-[calc(100vh-10px)]">
           <NewsTrending newsData={latestNewsData} />
         </div>
-        <div className="w-full md:w-[60%] overflow-auto -mt-20 md:mt-0">
+
+        {/* Press Release Section */}
+        <div className="w-full md:w-[65%] md:ml-4 overflow-auto -mt-20 md:mt-0">
           <NewsPressRelease />
         </div>
       </div>
+
       <NewsStockNews />
       <NewsFissionFresh
         newsData={latestNewsData}
