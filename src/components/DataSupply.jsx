@@ -6,11 +6,11 @@ import Data5SupplyUraniumProjects from "./Data5SupplyUraniumProjects";
 const DataSupply = () => {
   return (
     <div id="supply" className="border- border-white/10  pt-8 rounded-md">
-      <h2 className="flex items-center px-1 md:px-20 text-[1rem] md:text-[1.6rem] frank mb-2 lg:mb-3 font-semibold text-white capitalize">
+      <h2 className="flex items-center px-6 md:px-20 text-[1rem] md:text-[1.6rem] frank mb-2 lg:mb-3 font-semibold text-white capitalize">
         <i className="ri-menu-4-fill text-lime1 mr-[7px]"></i>
         Supply
       </h2>
-      <p className="text-white/90 px-1 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-16">
+      <p className="text-white/90 px-6 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-16">
         Explore comprehensive data on uranium availability and production across
         leading countries, offering key insights into global supply trends. Stay
         informed with up-to-date statistics shaping the future of the uranium

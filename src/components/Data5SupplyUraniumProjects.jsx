@@ -12,7 +12,7 @@ const UraniumProjectsTable = () => {
   );
 
   return (
-    <div className="overflow-x-auto py-10 w-full px-1 md:px-20">
+    <div className="overflow-x-auto py-10 w-full px-6 md:px-20">
       {/* Heading */}
       <h1 className="font-semibold frank text-white text-start text-[16px] md:text-[24px] mt- py-1 w-fit">
         Uranium Project
