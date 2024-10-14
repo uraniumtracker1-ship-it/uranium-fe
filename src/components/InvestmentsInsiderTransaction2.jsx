@@ -144,7 +144,7 @@ const InvestmentsInsiderTransaction2 = () => {
   if (error) return <p>Error fetching data: {error.message}</p>;
 
   return (
-    <div className="bg-zinc-800/30 p-8 rounded-md mb-7">
+    <div className="bg-zinc-800/30 p-2 py-4 md:p-8 rounded-md mb-7">
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-white capitalize">
         Uranium Insider Transactions
       </h2>

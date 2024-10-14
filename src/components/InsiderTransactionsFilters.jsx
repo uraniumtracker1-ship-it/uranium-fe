@@ -84,7 +84,7 @@ const InsiderTransactionsFilters = ({
     <div className="overflow-x-auto pb-2">
       <div className="flex gap-x-4 flex-nowrap mt-3">
         {/* Filter by Country */}
-        <div className="relative w-48 flex flex-col mb-6">
+        <div className="relative w-28 flex flex-col mb-6">
           <label
             htmlFor="country"
             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -105,7 +105,7 @@ const InsiderTransactionsFilters = ({
         </div>
 
         {/* Filter by Symbol */}
-        <div className="relative w-48 flex flex-col mb-6">
+        <div className="relative w-28 flex flex-col mb-6">
           <label
             htmlFor="symbol"
             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -126,7 +126,7 @@ const InsiderTransactionsFilters = ({
         </div>
 
         {/* Filter by Trade Type */}
-        <div className="relative w-48 flex flex-col mb-6">
+        <div className="relative w-28 flex flex-col mb-6">
           <label
             htmlFor="tradeType"
             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -148,7 +148,7 @@ const InsiderTransactionsFilters = ({
         </div>
 
         {/* Filter by Start Date */}
-        <div className="relative w-48 flex flex-col mb-6">
+        <div className="relative w-34 flex flex-col mb-6">
           <label
             htmlFor="startDate"
             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -165,7 +165,7 @@ const InsiderTransactionsFilters = ({
         </div>
 
         {/* Filter by End Date */}
-        <div className="relative w-48 flex flex-col mb-6">
+        <div className="relative w-34 flex flex-col mb-6">
           <label
             htmlFor="endDate"
             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"

@@ -57,7 +57,7 @@ const Data4ETFChart = () => {
         } = etfData || {};
 
         return (
-          <div key={index} className="bg-black1 rounded-lg p-6 px-8">
+          <div key={index} className="bg-black1 rounded-lg px-2 py-3 md:py-6 md:px-8">
             {/* ETF Overview */}
             <h2 className="flex items-center text-[1rem] md:text-[1.6rem] ml-[-7px] frank mb-6 lg:mb-6 font-semibold text-lime1 capitalize">
               <i className="ri-color-filter-fill text-lime1 mr-2 ml-2"></i>

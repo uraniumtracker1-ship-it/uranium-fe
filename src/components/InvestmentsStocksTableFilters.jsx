@@ -99,7 +99,7 @@
 //       {/* Flex container with nowrap to ensure everything stays in one line */}
 //       <div className="flex gap-x-4 flex-nowrap mt-3">
 //         {/* Filter by Stock Type */}
-//         <div className="relative w-48 flex flex-col mb-6">
+//         <div className="relative w-28 flex flex-col mb-6">
 //           <label
 //             htmlFor="type"
 //             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -124,7 +124,7 @@
 //         </div>
 
 //         {/* Filter by Stock Exchange */}
-//         <div className="relative w-48 flex flex-col mb-6">
+//         <div className="relative w-28 flex flex-col mb-6">
 //           <label
 //             htmlFor="exchange"
 //             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -149,7 +149,7 @@
 //         </div>
 
 //         {/* Filter by Domiciled Country */}
-//         <div className="relative w-48 flex flex-col mb-6">
+//         <div className="relative w-28 flex flex-col mb-6">
 //           <label
 //             htmlFor="country"
 //             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -174,7 +174,7 @@
 //         </div>
 
 //         {/* Filter by Mine Location */}
-//         <div className="relative w-48 flex flex-col mb-6">
+//         <div className="relative w-28 flex flex-col mb-6">
 //           <label
 //             htmlFor="mineLocation"
 //             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -199,7 +199,7 @@
 //         </div>
 
 //         {/* Filter by Market Cap */}
-//         <div className="relative w-48 flex flex-col mb-6">
+//         <div className="relative w-28 flex flex-col mb-6">
 //           <label
 //             htmlFor="marketCap"
 //             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -224,7 +224,7 @@
 //         </div>
 
 //         {/* Filter by YTD Performance */}
-//         <div className="relative w-48 flex flex-col mb-6">
+//         <div className="relative w-28 flex flex-col mb-6">
 //           <label
 //             htmlFor="ytd"
 //             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -364,7 +364,7 @@ const StockFilters = ({
       {/* Flex container with nowrap to ensure everything stays in one line */}
       <div className="flex gap-x-4 flex-nowrap mt-3">
         {/* Filter by Stock Type */}
-        <div className="relative w-48 flex flex-col mb-6">
+        <div className="relative w-28 flex flex-col mb-6">
           <label
             htmlFor="type"
             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -389,7 +389,7 @@ const StockFilters = ({
         </div>
 
         {/* Filter by Stock Exchange */}
-        <div className="relative w-48 flex flex-col mb-6">
+        <div className="relative w-28 flex flex-col mb-6">
           <label
             htmlFor="exchange"
             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -414,7 +414,7 @@ const StockFilters = ({
         </div>
 
         {/* Filter by Domiciled Country */}
-        <div className="relative w-48 flex flex-col mb-6">
+        <div className="relative w-28 flex flex-col mb-6">
           <label
             htmlFor="country"
             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -439,7 +439,7 @@ const StockFilters = ({
         </div>
 
         {/* Filter by Mine Location */}
-        <div className="relative w-48 flex flex-col mb-6">
+        <div className="relative w-28 flex flex-col mb-6">
           <label
             htmlFor="mineLocation"
             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -464,7 +464,7 @@ const StockFilters = ({
         </div>
 
         {/* Filter by Market Cap */}
-        <div className="relative w-48 flex flex-col mb-6">
+        <div className="relative w-28 flex flex-col mb-6">
           <label
             htmlFor="marketCap"
             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -489,7 +489,7 @@ const StockFilters = ({
         </div>
 
         {/* Filter by YTD Performance */}
-        <div className="relative w-48 flex flex-col mb-6">
+        <div className="relative w-28 flex flex-col mb-6">
           <label
             htmlFor="ytd"
             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -514,7 +514,7 @@ const StockFilters = ({
         </div>
 
         {/* URNM Filter */}
-        <div className="relative  flex flex-col mb-6">
+        <div className="relative flex flex-col mb-6 w-28">
           <label
             htmlFor="urnm"
             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -534,7 +534,7 @@ const StockFilters = ({
         </div>
 
         {/* URNJ Filter */}
-        <div className="relative flex flex-col mb-6">
+        <div className="relative flex flex-col mb-6 w-28">
           <label
             htmlFor="urnj"
             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -554,7 +554,7 @@ const StockFilters = ({
         </div>
 
         {/* URA Filter */}
-        <div className="relative  flex flex-col mb-6">
+        <div className="relative flex flex-col mb-6 w-28">
           <label
             htmlFor="ura"
             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
@@ -574,7 +574,7 @@ const StockFilters = ({
         </div>
 
         {/* Geiger Filter */}
-        <div className="relative  flex flex-col mb-6">
+        <div className="relative flex flex-col mb-6 w-28">
           <label
             htmlFor="geiger"
             className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"

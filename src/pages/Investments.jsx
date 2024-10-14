@@ -38,7 +38,7 @@ const Investments = () => {
   return (
     <div>
       <Navbar />
-      <div className="w-full mx-auto px-6 md:px-20">
+      <div className="w-full mx-auto px-2 md:px-20">
         {/* Tabs Navigation */}
         <InvestmentTabs
           activeTab={activeTab}

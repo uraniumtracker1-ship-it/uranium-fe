@@ -15,7 +15,7 @@ const PerformanceTableYCPT = ({ performanceTableData }) => {
   ];
 
   return (
-    <div className="overflow-x-auto bg-zinc-800/2 border-zinc-700/40 border mt-10 p-8  rounded-lg w-full">
+    <div className="overflow-x-auto bg-zinc-800/2 border-zinc-700/40 border mt-10 p-2 py-4 md:p-8  rounded-lg w-full">
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-lime1 capitalize">
         Yellow Cake Plc Trust
       </h2>
@@ -31,10 +31,10 @@ const PerformanceTableYCPT = ({ performanceTableData }) => {
                   : "text-white/80"
               }`}
             >
-              <td className="px-6 py-3 text-[14px] font-semibold tracking-[0.5px]">
+              <td className="px-6 py-3 text-[12px] md:text-[14px] font-semibold tracking-[0.5px]">
                 {key}
               </td>
-              <td className="px-6 py-3 text-[14px] text-white/40">
+              <td className="px-6 py-3 text-[12px] md:text-[14px] text-white/40">
                 {data[key]}
               </td>
             </tr>
