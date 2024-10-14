@@ -45,48 +45,6 @@ const Login = () => {
     return valid;
   };
 
-  // const handleSubmit = async (e) => {
-  //   e.preventDefault();
-  //   if (validate()) {
-  //     try {
-  //       const response = await axiosInstance.post(
-  //         "auth/login/",
-  //         {
-  //           email,
-  //           password,
-  //         },
-  //         {
-  //           headers: {
-  //             "Content-Type": "application/json",
-  //           },
-  //           withCredentials: true,
-  //         }
-  //       );
-
-  //       console.log("login-response", response.data);
-
-  //       const accessToken = response.data.access;
-  //       const user = response.data.user;
-  //       setAuth({ accessToken, user }); // stored user details and access token in global context
-
-  //       // Show success toast
-  //       toast.success("Login successful!", {
-  //         position: "top-right",
-  //         autoClose: 3000,
-  //       });
-
-  //       // to redirect user back to the page they were trying to access before being redirected to login
-  //       navigate(from, { replace: true });
-  //     } catch (error) {
-
-  //       console.log("login-error", error)
-  //       setErrors({
-  //         ...errors,
-  //         apiError: error.response?.data?.detail || "Failed to log in",
-  //       });
-  //     }
-  //   }
-  // };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
