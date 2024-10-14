@@ -19,18 +19,14 @@ export const HomeProvider = ({ children }) => {
   const [pricesData, setPricesData] = useState(
     JSON.parse(localStorage.getItem("pricesData")) || null
   );
-  const [gainersLosersData, setGainersLosersData] = useState(
-    JSON.parse(localStorage.getItem("gainersLosersData")) || null
-  );
+
   const [uraniumStocksLatestData, setUraniumStocksLatestData] = useState(
     JSON.parse(localStorage.getItem("uraniumStocksLatestData")) || null
   );
   const [marqueeData, setMarqueeData] = useState(
     JSON.parse(localStorage.getItem("marqueeData")) || null
   );
-  const [insiderTransactionsData, setInsiderTransactionsData] = useState(
-    JSON.parse(localStorage.getItem("insiderTransactionsData")) || null
-  );
+
   const [homeInsiderTransactionsData, setHomeInsiderTransactionsData] =
     useState(
       JSON.parse(localStorage.getItem("homeInsiderTransactionsData")) || null
@@ -72,11 +68,6 @@ export const HomeProvider = ({ children }) => {
 
           await Promise.all([
             fetchAPI("uranium-prices/", setPricesData, "pricesData"),
-            fetchAPI(
-              "gainers-losers/",
-              setGainersLosersData,
-              "gainersLosersData"
-            ),
 
             fetchAPI(
               "uranium-stocks/latest/",
@@ -84,11 +75,7 @@ export const HomeProvider = ({ children }) => {
               "uraniumStocksLatestData"
             ),
             fetchAPI("uranium-stocks/latest/", setMarqueeData, "marqueeData"),
-            fetchAPI(
-              "insider-transactions/",
-              setInsiderTransactionsData,
-              "insiderTransactionsData"
-            ),
+
             fetchAPI(
               "insider-transactions/",
               setHomeInsiderTransactionsData,
@@ -116,10 +103,8 @@ export const HomeProvider = ({ children }) => {
     <HomeContext.Provider
       value={{
         pricesData,
-        gainersLosersData,
         uraniumStocksLatestData,
         marqueeData,
-        insiderTransactionsData,
         homeInsiderTransactionsData,
         tweetsData,
         loading,

@@ -6,27 +6,24 @@ import HomeHero from "../components/HomeHero";
 import HomeLosarsTableSec from "../components/HomeLosersTableSec";
 import HomePriceChart from "../components/HomePriceChart";
 import HomeTableNews from "../components/HomeTableNews";
-// import HomeUraniumBlogs from "../components/HomeUraniumBlogs";
 import UraniumElementOfOpp from "../components/HomeUrElmOfOpportunity";
 import HomeVideoSec from "../components/HomeVideoSec";
 import Marquee from "../components/Marquee";
 import Navbar from "../components/Navbar";
 import { HomeContext } from "../context/HomeContext";
 import Loader from "../components/Loader";
-import HomeUraniumStocksLatest from "../components/HomeUraniumStocksLatest";
 import { VideoProvider } from "../context/VideoContext";
 import HomeInsiderTransactions from "../components/HomeInsiderTransactions";
 
 const Home = () => {
   const {
     pricesData,
-    gainersLosersData,
     marqueeData,
     homeInsiderTransactionsData,
     tweetsData,
     loading,
     error,
-  } = useContext(HomeContext); // Changed homeData to data
+  } = useContext(HomeContext); 
 
   if (loading) {
     return <Loader />;
@@ -44,19 +41,15 @@ const Home = () => {
       <HomeHero homeData={pricesData} />
 
       <HomePriceChart homeData={pricesData} />
-      <HomeTableNews gainersLosersData={gainersLosersData} />
-      <HomeLosarsTableSec gainersLosersData={gainersLosersData} />
-
-      {/* <HomeUraniumStocksLatest
-        uraniumStocksLatestData={uraniumStocksLatestData}
-      /> */}
+      <HomeTableNews />
+      <HomeLosarsTableSec />
       <HomeInsiderTransactions
         insiderTransactionsData={homeInsiderTransactionsData}
       />
       <UraniumElementOfOpp />
       <DidYouKnow />
       <HomeFeaturedNewsTweets
-        tweetsData={tweetsData} // change this to tweet data
+        tweetsData={tweetsData} 
       />
       {/* <HomeUraniumBlogs /> */}
       <VideoProvider>
