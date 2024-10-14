@@ -16,7 +16,8 @@ import { VideoProvider } from "../context/VideoContext";
 import HomeInsiderTransactions from "../components/HomeInsiderTransactions";
 
 const Home = () => {
-  const { pricesData, marqueeData, loading, error } = useContext(HomeContext);
+  const { pricesData, uraniumStocksLatestData, loading, error } =
+    useContext(HomeContext);
 
   if (loading) {
     return <Loader />;
@@ -29,7 +30,7 @@ const Home = () => {
   return (
     <div>
       <Navbar />
-      <Marquee homeData={marqueeData} />
+      <Marquee homeData={uraniumStocksLatestData} />
       <HomeHero homeData={pricesData} />
 
       <HomePriceChart homeData={pricesData} />
