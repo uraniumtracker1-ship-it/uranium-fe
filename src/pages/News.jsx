@@ -1,5 +1,5 @@
 import Navbar from "../components/Navbar";
-import NewsHero from "../components/NewsHero";
+// import NewsHero from "../components/NewsHero";
 import NewsTrending from "../components/NewsTrending";
 import NewsFissionFresh from "../components/NewsFissionFresh";
 import NewsChainReaction from "../components/NewsChainReaction";
@@ -12,19 +12,7 @@ import NewsStockNews from "../components/NewsStockNews";
 import NewsHero2 from "../components/NewsHero2";
 
 const News = () => {
-  const {
-    iaeaData,
-    nucnetData,
-    worldNuclearData,
-    miningComData,
-    northernMinerData,
-    pressReleaseData,
-    informKzData,
-    latestNewsData,
-    stockNews,
-    loading,
-    error,
-  } = useContext(NewsContext); // Correct context usage
+  const { latestNewsData, loading, error } = useContext(NewsContext); // Correct context usage
 
   if (loading) {
     return <Loader />;
@@ -45,21 +33,16 @@ const News = () => {
           <NewsTrending newsData={latestNewsData} />
         </div>
         <div className="w-full md:w-[60%] overflow-auto -mt-20 md:mt-0">
-          <NewsPressRelease newsData={pressReleaseData} />
+          <NewsPressRelease />
         </div>
       </div>
-      <NewsStockNews newsData={stockNews} />
+      <NewsStockNews />
       <NewsFissionFresh
         newsData={latestNewsData}
         northernMinerData={latestNewsData} //sending isNewsDataValid as northernMinerData
       />
 
-      <NewsChainReaction
-        newsData={latestNewsData}
-        // northernMinerData={northernMinerData}
-        // informKzData={informKzData}
-        // iaeaData={iaeaData}
-      />
+      <NewsChainReaction newsData={latestNewsData} />
       <Footer />
     </div>
   );
