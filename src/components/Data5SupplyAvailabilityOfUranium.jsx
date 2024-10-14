@@ -90,7 +90,7 @@ const Data5SupplyAvailabilityOfUranium = () => {
   };
 
   return (
-    <div className="w-full pb-20 px-1 md:px-20">
+    <div className="w-full pb-20 px-6 md:px-20">
       {/* Heading */}
       <h1 className="font-semibold frank text-white text-start text-[16px] md:text-[24px] mt- pt-1 w-fit">
         Availability Of Uranium
