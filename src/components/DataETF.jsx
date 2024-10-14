@@ -6,12 +6,15 @@ import ETFCombineChart from "./ETFCombineChart";
 
 const DataETF = ({ etfChartData }) => {
   return (
-    <div id="etf" className="border- border-white/10 pb-0 pt-8 mb-[-6.9rem] rounded-md">
-      <h2 className="flex items-center px-1 md:px-20 text-[1rem] md:text-[1.6rem] frank mb-2 lg:mb-3 font-semibold text-white capitalize">
+    <div
+      id="etf"
+      className="border- border-white/10 pb-28 pt-8 mb-[-6.9rem] rounded-md"
+    >
+      <h2 className="flex items-center px-6 md:px-20 text-[1rem] md:text-[1.6rem] frank mb-2 lg:mb-3 font-semibold text-white capitalize">
         <i className="ri-menu-4-fill text-lime1 mr-[7px]"></i>
         ETF/Trust Holdings
       </h2>
-      <p className="text-white/90 px-1 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-16">
+      <p className="text-white/90 px-6 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-16">
         The ETF/Trust Holdings charts provide a comprehensive overview of key
         financial data and performance metrics for investors. Starting with the
         ETF price information, the data reflects the real-time market movements,
