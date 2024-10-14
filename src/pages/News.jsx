@@ -12,12 +12,7 @@ import NewsStockNews from "../components/NewsStockNews";
 import NewsHero2 from "../components/NewsHero2";
 
 const News = () => {
-  const {
-    latestNewsData,
-    stockNews,
-    loading,
-    error,
-  } = useContext(NewsContext); // Correct context usage
+  const { latestNewsData, loading, error } = useContext(NewsContext); // Correct context usage
 
   if (loading) {
     return <Loader />;
@@ -41,15 +36,13 @@ const News = () => {
           <NewsPressRelease />
         </div>
       </div>
-      <NewsStockNews newsData={stockNews} />
+      <NewsStockNews />
       <NewsFissionFresh
         newsData={latestNewsData}
         northernMinerData={latestNewsData} //sending isNewsDataValid as northernMinerData
       />
 
-      <NewsChainReaction
-        newsData={latestNewsData}
-      />
+      <NewsChainReaction newsData={latestNewsData} />
       <Footer />
     </div>
   );
