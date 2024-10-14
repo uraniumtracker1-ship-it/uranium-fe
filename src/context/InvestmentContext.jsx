@@ -6,9 +6,9 @@ export const InvestmentContext = createContext();
 
 // Create a provider component for Investments
 export const InvestmentProvider = ({ children }) => {
-  const [data, setData] = useState(null);
+  // const [data, setData] = useState(null);
   // const [stocksInvestmentsTable, setStocksInvestmentsTable] = useState(null);
-  const [uraniumStocksTable, setUraniumStocksTable] = useState(null);
+  // const [uraniumStocksTable, setUraniumStocksTable] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   // const [insiderTransactionsData, setInsiderTransactionsData] = useState(null);
@@ -32,19 +32,10 @@ export const InvestmentProvider = ({ children }) => {
         };
 
         await Promise.all([
-          fetchAPI("investment-page/", setData),
+          // fetchAPI("investment-page/", setData),
           // fetchAPI("investment-uranium-stocks/", setStocksInvestmentsTable),
-          fetchAPI("uranium-stocks/latest/", setUraniumStocksTable),
-          // fetchAPI(
-          //   "canada-insider-transactions/",
-          //   setInsiderTransactionsData,
-          //   "insiderTransactionsData"
-          // ),
-          // fetchAPI(
-          //   "us-insider-transactions/",
-          //   setInsiderTransactions2Data,
-          //   "insiderTransactionsData2"
-          // ),
+          // fetchAPI("uranium-stocks/latest/", setUraniumStocksTable),
+
           fetchAPI("performance-table/", setPerformanceTableData),
 
           fetchAPI("most-followed-stocks/", setMostFollowedSrocksdata),
@@ -63,11 +54,8 @@ export const InvestmentProvider = ({ children }) => {
   return (
     <InvestmentContext.Provider
       value={{
-        data,
-        uraniumStocksTable,
-        // stocksInvestmentsTable,
-        // insiderTransactionsData, //canada
-        // insiderTransactions2Data, //US
+        // data,
+        // uraniumStocksTable,
         performanceTableData,
         mostFollowedSrocksdata,
         loading,
