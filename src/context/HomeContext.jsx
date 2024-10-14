@@ -39,6 +39,10 @@ export const HomeProvider = ({ children }) => {
   const [insiderTransactionsData, setInsiderTransactionsData] = useState(
     JSON.parse(localStorage.getItem("insiderTransactionsData")) || null
   );
+  const [homeInsiderTransactionsData, setHomeInsiderTransactionsData] =
+    useState(
+      JSON.parse(localStorage.getItem("homeInsiderTransactionsData")) || null
+    );
   const [tweetsData, setTweetsData] = useState(
     JSON.parse(localStorage.getItem("tweetsData")) || null
   );
@@ -103,6 +107,11 @@ export const HomeProvider = ({ children }) => {
               setInsiderTransactionsData,
               "insiderTransactionsData"
             ),
+            fetchAPI(
+              "insider-transactions/",
+              setHomeInsiderTransactionsData,
+              "homeInsiderTransactionsData"
+            ),
             fetchAPI("twitter-data/", setTweetsData, "tweetsData"),
           ]);
 
@@ -132,6 +141,7 @@ export const HomeProvider = ({ children }) => {
         uraniumStocksLatestData,
         marqueeData,
         insiderTransactionsData,
+        homeInsiderTransactionsData,
         tweetsData,
         loading,
         error,

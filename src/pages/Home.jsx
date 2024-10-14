@@ -26,7 +26,7 @@ const Home = () => {
     informKZNewsData, // Add informKZNewsData here
     newsArticlesData,
     uraniumStocksLatestData,
-    insiderTransactionsData,
+    insiderTransactionsData,homeInsiderTransactionsData,
     tweetsData,
     loading,
     error,
@@ -39,6 +39,7 @@ const Home = () => {
   if (error) {
     return <div>Error: {error.message}</div>;
   }
+  console.log('homeInsiderTransactionsData: ', homeInsiderTransactionsData)
 
   return (
     <div>
@@ -60,7 +61,7 @@ const Home = () => {
         uraniumStocksLatestData={uraniumStocksLatestData}
       /> */}
       <HomeInsiderTransactions
-        insiderTransactionsData={insiderTransactionsData}
+        insiderTransactionsData={homeInsiderTransactionsData}
       />
       <UraniumElementOfOpp />
       <DidYouKnow />

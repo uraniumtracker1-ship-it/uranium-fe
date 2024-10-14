@@ -7,7 +7,7 @@ export const InvestmentContext = createContext();
 // Create a provider component for Investments
 export const InvestmentProvider = ({ children }) => {
   const [data, setData] = useState(null);
-  const [stocksInvestmentsTable, setStocksInvestmentsTable] = useState(null);
+  // const [stocksInvestmentsTable, setStocksInvestmentsTable] = useState(null);
   const [uraniumStocksTable, setUraniumStocksTable] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -33,7 +33,7 @@ export const InvestmentProvider = ({ children }) => {
 
         await Promise.all([
           fetchAPI("investment-page/", setData),
-          fetchAPI("investment-uranium-stocks/", setStocksInvestmentsTable),
+          // fetchAPI("investment-uranium-stocks/", setStocksInvestmentsTable),
           fetchAPI("uranium-stocks/latest/", setUraniumStocksTable),
           // fetchAPI(
           //   "canada-insider-transactions/",
@@ -65,7 +65,7 @@ export const InvestmentProvider = ({ children }) => {
       value={{
         data,
         uraniumStocksTable,
-        stocksInvestmentsTable,
+        // stocksInvestmentsTable,
         // insiderTransactionsData, //canada
         // insiderTransactions2Data, //US
         performanceTableData,

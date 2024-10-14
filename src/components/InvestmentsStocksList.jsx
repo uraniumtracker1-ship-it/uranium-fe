@@ -1,88 +1,5 @@
-// import Pagination from "./InvestmentsStockListPagination";
-// import StockFilters from "./InvestmentsStocksTableFilters";
-// import InvestmentsStocksTable from "./InvestmentsStocksTable";
-// import useStockFilterHandlers from "./StockFilterHandlers"; // Import the filter handlers
-
-// const PAGE_SIZE = 15;
-
-// const InvestmentsStocksList = ({ stocksInvestmentsTable }) => {
-//   // If stocksInvestmentsTable is null, undefined, or empty, provide a fallback value
-//   const safeStocksInvestmentsTable = stocksInvestmentsTable || [];
-
-//   const {
-//     filteredByAllCriteria,
-//     currentPage,
-//     setCurrentPage,
-//     selectedTypes,
-//     selectedExchanges,
-//     selectedCountries,
-//     selectedMineCountries,
-//     selectedMarketCap,
-//     selectedYTD,
-//     handleTypeChange,
-//     handleExchangeChange,
-//     handleCountryChange,
-//     handleMineLocationChange,
-//     handleMarketCapChange,
-//     handleYTDChange,
-//   } = useStockFilterHandlers(safeStocksInvestmentsTable); // Use the safe fallback value
-
-//   const totalPages = Math.ceil(filteredByAllCriteria.length / PAGE_SIZE);
-//   const displayedData = filteredByAllCriteria.slice(
-//     (currentPage - 1) * PAGE_SIZE,
-//     currentPage * PAGE_SIZE
-//   );
-
-//   const getColorClass = (value) => (value < 0 ? "text-red-500" : "text-lime1");
-
-//   return (
-//     <div id="investment" className="w-full bg-zinc-800/30 p-8 rounded-md mb-24">
-//       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-white capitalize">
-//         Investment Stocks
-//       </h2>
-
-//       {/* Display a message if there's no data */}
-//       {safeStocksInvestmentsTable.length === 0 ? (
-//         <p className="text-white/50">No investment stocks available.</p>
-//       ) : (
-//         <>
-//           {/* Filter Section */}
-//           <StockFilters
-//             selectedTypes={selectedTypes}
-//             selectedExchanges={selectedExchanges}
-//             selectedCountries={selectedCountries}
-//             selectedMineCountries={selectedMineCountries}
-//             selectedMarketCap={selectedMarketCap}
-//             selectedYTD={selectedYTD}
-//             handleTypeChange={handleTypeChange}
-//             handleExchangeChange={handleExchangeChange}
-//             handleCountryChange={handleCountryChange}
-//             handleMineLocationChange={handleMineLocationChange}
-//             handleMarketCapChange={handleMarketCapChange}
-//             handleYTDChange={handleYTDChange}
-//           />
-
-//           {/* Stocks Table */}
-//           <InvestmentsStocksTable
-//             displayedData={displayedData}
-//             getColorClass={getColorClass}
-//           />
-
-//           {/* Pagination */}
-//           <Pagination
-//             currentPage={currentPage}
-//             totalPages={totalPages}
-//             onPageChange={setCurrentPage}
-//           />
-//         </>
-//       )}
-//     </div>
-//   );
-// };
-
-// export default InvestmentsStocksList;
-
-import React from "react";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 import Pagination from "./InvestmentsStockListPagination";
 import StockFilters from "./InvestmentsStocksTableFilters";
 import InvestmentsStocksTable from "./InvestmentsStocksTable";
@@ -90,8 +7,10 @@ import useStockFilterHandlers from "./StockFilterHandlers";
 
 const PAGE_SIZE = 15;
 
-const InvestmentsStocksList = ({ stocksInvestmentsTable }) => {
-  const safeStocksInvestmentsTable = stocksInvestmentsTable || [];
+const InvestmentsStocksList = () => {
+  const [stocksInvestmentsTable, setStocksInvestmentsTable] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   const {
     filteredByAllCriteria,
@@ -117,7 +36,7 @@ const InvestmentsStocksList = ({ stocksInvestmentsTable }) => {
     handleUrnjFilterChange,
     handleUraFilterChange,
     handleGeigerFilterChange,
-  } = useStockFilterHandlers(safeStocksInvestmentsTable);
+  } = useStockFilterHandlers(stocksInvestmentsTable);
 
   const totalPages = Math.ceil(filteredByAllCriteria.length / PAGE_SIZE);
   const displayedData = filteredByAllCriteria.slice(
@@ -127,13 +46,44 @@ const InvestmentsStocksList = ({ stocksInvestmentsTable }) => {
 
   const getColorClass = (value) => (value < 0 ? "text-red-500" : "text-lime1");
 
+  // Fetch stock data from the API
+  const fetchStocksData = async () => {
+    setLoading(true);
+    try {
+      const response = await axios.get(
+        "https://web-production-d96b.up.railway.app/api/investment-uranium-stocks/"
+      ); // Replace with your API URL
+      setStocksInvestmentsTable(response.data); // Assuming the data is in the correct format
+    } catch (err) {
+      setError(err);
+      console.error(
+        "Error fetching stock data: ",
+        err.response ? err.response.data : err.message
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchStocksData();
+  }, []);
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error) {
+    return <div>Error fetching data: {error.message}</div>;
+  }
+
   return (
     <div id="investment" className="w-full bg-zinc-800/30 p-8 rounded-md mb-24">
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-white capitalize">
         Investment Stocks
       </h2>
 
-      {safeStocksInvestmentsTable.length === 0 ? (
+      {stocksInvestmentsTable.length === 0 ? (
         <p className="text-white/50">No investment stocks available.</p>
       ) : (
         <>
