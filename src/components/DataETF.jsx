@@ -4,9 +4,12 @@ import TableETF from "./TableETF";
 import ETFCharts from "./ETFCharts";
 import ETFCombineChart from "./ETFCombineChart";
 
-const DataETF = ({ etfData, etfChartData }) => {
+const DataETF = ({ etfChartData }) => {
   return (
-    <div id="etf" className="border- border-white/10 pb-0 pt-8 mb-[-6.9rem] rounded-md">
+    <div
+      id="etf"
+      className="border- border-white/10 pb-0 pt-8 mb-[-6.9rem] rounded-md"
+    >
       <h2 className="flex items-center px-1 md:px-20 text-[1rem] md:text-[1.6rem] frank mb-2 lg:mb-3 font-semibold text-white capitalize">
         <i className="ri-menu-4-fill text-lime1 mr-[7px]"></i>
         ETF/Trust Holdings
@@ -30,7 +33,7 @@ const DataETF = ({ etfData, etfChartData }) => {
         </div>
 
         <div className="bg-zinc-800/20 py-16 md:py-28 px-1 md:px-20">
-          <Data4ETFChart data={etfData} />
+          <Data4ETFChart />
         </div>
       </div>
     </div>

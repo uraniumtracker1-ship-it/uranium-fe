@@ -26,7 +26,7 @@ const Data = () => {
     globalPolicyData,
     aiDataCenterData,
     nucleaReactorData,
-    etfData,
+    // etfData,
     etfChartData,
     spotPriceData,
     loading,
@@ -49,30 +49,6 @@ const Data = () => {
 
       <div className=" md:pb-28 md:pt-7 grid gap-y-8">
         {/* Render components based on the selected category */}
-        {/* {selectedCategory === "all" ? (
-          <>
-            <DataPricePremiums
-              pricesData={pricesData}
-              bullMarketData={bullMarketData}
-              swuData={swuData}
-              pjmData={pjmData}
-              nuclearElectricityData={nuclearElectricityData}
-            />
-            <DataDemandDatabase
-              reactorNuclearData={reactorNuclearData}
-              reactorOperableData={reactorOperableData}
-              electricityDemandData={electricityDemandData}
-              nationsCommittingData={nationsCommittingData}
-              globalPolicyData={globalPolicyData}
-              aiDataCenterData={aiDataCenterData}
-              nucleaReactorData={nucleaReactorData}
-            />
-            <DataSupply />
-
-            <DataETF etfData={etfData} etfChartData={etfChartData} />
-            <DataMiscelaneous nationsCommittingData={nationsCommittingData} />
-          </>
-        ) : null} */}
 
         {selectedCategory === "pricepremium" ? (
           <DataPricePremiums
@@ -100,7 +76,7 @@ const Data = () => {
         {selectedCategory === "supply" ? <DataSupply /> : null}
 
         {selectedCategory === "etf" ? (
-          <DataETF etfData={etfData} etfChartData={etfChartData} />
+          <DataETF etfChartData={etfChartData} />
         ) : null}
 
         {selectedCategory === "miscelaneous" ? (

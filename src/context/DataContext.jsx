@@ -45,7 +45,7 @@ export const DataProvider = ({ children }) => {
           axios.get(`${apiUrl}/other-demand/global-policy/`),
           axios.get(`${apiUrl}/other-demand/ai-data-center/`),
           axios.get(`${apiUrl}/other-demand/nuclear-reactor/`),
-          axios.get(`${apiUrl}/api/etfdata/`),
+          // axios.get(`${apiUrl}/api/etfdata/`),
           axios.get(`${apiUrl}/api/etf-chart-data/`),
           axios.get(`${apiUrl}/api/spot-price-inner-chart/`),
         ]);
@@ -63,9 +63,9 @@ export const DataProvider = ({ children }) => {
         setGlobalPolicyData(responses[9].data);
         setAiDataCenterData(responses[10].data);
         setNucleaReactorData(responses[11].data);
-        setEtfData(responses[12].data);
-        setEtfChartData(responses[13].data);
-        setSpotPriceData(responses[14].data);
+        // setEtfData(responses[12].data);
+        setEtfChartData(responses[12].data);
+        setSpotPriceData(responses[13].data);
       } catch (err) {
         setError(err);
         console.error("Error fetching data: ", err);

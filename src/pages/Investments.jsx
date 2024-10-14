@@ -30,9 +30,9 @@ const Investments = () => {
     error,
   } = useContext(InvestmentContext);
 
-  const { etfChartData, etfData } = useContext(DataContext);
+  const { etfChartData } = useContext(DataContext);
 
-  console.log(etfData);
+  // console.log(etfData);
 
   const [activeTab, setActiveTab] = useState("performers");
 
@@ -133,7 +133,7 @@ const Investments = () => {
               <ETFCombineChart data={etfChartData} />
 
               <div className="bg-zinc-800/20 mt-24 p-1 md:p-5">
-                <Data4ETFChart data={etfData} />
+                <Data4ETFChart />
               </div>
               {/* <InvestmentsETFTable /> */}
 

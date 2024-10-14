@@ -1,8 +1,50 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 
-const Data4ETFChart = ({ data }) => {
-  if (!data || !Array.isArray(data) || data.length === 0) {
+const Data4ETFChart = () => {
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          "https://web-production-d96b.up.railway.app/api/etfdata/" // replace with your actual API endpoint
+        );
+
+        if (!response.ok) {
+          // Handle HTTP errors
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const contentType = response.headers.get("content-type");
+        if (!contentType || !contentType.includes("application/json")) {
+          // Check if the response is JSON
+          throw new Error("Received non-JSON response");
+        }
+
+        const result = await response.json();
+        setData(result);
+      } catch (error) {
+        setError(error.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  if (loading) {
     return <div className="text-white">Loading data...</div>;
+  }
+
+  if (error) {
+    return <div className="text-red-500">{error}</div>;
+  }
+
+  if (!data || !Array.isArray(data) || data.length === 0) {
+    return <div className="text-white">No data available.</div>;
   }
 
   return (
@@ -11,15 +53,11 @@ const Data4ETFChart = ({ data }) => {
         const {
           headers = {},
           top_10_holdings: topHoldings = [],
-          sector_weightings: sectorWeightings = [],
-          portfolio_composition: portfolioComposition = {},
-          equity_holdings: equityHoldings = {},
           description = {},
-          overview = {},
         } = etfData || {};
 
         return (
-          <div key={index} className="bg- y-6 rounded-lg bg-black1 p-6 px-8">
+          <div key={index} className="bg-black1 rounded-lg p-6 px-8">
             {/* ETF Overview */}
             <h2 className="flex items-center text-[1rem] md:text-[1.6rem] ml-[-7px] frank mb-6 lg:mb-6 font-semibold text-lime1 capitalize">
               <i className="ri-color-filter-fill text-lime1 mr-2 ml-2"></i>
@@ -40,8 +78,8 @@ const Data4ETFChart = ({ data }) => {
             <p className="text-md font-semibold mb-3">
               {headers["Exchange Info"] || "Exchange Info Not Available"}
             </p>
-            <h2 className=" font-semibold mb-1">ETF Summary</h2>
-            <p className=" text-white/40 text-[15px] md:text-[14px] leading-6 mt-1 font-light mb-4 md:mb-6">
+            <h2 className="font-semibold mb-1">ETF Summary</h2>
+            <p className="text-white/40 text-[15px] md:text-[14px] leading-6 mt-1 font-light mb-4 md:mb-6">
               {description["ETF Summary"] || "ETF Summary Not Available"}
             </p>
 
