@@ -1,6 +1,35 @@
+import { useState, useEffect } from "react";
 import TableInsiderTransactions from "./TableInsiderTransactions";
 
-const HomeInsiderTransactions = ({ insiderTransactionsData }) => {
+const HomeInsiderTransactions = () => {
+  const [insiderTransactionsData, setInsiderTransactionsData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  // Fetch data from API
+  useEffect(() => {
+    const fetchInsiderTransactions = async () => {
+      try {
+        const response = await fetch(
+          "https://web-production-d96b.up.railway.app/api/insider-transactions/"
+        ); // Replace with your API endpoint
+        if (!response.ok) {
+          throw new Error("Failed to fetch data");
+        }
+        const data = await response.json();
+        setInsiderTransactionsData(data);
+      } catch (error) {
+        console.error("Error fetching insider transactions data:", error);
+        setError("Failed to load data. Please try again later.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchInsiderTransactions();
+  }, []);
+
+  // Check if data is available and is an array with items
   const isDataAvailable =
     insiderTransactionsData &&
     Array.isArray(insiderTransactionsData) &&
@@ -13,7 +42,11 @@ const HomeInsiderTransactions = ({ insiderTransactionsData }) => {
         Uranium Insider Transactions
       </h2>
 
-      {isDataAvailable ? (
+      {loading ? (
+        <div className="text-white">Loading...</div>
+      ) : error ? (
+        <div className="text-red-500">{error}</div>
+      ) : isDataAvailable ? (
         <>
           <TableInsiderTransactions
             homeData={insiderTransactionsData}

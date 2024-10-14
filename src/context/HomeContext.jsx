@@ -5,8 +5,8 @@ import axios from "axios";
 export const HomeContext = createContext();
 
 // Expiration time in milliseconds (e.g., 1 hour = 3600000ms)
-// const EXPIRATION_TIME = 60 * 60 * 1000; // 1 hour
-const EXPIRATION_TIME = 30 * 1000; // 30 seconds
+const EXPIRATION_TIME = 60 * 60 * 1000; // 1 hour
+// const EXPIRATION_TIME = 30 * 1000; // 30 seconds
 
 // Function to check if cached data has expired
 const isDataExpired = (timestamp) => {
@@ -19,35 +19,10 @@ export const HomeProvider = ({ children }) => {
   const [pricesData, setPricesData] = useState(
     JSON.parse(localStorage.getItem("pricesData")) || null
   );
-  const [gainersLosersData, setGainersLosersData] = useState(
-    JSON.parse(localStorage.getItem("gainersLosersData")) || null
-  );
-  const [latestCompanyNewsData, setLatestCompanyNewsData] = useState(
-    JSON.parse(localStorage.getItem("latestCompanyNewsData")) || null
-  );
-  const [informKZNewsData, setInformKZNewsData] = useState(
-    JSON.parse(localStorage.getItem("informKZNewsData")) || null
-  );
-  const [newsArticlesData, setNewsArticlesData] = useState(
-    JSON.parse(localStorage.getItem("newsArticlesData")) || null
-  );
+
   const [uraniumStocksLatestData, setUraniumStocksLatestData] = useState(
     JSON.parse(localStorage.getItem("uraniumStocksLatestData")) || null
   );
-  const [marqueeData, setMarqueeData] = useState(
-    JSON.parse(localStorage.getItem("marqueeData")) || null
-  );
-  const [insiderTransactionsData, setInsiderTransactionsData] = useState(
-    JSON.parse(localStorage.getItem("insiderTransactionsData")) || null
-  );
-  const [homeInsiderTransactionsData, setHomeInsiderTransactionsData] =
-    useState(
-      JSON.parse(localStorage.getItem("homeInsiderTransactionsData")) || null
-    );
-  const [tweetsData, setTweetsData] = useState(
-    JSON.parse(localStorage.getItem("tweetsData")) || null
-  );
-
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -81,39 +56,12 @@ export const HomeProvider = ({ children }) => {
 
           await Promise.all([
             fetchAPI("uranium-prices/", setPricesData, "pricesData"),
-            fetchAPI(
-              "gainers-losers/",
-              setGainersLosersData,
-              "gainersLosersData"
-            ),
-            fetchAPI(
-              "news-articles/?limit=4&site_name=MINING.COM",
-              setLatestCompanyNewsData,
-              "latestCompanyNewsData"
-            ),
-            fetchAPI(
-              "news-articles/?limit=4&site_name=INFORM_KZ",
-              setInformKZNewsData,
-              "informKZNewsData"
-            ),
-            fetchAPI("news-articles/", setNewsArticlesData, "newsArticlesData"),
+
             fetchAPI(
               "uranium-stocks/latest/",
               setUraniumStocksLatestData,
               "uraniumStocksLatestData"
             ),
-            fetchAPI("uranium-stocks/latest/", setMarqueeData, "marqueeData"),
-            fetchAPI(
-              "insider-transactions/",
-              setInsiderTransactionsData,
-              "insiderTransactionsData"
-            ),
-            fetchAPI(
-              "insider-transactions/",
-              setHomeInsiderTransactionsData,
-              "homeInsiderTransactionsData"
-            ),
-            fetchAPI("twitter-data/", setTweetsData, "tweetsData"),
           ]);
 
           localStorage.setItem("cacheTimestamp", new Date().getTime());
@@ -135,15 +83,7 @@ export const HomeProvider = ({ children }) => {
     <HomeContext.Provider
       value={{
         pricesData,
-        gainersLosersData,
-        latestCompanyNewsData,
-        informKZNewsData,
-        newsArticlesData,
         uraniumStocksLatestData,
-        marqueeData,
-        insiderTransactionsData,
-        homeInsiderTransactionsData,
-        tweetsData,
         loading,
         error,
       }}
