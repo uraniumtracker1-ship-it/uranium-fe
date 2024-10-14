@@ -1,15 +1,23 @@
 import React, { useState } from "react";
 import Chart from "react-apexcharts";
+import { PiSolarPanelFill } from "react-icons/pi";
+import { PiNuclearPlantLight } from "react-icons/pi";
+import { MdOutlineWindPower } from "react-icons/md";
+import { PiSpinnerBallDuotone } from "react-icons/pi";
+import { RiLeafLine } from "react-icons/ri";
+import { LiaFlaskSolid } from "react-icons/lia";
+import { RiOilLine } from "react-icons/ri";
+import { GiCoalPile } from "react-icons/gi";
 
 const mortalityData = [
-  { source: "Solar", rate: 0.02 },
-  { source: "Nuclear", rate: 0.03 },
-  { source: "Wind", rate: 0.04 },
-  { source: "Hydro", rate: 1.3 },
-  { source: "Natural Gas", rate: 2.8 },
-  { source: "Biomass", rate: 4.6 },
-  { source: "Oil", rate: 18.4 },
-  { source: "Coal", rate: 24.6 },
+  {icon: <PiSolarPanelFill/> , source: "Solar", rate: 0.02 },
+  {icon: <PiNuclearPlantLight/> , source: "Nuclear", rate: 0.03 },
+  {icon: <MdOutlineWindPower/> , source: "Wind", rate: 0.04 },
+  {icon: <PiSpinnerBallDuotone/> , source: "Hydro", rate: 1.3 },
+  {icon: <RiLeafLine/> , source: "Natural Gas", rate: 2.8 },
+  {icon: <LiaFlaskSolid/> , source: "Biomass", rate: 4.6 },
+  {icon: <RiOilLine/> , source: "Oil", rate: 18.4 },
+  {icon: <GiCoalPile/> , source: "Coal", rate: 24.6 },
 ];
 
 const Data3DrivingForcesSafe = () => {
@@ -125,6 +133,9 @@ const Data3DrivingForcesSafe = () => {
             <thead>
               <tr>
                 <th className="px-4 py-2 text-white/90 text-[13px] border-b border-white/5 text-left">
+                  
+                </th>
+                <th className="px-4 py-2 text-white/90 text-[13px] border-b border-white/5 text-left">
                   Energy Source
                 </th>
                 <th className="px-4 py-2 text-white/90 text-[13px] border-b border-white/5 text-left">
@@ -135,6 +146,9 @@ const Data3DrivingForcesSafe = () => {
             <tbody>
               {mortalityData.map((item, index) => (
                 <tr key={index}>
+                  <td className="border-b border-white/5 font-normal text-[15px] px-8 py-[6px] text-white/40">
+                    {item.icon}
+                  </td>
                   <td className="border-b border-white/5 font-normal text-[13px] px-4 py-[6px] text-white/40">
                     {item.source}
                   </td>
