@@ -18,7 +18,7 @@ export const DataProvider = ({ children }) => {
   const [globalPolicyData, setGlobalPolicyData] = useState(null);
   const [aiDataCenterData, setAiDataCenterData] = useState(null);
   const [nucleaReactorData, setNucleaReactorData] = useState(null);
-  const [etfData, setEtfData] = useState(null);
+  // const [etfData, setEtfData] = useState(null);
   const [etfChartData, setEtfChartData] = useState(null);
   const [spotPriceData, setSpotPriceData] = useState(null);
 
@@ -92,7 +92,7 @@ export const DataProvider = ({ children }) => {
         globalPolicyData,
         aiDataCenterData,
         nucleaReactorData,
-        etfData,
+        // etfData,
         etfChartData,
         spotPriceData,
         loading,
