@@ -1,19 +1,4 @@
-import { useContext } from "react";
-import Loader from "./Loader";
-import { InvestmentContext } from "../context/InvestmentContext";
-
-const PerformanceTableSPUT = () => {
-  const { performanceTableData, loading, error } =
-    useContext(InvestmentContext);
-
-  if (loading) {
-    return <Loader />;
-  }
-
-  if (error) {
-    return <div>Error: {error.message}</div>;
-  }
-
+const PerformanceTableSPUT = ({ performanceTableData }) => {
   // Destructuring data for easier reference
   const data = performanceTableData?.sprott_physical_uranium_trust; // Using optional chaining
 

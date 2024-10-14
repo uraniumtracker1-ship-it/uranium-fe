@@ -1,19 +1,4 @@
-import { useContext } from "react";
-import Loader from "./Loader";
-import { InvestmentContext } from "../context/InvestmentContext";
-
-const PerformanceTableYCPT = () => {
-  const { performanceTableData, loading, error } =
-    useContext(InvestmentContext);
-
-  if (loading) {
-    return <Loader />;
-  }
-
-  if (error) {
-    return <div>Error: {error.message}</div>;
-  }
-
+const PerformanceTableYCPT = ({ performanceTableData }) => {
   // Destructuring data for easier reference
   const data = performanceTableData?.yellow_cake_plc_trust; // Using optional chaining
 

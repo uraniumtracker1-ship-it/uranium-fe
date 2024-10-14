@@ -1,6 +1,5 @@
 import Navbar from "../components/Navbar";
 import InvestmentsMostFollowed from "../components/InvestmentsMostFollowed";
-// import InvestmentUraniumTable from "../components/InvestmentsUraniumTable";
 import InvestmentsStocksList from "../components/InvestmentsStocksList";
 import Footer from "../components/Footer";
 import Loader from "../components/Loader";
@@ -11,16 +10,13 @@ import { DataContext } from "../context/DataContext";
 import Data4ETFChart from "../components/Data4ETFChart";
 import ETFCombineChart from "../components/ETFCombineChart";
 import InvestmentsInsiderTransaction2 from "../components/InvestmentsInsiderTransaction2";
-import PerformanceTableSPUT from "../components/PerformanceTableSPUT";
-import PerformanceTableYCPT from "../components/PerformanceTableYCPT";
+import InvestmentsETFPerformanceTable from "../components/InvestmentsETFPerformanceTable";
 
 const Investments = () => {
   const { mostFollowedSrocksdata, loading, error } =
     useContext(InvestmentContext);
 
   const { etfChartData } = useContext(DataContext);
-
-  // console.log(etfData);
 
   const [activeTab, setActiveTab] = useState("performers");
 
@@ -78,10 +74,7 @@ const Investments = () => {
                 <Data4ETFChart />
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                <PerformanceTableSPUT />
-                <PerformanceTableYCPT />
-              </div>
+              <InvestmentsETFPerformanceTable />
             </div>
           )}
         </div>

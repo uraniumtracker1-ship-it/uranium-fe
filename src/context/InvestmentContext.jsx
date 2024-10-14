@@ -11,10 +11,7 @@ export const InvestmentProvider = ({ children }) => {
   // const [uraniumStocksTable, setUraniumStocksTable] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  // const [insiderTransactionsData, setInsiderTransactionsData] = useState(null);
-  const [performanceTableData, setPerformanceTableData] = useState(null);
   const [mostFollowedSrocksdata, setMostFollowedSrocksdata] = useState(null);
-  // const [insiderTransactions2Data, setInsiderTransactions2Data] = useState(null);
 
   const apiUrl = "https://web-production-d96b.up.railway.app/api";
 
@@ -36,8 +33,6 @@ export const InvestmentProvider = ({ children }) => {
           // fetchAPI("investment-uranium-stocks/", setStocksInvestmentsTable),
           // fetchAPI("uranium-stocks/latest/", setUraniumStocksTable),
 
-          fetchAPI("performance-table/", setPerformanceTableData),
-
           fetchAPI("most-followed-stocks/", setMostFollowedSrocksdata),
         ]);
 
@@ -56,7 +51,6 @@ export const InvestmentProvider = ({ children }) => {
       value={{
         // data,
         // uraniumStocksTable,
-        performanceTableData,
         mostFollowedSrocksdata,
         loading,
         error,
