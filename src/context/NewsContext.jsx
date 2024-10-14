@@ -17,7 +17,7 @@ export const NewsProvider = ({ children }) => {
         // Fetching all data concurrently
         const [latestNewsRes] = await axios.all([
           axios.get(
-            `https://web-production-d96b.up.railway.app/api/news-articles/?limit=62`
+            `https://web-production-d96b.up.railway.app/api/news-articles/?limit=30`
           ),
         ]);
 
