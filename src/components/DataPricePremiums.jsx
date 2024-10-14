@@ -44,13 +44,13 @@ const DataPricePremiums = ({
           {/* <Data1PJMResource data={pjmData} />{" "} */}
           <Data1PJM2Resource />
         </a>
-        <a href="/swu">
+        {/* <a href="/swu">
           <Data1SWUOver data={swuData} />
-        </a>
+        </a> */}
 
-        <a href="/enrichment-conversion">
+        {/* <a href="/enrichment-conversion">
           <Data1EnrichmentConversion />
-        </a>
+        </a> */}
       </div>
 
       <div className="-mb-[10.9rem]">
