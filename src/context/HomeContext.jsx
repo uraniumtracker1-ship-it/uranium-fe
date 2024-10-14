@@ -26,9 +26,6 @@ export const HomeProvider = ({ children }) => {
   const [marqueeData, setMarqueeData] = useState(
     JSON.parse(localStorage.getItem("marqueeData")) || null
   );
-  const [tweetsData, setTweetsData] = useState(
-    JSON.parse(localStorage.getItem("tweetsData")) || null
-  );
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -70,7 +67,6 @@ export const HomeProvider = ({ children }) => {
               "uraniumStocksLatestData"
             ),
             fetchAPI("uranium-stocks/latest/", setMarqueeData, "marqueeData"),
-            fetchAPI("twitter-data/", setTweetsData, "tweetsData"),
           ]);
 
           localStorage.setItem("cacheTimestamp", new Date().getTime());
@@ -94,7 +90,6 @@ export const HomeProvider = ({ children }) => {
         pricesData,
         uraniumStocksLatestData,
         marqueeData,
-        tweetsData,
         loading,
         error,
       }}

@@ -16,8 +16,7 @@ import { VideoProvider } from "../context/VideoContext";
 import HomeInsiderTransactions from "../components/HomeInsiderTransactions";
 
 const Home = () => {
-  const { pricesData, marqueeData, tweetsData, loading, error } =
-    useContext(HomeContext);
+  const { pricesData, marqueeData, loading, error } = useContext(HomeContext);
 
   if (loading) {
     return <Loader />;
@@ -39,7 +38,7 @@ const Home = () => {
       <HomeInsiderTransactions />
       <UraniumElementOfOpp />
       <DidYouKnow />
-      <HomeFeaturedNewsTweets tweetsData={tweetsData} />
+      <HomeFeaturedNewsTweets />
       {/* <HomeUraniumBlogs /> */}
       <VideoProvider>
         <HomeVideoSec />
