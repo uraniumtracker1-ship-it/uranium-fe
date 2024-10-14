@@ -6,7 +6,7 @@ const Data5SupplyUraniumProduction = () => {
   const years = Object.keys(uraniumProduction["Kazakhstan"]); // Assuming all countries have data for the same years
 
   return (
-    <div className="bg-zinc-800/20 py-16 md:py-22 md:pb-24 px-1 md:px-20">
+    <div className="bg-zinc-800/20 py-16 md:py-22 md:pb-24 px-6 md:px-20">
       {/* Heading */}
       <h1 className="font-semibold frank text-white text-start text-[16px] md:text-[24px] mt-3 pt-1 w-fit">
         Uranium Production
