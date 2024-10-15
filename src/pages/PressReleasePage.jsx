@@ -77,7 +77,7 @@ const PressReleasePage = () => {
             <div className="pb-4 flex-1 space-y-2">
               {/* Category and Title */}
               <p className="px-3 py-1 bg-lime2 w-fit text-black1 font-semibold uppercase text-[13px]">
-                {newsItem.ticker_symbol ? newsItem.ticker_symbol : "N/A"}
+                {newsItem.tickers.length > 0 ? newsItem.tickers[0].ticker : "N/A"}
               </p>
               <p className=" py-1 w-fit text-lime1 font-semibold tracking-wide uppercase text-[13px]">
                 FISSION URANIUM HAS RELEASED AN UPDATE
