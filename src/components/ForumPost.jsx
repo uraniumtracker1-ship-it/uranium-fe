@@ -479,7 +479,7 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
 
       <h1 className="text-white/95 mb-4 font-medium text-2xl">{post.title}</h1>
 
-      <p
+      {/* <p
         className={`text-white/60 transition-all mb-2 px-1 ${
           postVisibility ? "" : "line-clamp-4"
         }`}
@@ -493,6 +493,22 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
           className="text-white/60 mb-2 px-5 text-sm w-full text-center"
         >
           {postVisibility ? "Hide" : "Read More"}
+        </button>
+      )} */}
+      <p
+        className={`text-white/60 transition-all px-1 ${
+          postVisibility ? "" : "line-clamp-4"
+        }`}
+      >
+        {post.content}
+      </p>
+
+      {hasMoreThan115Words(post.content) && (
+        <button
+          onClick={handleReadMoreClick}
+          className="text-lime1 hover:underline mb-2 px-1 text-sm"
+        >
+          {postVisibility ? "read less" : "read more"}
         </button>
       )}
 
