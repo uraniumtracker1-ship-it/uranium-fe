@@ -341,22 +341,38 @@ const StockFilters = ({
     "Senegal",
   ];
 
+  // const marketCapOptions = [
+  //   { label: "All", value: "All" },
+  //   { label: "Below $1M", value: 1000000 },
+  //   { label: "$1M - $10M", value: [1000000, 10000000] },
+  //   { label: "$10M - $100M", value: [10000000, 100000000] },
+  //   { label: "$100M - $1B", value: [100000000, 1000000000] },
+  //   { label: "Above $1B", value: 1000000000 },
+  // ];
   const marketCapOptions = [
     { label: "All", value: "All" },
-    { label: "Below $1M", value: 1000000 },
-    { label: "$1M - $10M", value: [1000000, 10000000] },
-    { label: "$10M - $100M", value: [10000000, 100000000] },
-    { label: "$100M - $1B", value: [100000000, 1000000000] },
-    { label: "Above $1B", value: 1000000000 },
+    { label: "Below $1M", value: "0,1000000" },
+    { label: "$1M - $10M", value: "1000000,10000000" },
+    { label: "$10M - $100M", value: "10000000,100000000" },
+    { label: "$100M - $1B", value: "100000000,1000000000" },
+    { label: "Above $1B", value: "1000000000," },
   ];
 
   // Define YTD performance options
+  // const ytdOptions = [
+  //   { label: "All", value: "All" },
+  //   { label: "Below 0%", value: -1 },
+  //   { label: "0% to 50%", value: [0, 50] },
+  //   { label: "50% to 100%", value: [50, 100] },
+  //   { label: "Above 100%", value: 100 },
+  // ];
+
   const ytdOptions = [
     { label: "All", value: "All" },
-    { label: "Below 0%", value: -1 },
-    { label: "0% to 50%", value: [0, 50] },
-    { label: "50% to 100%", value: [50, 100] },
-    { label: "Above 100%", value: 100 },
+    { label: "Below 0%", value: "below0" },
+    { label: "0% to 50%", value: "0to50" },
+    { label: "50% to 100%", value: "50to100" },
+    { label: "Above 100%", value: "above100" },
   ];
 
   return (
