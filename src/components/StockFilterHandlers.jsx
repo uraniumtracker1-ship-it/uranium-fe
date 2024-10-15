@@ -126,6 +126,17 @@ const StockFilterHandlers = (stocksInvestmentsTable) => {
   const [uraFilter, setUraFilter] = useState("");
   const [geigerFilter, setGeigerFilter] = useState("");
 
+  const parseMarketCap = (value) => {
+    if (typeof value === "number") return value;
+    const num = parseFloat(value.replace(/[A-Za-z]/g, ""));
+    const multiplier = value.includes("B")
+      ? 1e9
+      : value.includes("M")
+      ? 1e6
+      : 1;
+    return num * multiplier;
+  };
+
   useEffect(() => {
     if (
       Array.isArray(stocksInvestmentsTable) &&
@@ -165,27 +176,38 @@ const StockFilterHandlers = (stocksInvestmentsTable) => {
     setCurrentPage(1);
   };
 
+  // const handleMarketCapChange = (event) => {
+  //   const value = event.target.value;
+  //   if (value === "All") {
+  //     setSelectedMarketCap("All");
+  //   } else {
+  //     const range = value.split(",").map(Number);
+  //     setSelectedMarketCap(range);
+  //   }
+  //   setCurrentPage(1);
+  // };
+
   const handleMarketCapChange = (event) => {
     const value = event.target.value;
-    if (value === "All") {
-      setSelectedMarketCap("All");
-    } else {
-      const range = value.split(",").map(Number);
-      setSelectedMarketCap(range);
-    }
+    setSelectedMarketCap(value);
     setCurrentPage(1);
   };
 
+  // const handleYTDChange = (event) => {
+  //   const value = event.target.value;
+  //   if (value === "All") {
+  //     setSelectedYTD("All");
+  //   } else {
+  //     const range = value.split(",").map(Number); // Expecting a range like "0,10" for example
+  //     setSelectedYTD(range);
+  //   }
+  //   setCurrentPage(1);
+  // };
   const handleYTDChange = (event) => {
-    const value = event.target.value;
-    if (value === "All") {
-      setSelectedYTD("All");
-    } else {
-      const range = value.split(",").map(Number); // Expecting a range like "0,10" for example
-      setSelectedYTD(range);
-    }
+    setSelectedYTD(event.target.value);
     setCurrentPage(1);
   };
+
   const handleUrnmFilterChange = (event) => {
     setUrnmFilter(event.target.value);
     setCurrentPage(1);
@@ -224,19 +246,36 @@ const StockFilterHandlers = (stocksInvestmentsTable) => {
       selectedMineCountries.includes("All") ||
       selectedMineCountries.includes(stock.mine_location);
 
-    // Market cap match logic
-    let marketCapMatch =
-      selectedMarketCap === "All" ||
-      (Array.isArray(selectedMarketCap) &&
-        stock.marketcap >= selectedMarketCap[0] &&
-        stock.marketcap <= selectedMarketCap[1]);
+    // // Market cap match logic
+    // let marketCapMatch =
+    //   selectedMarketCap === "All" ||
+    //   (Array.isArray(selectedMarketCap) &&
+    //     stock.marketcap >= selectedMarketCap[0] &&
+    //     stock.marketcap <= selectedMarketCap[1]);
+
+    const stockMarketCap = parseMarketCap(stock.marketcap);
+    let marketCapMatch = selectedMarketCap === "All";
+    if (!marketCapMatch) {
+      const [min, max] = selectedMarketCap.split(",").map(Number);
+      marketCapMatch =
+        stockMarketCap >= min && (max ? stockMarketCap <= max : true);
+    }
 
     // Adjusted YTD match logic
-    let ytdMatch =
+    // let ytdMatch =
+    //   selectedYTD === "All" ||
+    //   (Array.isArray(selectedYTD) &&
+    //     stock.ytd >= selectedYTD[0] &&
+    //     stock.ytd <= selectedYTD[1]);
+
+    // Optimized YTD match logic
+    const ytd = parseFloat(stock.ytd);
+    const ytdMatch =
       selectedYTD === "All" ||
-      (Array.isArray(selectedYTD) &&
-        stock.ytd >= selectedYTD[0] &&
-        stock.ytd <= selectedYTD[1]);
+      (selectedYTD === "below0" && ytd < 0) ||
+      (selectedYTD === "0to50" && ytd >= 0 && ytd < 50) ||
+      (selectedYTD === "50to100" && ytd >= 50 && ytd < 100) ||
+      (selectedYTD === "above100" && ytd >= 100);
 
     const urnmMatch =
       urnmFilter === "" || formatField(stock.urnm) === urnmFilter;
