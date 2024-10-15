@@ -23,9 +23,9 @@
 // export default AuthContext;
 
 
-import { createContext, useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import axios from "../api/axios";
+import { createContext, useState, useEffect, useCallback } from "react";
+import { useNavigate } from 'react-router-dom';
+import { toast } from "react-toastify";
 
 const AuthContext = createContext({});
 
@@ -33,36 +33,25 @@ export const AuthProvider = ({ children }) => {
   const [auth, setAuth] = useState({});
   const navigate = useNavigate();
 
+  const handleLogout = useCallback(() => {
+    setAuth({});
+    localStorage.removeItem("auth");
+    navigate('/login');
+    toast.info("Your session has expired. Please login again.");
+  }, [navigate]);
+
   useEffect(() => {
     const savedAuth = localStorage.getItem("auth");
     if (savedAuth) {
       setAuth(JSON.parse(savedAuth));
     }
 
-    const responseInterceptor = axios.interceptors.response.use(
-      (response) => response,
-      (error) => {
-        if (error.response && error.response.status === 401) {
-          handleLogout();
-        }
-        return Promise.reject(error);
-      }
-    );
+    window.addEventListener('logout', handleLogout);
 
     return () => {
-      axios.interceptors.response.eject(responseInterceptor);
+      window.removeEventListener('logout', handleLogout);
     };
-  }, []);
-
-  const handleLogout = () => {
-    localStorage.removeItem("auth");
-    setAuth({});
-    navigate("/login");
-  };
-
-  useEffect(() => {
-    localStorage.setItem("auth", JSON.stringify(auth));
-  }, [auth]);
+  }, [handleLogout]);
 
   return (
     <AuthContext.Provider value={{ auth, setAuth }}>
