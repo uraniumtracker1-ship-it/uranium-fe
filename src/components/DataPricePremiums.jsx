@@ -1,59 +1,48 @@
+import React from "react";
 import CitiBaseTable from "./citiBasetable";
 import Data1BullMarket from "./Data1BullMarket";
-import Data1CitiBaseTable from "./Data1CitiBaseTable";
-import Data1EnrichmentConversion from "./Data1EnrichmentConversion";
-import Data1NuclearElectricity from "./Data1NuclearElectricity";
-import Data1PJM2Resource from "./Data1PJM2Resource";
-import Data1PJMResource from "./Data1PJMResource";
-import Data1SWUOver from "./Data1SWUOver";
 import Data1UraniumSpotPrice from "./Data1UraniumSpotPrice";
+import Data1PJM2Resource from "./Data1PJM2Resource";
+import Data1CitiBaseTable from "./Data1CitiBaseTable";
 
-const DataPricePremiums = ({
-  // pricesData,
-  spotPriceData,
-  bullMarketData,
-  swuData,
-  pjmData,
-  nuclearElectricityData,
-}) => {
+const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
   return (
-    <div id="pricepremium" className="border- border-white/10 pt-8 py-16 ">
-      <h2 className="flex md:px-20 px-2 items-center text-[1rem] md:text-[1.6rem] frank mb-2 lg:mb-3 font-semibold text-white capitalize">
-        <i className="ri-menu-4-fill text-lime1 mr-[7px]"></i>
-        Price and Premiums
-      </h2>
-      <p className="text-white/90 md:px-20 px-2 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-16">
-        The Price and Premiums section offers insights into key uranium market
-        trends through five charts. Together, these charts provide a snapshot of
-        uranium pricing, market momentum, cost dynamics, and nuclear power
-        trends, helping stakeholders understand the industry's current state and
-        future potential.
-      </p>
+    <div id="pricepremium" className="w-full overflow-hidden -mb-0 md:-mb-28">
+      <div className="mx-auto  pt-16">
+        <h2 className="px-2 md:px-20 flex items-center text-xl sm:text-2xl lg:text-3xl frank mb-4 font-semibold text-white capitalize">
+          <i className="ri-menu-4-fill text-lime1 mr-2"></i>
+          Price and Premiums
+        </h2>
+        <p className="px-2 md:px-20 text-white/90 text-sm sm:text-base lg:text-lg leading-7 mb-8 font-light">
+          The Price and Premiums section offers insights into key uranium market
+          trends through five charts. Together, these charts provide a snapshot
+          of uranium pricing, market momentum, cost dynamics, and nuclear power
+          trends, helping stakeholders understand the industry's current state
+          and future potential.
+        </p>
 
-      {/* charts */}
-      <div className="w-full md:px-20 px-2 pb-6 md:pb-16">
-        {/* <a href="/uranium-spot-price"> */}
-        <Data1UraniumSpotPrice data={spotPriceData} />
-        {/* </a> */}
+        {/* Charts */}
+        <div className="space-y-16">
+          <div className="w-full px-2 md:px-20">
+            <Data1UraniumSpotPrice data={spotPriceData} />
+          </div>
+
+          <div className="px-2 md:px-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <a href="/bull-market" className="block">
+              <Data1BullMarket data={bullMarketData} />
+            </a>
+            <a href="/pjm" className="block">
+              <Data1PJM2Resource />
+            </a>
+            {/* Add more chart components here as needed */}
+          </div>
+
+          <div className="w-full">
+            {/* <CitiBaseTable /> */}
+            <Data1CitiBaseTable />
+          </div>
+        </div>
       </div>
-      <div className="md:px-20 px-2 pb-28 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-16 ">
-        <a href="/bull-market">
-          <Data1BullMarket data={bullMarketData} />
-        </a>
-        <a href="/pjm" className="inline">
-          {/* <Data1PJMResource data={pjmData} />{" "} */}
-          <Data1PJM2Resource />
-        </a>
-        {/* <a href="/swu">
-          <Data1SWUOver data={swuData} />
-        </a> */}
-
-        {/* <a href="/enrichment-conversion">
-          <Data1EnrichmentConversion />
-        </a> */}
-      </div>
-
-      <div className="-mb-[10.9rem]">{/* <Data1CitiBaseTable /> */}</div>
     </div>
   );
 };
