@@ -8,9 +8,11 @@ const HomeStaticNews = () => {
 
   const fetchNewsData = async () => {
     try {
-      const response = await fetch('https://web-production-d96b.up.railway.app/api/news-articles/?limit=20'); // Replace 'YOUR_API_ENDPOINT' with the actual URL
+      const response = await fetch(
+        "https://web-production-d96b.up.railway.app/api/news-articles/?limit=20"
+      ); // Replace 'YOUR_API_ENDPOINT' with the actual URL
       if (!response.ok) {
-        throw new Error('Failed to fetch news data');
+        throw new Error("Failed to fetch news data");
       }
       const data = await response.json();
       setNewsData(data);
@@ -35,7 +37,9 @@ const HomeStaticNews = () => {
       return `${timeDiffInMinutes} mins ago`;
     } else if (timeDiffInMinutes < 1440) {
       const timeDiffInHours = Math.floor(timeDiffInMinutes / 60);
-      return `${timeDiffInHours} ${timeDiffInHours === 1 ? "hour" : "hours"} ago`;
+      return `${timeDiffInHours} ${
+        timeDiffInHours === 1 ? "hour" : "hours"
+      } ago`;
     } else {
       const timeDiffInDays = Math.floor(timeDiffInMinutes / 1440);
       return `${timeDiffInDays} ${timeDiffInDays === 1 ? "day" : "days"} ago`;
@@ -54,7 +58,7 @@ const HomeStaticNews = () => {
       ) : error ? (
         <p className="text-red-500">{error}</p>
       ) : newsData.length > 0 ? (
-        newsData.slice(11,16).map((news) => (
+        newsData.slice(11, 16).map((news) => (
           <Link
             to={`/news/${news.site_name}/${news.id}`}
             key={news.id}
@@ -70,7 +74,8 @@ const HomeStaticNews = () => {
             </a>
             <p className="text-[11px] md:text-[12px] roboto mt-2 font-normal text-white/35">
               <span>
-                <i className="ri-time-line mr-1"></i> {timeAgo(news.publish_date)}
+                <i className="ri-time-line mr-1"></i>{" "}
+                {timeAgo(news.publish_date)}
               </span>
               &nbsp; | &nbsp; <span>{news.publisher}</span>
             </p>
