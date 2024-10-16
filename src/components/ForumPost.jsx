@@ -163,24 +163,24 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
 
   return (
     <div
-      className={`bg-zinc-800/30 rounded-md shadow-md p-4 ${
-        !isLastPost ? "mb-4" : ""
+      className={`bg-zinc-800/30 rounded-md shadow-md p-5 ${
+        !isLastPost ? "mb-5" : ""
       }`}
     >
       <div className="flex items-center mb-6">
         <img
           src={post.user.profileImage}
           alt="Profile"
-          className="w-10 h-10 rounded-full mr-4 object-cover"
+          className="w-8 h-8 rounded-full mr-4 object-cover"
         />
         <div>
           <h2 className="font-medium text-white/95 mb-[2px]">
             {post.user.name}
           </h2>
           <p className="text-[13px] text-white/40 flex items-center space-x-1">
-            <i className="ri-earth-fill"></i>
+            <i className="ri-earth-fill text-sm mt-[2px]"></i>
             <span>{post.user.visibility}</span>
-            <span>•</span>
+            {/* <span>•</span> */}
             <span>{post.user.timeAgo}</span>
           </p>
         </div>
@@ -217,7 +217,7 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
         />
       )}
 
-      <div className="flex justify-end text-sm text-white/60 mb-4 hover:underline cursor-pointer">
+      <div className="flex justify-end text-[11px] md:text-sm text-white/30 mb-4 hover:underline cursor-pointer">
         <span onClick={handleCommentListClick}>
           {post.stats.comments} Comments
         </span>
