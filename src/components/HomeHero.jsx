@@ -67,7 +67,7 @@ const HomeHero = ({ homeData }) => {
           muted
           playsInline
           preload="metadata"
-          className="w-full h-full object-cover object-left pl-40 opacity-90"
+          className="w-full h-full object-cover  md:object-left pl-0 md:pl-40 opacity-90"
         ></video>
 
         <div className="absolute inset-0 bg-gradient-to-r from-[#000000] via-black1/80 to-black1/20"></div>
