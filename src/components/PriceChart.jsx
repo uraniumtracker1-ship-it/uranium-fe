@@ -26,7 +26,7 @@ const PriceChart = ({ homeData }) => {
 
   // Find the index of the "Indic$/lbs" column
   const indicColumnIndex = homeData?.headers?.findIndex(
-    (header) => header === "Indic$/lbs"
+    (header) => header === "INDIC$/LBS"
   );
 
   return (
