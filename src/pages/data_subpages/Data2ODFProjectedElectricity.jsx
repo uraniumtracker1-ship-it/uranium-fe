@@ -1,12 +1,31 @@
-import { useContext } from "react";
+import { useState, useEffect } from "react";
 import DataBreadcrumb from "../../components/DataBreadcrumb";
 import Loader from "../../components/Loader";
-import { DataContext } from "../../context/DataContext";
-import Data1NuclearElectricity from "../../components/Data1NuclearElectricity";
 import Data2ODFElectricityDemand from "../../components/Data2ODFElectricityDemand";
 
 const Data2ODFProjectedElectricity = () => {
-  const { electricityDemandData, loading, error } = useContext(DataContext); // Changed homeData to data
+  const [electricityDemandData, setElectricityDemandData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("https://web-production-d96b.up.railway.app/other-demand/future-estimated-electricity/");
+        if (!response.ok) {
+          throw new Error("Failed to fetch data");
+        }
+        const data = await response.json();
+        setElectricityDemandData(data);
+      } catch (error) {
+        setError(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
 
   if (loading) {
     return <Loader />;
@@ -15,6 +34,7 @@ const Data2ODFProjectedElectricity = () => {
   if (error) {
     return <div>Error: {error.message}</div>;
   }
+
   return (
     <>
       <DataBreadcrumb
@@ -22,13 +42,13 @@ const Data2ODFProjectedElectricity = () => {
         title={"Projected Electricity Demand Growth Through 2050"}
       />
 
-      <div className='"py-16 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8'>
-        {/* chart  */}
+      <div className="py-16 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
+        {/* chart */}
         <div className="mt-[3.9rem]">
           <Data2ODFElectricityDemand data={electricityDemandData} />
         </div>
 
-        {/* detail  */}
+        {/* detail */}
         <div className="mt-10">
           <h1 className="text-2xl font-bold text-lime2 mb-5">
             Projected Electricity Demand Growth Through 2050

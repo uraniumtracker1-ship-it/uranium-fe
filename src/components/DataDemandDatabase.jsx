@@ -142,13 +142,13 @@ const DataDemandDatabase = () => {
           <a href="/demand-nuclear-electricity">
             <Data2NuclearElectricity />
           </a>
-          <a href="/demand-nuclear-reactor">
+          {/* <a href="/demand-nuclear-reactor"> */}
             {nucleaReactorError ? (
               <div>Data Unavailable</div>
             ) : (
               <Data2NuclearReactor data={nucleaReactorData} />
             )}
-          </a>
+          {/* </a> */}
         </div>
         {reactorOperableError ? (
           <div>Data Unavailable</div>

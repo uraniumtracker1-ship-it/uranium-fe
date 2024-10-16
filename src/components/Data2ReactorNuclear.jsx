@@ -65,7 +65,7 @@ const Data2ReactorNuclear = ({ data }) => {
         labels: {
           style: {
             colors: "#9ca3afa2", // Light text for dark theme
-            fontSize: "7px",
+            fontSize: 10,
             fontFamily: "Roboto, sans-serif",
             fontWeight: 100,
           },
@@ -84,7 +84,7 @@ const Data2ReactorNuclear = ({ data }) => {
         labels: {
           style: {
             colors: "#9ca3afa2", // Light text for dark theme
-            fontSize: "10px",
+            fontSize: 10,
             fontFamily: "Roboto, sans-serif",
           },
         },

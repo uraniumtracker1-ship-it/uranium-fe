@@ -1,11 +1,31 @@
-import { useContext } from "react";
+import { useState, useEffect } from "react";
 import DataBreadcrumb from "../../components/DataBreadcrumb";
 import Loader from "../../components/Loader";
-import { DataContext } from "../../context/DataContext";
 import Data2ODFGlobalPolicyChart from "../../components/Data2ODFGlobalPolicyChart";
 
 const Data2ODFGlobalP = () => {
-  const { globalPolicyData, loading, error } = useContext(DataContext); // Changed homeData to data
+  const [globalPolicyData, setGlobalPolicyData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchGlobalPolicyData = async () => {
+      try {
+        const response = await fetch("https://web-production-d96b.up.railway.app/other-demand/global-policy/");
+        if (!response.ok) {
+          throw new Error("Failed to fetch data");
+        }
+        const data = await response.json();
+        setGlobalPolicyData(data);
+      } catch (error) {
+        setError(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchGlobalPolicyData();
+  }, []);
 
   if (loading) {
     return <Loader />;
@@ -14,6 +34,7 @@ const Data2ODFGlobalP = () => {
   if (error) {
     return <div>Error: {error.message}</div>;
   }
+
   return (
     <>
       <DataBreadcrumb
@@ -21,13 +42,13 @@ const Data2ODFGlobalP = () => {
         title={"Global Policy Initiatives Supporting Nuclear Energy"}
       />
 
-      <div className='"py-16 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8'>
-        {/* chart  */}
+      <div className="py-16 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
+        {/* chart */}
         <div className="mt-[3.9rem]">
           <Data2ODFGlobalPolicyChart data={globalPolicyData} />
         </div>
 
-        {/* detail  */}
+        {/* detail */}
         <div className="mt-10">
           <h1 className="text-2xl font-bold text-lime2 mb-5">
             Global Policy Initiatives Supporting Nuclear Energy

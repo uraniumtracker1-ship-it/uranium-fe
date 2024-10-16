@@ -9,13 +9,16 @@ const Data2ReactorOperable = ({ data }) => {
       {/* Charts */}
 
       <div className="py-3 mt-5 grid grid-cols-1 sm:grid-cols-1 gap-6 sm:gap-20">
-        <a href="/reactor-grid-connections">
+        {/* <a href="/reactor-grid-connections">
           <Data2ReactorMostRecentGridConnection data={data} />
-        </a>
+        </a> */}
 
-        <a href="/reactor-top-generation">
+        {/* <a href="/reactor-top-generation">
           <Data2ReactorTopGeneration data={data} />
-        </a>
+        </a> */}
+
+        <Data2ReactorMostRecentGridConnection data={data} />
+        <Data2ReactorTopGeneration data={data} />
 
         <a href="/reactor-country-voltage">
           <Data2ReactorCountryVoltageData data={data} />

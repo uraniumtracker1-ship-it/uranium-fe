@@ -1,12 +1,31 @@
-import { useContext } from "react";
+import { useState, useEffect } from "react";
 import DataBreadcrumb from "../../components/DataBreadcrumb";
 import Loader from "../../components/Loader";
-import { DataContext } from "../../context/DataContext";
-import Data1NuclearElectricity from "../../components/Data1NuclearElectricity";
 import Data2ReactorNuclear from "../../components/Data2ReactorNuclear";
 
 const Data2UpcomingR = () => {
-  const { reactorNuclearData, loading, error } = useContext(DataContext); // Changed homeData to data
+  const [reactorNuclearData, setReactorNuclearData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("https://web-production-d96b.up.railway.app/reactor/nuclear/");
+        if (!response.ok) {
+          throw new Error("Failed to fetch data");
+        }
+        const data = await response.json();
+        setReactorNuclearData(data);
+      } catch (error) {
+        setError(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
 
   if (loading) {
     return <Loader />;
@@ -15,17 +34,18 @@ const Data2UpcomingR = () => {
   if (error) {
     return <div>Error: {error.message}</div>;
   }
+
   return (
     <>
       <DataBreadcrumb link={"/upcoming-reactor"} title={"Upcoming Reactor"} />
 
-      <div className='"py-16 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8'>
-        {/* chart  */}
+      <div className="py-16 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
+        {/* chart */}
         <div className="mt-[3.9rem]">
           <Data2ReactorNuclear data={reactorNuclearData} />
         </div>
 
-        {/* detail  */}
+        {/* detail */}
         <div className="mt-10">
           <h1 className="text-2xl font-bold text-lime2 mb-5">
             Upcoming Reactor

@@ -53,13 +53,13 @@ const Data2ODFGlobalPolicyChart = ({ data }) => {
           style: {
             color: "#9ca3afa2",
             fontSize: 12,
-            fontWeight: 200,
+            // fontWeight: 200,
           },
         },
         labels: {
           style: {
-            colors: "#9ca3afa2",
-            fontSize: 2, // White labels for dark theme
+            colors: "#9ca3afac",
+            fontSize: 6, // White labels for dark theme
           },
         },
       },
