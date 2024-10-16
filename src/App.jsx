@@ -114,10 +114,7 @@ const App = () => {
             path="/news/press-release/:id"
             element={<PressReleasePage />}
           />
-          <Route
-            path="/news/stocknews/:id"
-            element={<StockNewsPage />}
-          />
+          <Route path="/news/stocknews/:id" element={<StockNewsPage />} />
           {/* <Route
             path="/investments"
             element={
@@ -306,7 +303,7 @@ const App = () => {
             }
           />
           <Route path="/forum" element={<Forum />} />
-          <Route path="/category/:id" element={<ForumCategory />} />
+          <Route path="/forum/category/:id" element={<ForumCategory />} />
         </Route>
 
         {/* to persist login when user hard refreshes */}
