@@ -1,7 +1,28 @@
+import { useEffect, useState } from "react";
 import Marquee from "react-fast-marquee";
 
 const StockMarquee = ({ homeData }) => {
-  console.log(homeData);
+  const [gradientWidth, setGradientWidth] = useState(300); // Default for larger screens
+
+  // Track window width and set gradient width based on screen size
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 640) {
+        setGradientWidth(80); // Smaller gradient for small screens (e.g., mobile)
+      } else {
+        setGradientWidth(300); // Larger gradient for desktop
+      }
+    };
+
+    // Initial check
+    handleResize();
+
+    // Add resize event listener
+    window.addEventListener("resize", handleResize);
+
+    // Clean up listener on unmount
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   // Check if homeData is valid and contains stocks
   if (!homeData || homeData.length === 0) {
@@ -13,13 +34,13 @@ const StockMarquee = ({ homeData }) => {
   }
 
   return (
-    <div className="my-0 py-14 sm:py-10 pb-20 lato w-full h-[35px] overflow-hidden mt-20">
+    <div className="my-0 py-14 sm:py-10 lato w-full h-[35px] overflow-hidden mt-16 md:mt-20">
       <Marquee
         pauseOnHover={true}
         speed={90}
         gradient={true}
         gradientColor={"#161616"}
-        gradientWidth={300}
+        gradientWidth={gradientWidth} // Responsive gradient width
       >
         {homeData.map((stock, index) => {
           const { symbols, current_price, chnage_1d } = stock;
