@@ -8,12 +8,12 @@ import Data1CitiBaseTable from "./Data1CitiBaseTable";
 const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
   return (
     <div id="pricepremium" className="w-full overflow-hidden -mb-0 md:-mb-28">
-      <div className="mx-auto  pt-16">
-        <h2 className="px-2 md:px-20 flex items-center text-xl sm:text-2xl lg:text-3xl frank mb-4 font-semibold text-white capitalize">
+      <div className="border- border-white/10  py-8 rounded-md">
+        <h2 className="flex px-6 md:px-20 items-center text-[1rem] md:text-[1.6rem] frank mb-2 lg:mb-3 font-semibold text-white capitalize">
           <i className="ri-menu-4-fill text-lime1 mr-2"></i>
           Price and Premiums
         </h2>
-        <p className="px-2 md:px-20 text-white/90 text-sm sm:text-base lg:text-lg leading-7 mb-8 font-light">
+        <p className="text-white/90 px-6 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-16">
           The Price and Premiums section offers insights into key uranium market
           trends through five charts. Together, these charts provide a snapshot
           of uranium pricing, market momentum, cost dynamics, and nuclear power

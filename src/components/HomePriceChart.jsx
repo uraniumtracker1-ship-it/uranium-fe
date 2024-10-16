@@ -33,6 +33,7 @@ const HomePriceChart = ({ homeData }) => {
       delay: 0.2,
     });
   }, []);
+  console.log(homeData);
 
   return (
     <div className="pb-32 pt-10 flex flex-col lg:flex-row justify-between items-center px-6 lg:px-20 uranium-section overflow-hidden">

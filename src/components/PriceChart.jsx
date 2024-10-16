@@ -82,7 +82,7 @@ const PriceChart = ({ homeData }) => {
           </div>
         ) : (
           // Message if data is not available
-          <p className="text-center text-white/70 mt-4">Data is not available</p>
+          <p className="text-start text-white/70 mt-4">Data is not available</p>
         )}
       </div>
     </div>
