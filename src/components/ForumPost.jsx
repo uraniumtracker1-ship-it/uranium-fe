@@ -477,7 +477,7 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
         </div>
       </div>
 
-      <h1 className="text-white/95 mb-4 font-medium text-2xl">{post.title}</h1>
+      <h1 className="text-white/95 mb-4 font-medium text-xl md:text-2xl">{post.title}</h1>
 
       {/* <p
         className={`text-white/60 transition-all mb-2 px-1 ${
@@ -496,7 +496,7 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
         </button>
       )} */}
       <p
-        className={`text-white/60 transition-all px-1 ${
+        className={`text-white/60 text-[14px] md:text-[16px] font-light transition-all px-1 ${
           postVisibility ? "" : "line-clamp-4"
         }`}
       >
@@ -521,7 +521,7 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
         />
       )}
 
-      <div className="flex justify-end text-sm text-white/60 mb-4 hover:underline cursor-pointer">
+      <div className="flex justify-end text-[12px] md:text-sm text-white/40 mb-4 hover:underline cursor-pointer">
         <span onClick={handleCommentListClick}>
           {post.stats.comments} Comments
         </span>
