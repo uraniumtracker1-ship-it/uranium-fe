@@ -14,7 +14,7 @@ const NewsPage = () => {
     const fetchNewsItems = async () => {
       try {
         const response = await fetch(
-          `https://web-production-d96b.up.railway.app/api/news-articles/?limit=4&site_name=${siteName}`
+          `https://web-production-d96b.up.railway.app/api/news-articles/?site_name=${siteName}`
         );
         const data = await response.json();
         const foundItem = data.find((item) => item.id === id);
