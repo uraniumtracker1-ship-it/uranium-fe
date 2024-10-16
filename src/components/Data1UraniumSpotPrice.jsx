@@ -121,6 +121,7 @@
 // };
 
 // export default Data1UraniumSpotPrice;
+
 import React, { useState, useMemo } from "react";
 import Chart from "react-apexcharts";
 import { uranium_price } from "../uranium_price";
@@ -129,14 +130,19 @@ const UraniumPriceChart = () => {
   const [selectedYear, setSelectedYear] = useState("all");
 
   const years = useMemo(() => {
-    return ["all", ...new Set(uranium_price.spotPrices.map((yearData) => yearData.year))];
+    return [
+      "all",
+      ...new Set(uranium_price.spotPrices.map((yearData) => yearData.year)),
+    ];
   }, []);
 
   const filteredData = useMemo(() => {
     if (selectedYear === "all") {
       return uranium_price.spotPrices;
     }
-    return uranium_price.spotPrices.filter((yearData) => yearData.year === parseInt(selectedYear));
+    return uranium_price.spotPrices.filter(
+      (yearData) => yearData.year === parseInt(selectedYear)
+    );
   }, [selectedYear]);
 
   const chartLabels = filteredData.flatMap((yearData) =>
@@ -164,7 +170,12 @@ const UraniumPriceChart = () => {
     },
     xaxis: {
       categories: chartLabels,
-      labels: { style: { colors: "#9ca3afa2", fontSize: 9 } },
+      labels: {
+        style: { colors: "#9ca3afa2", fontSize: 9 },
+        offsetY: 4,
+      },
+      axisBorder: { show: true, color: "#9ca3afa2" },
+      axisTicks: { show: true, color: "#9ca3afa2" },
     },
     yaxis: {
       labels: { style: { colors: "#9ca3afa2" } },
@@ -190,16 +201,16 @@ const UraniumPriceChart = () => {
   ];
 
   return (
-    <div className="w-full p-4 bg-zinc-800/20 rounded-md">
+    <div className="w-full p-1 py-3 md:py-5 md:p-4 bg-zinc-800/20 rounded-md">
       <div className="mb-4 text-white/80">
         <label htmlFor="yearFilter" className="mr-2 text-[13px] ml-3">
-           Year
+          Year
         </label>
         <select
           id="yearFilter"
           value={selectedYear}
           onChange={(e) => setSelectedYear(e.target.value)}
-          className="p-1 border border-white/80 bg-black1 text-white text-[12px]"
+          className="p-1 rounded-sm border-[0.3px] border-white/80 bg-black1 text-white text-[12px]"
         >
           {years.map((year) => (
             <option key={year} value={year}>
@@ -209,6 +220,15 @@ const UraniumPriceChart = () => {
         </select>
       </div>
       <Chart options={options} series={series} type="line" height={360} />
+
+      <a href="/uranium-spot-price">
+        <h1 className="font-medium text-white text-lg lg:text-xl px-4">
+          Uranium Spot Prices
+        </h1>
+        <p className="text-gray-400 text-sm mt-2 px-4">
+          A long-term time series of the uranium price.
+        </p>
+      </a>
     </div>
   );
 };
