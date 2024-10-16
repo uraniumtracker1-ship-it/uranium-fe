@@ -1,123 +1,216 @@
-import React, { useState } from "react";
-import ReactApexChart from "react-apexcharts";
+// import React, { useState } from "react";
+// import ReactApexChart from "react-apexcharts";
 
-const Data1UraniumSpotPrice = ({ data }) => {
-  const chartData = data[0];
-  const allMonths = [
-    "Jan", "Feb", "Mar", "Apr", "May", "Jun", 
-    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-  ]; 
-  const years = Object.keys(chartData.spot_price["Jan"]);
-  const [selectedYear, setSelectedYear] = useState("All");
+// const Data1UraniumSpotPrice = ({ data }) => {
+//   const chartData = data[0];
+//   const allMonths = [
+//     "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+//     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+//   ];
+//   const years = Object.keys(chartData.spot_price["Jan"]);
+//   const [selectedYear, setSelectedYear] = useState("All");
 
-  const dates = years.flatMap((year) =>
-    allMonths.map((month) => `${month} ${year}`)
+//   const dates = years.flatMap((year) =>
+//     allMonths.map((month) => `${month} ${year}`)
+//   );
+
+//   const spotPrices = dates.map((date) => {
+//     const [month, year] = date.split(" ");
+//     return parseFloat(chartData.spot_price[month][year]) || null;
+//   });
+
+//   const longTermPrices = dates.map((date) => {
+//     const [month, year] = date.split(" ");
+//     return parseFloat(chartData.long_term_price[month][year]) || null;
+//   });
+
+//   const filteredSpotPrices =
+//     selectedYear === "All"
+//       ? spotPrices
+//       : dates
+//           .filter((date) => date.includes(selectedYear))
+//           .map((date) => {
+//             const [month, year] = date.split(" ");
+//             return parseFloat(chartData.spot_price[month][year]) || null;
+//           });
+
+//   const filteredLongTermPrices =
+//     selectedYear === "All"
+//       ? longTermPrices
+//       : dates
+//           .filter((date) => date.includes(selectedYear))
+//           .map((date) => {
+//             const [month, year] = date.split(" ");
+//             return parseFloat(chartData.long_term_price[month][year]) || null;
+//           });
+
+//   const chartOptions = {
+//     chart: {
+//       type: "line",
+//       background: "transparent",
+//       toolbar: { show: false },
+//       zoom: { enabled: false },
+//     },
+//     colors: ["#087d5a", "#5ad8b3"],
+//     xaxis: {
+//       categories:
+//         selectedYear === "All"
+//           ? dates
+//           : dates.filter((date) => date.includes(selectedYear)),
+//       labels: { style: { colors: "#9ca3afa2", fontSize: 10 } },
+//       axisBorder: { show: true, color: "#9ca3afa2" },
+//       axisTicks: { show: true, color: "#9ca3afa2" },
+//     },
+//     yaxis: {
+//       labels: { style: { colors: "#9ca3afa2", fontSize: 10 } },
+//       min: 0,
+//       max: 125,
+//       tickAmount: 5,
+//     },
+//     tooltip: { theme: "dark", shared: true, intersect: false },
+//     stroke: { curve: "smooth", width: 2.1 },
+//     grid: { borderColor: "#3333339f" },
+//     legend: { labels: { colors: "#9ca3afa2" }, show: false },
+//   };
+
+//   const series = [
+//     { name: "Spot Price", data: filteredSpotPrices },
+//     { name: "Long Term Price", data: filteredLongTermPrices },
+//   ];
+
+//   return (
+//     <div className="bg-zinc-800/20 borde border-zinc-700 rounded-lg p-4 py-5 mt-10 md:mt-0">
+//       <div className="flex justify-start w-[8rem] items-center mb-5 ml-4">
+//         <label htmlFor="year" className="text-gray-300 text-sm">
+//           Year
+//         </label>
+//         <select
+//           id="year"
+//           value={selectedYear}
+//           onChange={(e) => setSelectedYear(e.target.value)}
+//           className="ml-2 p-1 rounded border border-[#373535] bg-black1 text-gray-300 text-[12.2px] w-full md:w-auto"
+//         >
+//           <option value="All">All</option>
+//           {years.map((year) => (
+//             <option key={year} value={year}>
+//               {year}
+//             </option>
+//           ))}
+//         </select>
+//       </div>
+//       <div className="w-full">
+//         <div className="min-w-[300px]">
+//           <ReactApexChart
+//             options={chartOptions}
+//             series={series}
+//             type="line"
+//             height={360}
+//           />
+//         </div>
+//       </div>
+//       <a href="/uranium-spot-price">
+//         <h1 className="font-medium text-white text-lg lg:text-xl px-4">
+//           Uranium Spot Prices
+//         </h1>
+//         <p className="text-gray-400 text-sm mt-2 px-4">
+//           A long-term time series of the uranium price.
+//         </p>
+//       </a>
+//     </div>
+//   );
+// };
+
+// export default Data1UraniumSpotPrice;
+import React, { useState, useMemo } from "react";
+import Chart from "react-apexcharts";
+import { uranium_price } from "../uranium_price";
+
+const UraniumPriceChart = () => {
+  const [selectedYear, setSelectedYear] = useState("all");
+
+  const years = useMemo(() => {
+    return ["all", ...new Set(uranium_price.spotPrices.map((yearData) => yearData.year))];
+  }, []);
+
+  const filteredData = useMemo(() => {
+    if (selectedYear === "all") {
+      return uranium_price.spotPrices;
+    }
+    return uranium_price.spotPrices.filter((yearData) => yearData.year === parseInt(selectedYear));
+  }, [selectedYear]);
+
+  const chartLabels = filteredData.flatMap((yearData) =>
+    yearData.prices.map((monthData) => `${monthData.month} ${yearData.year}`)
   );
 
-  const spotPrices = dates.map((date) => {
-    const [month, year] = date.split(" ");
-    return parseFloat(chartData.spot_price[month][year]) || null;
-  });
+  const chartData = filteredData.flatMap((yearData) =>
+    yearData.prices.map((monthData) => monthData.price)
+  );
 
-  const longTermPrices = dates.map((date) => {
-    const [month, year] = date.split(" ");
-    return parseFloat(chartData.long_term_price[month][year]) || null;
-  });
-
-  const filteredSpotPrices =
-    selectedYear === "All"
-      ? spotPrices
-      : dates
-          .filter((date) => date.includes(selectedYear))
-          .map((date) => {
-            const [month, year] = date.split(" ");
-            return parseFloat(chartData.spot_price[month][year]) || null;
-          });
-
-  const filteredLongTermPrices =
-    selectedYear === "All"
-      ? longTermPrices
-      : dates
-          .filter((date) => date.includes(selectedYear))
-          .map((date) => {
-            const [month, year] = date.split(" ");
-            return parseFloat(chartData.long_term_price[month][year]) || null;
-          });
-
-  const chartOptions = {
+  const options = {
     chart: {
       type: "line",
-      background: "transparent",
-      toolbar: { show: false },
+      height: 500,
+      toolbar: {
+        show: false,
+      },
       zoom: { enabled: false },
     },
-    colors: ["#087d5a", "#5ad8b3"],
+    title: {
+      align: "center",
+      style: {
+        fontSize: "18px",
+      },
+    },
     xaxis: {
-      categories:
-        selectedYear === "All"
-          ? dates
-          : dates.filter((date) => date.includes(selectedYear)),
-      labels: { style: { colors: "#9ca3afa2", fontSize: 10 } },
-      axisBorder: { show: true, color: "#9ca3afa2" },
-      axisTicks: { show: true, color: "#9ca3afa2" },
+      categories: chartLabels,
+      labels: { style: { colors: "#9ca3afa2", fontSize: 9 } },
     },
     yaxis: {
-      labels: { style: { colors: "#9ca3afa2", fontSize: 10 } },
-      min: 0,
-      max: 125,
-      tickAmount: 5,
+      labels: { style: { colors: "#9ca3afa2" } },
     },
-    tooltip: { theme: "dark", shared: true, intersect: false },
-    stroke: { curve: "smooth", width: 2.1 },
-    grid: { borderColor: "#3333339f" },
-    legend: { labels: { colors: "#9ca3afa2" }, show: false },
+    stroke: { curve: "smooth", width: 2 },
+    tooltip: {
+      theme: "dark",
+      y: {
+        formatter: (value) => `$${value}`,
+      },
+    },
+    markers: {
+      size: 0,
+    },
+    colors: ["#08c089"],
   };
 
   const series = [
-    { name: "Spot Price", data: filteredSpotPrices },
-    { name: "Long Term Price", data: filteredLongTermPrices },
+    {
+      name: uranium_price.title,
+      data: chartData,
+    },
   ];
 
   return (
-    <div className="bg-zinc-800/20 borde border-zinc-700 rounded-lg p-4 py-5 mt-10 md:mt-0">
-      <div className="flex justify-start w-[8rem] items-center mb-5 ml-4">
-        <label htmlFor="year" className="text-gray-300 text-sm">
-          Year
+    <div className="w-full p-4 bg-zinc-800/20 rounded-md">
+      <div className="mb-4 text-white/80">
+        <label htmlFor="yearFilter" className="mr-2 text-[13px] ml-3">
+           Year
         </label>
         <select
-          id="year"
+          id="yearFilter"
           value={selectedYear}
           onChange={(e) => setSelectedYear(e.target.value)}
-          className="ml-2 p-1 rounded border border-[#373535] bg-black1 text-gray-300 text-[12.2px] w-full md:w-auto"
+          className="p-1 border border-white/80 bg-black1 text-white text-[12px]"
         >
-          <option value="All">All</option>
           {years.map((year) => (
             <option key={year} value={year}>
-              {year}
+              {year === "all" ? "All Years" : year}
             </option>
           ))}
         </select>
       </div>
-      <div className="w-full">
-        <div className="min-w-[300px]">
-          <ReactApexChart
-            options={chartOptions}
-            series={series}
-            type="line"
-            height={360}
-          />
-        </div>
-      </div>
-      <a href="/uranium-spot-price">
-        <h1 className="font-medium text-white text-lg lg:text-xl px-4">
-          Uranium Spot Prices
-        </h1>
-        <p className="text-gray-400 text-sm mt-2 px-4">
-          A long-term time series of the uranium price.
-        </p>
-      </a>
+      <Chart options={options} series={series} type="line" height={360} />
     </div>
   );
 };
 
-export default Data1UraniumSpotPrice;
+export default UraniumPriceChart;
