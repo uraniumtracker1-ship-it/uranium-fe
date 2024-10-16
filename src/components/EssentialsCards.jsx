@@ -10,14 +10,14 @@ const cardData = [
     image: e1,
     title: "What is Uranium?",
     description:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Non, nobis totam...",
+      "Uranium is a naturally occurring element with the symbol U and atomic number 92...",
   },
   {
     href: "/essentials/e2",
     image: e2,
     title: "Natural Occurence of Uranium",
     description:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Non, nobis totam...",
+      "Uranium is a naturally occurring element found throughout the Earth's crust, though it is not evenly distributed...",
   },
   {
     href: "/essentials/e3",
@@ -25,14 +25,14 @@ const cardData = [
       "https://g.foolcdn.com/editorial/images/459568/ranger-uranium-mine-in-australia.jpg",
     title: "Global Distribution of uranium Resources",
     description:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Non, nobis totam...",
+      "The global distribution of Uranium resources is highly uneven, with significant deposits concentrated in a...",
   },
   {
     href: "/essentials/e4",
     image: "https://www.ausimm.com/globalassets/bulletin/plummer-figure4.png",
     title: "Where can uranium be found?",
     description:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Non, nobis totam...",
+      "Uranium is widely distributed in the Earth's crust, and its geological occurrence can be...",
   },
   {
     href: "/essentials/e5",
@@ -40,7 +40,7 @@ const cardData = [
       "https://ahf.nuclearmuseum.org/wp-content/uploads/2018/07/Shinkolobwe_mine.jpg",
     title: "The history of uranium",
     description:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Non, nobis totam...",
+      "Uranium's journey from a little-known element to a central player in nuclear science and global...",
   },
   {
     href: "/essentials/e6",
@@ -48,7 +48,7 @@ const cardData = [
       "https://cardinalnews.org/wp-content/uploads/2022/11/WhatsApp-Image-2022-11-21-at-3.16.03-PM.jpeg",
     title: "Environmental impact of uranium",
     description:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Non, nobis totam...",
+      "Uranium is a naturally occurring element with the symbol U and atomic number 92. It is a dense...",
   },
   {
     href: "/essentials/e7",
@@ -56,14 +56,14 @@ const cardData = [
       "https://upload.wikimedia.org/wikipedia/commons/4/48/Uranium_Processing_Facility_001.jpg",
     title: "Uranium Processing",
     description:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Non, nobis totam...",
+      "Uranium processing is the critical step that transforms raw uranium ore into a refined form...",
   },
   {
     href: "/essentials/e8",
     image: e8,
     title: "Uranium Glossary",
     description:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Non, nobis totam...",
+      "This glossary provides clear definitions of important terms in nuclear science and technology...",
   },
 ];
 
