@@ -186,10 +186,13 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
         </div>
       </div>
 
-      <h1 className="text-white/95 mb-4 font-medium text-2xl">{post.title}</h1>
+      {/* <h1 className="text-white/95 mb-4 font-medium text-2xl">{post.title}</h1> */}
+      <h1 className="text-white/95 mb-4 font-medium text-xl md:text-2xl">
+        {post.title}
+      </h1>
 
       <p
-        className={`text-white/60 transition-all mb-2 px-1 ${
+        className={`text-white/60 text-[14px] md:text-[16px] font-light transition-all px-1 ${
           postVisibility ? "" : "line-clamp-4"
         }`}
       >
@@ -199,9 +202,9 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
       {hasMoreThan115Words(post.content) && (
         <button
           onClick={handleReadMoreClick}
-          className="text-white/60 mb-2 px-5 text-sm w-full text-center"
+          className="text-lime1 hover:underline mb-2 px-1 text-sm"
         >
-          {postVisibility ? "Hide" : "Read More"}
+          {postVisibility ? "read less" : "read more"}
         </button>
       )}
 
@@ -275,8 +278,6 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
 };
 
 export default ForumPost;
-
-
 
 // logout on comment-----------------------------------------------------------------
 
