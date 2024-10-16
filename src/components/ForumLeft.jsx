@@ -1,9 +1,6 @@
 import { Link } from "react-router-dom";
 
-
-const ForumLeft = ({categories}) => {
-
-
+const ForumLeft = ({ categories }) => {
   return (
     <div className="col-span-2 mt-6 mb-5 lg:mb-28">
       <div className="overflow-hidden shadow-sm rounded-md bg-zinc-800/30 overflow-x-auto sm:overflow-auto">
@@ -38,7 +35,7 @@ const ForumLeft = ({categories}) => {
                   />
                   <div className="max-w-6xl">
                     <div className="font-medium md:font-semibold text-lg mb-1 frank hover:text-lime2 transition-all duration-200">
-                      <Link to={`/category/${category.id}`}>
+                      <Link to={`/forum/category/${category.id}`}>
                         {category.title}
                       </Link>
                     </div>
