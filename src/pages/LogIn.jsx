@@ -257,7 +257,12 @@ const Login = () => {
         toast.success("Login successful!", {
           position: "top-right",
           autoClose: 3000,
+          style: {
+            top: '80px', // Adjust this value to move it further down from the top
+            zIndex: 10000000, // Set your desired z-index value
+          }
         });
+        
 
         navigate(from, { replace: true });
       } catch (error) {

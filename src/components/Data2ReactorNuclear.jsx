@@ -72,12 +72,11 @@ const Data2ReactorNuclear = ({ data }) => {
         },
         axisBorder: {
           show: false, // Hide axis border for minimalism
-          color: '#9ca3af7a'
-
+          color: "#9ca3af7a",
         },
         axisTicks: {
           show: false, // Hide ticks
-          color: '#9ca3af7a'
+          color: "#9ca3af7a",
         },
       },
       yaxis: {
