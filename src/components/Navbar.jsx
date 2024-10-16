@@ -217,7 +217,7 @@ const Navbar = () => {
   }, [auth, setAuth]);
 
   useEffect(() => {
-    gsap.from("nav", { opacity: 0, duration: 1, ease: "power2.out" });
+    // gsap.from("nav", { opacity: 0, duration: 1, ease: "power2.out" });
 
     // Check token expiration on component mount and set up interval
     checkTokenExpiration();
