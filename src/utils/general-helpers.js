@@ -10,7 +10,7 @@ class GeneralHelpers {
   }
 
   static getAvatarPlaceholderUrl() {
-    return `https://avatar.iran.liara.run/public/boy?username=Ash`;
+    return `https://cdn.pixabay.com/photo/2017/11/10/05/48/user-2935527_640.png`;
   }
 
   static getPostPlaceHolderUrl(){

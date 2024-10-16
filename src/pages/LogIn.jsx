@@ -94,7 +94,7 @@
 //     <div className="min-h-screen flex items-center justify-center px-4">
 //       <div className="bg-zinc-800/20 w-full max-w-[90%] md:max-w-[60%] rounded-lg shadow-lg p-8 md:flex">
 //         {/* Left Side */}
-//         <div className="hidden md:flex flex-col justify-center w-full md:w-1/2 bg-green-500 rounded-l-lg p-8 text-white">
+//         <div className="hidden md:flex flex-col justify-center w-full md:w-1/2 bg-lime2 rounded-l-lg p-8 text-white">
 //           <h2 className="text-[24px] md:text-[28px] font-bold">
 //             Welcome Back!
 //           </h2>
@@ -104,7 +104,7 @@
 //           <p className="mt-1">Don&apos;t have an account?</p>
 //           <NavLink
 //             to="/signup"
-//             className="mt-2 w-fit bg-white text-green-500 py-2 px-6 rounded font-semibold hover:bg-gray-200"
+//             className="mt-2 w-fit bg-white text-lime2 py-2 px-6 rounded font-semibold hover:bg-gray-200"
 //           >
 //             Sign Up
 //           </NavLink>
@@ -123,7 +123,7 @@
 //                 type="text"
 //                 className={`w-full px-4 py-2 text-white bg-zinc-800/50 placeholder ${
 //                   errors.email ? "border-red-500" : "border-gray-300"
-//                 } rounded focus:outline-none focus:ring-1 focus:ring-green-500`}
+//                 } rounded focus:outline-none focus:ring-1 focus:ring-lime2`}
 //                 value={email}
 //                 onChange={(e) => setEmail(e.target.value)}
 //                 placeholder="Enter your email"
@@ -142,7 +142,7 @@
 //                 type="password"
 //                 className={`w-full px-4 py-2 text-white bg-zinc-800/50 placeholder ${
 //                   errors.password ? "border-red-500" : "border-gray-300"
-//                 } rounded focus:outline-none focus:ring-1 focus:ring-green-500`}
+//                 } rounded focus:outline-none focus:ring-1 focus:ring-lime2`}
 //                 value={password}
 //                 onChange={(e) => setPassword(e.target.value)}
 //                 placeholder="Enter your password"
@@ -156,7 +156,7 @@
 //             <div className="flex justify-between items-center mb-6">
 //               <a
 //                 href="/forgetpassword"
-//                 className="text-sm text-green-500 hover:underline"
+//                 className="text-sm text-lime2 hover:underline"
 //               >
 //                 Forgot Password?
 //               </a>
@@ -170,7 +170,7 @@
 //             {/* Submit Button */}
 //             <button
 //               type="submit"
-//               className="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600 focus:outline-none"
+//               className="w-full bg-lime2 text-white py-2 rounded hover:bg-green-600 focus:outline-none"
 //             >
 //               Log In
 //             </button>
@@ -258,11 +258,10 @@ const Login = () => {
           position: "top-right",
           autoClose: 3000,
           style: {
-            top: '80px', // Adjust this value to move it further down from the top
+            top: "80px", // Adjust this value to move it further down from the top
             zIndex: 10000000, // Set your desired z-index value
-          }
+          },
         });
-        
 
         navigate(from, { replace: true });
       } catch (error) {
@@ -283,7 +282,7 @@ const Login = () => {
     <div className="min-h-screen flex items-center justify-center px-4">
       <div className="bg-zinc-800/20 w-full max-w-[90%] md:max-w-[60%] rounded-lg shadow-lg p-8 md:flex">
         {/* Left Side */}
-        <div className="hidden md:flex flex-col justify-center w-full md:w-1/2 bg-green-500 rounded-l-lg p-8 text-white">
+        <div className="hidden md:flex flex-col justify-center w-full md:w-1/2 bg-lime2 rounded-l-lg p-8 text-white">
           <h2 className="text-[24px] md:text-[28px] font-bold">
             Welcome Back!
           </h2>
@@ -293,13 +292,13 @@ const Login = () => {
           <p className="mt-1">Don&apos;t have an account?</p>
           <NavLink
             to="/signup"
-            className="mt-2 w-fit bg-white text-green-500 py-2 px-6 rounded font-semibold hover:bg-gray-200"
+            className="mt-2 w-fit bg-white text-lime2 py-2 px-6 rounded font-semibold hover:bg-gray-200"
           >
             Sign Up
           </NavLink>
         </div>
         {/* Right Side (Form) */}
-        <div className="w-full md:w-1/2 p-8">
+        <div className="w-full md:w-1/2 p-0 md:p-8">
           <h2 className="text-2xl font-semibold text-center mb-6">Log In</h2>
 
           <form onSubmit={handleSubmit}>
@@ -312,7 +311,7 @@ const Login = () => {
                 type="text"
                 className={`w-full px-4 py-2 text-white bg-zinc-800/50 placeholder ${
                   errors.email ? "border-red-500" : "border-gray-300"
-                } rounded focus:outline-none focus:ring-1 focus:ring-green-500`}
+                } rounded focus:outline-none focus:ring-1 focus:ring-lime2`}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
@@ -331,7 +330,7 @@ const Login = () => {
                 type="password"
                 className={`w-full px-4 py-2 text-white bg-zinc-800/50 placeholder ${
                   errors.password ? "border-red-500" : "border-gray-300"
-                } rounded focus:outline-none focus:ring-1 focus:ring-green-500`}
+                } rounded focus:outline-none focus:ring-1 focus:ring-lime2`}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
@@ -345,7 +344,7 @@ const Login = () => {
             <div className="flex justify-between items-center mb-6">
               <a
                 href="/forgetpassword"
-                className="text-sm text-green-500 hover:underline"
+                className="text-sm text-lime2 hover:underline"
               >
                 Forgot Password?
               </a>
@@ -359,11 +358,20 @@ const Login = () => {
             {/* Submit Button */}
             <button
               type="submit"
-              className="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600 focus:outline-none"
+              className="w-full bg-lime2 text-black1 py-2 rounded hover:bg-green-600 focus:outline-none"
             >
               Log In
             </button>
           </form>
+          <div className="flex md:hidden mt-2 mx-auto justify-center gap-x-2 items-center">
+            <span>Don&apos;t have an account?</span>
+            <NavLink
+              to="/signup"
+              className="-ml-1 w-fit mx-auto text-lime2 rounded font-normal hover:bg-gray-200"
+            >
+              Sign Up
+            </NavLink>
+          </div>
         </div>
       </div>
     </div>
