@@ -138,41 +138,61 @@ const UraniumPriceChart = () => {
 
   const filteredData = useMemo(() => {
     if (selectedYear === "all") {
-      return uranium_price.spotPrices;
+      return uranium_price.spotPrices; // All years
     }
     return uranium_price.spotPrices.filter(
       (yearData) => yearData.year === parseInt(selectedYear)
-    );
+    ); // Specific year
   }, [selectedYear]);
 
-  const chartLabels = filteredData.flatMap((yearData) =>
-    yearData.prices.map((monthData) => `${monthData.month} ${yearData.year}`)
-  );
+  // Chart labels and data based on selection
+  const chartLabels = filteredData.flatMap((yearData) => {
+    if (selectedYear === "all") {
+      // For all years, include only Jan and Jul
+      return yearData.prices
+        .filter(
+          (monthData) => monthData.month === "Jan" || monthData.month === "Jul"
+        )
+        .map((monthData) => `${monthData.month} ${yearData.year}`);
+    } else {
+      // For selected year, include all months
+      return yearData.prices.map(
+        (monthData) => `${monthData.month} ${yearData.year}`
+      );
+    }
+  });
 
-  const chartData = filteredData.flatMap((yearData) =>
-    yearData.prices.map((monthData) => monthData.price)
-  );
+  const chartData = filteredData.flatMap((yearData) => {
+    if (selectedYear === "all") {
+      // For all years, include only Jan and Jul
+      return yearData.prices
+        .filter(
+          (monthData) => monthData.month === "Jan" || monthData.month === "Jul"
+        )
+        .map((monthData) => monthData.price);
+    } else {
+      // For selected year, include all months
+      return yearData.prices.map((monthData) => monthData.price);
+    }
+  });
 
   const options = {
     chart: {
       type: "line",
-      height: 500,
-      toolbar: {
-        show: false,
-      },
+      height: 460,
+      toolbar: { show: false },
       zoom: { enabled: false },
     },
+    grid: { borderColor: "#3333339f" },
     title: {
       align: "center",
-      style: {
-        fontSize: "18px",
-      },
+      style: { fontSize: "18px" },
     },
     xaxis: {
       categories: chartLabels,
       labels: {
         style: { colors: "#9ca3afa2", fontSize: 9 },
-        offsetY: 4,
+        offsetY: 0,
       },
       axisBorder: { show: true, color: "#9ca3afa2" },
       axisTicks: { show: true, color: "#9ca3afa2" },
@@ -183,22 +203,13 @@ const UraniumPriceChart = () => {
     stroke: { curve: "smooth", width: 2 },
     tooltip: {
       theme: "dark",
-      y: {
-        formatter: (value) => `$${value}`,
-      },
+      y: { formatter: (value) => `$${value}` },
     },
-    markers: {
-      size: 0,
-    },
+    markers: { size: 0 },
     colors: ["#08c089"],
   };
 
-  const series = [
-    {
-      name: uranium_price.title,
-      data: chartData,
-    },
-  ];
+  const series = [{ name: uranium_price.title, data: chartData }];
 
   return (
     <div className="w-full p-1 py-3 md:py-5 md:p-4 bg-zinc-800/20 rounded-md">
@@ -219,8 +230,7 @@ const UraniumPriceChart = () => {
           ))}
         </select>
       </div>
-      <Chart options={options} series={series} type="line" height={360} />
-
+      <Chart options={options} series={series} type="line" height={450} />
       <a href="/uranium-spot-price">
         <h1 className="font-medium text-white text-lg lg:text-xl px-4">
           Uranium Spot Prices
