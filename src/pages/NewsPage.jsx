@@ -128,7 +128,7 @@ const NewsPage = () => {
               <h1 className="py-9 text-2xl font-bold">
                 {newsItem.highlightTitle}
               </h1>
-              <p className="text-[17.5px] text-white/50 font-normal mt-2">
+              <p className="text-[17.5px] text-white/60 font-normal mt-2">
                 {newsItem.additionalContent}
               </p>
             </div>
