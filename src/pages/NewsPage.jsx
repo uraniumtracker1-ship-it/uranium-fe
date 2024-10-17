@@ -120,7 +120,7 @@ const NewsPage = () => {
                   alt="News"
                 />
               </div>
-              <div className="text-[17.5px] text-white/60 font-[400] mt-7 space-y-4">
+              <div className="text-[17.5px] text-white/60 font-light mt-7 space-y-4">
                 {combinedParagraphs.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}
