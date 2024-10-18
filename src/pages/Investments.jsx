@@ -10,9 +10,14 @@ import { DataContext } from "../context/DataContext";
 import Data4ETFChart from "../components/Data4ETFChart";
 import ETFCombineChart from "../components/ETFCombineChart";
 import InvestmentsInsiderTransaction2 from "../components/InvestmentsInsiderTransaction2";
+<<<<<<< HEAD
 // import InvestmentsETFPerformanceTable from "../components/InvestmentsETFPerformanceTable";
 import { FaArrowRight } from "react-icons/fa6";
 
+=======
+import InvestmentsETFPerformanceTable from "../components/InvestmentsETFPerformanceTable";
+import TableETF from "../components/TableETF";
+>>>>>>> aa9102c165adae2791856e3f3b2f03be5348d71b
 const Investments = () => {
   const { mostFollowedSrocksdata, loading, error } =
     useContext(InvestmentContext);
@@ -24,6 +29,7 @@ const Investments = () => {
   const tabs = [
     { id: "performers", label: "PERFORMERS" },
     { id: "investment", label: "INVESTMENT STOCKS" },
+    { id: "uraniumTrackerIndexes", label: "URANIUM TRACKER INDEXES" },
     { id: "insiderTransactions", label: "INSIDER TRANSACTIONS" },
     { id: "etf", label: "ETF/TRUST HOLDINGS" },
   ];
@@ -58,6 +64,11 @@ const Investments = () => {
           {activeTab === "investment" && (
             <div className="mb-40">
               <InvestmentsStocksList />
+            </div>
+          )}
+          {activeTab === "uraniumTrackerIndexes" && (
+            <div className="mb-40">
+              <TableETF />
             </div>
           )}
 

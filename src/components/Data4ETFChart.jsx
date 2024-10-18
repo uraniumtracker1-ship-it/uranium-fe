@@ -9,17 +9,15 @@ const Data4ETFChart = () => {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          "https://web-production-d96b.up.railway.app/api/etfdata/" // replace with your actual API endpoint
+          "https://web-production-d96b.up.railway.app/api/etfdata/"
         );
 
         if (!response.ok) {
-          // Handle HTTP errors
           throw new Error(`HTTP error! status: ${response.status}`);
         }
 
         const contentType = response.headers.get("content-type");
         if (!contentType || !contentType.includes("application/json")) {
-          // Check if the response is JSON
           throw new Error("Received non-JSON response");
         }
 
@@ -47,9 +45,12 @@ const Data4ETFChart = () => {
     return <div className="text-white">No data available.</div>;
   }
 
+  // Manually reorder data as [data[1], data[4], data[2], data[3]]
+  const dataOrder = [data[1], data[4], data[2], data[3]];
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
-      {data.slice(1, 5).map((etfData, index) => {
+      {dataOrder.map((etfData, index) => {
         const {
           headers = {},
           top_10_holdings: topHoldings = [],
@@ -78,10 +79,6 @@ const Data4ETFChart = () => {
             <p className="text-md font-semibold mb-3">
               {headers["Exchange Info"] || "Exchange Info Not Available"}
             </p>
-            <h2 className="font-semibold mb-1">ETF Summary</h2>
-            <p className="text-white/40 text-[15px] md:text-[14px] leading-6 mt-1 font-light mb-4 md:mb-6">
-              {description["ETF Summary"] || "ETF Summary Not Available"}
-            </p>
 
             <div className="mt-3">
               {/* Top 10 Holdings Table */}
@@ -104,10 +101,7 @@ const Data4ETFChart = () => {
                     </thead>
                     <tbody>
                       {topHoldings.map((holding, index) => (
-                        <tr
-                          key={index}
-                          className="text-start border-b border-white/5"
-                        >
+                        <tr key={index} className="text-start border-b border-white/5">
                           <td className="px-4 py-2 text-[13px] text-white/40 font-light">
                             {holding.Symbol || "N/A"}
                           </td>
@@ -122,9 +116,7 @@ const Data4ETFChart = () => {
                     </tbody>
                   </table>
                 ) : (
-                  <p className="text-white/50">
-                    No Top 10 Holdings Data Available
-                  </p>
+                  <p className="text-white/50">No Top 10 Holdings Data Available</p>
                 )}
               </div>
             </div>
