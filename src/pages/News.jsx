@@ -28,7 +28,7 @@ const News = () => {
     <div>
       <Navbar />
       {/* <NewsHero newsData={latestNewsData} /> */}
-      <div className="px-5 md:px-16">
+      <div className="">
         <NewsHero2 newsData={latestNewsData} />
       </div>
 
