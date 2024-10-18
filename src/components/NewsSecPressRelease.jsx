@@ -78,7 +78,7 @@ const NewsSecPressRelease = () => {
             className="trending-block group flex gap-x-4 items-start transition-all duration-300"
           >
             <Link
-              to={`/news/${newsItem.site_name}/${newsItem.id}`}
+              to={`/news/press-release/${newsItem.id}`}
               className="flex gap-x-4 items-start"
             >
               {/* Image Section */}

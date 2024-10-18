@@ -55,6 +55,9 @@ import Data2AgeOfR from "./pages/data_subpages/Data2AgeOfR";
 import Data1EC from "./pages/data_subpages/Data1EC";
 import Profile from "./pages/Profile";
 import StockNewsPage from "./pages/StockNewsPage";
+import UraniumCompanyNewsPage from "./pages/news_subpage/UraniumCompanyNewsPage";
+import UraniumStockNewsPage from "./pages/news_subpage/UraniumStockNewsPage";
+import UraniumPressReleaseNewsPage from "./pages/news_subpage/UraniumPressReleaseNewsPage";
 const App = () => {
   useEffect(() => {
     // Prefetch other pages after Home is loaded
@@ -109,6 +112,19 @@ const App = () => {
               </NewsProvider>
             }
           />
+          <Route
+            path="/news/uranium-company-news"
+            element={<UraniumCompanyNewsPage />}
+          />
+          <Route
+            path="/news/uranium-stock-news"
+            element={<UraniumStockNewsPage />}
+          />
+          <Route
+            path="/news/uranium-press-release-news"
+            element={<UraniumPressReleaseNewsPage />}
+          />
+
           <Route path="/news/:siteName/:id" element={<NewsPage />} />
           <Route
             path="/news/press-release/:id"
