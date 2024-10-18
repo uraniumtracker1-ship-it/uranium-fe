@@ -13,6 +13,7 @@ import InvestmentsInsiderTransaction2 from "../components/InvestmentsInsiderTran
 // import InvestmentsETFPerformanceTable from "../components/InvestmentsETFPerformanceTable";
 import { FaArrowRight } from "react-icons/fa6";
 import TableETF from "../components/TableETF";
+import InvestmentsMostFollowedStockTable from "../components/InvestmentsMostFollowedStockTable";
 const Investments = () => {
   const { mostFollowedSrocksdata, loading, error } =
     useContext(InvestmentContext);
@@ -52,7 +53,8 @@ const Investments = () => {
         <div className="w-full overflow-y-auto mt-6">
           {activeTab === "performers" && (
             <div className="mb-40">
-              <InvestmentsMostFollowed stocksData={mostFollowedSrocksdata} />
+              {/* <InvestmentsMostFollowed stocksData={mostFollowedSrocksdata} /> */}
+              <InvestmentsMostFollowedStockTable stocksData={mostFollowedSrocksdata}/>
             </div>
           )}
 
