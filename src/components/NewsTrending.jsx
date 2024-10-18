@@ -28,14 +28,14 @@ const NewsTrending = ({ newsData }) => {
   }
 
   return (
-    <div className="pb-28 mt-5 w-full">
+    <div className="mt-5 w-full">
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-9 font-semibold text-white capitalize">
         <i className="ri-menu-4-fill text-lime2 text-bold text-xl mr-2"></i>
-        Trending News
+        Uranium Company News
       </h2>
 
       <div className="flex flex-col space-y-8">
-        {newsData.slice(5, 10).map((newsItem) => (
+        {newsData.slice(5, 13).map((newsItem) => (
           <div
             key={newsItem.id}
             className="trending-block group flex gap-x-4 items-start transition-all duration-300"
@@ -58,8 +58,8 @@ const NewsTrending = ({ newsData }) => {
                 <h1 className="text-[14px] md:text-[16.5px] mt-[2px] leading-snug capitalize text-white/90 font-medium hover:text-lime2 transition-colors duration-200">
                   {/* {newsItem.title || "N/A"} */}
                   {newsItem.title
-                    ? `${newsItem.title.substring(0, 65)}${
-                        newsItem.title.length > 65 ? "..." : ""
+                    ? `${newsItem.title.substring(0, 55)}${
+                        newsItem.title.length > 55 ? "..." : ""
                       }`
                     : "Untitled"}
                 </h1>
