@@ -77,7 +77,9 @@ const PressReleasePage = () => {
             <div className="pb-4 flex-1 space-y-2">
               {/* Category and Title */}
               <p className="px-3 py-1 bg-lime2 w-fit text-black1 font-semibold uppercase text-[13px]">
-                {newsItem.tickers.length > 0 ? newsItem.tickers[0].ticker : "N/A"}
+                {newsItem.tickers.length > 0
+                  ? newsItem.tickers[0].ticker
+                  : "N/A"}
               </p>
               <p className=" py-1 w-fit text-lime1 font-semibold tracking-wide uppercase text-[13px]">
                 FISSION URANIUM HAS RELEASED AN UPDATE
@@ -120,7 +122,7 @@ const PressReleasePage = () => {
                 alt="News"
               /> */}
               {/* Display content as paragraphs */}
-              <div className="text-[17.5px] text-white/50 font-normal mt-4 space-y-4">
+              <div className="text-[17.5px] text-white/60 font-light mt-4 space-y-4">
                 {combinedParagraphs.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}

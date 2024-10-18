@@ -89,7 +89,7 @@ const StockNewsPage = () => {
                 src={newsItem.image_url}
                 alt="News"
               />
-              <div className="text-[17.5px] text-white/50 font-normal mt-4 space-y-4">
+              <div className="text-[17.5px] text-white/60 font-light mt-4 space-y-4">
                 {combinedParagraphs.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}

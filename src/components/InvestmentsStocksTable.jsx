@@ -245,8 +245,15 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
         return `${(numericValue / 1e9).toFixed(2)}B`;
       } else if (numericValue >= 1e6) {
         return `${(numericValue / 1e6).toFixed(2)}M`;
+      } else if (numericValue >= 5e5) {
+        // For values between 500,000 and 1,000,000, show as X.XM
+        return `${(numericValue / 1e6).toFixed(1)}M`;
+      } else {
+        // For values below 500,000, show with commas
+        return numericValue.toLocaleString(undefined, {
+          maximumFractionDigits: 0,
+        });
       }
-      return numericValue.toFixed(2);
     }
     return "N/A";
   };
@@ -289,7 +296,7 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
             ].map((header) => (
               <th
                 key={header}
-                className="px-4 py-[30px] text-left text-[11px] font-medium uppercase tracking-wider"
+                className="px-4 py-[15px] text-left text-[11px] font-medium uppercase tracking-wider"
               >
                 {header}
               </th>
@@ -303,18 +310,18 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
                 key={index}
                 className="hover:bg-zinc-800/30 border-b border-white/10 text-[13px]"
               >
-                <td className="px-4 py-[25px]">{stock.stock_type}</td>
-                <td className="px-4 py-[25px] font-semibold">{stock.ticker}</td>
-                <td className="px-4 py-[25px]">{stock.stock_exchange}</td>
-                <td className="px-4 py-[25px]">{stock.domiciled}</td>
-                <td className="px-4 py-[25px]">{stock.mine_location}</td>
-                <td className="px-4 py-[25px]">
+                <td className="px-4 py-[16px]">{stock.stock_type}</td>
+                <td className="px-4 py-[16px] font-semibold">{stock.ticker}</td>
+                <td className="px-4 py-[16px]">{stock.stock_exchange}</td>
+                <td className="px-4 py-[16px]">{stock.domiciled}</td>
+                <td className="px-4 py-[16px]">{stock.mine_location}</td>
+                <td className="px-4 py-[16px]">
                   {formatMarketCap(stock.marketcap)}
                 </td>
-                <td className="px-4 py-[25px]">{stock.stock_open}</td>
-                <td className="px-4 py-[25px]">{stock.stock_close}</td>
+                <td className="px-4 py-[16px]">{stock.stock_open}</td>
+                <td className="px-4 py-[16px]">{stock.stock_close}</td>
                 <td
-                  className={`px-4 py-[25px] ${getColorClass(
+                  className={`px-4 py-[16px] ${getColorClass(
                     stock.intra_day_change
                   )}`}
                 >
@@ -323,7 +330,7 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
                     : "N/A"}
                 </td>
                 <td
-                  className={`px-4 py-[25px] ${getColorClass(
+                  className={`px-4 py-[16px] ${getColorClass(
                     stock.intraday_percentage
                   )}`}
                 >
@@ -331,24 +338,24 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
                     ? `${stock.intraday_percentage.toFixed(2)}%`
                     : "N/A"}
                 </td>
-                <td className="px-4 py-[25px]">{stock.volume}</td>
-                <td className="px-4 py-[25px]">
+                <td className="px-4 py-[16px]">{stock.volume}</td>
+                <td className="px-4 py-[16px]">
                   {stock.days_30 ? `${stock.days_30.toFixed(2)}` : "N/A"}
                 </td>
-                <td className={`px-4 py-[25px] ${getColorClass(stock.ytd)}`}>
+                <td className={`px-4 py-[16px] ${getColorClass(stock.ytd)}`}>
                   {stock.ytd ? `${stock.ytd.toFixed(2)}%` : "N/A"}
                 </td>
-                <td className="px-4 py-[25px]">{stock.week_52_low}</td>
-                <td className="px-4 py-[25px]">{stock.week_52_high}</td>
-                <td className="px-4 py-[25px]">{formatField(stock.urnm)}</td>
-                <td className="px-4 py-[25px]">{formatField(stock.urnj)}</td>
-                <td className="px-4 py-[25px]">{formatField(stock.ura)}</td>
-                <td className="px-4 py-[25px]">{formatField(stock.geiger)}</td>
+                <td className="px-4 py-[16px]">{stock.week_52_low}</td>
+                <td className="px-4 py-[16px]">{stock.week_52_high}</td>
+                <td className="px-4 py-[16px]">{formatField(stock.urnm)}</td>
+                <td className="px-4 py-[16px]">{formatField(stock.urnj)}</td>
+                <td className="px-4 py-[16px]">{formatField(stock.ura)}</td>
+                <td className="px-4 py-[16px]">{formatField(stock.geiger)}</td>
               </tr>
             ))
           ) : (
             <tr>
-              <td colSpan="19" className="text-center text-gray-300 py-[25px]">
+              <td colSpan="19" className="text-center text-gray-300 py-[16px]">
                 No data available.
               </td>
             </tr>

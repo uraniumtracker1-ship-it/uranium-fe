@@ -28,7 +28,10 @@ const News = () => {
     <div>
       <Navbar />
       {/* <NewsHero newsData={latestNewsData} /> */}
-      <NewsHero2 newsData={latestNewsData} />
+      <div className="px-5 md:px-16">
+        <NewsHero2 newsData={latestNewsData} />
+      </div>
+
       {/* sec 1  */}
       <div className="flex bg-zinc-800/20 py-32 flex-col md:flex-row flex-wrap justify-between px-6 md:px-20 mt-10">
         {/* Trending News Section */}
