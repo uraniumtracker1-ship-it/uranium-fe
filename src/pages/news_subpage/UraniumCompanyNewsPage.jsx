@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Footer from "../../components/Footer";
+import NewsChainReaction from "../../components/NewsChainReaction";
 
 const UraniumCompanyNewsPage = () => {
   const [newsData, setNewsData] = useState([]);
@@ -22,7 +23,7 @@ const UraniumCompanyNewsPage = () => {
     const fetchNewsData = async () => {
       try {
         const response = await fetch(
-          "https://web-production-d96b.up.railway.app/api/news-articles/?limit=35"
+          "https://web-production-d96b.up.railway.app/api/news-articles/?limit=60"
         ); // Replace with actual API endpoint
         if (!response.ok) {
           throw new Error("Failed to fetch news data");
@@ -66,7 +67,7 @@ const UraniumCompanyNewsPage = () => {
   }
 
   return (
-    <div className="w-full md:w-[76%] mx-auto px-6 md:px-20 mt-10">
+    <div className="">
       {/* breadcrumb */}
       <div>
         <div className="bg-black1 shadow-lg px-6 md:px-20 py-5 fixed top-0 left-0 w-full z-50">
@@ -89,7 +90,7 @@ const UraniumCompanyNewsPage = () => {
       </div>
 
       {/* news  */}
-      <div className=" py-10 md:py-20 w-full h-full mb-10 featured-news overflow-x-hidden">
+      <div className=" py-10 md:py-20 w-full h-full mb-10 featured-news overflow-x-hidden w-full md:w-[76%] mx-auto px-6 md:px-20 mt-10">
         <h2 className="flex items-center text-[1rem] md:text-[1.6rem] font-medium text-white capitalize mb-1">
           <i className="ri-menu-4-fill text-lime1 mr-2 -ml-1"></i>
           Uranium Company News
@@ -97,7 +98,7 @@ const UraniumCompanyNewsPage = () => {
 
         <div className="text-white w-full lg:w-[98%]">
           <div className="mx-auto">
-            {newsData.map((item) => (
+            {newsData.slice(5).map((item) => (
               <Link
                 to={`/news/${item.site_name}/${item.id}`}
                 key={item.id}
@@ -142,10 +143,10 @@ const UraniumCompanyNewsPage = () => {
       </div>
 
       {/* news cards  */}
-      {/* <NewsChainReaction newsData={latestNewsData} /> */}
+      {/* <NewsChainReaction />  */}
 
       {/* footer  */}
-      {/* <Footer/> */}
+      <Footer />
     </div>
   );
 };

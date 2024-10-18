@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Footer from "../../components/Footer";
+import NewsChainReaction from "../../components/NewsChainReaction";
 
 const UraniumPressReleaseNewsPage = () => {
     const [newsData, setNewsData] = useState([]);
@@ -66,7 +67,7 @@ const UraniumPressReleaseNewsPage = () => {
     }
 
   return (
-    <div className="w-full md:w-[76%] mx-auto px-6 md:px-20 mt-10">
+    <div className="">
     {/* breadcrumb */}
     <div>
       <div className="bg-black1 shadow-lg px-6 md:px-20 py-5 fixed top-0 left-0 w-full z-50">
@@ -89,7 +90,7 @@ const UraniumPressReleaseNewsPage = () => {
     </div>
 
     {/* news  */}
-    <div className=" py-10 md:py-20 w-full h-full mb-10 featured-news overflow-x-hidden">
+    <div className="w-full md:w-[76%] mx-auto px-6 md:px-20 mt-10 py-10 md:py-20 h-full mb-10 featured-news overflow-x-hidden">
       <h2 className="flex items-center text-[1rem] md:text-[1.6rem] font-medium text-white capitalize mb-1">
         <i className="ri-menu-4-fill text-lime1 mr-2 -ml-1"></i>
         Uranium Press Release 
@@ -142,10 +143,10 @@ const UraniumPressReleaseNewsPage = () => {
     </div>
 
     {/* news cards  */}
-    {/* <NewsChainReaction newsData={latestNewsData} /> */}
+    <NewsChainReaction/>
 
     {/* footer  */}
-    {/* <Footer/> */}
+    <Footer/>
   </div>
   )
 }
