@@ -83,7 +83,7 @@ const UraniumPressReleaseNewsPage = () => {
             className="hover:text-lime2 font-medium transition-all duration-200"
             href="/news/uranium-press-release-news"
           >
-            Uranium Press Release
+            Press Release
           </a>
         </ul>
       </div>
@@ -93,7 +93,7 @@ const UraniumPressReleaseNewsPage = () => {
     <div className="w-full md:w-[76%] mx-auto px-6 md:px-20 mt-10 py-10 md:py-20 h-full mb-10 featured-news overflow-x-hidden">
       <h2 className="flex items-center text-[1rem] md:text-[1.6rem] font-medium text-white capitalize mb-1">
         <i className="ri-menu-4-fill text-lime1 mr-2 -ml-1"></i>
-        Uranium Press Release 
+        Press Release 
       </h2>
 
       <div className="text-white w-full lg:w-[98%]">

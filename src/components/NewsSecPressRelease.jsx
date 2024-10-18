@@ -68,7 +68,7 @@ const NewsSecPressRelease = () => {
     <div className="mt-5 w-full">
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-9 font-semibold text-white capitalize">
         <i className="ri-menu-4-fill text-lime2 text-bold text-xl mr-2"></i>
-        Uranium Press News
+        Press Release
       </h2>
 
       <div className="flex flex-col space-y-8">
@@ -82,21 +82,21 @@ const NewsSecPressRelease = () => {
               className="flex gap-x-4 items-start"
             >
               {/* Image Section */}
-              <div className="w-[30%] h-[70px] md:w-[25%] flex-shrink-0">
+              {/* <div className="w-[30%] h-[70px] md:w-[25%] flex-shrink-0">
                 <img
                   className="w-full h-full rounded-lg object-cover transition-all duration-300 scale-105 group-hover:opacity-90"
                   src={newsItem.thumbnail}
                   alt={newsItem.title}
                 />
-              </div>
+              </div> */}
 
               {/* Text Section */}
-              <div className="w-[70%] md:w-[75%]">
+              <div className="w-full">
                 <h1 className="text-[14px] md:text-[16.5px] mt-[2px] leading-snug capitalize text-white/90 font-medium hover:text-lime2 transition-colors duration-200">
                   {/* {newsItem.title || "N/A"} */}
                   {newsItem.title
-                    ? `${newsItem.title.substring(0, 50)}${
-                        newsItem.title.length > 50 ? "..." : ""
+                    ? `${newsItem.title.substring(0, 75)}${
+                        newsItem.title.length > 75 ? "..." : ""
                       }`
                     : "Untitled"}
                 </h1>
