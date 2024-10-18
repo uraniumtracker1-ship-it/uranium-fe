@@ -283,7 +283,7 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
               "STOCK OPEN",
               "STOCK CLOSE",
               "INTRADAY CHANGE",
-              "INTRADAY PERCENTAGE",
+              "INTRADAY %",
               "VOLUME",
               "DAYS 30",
               "YTD",
@@ -310,18 +310,22 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
                 key={index}
                 className="hover:bg-zinc-800/30 border-b border-white/10 text-[13px]"
               >
-                <td className="px-4 py-[16px]">{stock.stock_type}</td>
-                <td className="px-4 py-[16px] font-semibold">{stock.ticker}</td>
-                <td className="px-4 py-[16px]">{stock.stock_exchange}</td>
-                <td className="px-4 py-[16px]">{stock.domiciled}</td>
-                <td className="px-4 py-[16px]">{stock.mine_location}</td>
-                <td className="px-4 py-[16px]">
+                {/* <td className="px-4 py-[16px]">{stock.stock_type}</td> */}
+                <td className="px-4 py-[18px] whitespace-nowrap truncate">
+                  {stock.stock_type}
+                </td>
+
+                <td className="px-4 py-[18px] font-semibold">{stock.ticker}</td>
+                <td className="px-4 py-[18px]">{stock.stock_exchange}</td>
+                <td className="px-4 py-[18px]">{stock.domiciled}</td>
+                <td className="px-4 py-[18px]">{stock.mine_location}</td>
+                <td className="px-4 py-[18px]">
                   {formatMarketCap(stock.marketcap)}
                 </td>
-                <td className="px-4 py-[16px]">{stock.stock_open}</td>
-                <td className="px-4 py-[16px]">{stock.stock_close}</td>
+                <td className="px-4 py-[18px]">{stock.stock_open}</td>
+                <td className="px-4 py-[18px]">{stock.stock_close}</td>
                 <td
-                  className={`px-4 py-[16px] ${getColorClass(
+                  className={`px-4 py-[18px] ${getColorClass(
                     stock.intra_day_change
                   )}`}
                 >
@@ -330,7 +334,7 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
                     : "N/A"}
                 </td>
                 <td
-                  className={`px-4 py-[16px] ${getColorClass(
+                  className={`px-4 py-[18px] ${getColorClass(
                     stock.intraday_percentage
                   )}`}
                 >
@@ -338,24 +342,24 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
                     ? `${stock.intraday_percentage.toFixed(2)}%`
                     : "N/A"}
                 </td>
-                <td className="px-4 py-[16px]">{stock.volume}</td>
-                <td className="px-4 py-[16px]">
+                <td className="px-4 py-[18px]">{stock.volume}</td>
+                <td className="px-4 py-[18px]">
                   {stock.days_30 ? `${stock.days_30.toFixed(2)}` : "N/A"}
                 </td>
-                <td className={`px-4 py-[16px] ${getColorClass(stock.ytd)}`}>
+                <td className={`px-4 py-[18px] ${getColorClass(stock.ytd)}`}>
                   {stock.ytd ? `${stock.ytd.toFixed(2)}%` : "N/A"}
                 </td>
-                <td className="px-4 py-[16px]">{stock.week_52_low}</td>
-                <td className="px-4 py-[16px]">{stock.week_52_high}</td>
-                <td className="px-4 py-[16px]">{formatField(stock.urnm)}</td>
-                <td className="px-4 py-[16px]">{formatField(stock.urnj)}</td>
-                <td className="px-4 py-[16px]">{formatField(stock.ura)}</td>
-                <td className="px-4 py-[16px]">{formatField(stock.geiger)}</td>
+                <td className="px-4 py-[18px]">{stock.week_52_low}</td>
+                <td className="px-4 py-[18px]">{stock.week_52_high}</td>
+                <td className="px-4 py-[18px]">{formatField(stock.urnm)}</td>
+                <td className="px-4 py-[18px]">{formatField(stock.urnj)}</td>
+                <td className="px-4 py-[18px]">{formatField(stock.ura)}</td>
+                <td className="px-4 py-[18px]">{formatField(stock.geiger)}</td>
               </tr>
             ))
           ) : (
             <tr>
-              <td colSpan="19" className="text-center text-gray-300 py-[16px]">
+              <td colSpan="19" className="text-center text-gray-300 py-[18px]">
                 No data available.
               </td>
             </tr>
