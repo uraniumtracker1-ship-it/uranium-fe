@@ -39,8 +39,10 @@ const CitiBaseTable = () => {
             </thead>
             <tbody>
               {Object.keys(data).map((category, rowIndex) => {
-                const isTotalSupply = category === "Total Supply from Existing Mines";
-                const isTotalProductionOrDemand = highlightedRows.includes(category);
+                const isTotalSupply =
+                  category === "Total Supply from Existing Mines";
+                const isTotalProductionOrDemand =
+                  highlightedRows.includes(category);
 
                 return (
                   <tr

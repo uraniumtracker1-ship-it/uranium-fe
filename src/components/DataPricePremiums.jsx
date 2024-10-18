@@ -38,8 +38,7 @@ const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
           </div>
 
           <div className="w-full">
-            {/* <CitiBaseTable /> */}
-            <Data1CitiBaseTable />
+            {/* <Data1CitiBaseTable /> */}
           </div>
         </div>
       </div>
