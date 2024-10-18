@@ -63,7 +63,7 @@ const DataNavbar = ({ onSelectCategory }) => {
             </span>
           </a>
         </li>
-        <li>
+        {/* <li>
           <a
             href="#etf"
             onClick={(event) => handleLinkClick(event, "#etf", "etf")}
@@ -77,7 +77,7 @@ const DataNavbar = ({ onSelectCategory }) => {
               ETF/Trust Holdings
             </span>
           </a>
-        </li>
+        </li> */}
         <li>
           <a
             href="#miscelaneous"
