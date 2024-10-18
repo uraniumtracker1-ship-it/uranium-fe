@@ -58,6 +58,7 @@ import StockNewsPage from "./pages/StockNewsPage";
 import UraniumCompanyNewsPage from "./pages/news_subpage/UraniumCompanyNewsPage";
 import UraniumStockNewsPage from "./pages/news_subpage/UraniumStockNewsPage";
 import UraniumPressReleaseNewsPage from "./pages/news_subpage/UraniumPressReleaseNewsPage";
+import SputTracker from "./pages/investments_subpage/SputTracker";
 const App = () => {
   useEffect(() => {
     // Prefetch other pages after Home is loaded
@@ -148,6 +149,7 @@ const App = () => {
               </DataProvider>
             }
           />
+          <Route path="/investments/sput-tracker" element={<SputTracker />} />
           <Route path="/essentials" element={<Essentials />} />
           <Route path="/essentials/e1" element={<Eone />} />
           <Route path="/essentials/e2" element={<Etwo />} />
