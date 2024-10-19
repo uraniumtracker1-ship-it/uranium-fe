@@ -114,7 +114,7 @@ const App = () => {
             }
           />
           <Route
-            path="/news/uranium-company-news"
+            path="/news/uranium-latest-news"
             element={<UraniumCompanyNewsPage />}
           />
           <Route
@@ -122,7 +122,7 @@ const App = () => {
             element={<UraniumStockNewsPage />}
           />
           <Route
-            path="/news/uranium-press-release-news"
+            path="/news/uranium-companies-press-release"
             element={<UraniumPressReleaseNewsPage />}
           />
 
