@@ -39,7 +39,7 @@ const NewsHero2 = ({ newsData }) => {
     return <p className="mt-10 font-normal">No data available</p>; // Display this message when no data is available
   }
   return (
-    <div className="py-16 px-1 md:px-4 md:py-20 mt-5">
+    <div className="py-16 px-1 md:px-20 md:py-20 mt-5">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
         {/* main 1 */}
         <div className="w-full rounded-md">
@@ -106,13 +106,14 @@ const NewsHero2 = ({ newsData }) => {
                     </p>
                     <p className="text-[13.5px] lato text-white/80 mt-[1px]">
                       {news?.publish_date
-                        ? new Date(
-                            news?.publish_date
-                          ).toLocaleDateString("en-US", {
-                            year: "numeric",
-                            month: "short",
-                            day: "numeric",
-                          })
+                        ? new Date(news?.publish_date).toLocaleDateString(
+                            "en-US",
+                            {
+                              year: "numeric",
+                              month: "short",
+                              day: "numeric",
+                            }
+                          )
                         : "Unknown Date"}
                     </p>
                   </div>
