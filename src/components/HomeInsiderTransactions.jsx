@@ -11,7 +11,8 @@ const HomeInsiderTransactions = () => {
     const fetchInsiderTransactions = async () => {
       try {
         const response = await fetch(
-          "https://web-production-d96b.up.railway.app/api/insider-transactions/"
+          // "https://web-production-d96b.up.railway.app/api/insider-transactions/"
+          "https://web-production-d96b.up.railway.app/api/insider-transactions/?limit=5"
         ); // Replace with your API endpoint
         if (!response.ok) {
           throw new Error("Failed to fetch data");
