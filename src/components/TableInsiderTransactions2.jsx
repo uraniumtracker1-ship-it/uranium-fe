@@ -44,6 +44,11 @@ const TableInsiderTransactions2 = ({ homeData, rows }) => {
     return country ? country.svg : name;
   };
 
+  const formatPrice = (price) => {
+    const formattedPrice = formatLargeNumber(price);
+    return `-${formattedPrice}`;
+  };
+
   // Check if homeData is null, undefined, or empty
   if (!homeData || !Array.isArray(homeData) || homeData.length === 0) {
     return <p>No data available</p>;
@@ -102,8 +107,11 @@ const TableInsiderTransactions2 = ({ homeData, rows }) => {
                 <td className="px-5 py-[16px] text-[14px]">
                   {data.trade_type || "N/A"}
                 </td>
-                <td className="px-4 py-[16px]">
+                {/* <td className="px-4 py-[16px]">
                   {formatLargeNumber(data.price || "0")}
+                </td> */}
+                <td className="px-4 py-[16px] text-red-500">
+                  {formatPrice(data.price || "0")}
                 </td>
                 <td className={`px-4 py-[16px] ${getColorClass(data.qty)}`}>
                   {formatLargeNumber(data.qty || "0")}
