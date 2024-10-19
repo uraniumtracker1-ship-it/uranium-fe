@@ -129,7 +129,7 @@ const DataDemandDatabase = () => {
         <i className="ri-menu-4-fill text-lime1 mr-[7px]"></i>
         Demand Database
       </h2>
-      <p className="text-white/90 px-6 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-16">
+      <p className="text-white/90 px-6 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-8">
         A detailed overview of key nuclear energy metrics and reactor data. It
         features several charts, including global Nuclear Electricity
         Generation, showing a modest recovery in 2023 after previous declines,
@@ -143,11 +143,11 @@ const DataDemandDatabase = () => {
             <Data2NuclearElectricity />
           </a>
           {/* <a href="/demand-nuclear-reactor"> */}
-            {nucleaReactorError ? (
-              <div>Data Unavailable</div>
-            ) : (
-              <Data2NuclearReactor data={nucleaReactorData} />
-            )}
+          {nucleaReactorError ? (
+            <div>Data Unavailable</div>
+          ) : (
+            <Data2NuclearReactor data={nucleaReactorData} />
+          )}
           {/* </a> */}
         </div>
         {reactorOperableError ? (

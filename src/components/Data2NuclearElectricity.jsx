@@ -143,7 +143,28 @@ const Data2NuclearElectricity = () => {
 
   return (
     <div className="bg-zinc-800/4 borde border-[#373535] rounded-lg shadow-md">
-      <div className="-ml-[16px] pr-2">
+      <div>
+        <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
+          Nuclear Electricity
+        </h1>
+        <p className="text-white/70 text-[15px] mt-2 font-light">
+          Nuclear reactors generated a total of 2602 TWh of electricity in 2023,
+          up 58 TWh from 2544 TWh in 2022, but still down 51 TWh on the 2653 TWh
+          generated in 2021. A key contributor to the recovery in 2023 was the
+          42 TWh increase in generation in France.
+        </p>
+        <p className="mt-2 font-light text-white/70 text-sm">
+          source:{" "}
+          <a
+            target="_blank"
+            className="text-white/50 hover:text-lime2 transition-all duration-200"
+            href="https://world-nuclear.org/"
+          >
+            world-nuclear.org
+          </a>
+        </p>
+      </div>
+      <div className="-ml-[16px] pr-2 mt-7">
         <Chart
           options={chartOptions}
           series={data.series}
@@ -151,25 +172,6 @@ const Data2NuclearElectricity = () => {
           height={350}
         />
       </div>
-
-      <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
-        Nuclear Electricity
-      </h1>
-      <p className="text-white/70 text-[15px] mt-2 font-light">
-        Nuclear reactors generated a total of 2602 TWh of electricity in 2023,
-        up 58 TWh from 2544 TWh in 2022, but still down 51 TWh on the 2653 TWh
-        generated in 2021. A key contributor to the recovery in 2023 was the 42
-        TWh increase in generation in France.
-      </p>
-      <p className="mt-2 font-light text-white/70 text-sm">
-        source:{" "}
-        <a target="_blank"
-          className="text-white/50 hover:text-lime2 transition-all duration-200"
-          href="https://world-nuclear.org/"
-        >
-          world-nuclear.org
-        </a>
-      </p>
     </div>
   );
 };

@@ -63,8 +63,28 @@ const Data2NuclearReactorTable = ({ data }) => {
 
   return (
     <div className="bg-zinc-800/2 borde border-[#373535] rounded-lg shadow-md px-5 py-">
+      <div>
+      <h1 className="font-medium text-white text-lg lg:text-xl">
+        Nuclear Reactor by Region
+      </h1>
+      <p className="text-white/70 text-[15px] mt-2 font-light">
+        {data.title}. <br /> The table below shows the number of operational,
+        under-construction, and planned nuclear reactors across various regions.
+      </p>
+
+      <p className="mt-2 font-light text-white/70 text-sm">
+        source:{" "}
+        <a
+          target="_blank"
+          className="text-white/50 hover:text-lime2 transition-all duration-200"
+          href="https://world-nuclear.org/"
+        >
+          world-nuclear.org
+        </a>
+      </p>
+      </div>
       {/* Table scrollable on small screens */}
-      <div className="overflow-x-auto sm:overflow-x-hidden">
+      <div className="mt-7 overflow-x-auto sm:overflow-x-hidden">
         <table className="w-full mt-4 text-white/60 text-sm min-w-[600px]">
           <thead>
             <tr className="border-b border-white/30">
@@ -103,24 +123,7 @@ const Data2NuclearReactorTable = ({ data }) => {
         </table>
       </div>
 
-      <h1 className="font-medium text-white text-lg lg:text-xl mt-10">
-        Nuclear Reactor by Region
-      </h1>
-      <p className="text-white/70 text-[15px] mt-2 font-light">
-        {data.title}. <br /> The table below shows the number of operational,
-        under-construction, and planned nuclear reactors across various regions.
-      </p>
-
-      <p className="mt-2 font-light text-white/70 text-sm">
-        source:{" "}
-        <a
-          target="_blank"
-          className="text-white/50 hover:text-lime2 transition-all duration-200"
-          href="https://world-nuclear.org/"
-        >
-          world-nuclear.org
-        </a>
-      </p>
+      
     </div>
   );
 };
