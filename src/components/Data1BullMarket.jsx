@@ -43,7 +43,13 @@ const Data1BullMarket = ({ data }) => {
 
   return (
     <div className="bg-zinc-800/4 border md:border-none border-[#373535] rounded-lg shadow-md p-4 overflow-x-auto">
-      <div className="ml-0 md:-ml-[16px] pr-0 md:pr-2">
+       <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
+        New Uranium Bull Market is Underway, Potentially with Room to Run
+      </h1>
+      <p className="font-medium text-gray-400 mt-2 text-[14px]">
+        {/* Add description or additional content here */}
+      </p>
+      <div className="mt-5 ml-0 md:-ml-[16px] pr-0 md:pr-2">
         <ReactApexChart
           options={options}
           series={series}
@@ -51,12 +57,7 @@ const Data1BullMarket = ({ data }) => {
           height={240}
         />
       </div>
-      <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
-        New Uranium Bull Market is Underway, Potentially with Room to Run
-      </h1>
-      <p className="font-medium text-gray-400 mt-2 text-[14px]">
-        {/* Add description or additional content here */}
-      </p>
+     
     </div>
   );
 };

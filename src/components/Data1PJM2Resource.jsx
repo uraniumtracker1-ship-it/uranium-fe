@@ -85,17 +85,18 @@ const Data1PJM2Resource = () => {
 
   return (
     <div className="bg-zinc-800/4 border md:border-none border-[#373535] rounded-lg shadow-md p-4">
-      <div className="md:-ml-[16px] ml-0 pr-0 md:pr-2">
+       <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
+        PJM resource clearing price versus U3O8*
+      </h1>
+      <div className="mt-5 md:-ml-[16px] ml-0 pr-0 md:pr-2">
         <Chart
           options={chartData.options}
           series={chartData.series}
           type="line"
-          height={240}
+          height={265}
         />
       </div>
-      <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
-        PJM resource clearing price versus U3O8*
-      </h1>
+     
     </div>
   );
 };

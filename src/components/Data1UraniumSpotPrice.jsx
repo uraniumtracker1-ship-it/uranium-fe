@@ -212,8 +212,16 @@ const UraniumPriceChart = () => {
   const series = [{ name: uranium_price.title, data: chartData }];
 
   return (
-    <div className="w-full p-1 py-3 md:py-5 md:p-4 bg-zinc-800/20 rounded-md">
-      <div className="mb-4 text-white/80">
+    <div className="w-full p-1 py-3 md:p-4 bg-zinc-800/20 rounded-md">
+      <a href="/uranium-spot-price">
+        <h1 className="font-medium text-white text-lg lg:text-xl px-4">
+          Uranium Spot Prices
+        </h1>
+        <p className="text-gray-400 text-sm mt-2 px-4">
+          A long-term time series of the uranium price.
+        </p>
+      </a>
+      <div className="mt-10 text-white/80">
         <label htmlFor="yearFilter" className="mr-2 text-[13px] ml-3">
           Year
         </label>
@@ -231,14 +239,7 @@ const UraniumPriceChart = () => {
         </select>
       </div>
       <Chart options={options} series={series} type="line" height={450} />
-      <a href="/uranium-spot-price">
-        <h1 className="font-medium text-white text-lg lg:text-xl px-4">
-          Uranium Spot Prices
-        </h1>
-        <p className="text-gray-400 text-sm mt-2 px-4">
-          A long-term time series of the uranium price.
-        </p>
-      </a>
+      
     </div>
   );
 };

@@ -11,20 +11,20 @@ const InvestmentsMostFollowedStockTable = ({ stocksData }) => {
       <div className="w-full overflow-x-auto">
         <table className="w-full min-w-[600px] bg-black1">
           <thead className="bg-bg text-white/30 border-b border-white/10">
-            <tr className="px-4 py-[15px] text-left text-[11px] font-medium uppercase tracking-wider">
-              <th className="px-4 py-[15px] text-left text-[11px] font-medium uppercase tracking-wider">
+            <tr className="px-4 py-[10px] text-left text-[11px] font-medium uppercase tracking-wider">
+              <th className="px-4 py-[10px] text-left text-[11px] font-medium uppercase tracking-wider">
                 Ticker
               </th>
-              <th className="px-4 py-[15px] text-left text-[11px] font-medium uppercase tracking-wider">
+              <th className="px-4 py-[10px] text-left text-[11px] font-medium uppercase tracking-wider">
                 Name
               </th>
-              <th className="px-4 py-[15px] text-left text-[11px] font-medium uppercase tracking-wider">
+              <th className="px-4 py-[10px] text-left text-[11px] font-medium uppercase tracking-wider">
                 Open Price
               </th>
-              <th className="px-4 py-[15px] text-left text-[11px] font-medium uppercase tracking-wider">
+              <th className="px-4 py-[10px] text-left text-[11px] font-medium uppercase tracking-wider">
                 Close Price
               </th>
-              <th className="px-4 py-[15px] text-left text-[11px] font-medium uppercase tracking-wider">
+              <th className="px-4 py-[10px] text-left text-[11px] font-medium uppercase tracking-wider">
                 Intraday %
               </th>
             </tr>
@@ -33,18 +33,18 @@ const InvestmentsMostFollowedStockTable = ({ stocksData }) => {
             {stocksData.map((stock) => (
               <tr
                 key={stock.id}
-                className="hover:bg-zinc-800/30 border-b border-white/10 text-[13px]"
+                className="hover:bg-zinc-800/30 border-b border-white/10 text-[12px]"
               >
-                <td className="px-4 py-[16px]">{stock.ticker}</td>
-                <td className="px-4 py-[16px]">{stock.name}</td>
-                <td className="px-4 py-[16px]">
+                <td className="px-4 py-[9px]">{stock.ticker}</td>
+                <td className="px-4 py-[9px]">{stock.name}</td>
+                <td className="px-4 py-[9px]">
                   ${stock.open_price.toFixed(2)}
                 </td>
-                <td className="px-4 py-[16px]">
+                <td className="px-4 py-[9px]">
                   ${stock.close_price.toFixed(2)}
                 </td>
                 <td
-                  className={`px-4 py-[16px] ${
+                  className={`px-4 py-[9px] ${
                     stock.intraday_percentage >= 0
                       ? "text-green-500"
                       : "text-red-500"
