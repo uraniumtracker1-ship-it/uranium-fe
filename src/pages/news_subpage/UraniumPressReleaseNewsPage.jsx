@@ -156,6 +156,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Footer from "../../components/Footer";
+import NewsChainReaction from "../../components/NewsChainReaction";
 
 const UraniumPressReleaseNewsPage = () => {
   const [newsData, setNewsData] = useState([]);
@@ -305,9 +306,7 @@ const UraniumPressReleaseNewsPage = () => {
                       </h2>
                     </div>
                     <p className="text-xs mt-2 md:mb-[11px] md:text-[12px] font-medium text-white/25">
-                      <span>
-                        {formatDate(item.publish_date) || "Unknown Date"}
-                      </span>
+                      <span>{formatDate(item.date) || "Unknown Date"}</span>
                       &nbsp; | &nbsp;
                       <span>{item.publisher || "Unknown"}</span>
                     </p>
@@ -322,7 +321,8 @@ const UraniumPressReleaseNewsPage = () => {
           </div>
         </div>
       </div>
-
+      {/* news cards */}
+      <NewsChainReaction />
       <Footer />
     </div>
   );
