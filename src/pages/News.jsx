@@ -38,7 +38,7 @@ const News = () => {
         <div className="w-full md:w-[28%] mb-10 md:mb-0">
           <NewsTrending newsData={latestNewsData} />
           <a
-            href="/news/uranium-company-news"
+            href="/news/uranium-latest-news"
             className="text-sm md:text-[15px] hover:text-lime1 w-fit text-white/70 font-light mt-4 block"
           >
             see more
@@ -49,7 +49,7 @@ const News = () => {
         <div className="w-full md:w-[29%] mb-10 md:mb-0">
           <NewsSecPressRelease />
           <a
-            href="/news/uranium-press-release-news"
+            href="/news/uranium-companies-press-release"
             className="text-sm md:text-[15px] hover:text-lime1 w-fit text-white/70 font-light mt-4 block"
           >
             see more
