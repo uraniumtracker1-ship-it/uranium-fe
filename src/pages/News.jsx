@@ -46,7 +46,7 @@ const News = () => {
         </div>
 
         {/* press release news  */}
-        <div className="w-full md:w-[28%] mb-10 md:mb-0">
+        <div className="w-full md:w-[29%] mb-10 md:mb-0">
           <NewsSecPressRelease />
           <a
             href="/news/uranium-press-release-news"
@@ -66,8 +66,6 @@ const News = () => {
             see more
           </a>
         </div>
-
-        
       </div>
 
       {/* <NewsStockNews /> */}
