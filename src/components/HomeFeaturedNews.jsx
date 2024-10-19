@@ -37,7 +37,7 @@ const HomeFeaturedNews = () => {
   };
 
   return (
-    <div className="w-full lg:w-[49%] h-full mb-10 featured-news overflow-x-hidden">
+    <div className="w-full lg:w-[53%] h-full mb-10 featured-news overflow-x-hidden">
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] font-medium text-white capitalize mb-6 lg:mb-12">
         <i className="ri-menu-4-fill text-lime1 text-xl mr-2"></i>
         Featured News
