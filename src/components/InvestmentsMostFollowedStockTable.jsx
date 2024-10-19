@@ -46,7 +46,7 @@ const InvestmentsMostFollowedStockTable = ({ stocksData }) => {
                 <td
                   className={`px-4 py-[9px] ${
                     stock.intraday_percentage >= 0
-                      ? "text-green-500"
+                      ? "text-lime1"
                       : "text-red-500"
                   }`}
                 >
