@@ -340,7 +340,7 @@ const Navbar = () => {
             to="/forum"
             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
-            Forum
+            Community
           </NavLink>
           <NavLink
             to="/videos"

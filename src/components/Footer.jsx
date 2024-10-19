@@ -228,7 +228,7 @@ const Footer = () => {
                 Uranium Investments
               </a>
               <a href="/forum" className="hover:underline text-white/50">
-                Forum
+                Community
               </a>
               <a href="/videos" className="hover:underline text-white/50">
                 Videos
