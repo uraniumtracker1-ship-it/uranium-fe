@@ -779,7 +779,7 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
         </div>
       </div>
 
-      <h1 className="text-white/95 mb-4 font-medium text-xl md:text-2xl">
+      {/* <h1 className="text-white/95 mb-4 font-medium text-xl md:text-2xl">
         {post.title}
       </h1>
 
@@ -789,7 +789,20 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
         }`}
       >
         {post.content}
-      </p>
+      </p> */}
+
+      <h1 className="text-white/95 mb-4 font-medium text-xl md:text-2xl">
+        {post.title}
+      </h1>
+
+      <p
+        className={`text-white/60 text-[14px] md:text-[16px] font-light transition-all px-1 ${
+          postVisibility ? "" : "line-clamp-4"
+        }`}
+        dangerouslySetInnerHTML={{
+          __html: post.content.replace(/\n/g, "<br />"),
+        }}
+      />
 
       {hasMoreThan115Words(post.content) && (
         <button
