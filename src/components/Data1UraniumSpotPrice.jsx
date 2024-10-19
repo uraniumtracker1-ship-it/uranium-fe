@@ -122,59 +122,173 @@
 
 // export default Data1UraniumSpotPrice;
 
+// chart from json ==================================================================================================================
+
+// import React, { useState, useMemo } from "react";
+// import Chart from "react-apexcharts";
+// import { uranium_price } from "../uranium_price";
+
+// const UraniumPriceChart = () => {
+//   const [selectedYear, setSelectedYear] = useState("all");
+
+//   const years = useMemo(() => {
+//     return [
+//       "all",
+//       ...new Set(uranium_price.spotPrices.map((yearData) => yearData.year)),
+//     ];
+//   }, []);
+
+//   const filteredData = useMemo(() => {
+//     if (selectedYear === "all") {
+//       return uranium_price.spotPrices; // All years
+//     }
+//     return uranium_price.spotPrices.filter(
+//       (yearData) => yearData.year === parseInt(selectedYear)
+//     ); // Specific year
+//   }, [selectedYear]);
+
+//   // Chart labels and data based on selection
+//   const chartLabels = filteredData.flatMap((yearData) => {
+//     if (selectedYear === "all") {
+//       // For all years, include only Jan and Jul
+//       return yearData.prices
+//         .filter(
+//           (monthData) => monthData.month === "Jan" || monthData.month === "Jul"
+//         )
+//         .map((monthData) => `${monthData.month} ${yearData.year}`);
+//     } else {
+//       // For selected year, include all months
+//       return yearData.prices.map(
+//         (monthData) => `${monthData.month} ${yearData.year}`
+//       );
+//     }
+//   });
+
+//   const chartData = filteredData.flatMap((yearData) => {
+//     if (selectedYear === "all") {
+//       // For all years, include only Jan and Jul
+//       return yearData.prices
+//         .filter(
+//           (monthData) => monthData.month === "Jan" || monthData.month === "Jul"
+//         )
+//         .map((monthData) => monthData.price);
+//     } else {
+//       // For selected year, include all months
+//       return yearData.prices.map((monthData) => monthData.price);
+//     }
+//   });
+
+//   const options = {
+//     chart: {
+//       type: "line",
+//       height: 460,
+//       toolbar: { show: false },
+//       zoom: { enabled: false },
+//     },
+//     grid: { borderColor: "#3333339f" },
+//     title: {
+//       align: "center",
+//       style: { fontSize: "18px" },
+//     },
+//     xaxis: {
+//       categories: chartLabels,
+//       labels: {
+//         style: { colors: "#9ca3afa2", fontSize: 9 },
+//         offsetY: 0,
+//       },
+//       axisBorder: { show: true, color: "#9ca3afa2" },
+//       axisTicks: { show: true, color: "#9ca3afa2" },
+//     },
+//     yaxis: {
+//       labels: { style: { colors: "#9ca3afa2" } },
+//     },
+//     stroke: { curve: "smooth", width: 2 },
+//     tooltip: {
+//       theme: "dark",
+//       y: { formatter: (value) => `$${value}` },
+//     },
+//     markers: { size: 0 },
+//     colors: ["#08c089"],
+//   };
+
+//   const series = [{ name: uranium_price.title, data: chartData }];
+
+//   return (
+//     <div className="w-full p-1 py-3 md:p-4 bg-zinc-800/20 rounded-md">
+//       <a href="/uranium-spot-price">
+//         <h1 className="font-medium text-white text-lg lg:text-xl px-4">
+//           Uranium Spot Prices
+//         </h1>
+//         <p className="text-gray-400 text-sm mt-2 px-4">
+//           A long-term time series of the uranium price.
+//         </p>
+//       </a>
+//       <div className="mt-10 text-white/80">
+//         <label htmlFor="yearFilter" className="mr-2 text-[13px] ml-3">
+//           Year
+//         </label>
+//         <select
+//           id="yearFilter"
+//           value={selectedYear}
+//           onChange={(e) => setSelectedYear(e.target.value)}
+//           className="p-1 rounded-sm border-[0.3px] border-white/80 bg-black1 text-white text-[12px]"
+//         >
+//           {years.map((year) => (
+//             <option key={year} value={year}>
+//               {year === "all" ? "All Years" : year}
+//             </option>
+//           ))}
+//         </select>
+//       </div>
+//       <Chart options={options} series={series} type="line" height={450} />
+
+//     </div>
+//   );
+// };
+
+// export default UraniumPriceChart;
+
+// btns filter chart ========================================================================================================
 import React, { useState, useMemo } from "react";
 import Chart from "react-apexcharts";
 import { uranium_price } from "../uranium_price";
 
 const UraniumPriceChart = () => {
-  const [selectedYear, setSelectedYear] = useState("all");
+  const [selectedRange, setSelectedRange] = useState("1y"); // Default to 1 year
 
-  const years = useMemo(() => {
-    return [
-      "all",
-      ...new Set(uranium_price.spotPrices.map((yearData) => yearData.year)),
-    ];
-  }, []);
-
+  // Function to filter data based on selected range
   const filteredData = useMemo(() => {
-    if (selectedYear === "all") {
-      return uranium_price.spotPrices; // All years
-    }
-    return uranium_price.spotPrices.filter(
-      (yearData) => yearData.year === parseInt(selectedYear)
-    ); // Specific year
-  }, [selectedYear]);
+    const allData = uranium_price.spotPrices.flatMap((yearData) => {
+      return yearData.prices.map((monthData) => ({
+        date: new Date(`${yearData.year}-${monthData.month}`),
+        price: monthData.price,
+      }));
+    });
 
-  // Chart labels and data based on selection
-  const chartLabels = filteredData.flatMap((yearData) => {
-    if (selectedYear === "all") {
-      // For all years, include only Jan and Jul
-      return yearData.prices
-        .filter(
-          (monthData) => monthData.month === "Jan" || monthData.month === "Jul"
-        )
-        .map((monthData) => `${monthData.month} ${yearData.year}`);
-    } else {
-      // For selected year, include all months
-      return yearData.prices.map(
-        (monthData) => `${monthData.month} ${yearData.year}`
-      );
-    }
-  });
+    // Find the latest date in the dataset
+    const latestDate = new Date(Math.max(...allData.map((data) => data.date)));
 
-  const chartData = filteredData.flatMap((yearData) => {
-    if (selectedYear === "all") {
-      // For all years, include only Jan and Jul
-      return yearData.prices
-        .filter(
-          (monthData) => monthData.month === "Jan" || monthData.month === "Jul"
-        )
-        .map((monthData) => monthData.price);
-    } else {
-      // For selected year, include all months
-      return yearData.prices.map((monthData) => monthData.price);
-    }
-  });
+    const rangeFilters = {
+      "1y": (date) =>
+        date >= new Date(latestDate.getFullYear() - 1, latestDate.getMonth()),
+      "2y": (date) =>
+        date >= new Date(latestDate.getFullYear() - 2, latestDate.getMonth()),
+      "3y": (date) =>
+        date >= new Date(latestDate.getFullYear() - 3, latestDate.getMonth()),
+      "4y": (date) =>
+        date >= new Date(latestDate.getFullYear() - 4, latestDate.getMonth()),
+      "5y": (date) =>
+        date >= new Date(latestDate.getFullYear() - 5, latestDate.getMonth()),
+    };
+
+    return allData.filter((data) => rangeFilters[selectedRange](data.date));
+  }, [selectedRange]);
+
+  // Chart labels and data
+  const chartLabels = filteredData.map((data) =>
+    data.date.toLocaleDateString("en-US", { year: "numeric", month: "short" })
+  );
+  const chartData = filteredData.map((data) => data.price);
 
   const options = {
     chart: {
@@ -191,7 +305,7 @@ const UraniumPriceChart = () => {
     xaxis: {
       categories: chartLabels,
       labels: {
-        style: { colors: "#9ca3afa2", fontSize: 9 },
+        style: { colors: "#9ca3afa2", fontSize: 6 },
         offsetY: 0,
       },
       axisBorder: { show: true, color: "#9ca3afa2" },
@@ -221,25 +335,29 @@ const UraniumPriceChart = () => {
           A long-term time series of the uranium price.
         </p>
       </a>
-      <div className="mt-10 text-white/80">
-        <label htmlFor="yearFilter" className="mr-2 text-[13px] ml-3">
-          Year
-        </label>
-        <select
-          id="yearFilter"
-          value={selectedYear}
-          onChange={(e) => setSelectedYear(e.target.value)}
-          className="p-1 rounded-sm border-[0.3px] border-white/80 bg-black1 text-white text-[12px]"
-        >
-          {years.map((year) => (
-            <option key={year} value={year}>
-              {year === "all" ? "All Years" : year}
-            </option>
-          ))}
-        </select>
+      <div className="mt-10 text-white/80 flex gap-2 ml-0 md:ml-4">
+        {/* Filter buttons for time ranges */}
+        {[
+          { label: "1Y", value: "1y" },
+          { label: "2Y", value: "2y" },
+          { label: "3Y", value: "3y" },
+          { label: "4Y", value: "4y" },
+          { label: "5Y", value: "5y" },
+        ].map((range) => (
+          <button
+            key={range.value}
+            onClick={() => setSelectedRange(range.value)}
+            className={`text-[12px] px-[6px] py-[5px] ${
+              selectedRange === range.value
+                ? "bg-lime2 font-bold text-black1"
+                : "bg-zinc-800"
+            }`}
+          >
+            {range.label}
+          </button>
+        ))}
       </div>
       <Chart options={options} series={series} type="line" height={450} />
-      
     </div>
   );
 };
