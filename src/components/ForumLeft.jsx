@@ -15,6 +15,12 @@ const ForumLeft = ({ categories }) => {
               </th>
               <th
                 scope="col"
+                className="w-[12%] px-6 py-5 frank text-left text-xs font-bold text-black1 uppercase tracking-wider"
+              >
+                Last Post
+              </th>
+              <th
+                scope="col"
                 className="px-6 py-5 frank text-left text-xs font-bold text-black1 uppercase tracking-wider"
               >
                 Posts
@@ -43,6 +49,9 @@ const ForumLeft = ({ categories }) => {
                       {category.description}
                     </div>
                   </div>
+                </td>
+                <td className="px-6 py-6 whitespace-nowrap text-sm text-white/40">
+                  {category.lastPostTime}
                 </td>
                 <td className="px-6 py-6 whitespace-nowrap text-sm text-white/40">
                   {category.posts}
