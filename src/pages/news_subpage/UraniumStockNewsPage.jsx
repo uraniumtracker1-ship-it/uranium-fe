@@ -268,7 +268,7 @@ const UraniumStockNewsPage = () => {
         <input
           type="text"
           className="p-2 rounded-sm w-full max-w-lg bg-zinc-800/20 text-sm text-white/90 placeholder:text-white/30"
-          placeholder="Search posts by title, ticker, or publisher..."
+          placeholder="Search news by title, ticker, or publisher..."
           value={searchQuery}
           onChange={handleSearchChange}
         />
