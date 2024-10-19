@@ -305,7 +305,7 @@ const UraniumPriceChart = () => {
     xaxis: {
       categories: chartLabels,
       labels: {
-        style: { colors: "#9ca3afa2", fontSize: 6 },
+        style: { colors: "#9ca3afa2", fontSize: 9 },
         offsetY: 0,
       },
       axisBorder: { show: true, color: "#9ca3afa2" },
