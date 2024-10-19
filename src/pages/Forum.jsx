@@ -51,9 +51,10 @@ const Forum = () => {
           // lastPostTime: category.last_post_created_at ? GeneralHelpers.getTimeAgo(
           //   category.last_post_created_at
           // ) : "--",
-          lastPostTime: timeAgoFormat(category.last_post_created_at)
-            ? timeAgoFormat(category.last_post_created_at)
-            : "--",
+          lastPostTime: category.last_post_created_at
+          ? timeAgoFormat(category.last_post_created_at)
+          : "--",
+        
           categoryImage: GeneralHelpers.getImageUrl(category.category_image),
           userAvatar: category.user_avatar
             ? GeneralHelpers.getImageUrl(category.user_avatar)
