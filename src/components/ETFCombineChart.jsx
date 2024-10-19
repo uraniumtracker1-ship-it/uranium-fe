@@ -166,7 +166,7 @@ const ETFCombineChart = ({ data }) => {
   }
 
   // State for selected time range (default is 3 months) and selected ETFs
-  const [selectedRange, setSelectedRange] = useState(1); // Default to 3 months
+  const [selectedRange, setSelectedRange] = useState(1); // Default to 1 months
   const [selectedETFs, setSelectedETFs] = useState([
     "URA",
     "URNJ",
@@ -178,6 +178,10 @@ const ETFCombineChart = ({ data }) => {
   const calculateStartDate = (range) => {
     const currentDate = new Date();
     switch (range) {
+      case "1D": // 1 day
+        return new Date(currentDate.setDate(currentDate.getDate() - 1));
+      case "10D": // 10 days
+        return new Date(currentDate.setDate(currentDate.getDate() - 10));
       case 1: // 1 month
         return new Date(currentDate.setMonth(currentDate.getMonth() - 1));
       case 2: // 2 months
@@ -212,7 +216,7 @@ const ETFCombineChart = ({ data }) => {
           }));
 
         if (filteredData.length > 0) {
-          acc.push({ name: `${key} - ${selectedRange}Y`, data: filteredData });
+          acc.push({ name: `${key} - ${selectedRange}`, data: filteredData });
         }
       }
       return acc;
@@ -297,6 +301,22 @@ const ETFCombineChart = ({ data }) => {
         </div>
         {/* Buttons for selecting time ranges */}
         <div className="flex space-x-2">
+          {/* <button
+            className={`p-1 rounded ${
+              selectedRange === "1D" ? "bg-lime2 font-bold text-black1" : "bg-zinc-800"
+            } text-[12px] px-[6px]`}
+            onClick={() => setSelectedRange("1D")}
+          >
+            1D
+          </button> */}
+          {/* <button
+            className={`p-1 rounded ${
+              selectedRange === "10D" ? "bg-lime2 font-bold text-black1" : "bg-zinc-800"
+            } text-[12px] px-[6px]`}
+            onClick={() => setSelectedRange("10D")}
+          >
+            10D
+          </button> */}
           <button
             className={`p-1 rounded ${
               selectedRange === 1 ? "bg-lime2 font-bold text-black1" : "bg-zinc-800"
