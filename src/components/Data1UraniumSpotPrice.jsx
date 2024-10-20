@@ -249,12 +249,13 @@
 // export default UraniumPriceChart;
 
 // btns filter chart ========================================================================================================
+
 import React, { useState, useMemo } from "react";
 import Chart from "react-apexcharts";
 import { uranium_price } from "../uranium_price";
 
 const UraniumPriceChart = () => {
-  const [selectedRange, setSelectedRange] = useState("1y"); // Default to 1 year
+  const [selectedRange, setSelectedRange] = useState("all"); // Default to "all" to show all data
 
   // Function to filter data based on selected range
   const filteredData = useMemo(() => {
@@ -279,6 +280,7 @@ const UraniumPriceChart = () => {
         date >= new Date(latestDate.getFullYear() - 4, latestDate.getMonth()),
       "5y": (date) =>
         date >= new Date(latestDate.getFullYear() - 5, latestDate.getMonth()),
+      all: () => true, // No filtering for 'all', return all data
     };
 
     return allData.filter((data) => rangeFilters[selectedRange](data.date));
@@ -335,9 +337,10 @@ const UraniumPriceChart = () => {
           A long-term time series of the uranium price.
         </p>
       </a>
-      <div className="mt-10 text-white/80 flex gap-2 ml-0 md:ml-4">
+      <div className="mt-10 mb-4 text-white/80 flex gap-2 ml-0 md:ml-4">
         {/* Filter buttons for time ranges */}
         {[
+          { label: "All", value: "all" },
           { label: "1Y", value: "1y" },
           { label: "2Y", value: "2y" },
           { label: "3Y", value: "3y" },
