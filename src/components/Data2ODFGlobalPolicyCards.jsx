@@ -4,8 +4,8 @@ import { TiArrowSortedUp } from "react-icons/ti";
 
 const Data2ODFGlobalPolicyCards = ({ data }) => {
   return (
-    <div className=" rounded-md w-full">
-      <div className="mt- flex flex-col space-y-4">
+    <div className=" rounded-md w-full ">
+      <div className="mt-  grid grid-cols-1 md:grid-cols-2 gap-4">
         {data.nuclearPolicyChart.regions.map((regionData, index) => (
           <PolicyCard key={index} regionData={regionData} />
         ))}
@@ -35,7 +35,7 @@ const PolicyCard = ({ regionData }) => {
         </button>
       </div>
       {isOpen && (
-        <ul className="list-disc list-inside text-white/70 mt-2">
+        <ul className=" list-disc list-inside text-white/70 mt-2">
           {regionData.initiatives.map((initiative, i) => (
             <li key={i} className="mb-1">
               {initiative}

@@ -138,7 +138,7 @@ const DataDemandDatabase = () => {
 
       {/* charts */}
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-4 sm:gap-10">
-        <div className="grid grid-cols-1  sm:grid-cols-2 gap-6 sm:gap-20 px-6 md:px-20">
+        <div className="grid grid-cols-1  sm:grid-cols-1 gap-6 sm:gap-20 px-6 md:px-20">
           <a href="/demand-nuclear-electricity">
             <Data2NuclearElectricity />
           </a>
@@ -155,11 +155,11 @@ const DataDemandDatabase = () => {
         ) : (
           <Data2Reactors reactorOperableData={reactorOperableData} />
         )}
-        {reactorNuclearError ? (
+        {/* {reactorNuclearError ? (
           <div>Data Unavailable</div>
         ) : (
           <Data2UpcomingReactors reactorNuclearData={reactorNuclearData} />
-        )}
+        )} */}
         <Data2OtherDemandFactors
           electricityDemandData={
             electricityDemandError ? null : electricityDemandData

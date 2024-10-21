@@ -14,12 +14,12 @@ const Data2ODFGlobalPolicy = ({ data }) => {
         source:{" "} World Nuclear News, Bloomberg, Sprott Asset Management LP; WMC Energy
       </p>
 
-      <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 gap-7 ">
+      <div className="mt-14 grid grid-cols-1 sm:grid-cols-1 gap-7 ">
         <Data2ODFGlobalPolicyCards data={data} />
 
-        <a href="/global-policy-initiatives">
+        {/* <a href="/global-policy-initiatives">
           <Data2ODFGlobalPolicyChart data={data} />
-        </a>
+        </a> */}
       </div>
     </div>
   );

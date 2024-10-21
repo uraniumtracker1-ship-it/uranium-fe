@@ -10,11 +10,11 @@ const Data2ODFAiDataCenter = ({ data }) => {
 
       {/* chart  */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-10 mt-8 w-full">
-        <a href="/ai-data-center">
-          <Data2ODFAiChart1 data={data} />
-        </a>
+        <Data2ODFAiChart1 data={data} />
 
-        <Data2ODFAiNewsitem data={data} />
+        <a href="/ai-data-center">
+          <Data2ODFAiNewsitem data={data} />{" "}
+        </a>
       </div>
     </div>
   );

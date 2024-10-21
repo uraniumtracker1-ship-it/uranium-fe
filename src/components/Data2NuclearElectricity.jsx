@@ -366,7 +366,7 @@ const Data2NuclearElectricity = () => {
   };
 
   return (
-    <div className="bg-zinc-800/4 borde border-[#373535] rounded-lg shadow-md">
+    <div className=" bg-zinc-800/4 p-4 px-7 border border-[#373535] rounded-lg shadow-md">
       <div>
         <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
           Nuclear Electricity
@@ -393,7 +393,7 @@ const Data2NuclearElectricity = () => {
           options={chartOptions}
           series={data.series}
           type="bar"
-          height={350}
+          height={420}
         />
       </div>
     </div>
