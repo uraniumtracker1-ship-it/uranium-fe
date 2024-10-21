@@ -146,29 +146,31 @@ const TableInsiderTransactions2 = ({ homeData, rows }) => {
   // Total pages
   const totalPages = Math.ceil(homeData.length / rowsPerPage);
 
-  // Helper function to determine the color based on the value
-  const getColorClass = (value) => {
+  // Helper function to determine the color based on the value and trade type
+  const getColorClass = (value, tradeType) => {
     const num = parseFloat(value);
-    return isNaN(num) ? "" : num < 0 ? "text-red-500" : "text-lime1";
+    if (isNaN(num)) return "";
+    // If trade type is "S - Sale" and quantity is negative, return red color
+    return tradeType === "S - Sale" || num < 0 ? "text-red-500" : "text-lime1";
   };
 
-  // Helper function to format large numbers with suffixes and make price negative for sales
+  // Helper function to format large numbers with suffixes and make price/qty negative for sales
   const formatLargeNumber = (value, tradeType) => {
     const num = parseFloat(value.replace(/[^\d.-]/g, ""));
     if (isNaN(num)) return value;
 
     // Make the price negative if tradeType is "S - Sale"
-    const price = tradeType === "S - Sale" ? -Math.abs(num) : num;
+    const formattedValue = tradeType === "S - Sale" ? -Math.abs(num) : num;
 
-    const absNum = Math.abs(price);
+    const absNum = Math.abs(formattedValue);
     if (absNum >= 1000000000) {
-      return (price / 1000000000).toFixed(1) + "B";
+      return (formattedValue / 1000000000).toFixed(1) + "B";
     } else if (absNum >= 1000000) {
-      return (price / 1000000).toFixed(1) + "M";
+      return (formattedValue / 1000000).toFixed(1) + "M";
     } else if (absNum >= 1000) {
-      return (price / 1000).toFixed(1) + "K";
+      return (formattedValue / 1000).toFixed(1) + "K";
     } else {
-      return price.toFixed(1);
+      return formattedValue.toFixed(1);
     }
   };
 
@@ -248,8 +250,13 @@ const TableInsiderTransactions2 = ({ homeData, rows }) => {
                   {formatLargeNumber(data.price || "0", data.trade_type)}
                 </td>
 
-                <td className={`px-4 py-[16px] ${getColorClass(data.qty)}`}>
-                  {formatLargeNumber(data.qty || "0")}
+                <td
+                  className={`px-4 py-[16px] ${getColorClass(
+                    data.qty,
+                    data.trade_type
+                  )}`}
+                >
+                  {formatLargeNumber(data.qty || "0", data.trade_type)}
                 </td>
                 <td className={`px-4 py-[16px]`}>
                   {formatLargeNumber(data.owned || "0")}
