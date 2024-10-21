@@ -311,8 +311,13 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
                 className="hover:bg-zinc-800/30 border-b border-white/10 text-[13px]"
               >
                 {/* <td className="px-4 py-[16px]">{stock.stock_type}</td> */}
-                <td className="px-4 py-[18px] whitespace-nowrap truncate">
+                {/* <td className="px-4 py-[18px] whitespace-nowrap truncate">
                   {stock.stock_type}
+                </td> */}
+                <td className="px-4 py-[18px] whitespace-nowrap truncate">
+                  {stock.stock_type === "Junior/Exploration Companies"
+                    ? "Jr Explo"
+                    : stock.stock_type}
                 </td>
 
                 <td className="px-4 py-[18px] font-semibold">{stock.ticker}</td>
@@ -342,7 +347,10 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
                     ? `${stock.intraday_percentage.toFixed(2)}%`
                     : "N/A"}
                 </td>
-                <td className="px-4 py-[18px]">{stock.volume}</td>
+                <td className="px-4 py-[18px]">
+                  {stock.volume ? stock.volume.toLocaleString() : "N/A"}
+                </td>
+
                 <td className="px-4 py-[18px]">
                   {stock.days_30 ? `${stock.days_30.toFixed(2)}` : "N/A"}
                 </td>

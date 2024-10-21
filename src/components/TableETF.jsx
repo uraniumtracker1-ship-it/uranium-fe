@@ -506,8 +506,14 @@ const TableETF = () => {
                   key={index}
                   className="hover:bg-zinc-800/30 py-2 border-b border-white/10 text-[13px] text-start"
                 >
-                  <td className="px-4 py-[16px]">{row.Type}</td>
-                  <td className="px-4 py-[16px]">{row.Name}</td>
+                  <td className="px-4 py-[16px] whitespace-nowrap truncate">
+                    {row.Type === "Junior/Exploration Companies"
+                      ? "Jr Explo"
+                      : row.Type}
+                  </td>
+                  <td className="px-4 py-[16px] whitespace-nowrap truncate">
+                    {row.Name}
+                  </td>
                   <td
                     className="px-4 py-[25px]"
                     dangerouslySetInnerHTML={{
