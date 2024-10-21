@@ -88,6 +88,16 @@ const Data1PJM2Resource = () => {
        <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
         PJM resource clearing price versus U3O8*
       </h1>
+      <p className="mt-2 font-light text-white/70 text-sm">
+          source:{" "}
+          <a
+            target="_blank"
+            className="text-white/50 hover:text-lime2 transition-all duration-200"
+            // href="#"
+          >
+            Citigroup Inc
+          </a>
+        </p>
       <div className="mt-5 md:-ml-[16px] ml-0 pr-0 md:pr-2">
         <Chart
           options={chartData.options}

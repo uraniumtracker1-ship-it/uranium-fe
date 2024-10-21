@@ -336,6 +336,16 @@ const UraniumPriceChart = () => {
         <p className="text-gray-400 text-sm mt-2 px-4">
           A long-term time series of the uranium price.
         </p>
+        <p className="mt-2 font-light text-white/70 text-sm px-4">
+          source:{" "}
+          <a
+            target="_blank"
+            className="text-white/50 hover:text-lime2 transition-all duration-200"
+            href="https://www.cameco.com/invest/markets/uranium-price"
+          >
+            cameco.com
+          </a>
+        </p>
       </a>
       <div className="mt-10 mb-4 text-white/80 flex gap-2 ml-0 md:ml-4">
         {/* Filter buttons for time ranges */}

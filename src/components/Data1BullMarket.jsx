@@ -49,6 +49,16 @@ const Data1BullMarket = ({ data }) => {
       <p className="font-medium text-gray-400 mt-2 text-[14px]">
         {/* Growing production/demand imbalance and future utiliy contracting are providing primary support for uranium prices */}
       </p>
+      <p className="mt-2 font-light text-white/70 text-sm">
+          source:{" "}
+          <a
+            target="_blank"
+            className="text-white/50 hover:text-lime2 transition-all duration-200"
+            href="https://www.uranium.info"
+          >
+            uranium.info
+          </a>
+        </p>
       <div className="mt-5 ml-0 md:-ml-[16px] pr-0 md:pr-2">
         <ReactApexChart
           options={options}

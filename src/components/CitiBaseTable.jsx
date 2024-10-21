@@ -17,6 +17,16 @@ const CitiBaseTable = () => {
       <h1 className="font-bold frank text-white/95 text-start text-[16px] md:text-[25px] mt-3 py-1 w-full">
         Citi Base Case Uranium Supply/Demand Model
       </h1>
+      <p className="mt-2 font-light text-white/70 text-sm">
+          source:{" "}
+          <a
+            target="_blank"
+            className="text-white/50 hover:text-lime2 transition-all duration-200"
+            // href="#"
+          >
+            Citi Research
+          </a>
+        </p>
 
       {/* Table Container */}
       <div className="overflow-x-auto bg-black1 border border-[#373535] p-2 md:p-6 rounded-lg w-full mt-6">
