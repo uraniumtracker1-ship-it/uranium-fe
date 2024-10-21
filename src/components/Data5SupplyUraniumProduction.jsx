@@ -24,7 +24,7 @@ const Data5SupplyUraniumProduction = () => {
 
       {/* Table */}
       <div className="overflow-x-auto bg-zinc-800/2 border border-[#373535] p-6 rounded-lg w-full mt-7">
-        <table className="min-w-full border-collapse text-start border-b border-white/5">
+        {/* <table className="min-w-full border-collapse text-start border-b border-white/5">
           <thead>
             <tr>
               <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
@@ -54,6 +54,44 @@ const Data5SupplyUraniumProduction = () => {
                     {country === "% of world demand"
                       ? `${data[year] || "0"}%`
                       : data[year] || "0"}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table> */}
+        <table className="min-w-full border-collapse text-start border-b border-white/5">
+          <thead>
+            <tr>
+              <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                Country
+              </th>
+              {years.map((year) => (
+                <th
+                  key={year}
+                  className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]"
+                >
+                  {year}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className=" text-white/60 font-light">
+            {Object.entries(uraniumProduction).map(([country, data]) => (
+              <tr key={country}>
+                <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/40 font-light">
+                  {country}
+                </td>
+                {years.map((year) => (
+                  <td
+                    key={year}
+                    className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/40 font-light"
+                  >
+                    {country === "% of world demand"
+                      ? `${data[year] || "0"}%`
+                      : data[year]
+                      ? Number(data[year]).toLocaleString() // Apply commas if it's a number
+                      : "0"}
                   </td>
                 ))}
               </tr>
