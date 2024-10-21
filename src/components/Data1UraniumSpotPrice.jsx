@@ -255,12 +255,13 @@ import Chart from "react-apexcharts";
 import { uranium_price } from "../uranium_price";
 
 const UraniumPriceChart = () => {
-  const [selectedRange, setSelectedRange] = useState("all"); // Default to "all" to show all data
+  const [selectedRange, setSelectedRange] = useState("all");
 
   // Function to filter data based on selected range
   const filteredData = useMemo(() => {
     const allData = uranium_price.spotPrices.flatMap((yearData) => {
       return yearData.prices.map((monthData) => ({
+        year: yearData.year,
         date: new Date(`${yearData.year}-${monthData.month}`),
         price: monthData.price,
       }));
@@ -280,17 +281,17 @@ const UraniumPriceChart = () => {
         date >= new Date(latestDate.getFullYear() - 4, latestDate.getMonth()),
       "5y": (date) =>
         date >= new Date(latestDate.getFullYear() - 5, latestDate.getMonth()),
-      all: () => true, // No filtering for 'all', return all data
+      all: () => true,
     };
 
     return allData.filter((data) => rangeFilters[selectedRange](data.date));
   }, [selectedRange]);
 
-  // Chart labels and data
-  const chartLabels = filteredData.map((data) =>
-    data.date.toLocaleDateString("en-US", { year: "numeric", month: "short" })
-  );
-  const chartData = filteredData.map((data) => data.price);
+  // Prepare chart data (dates and prices)
+  const chartData = filteredData.map((data) => ({
+    x: data.date.getTime(), // Using timestamp for datetime format
+    y: data.price,
+  }));
 
   const options = {
     chart: {
@@ -305,10 +306,16 @@ const UraniumPriceChart = () => {
       style: { fontSize: "18px" },
     },
     xaxis: {
-      categories: chartLabels,
+      type: "datetime", // Using datetime for proper date scaling
       labels: {
-        style: { colors: "#9ca3afa2", fontSize: 9 },
-        offsetY: 0,
+        style: { colors: "#9ca3afa2", fontSize: 11.5 },
+        // Dynamically show months for shorter ranges
+        format: selectedRange === "all" ? "yyyy" : "MMM yyyy",
+        datetimeFormatter: {
+          year: "yyyy",   // Show only year for 'all'
+          month: "MMM 'yy", // Show month and year for smaller ranges
+          day: "dd MMM", 
+        },
       },
       axisBorder: { show: true, color: "#9ca3afa2" },
       axisTicks: { show: true, color: "#9ca3afa2" },
@@ -319,6 +326,7 @@ const UraniumPriceChart = () => {
     stroke: { curve: "smooth", width: 2 },
     tooltip: {
       theme: "dark",
+      x: { format: "MMMM yyyy" }, // Show full date in tooltip
       y: { formatter: (value) => `$${value}` },
     },
     markers: { size: 0 },
