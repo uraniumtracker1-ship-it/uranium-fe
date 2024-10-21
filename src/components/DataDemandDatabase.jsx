@@ -5,6 +5,7 @@ import Data2NuclearReactor from "./Data2NuclearReactor";
 import Data2OtherDemandFactors from "./Data2OtherDemandFactors";
 import Data2Reactors from "./Data2Reactors";
 import Data2UpcomingReactors from "./Data2UpcomingReactors";
+import Data2PrimaryEnergyConsumption from "./Data2PrimaryEnergyConsumption";
 
 const DataDemandDatabase = () => {
   // State variables for fetched data
@@ -150,11 +151,15 @@ const DataDemandDatabase = () => {
           )}
           {/* </a> */}
         </div>
+
+        <Data2PrimaryEnergyConsumption />
+
         {reactorOperableError ? (
           <div>Data Unavailable</div>
         ) : (
           <Data2Reactors reactorOperableData={reactorOperableData} />
         )}
+
         {/* {reactorNuclearError ? (
           <div>Data Unavailable</div>
         ) : (
