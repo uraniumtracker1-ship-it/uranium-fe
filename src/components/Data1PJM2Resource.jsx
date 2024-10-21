@@ -93,7 +93,7 @@ const Data1PJM2Resource = () => {
           options={chartData.options}
           series={chartData.series}
           type="line"
-          height={265}
+          height={300}
         />
       </div>
      
