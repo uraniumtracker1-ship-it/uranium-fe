@@ -63,7 +63,7 @@ const Data2NuclearReactorTable = ({ data }) => {
   const regions = Object.keys(data.regional_breakdown);
 
   return (
-    <div className="bg-zinc-800/20 border border-[#373535] rounded-lg shadow-md p-5 lg:p-7">
+    <div className="bg-zinc-800/2 border border-[#373535] rounded-lg shadow-md p-5 lg:p-7">
       <div>
         <h1 className="font-medium text-white text-lg lg:text-xl">
           Nuclear Reactor by Region
