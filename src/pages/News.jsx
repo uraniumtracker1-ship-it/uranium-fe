@@ -14,7 +14,8 @@ import NewsSecStockNews from "../components/NewsSecStockNews";
 import NewsSecPressRelease from "../components/NewsSecPressRelease";
 
 const News = () => {
-  const { latestNewsData, loading, error } = useContext(NewsContext); // Correct context usage
+  const { latestNewsData, newsHero2Data, loading, error } =
+    useContext(NewsContext); // Correct context usage
 
   if (loading) {
     return <Loader />;
@@ -29,7 +30,7 @@ const News = () => {
       <Navbar />
       {/* <NewsHero newsData={latestNewsData} /> */}
       <div className="">
-        <NewsHero2 newsData={latestNewsData} />
+        <NewsHero2 newsData={newsHero2Data} />
       </div>
 
       {/* sec 1  */}
