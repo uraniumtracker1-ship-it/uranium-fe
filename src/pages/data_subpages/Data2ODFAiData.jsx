@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import DataBreadcrumb from "../../components/DataBreadcrumb";
 import Loader from "../../components/Loader";
 import Data2ODFAiChart1 from "../../components/Data2ODFAiChart1";
+import Data2ODFAiDataArticleData from "./Data2ODFAiDataArticleData";
 
 const Data2ODFAiData = () => {
   const [aiDataCenterData, setAiDataCenterData] = useState(null);
@@ -11,7 +12,9 @@ const Data2ODFAiData = () => {
   useEffect(() => {
     const fetchAiDataCenterData = async () => {
       try {
-        const response = await fetch("https://web-production-d96b.up.railway.app/other-demand/ai-data-center/");
+        const response = await fetch(
+          "https://web-production-d96b.up.railway.app/other-demand/ai-data-center/"
+        );
         if (!response.ok) {
           throw new Error("Failed to fetch data");
         }
@@ -53,7 +56,6 @@ const Data2ODFAiData = () => {
           <h1 className="text-2xl font-bold text-lime2 mb-5">
             AI and Data Center Growth To Drive Power Demand
           </h1>
-
           <p className="text-white/60 font-light">
             Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nisi
             aspernatur, et, est magnam nemo animi debitis voluptatum consequatur
@@ -68,9 +70,7 @@ const Data2ODFAiData = () => {
             exercitationem voluptate, vel accusantium? Lorem ipsum dolor sit
             amet
           </p>
-
           <br />
-
           <p className="text-white/60 font-light">
             Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nisi
             aspernatur, et, est magnam nemo animi debitis voluptatum consequatur
@@ -83,6 +83,8 @@ const Data2ODFAiData = () => {
           </p>
         </div>
       </div>
+
+      <Data2ODFAiDataArticleData />
     </>
   );
 };
