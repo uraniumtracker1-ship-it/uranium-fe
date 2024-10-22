@@ -144,7 +144,7 @@ const HomeFeaturedNews = () => {
   };
 
   return (
-    <div className="w-full lg:w-[53%] h-full mb-10 featured-news overflow-x-hidden">
+    <div className="w-full h-full mb-10 featured-news overflow-x-hidden">
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] font-medium text-white capitalize mb-6 lg:mb-12">
         <i className="ri-menu-4-fill text-lime1 text-xl mr-2"></i>
         Featured News
@@ -156,15 +156,15 @@ const HomeFeaturedNews = () => {
         <p className="text-red-500">{error}</p>
       ) : homeData.length > 0 ? (
         <div className="text-white">
-          <div className="max-w-4xl mx-auto">
+          <div className="w-full flex justify-between flex-wrap">
             {homeData
               .filter((newsItem) => newsItem.site_name !== "IAEA") // Filter out news from IAEA
-              .slice(0, 5)
+              .slice(0, 6)
               .map((newsItem) => (
                 <Link
                   to={`/news/${newsItem.site_name}/${newsItem.id}`}
                   key={newsItem.id}
-                  className="flex flex-col sm:flex-row py-7 border-b border-white/10 news-card"
+                  className="w-[47%] flex flex-col sm:flex-row pt-7 pb-4 border-b border-white/10 news-card"
                 >
                   <img
                     src={newsItem.image_url || "default-image-url.jpg"}

@@ -96,8 +96,8 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
   return (
     <div className="py-16 px-6 md:px-20 md:pb-28 md:pt-20 bg-zinc-800/2">
       <h2 className="uranium-news-headline flex items-center ml-[-2px] text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-9 font-semibold text-white capitalize">
-        <i className="ri-menu-4-fill text-lime2 text-bold text-xl mr-2"></i>
-        Fission Fresh Uranium News
+        {/* <i className="ri-menu-4-fill text-lime2 text-bold text-xl mr-2"></i> */}
+        {/* Fission Fresh Uranium News */}
       </h2>
 
       <div className="grid grid-cols-1 lg:grid-cols-[0.7fr_1.5fr_0.7fr] gap-8">
