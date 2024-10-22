@@ -16,7 +16,7 @@ const DataSupply = () => {
         <i className="ri-menu-4-fill text-lime1 mr-[7px]"></i>
         Supply
       </h2>
-      <p className="text-white/90 px-6 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-16">
+      <p className="text-white/90 px-6 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-0">
         Explore comprehensive data on uranium availability and production across
         leading countries, offering key insights into global supply trends. Stay
         informed with up-to-date statistics shaping the future of the uranium
@@ -25,13 +25,13 @@ const DataSupply = () => {
 
       {/* charts */}
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-7">
+        <Data5SupplyPowerplant />
+        <Data5SupplySecondQuarter />
         <Data5SupplyAvailabilityOfUranium />
         {/* <Data5SupplyPerformanceTable /> */}
         <Data5SupplyUraniumProduction />
         <Data5SupplyUraniumProjects />
         <Data1CitiBaseTable />
-        <Data5SupplyPowerplant />
-        <Data5SupplySecondQuarter/>
       </div>
     </div>
   );
