@@ -1,16 +1,16 @@
-import { data } from "../forward-uranium"; // Ensure this data is correctly structured
+import { data } from "../forward-uranium"; 
 import Chart from "react-apexcharts";
 
-// Function to format the date
+// Custom function to format YYYY-MM to 'Mon YYYY' (e.g., 'Oct 2024')
 const formatDate = (dateStr) => {
-  const date = new Date(dateStr); // Convert the string to a Date object
-  const options = { month: "short", year: "numeric" }; // Specify format options
-  return date.toLocaleDateString("en-US", options).replace(",", ""); // Format to 'Oct 24'
+  const [year, month] = dateStr.split("-");
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return `${months[parseInt(month) - 1]} ${year}`;
 };
 
 const Data1ForwardUranium = () => {
   // Prepare the data for the chart
-  const dates = data.data.map((item) => formatDate(item.date)); // Format dates
+  const dates = data.data.map((item) => formatDate(item.date)); // Format dates manually
   const prices = data.data.map((item) => item.price);
 
   const series = [
@@ -40,7 +40,7 @@ const Data1ForwardUranium = () => {
       labels: {
         style: {
           colors: "#9ca3afa2",
-          fontSize: "11px",
+          fontSize: "10px",
         },
         offsetY: 10,
         rotate: -90, // Set labels to vertical
@@ -56,27 +56,29 @@ const Data1ForwardUranium = () => {
       },
     },
     yaxis: {
+      min: 76, // Set minimum Y-axis value to include 76
+      max: 96, // Set maximum Y-axis value to give room for higher prices
+      tickAmount: 2, // Number of ticks on the Y-axis (including 76.8696)
+      labels: {
+        formatter: (val) => `${val.toFixed(0)}`, // Ensure Y-axis shows 4 decimals
+        style: {
+          colors: "#9ca3afa2",
+        },
+      },
       title: {
-        // text: data.unit, // Use the unit from your data
+        // text: data.unit, // Show the unit (USD/Pound)
         style: {
           color: "#9ca3afa2",
           fontSize: "11px",
         },
       },
-      labels: {
-        style: {
-          colors: "#9ca3afa2",
-        },
-      },
-      min: 0,
     },
-
     tooltip: {
       theme: "dark",
       x: {
-        formatter: (val, { seriesIndex, dataPointIndex }) => {
-          // Get the date corresponding to the x-axis value
-          return `Date: ${dates[dataPointIndex]}`; // Use the formatted date
+        formatter: (val, { dataPointIndex }) => {
+          // Format the tooltip to show date
+          return `Date: ${dates[dataPointIndex]}`;
         },
       },
       y: {
@@ -94,23 +96,22 @@ const Data1ForwardUranium = () => {
       <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
         {data.title}
       </h1>
-      <p className="mt-2 font-light text-white/70 text-sm">
+      {/* <p className="mt-2 font-light text-white/70 text-sm">
         source:{" "}
         <a
           target="_blank"
           rel="noopener noreferrer"
           className="text-white/50 hover:text-lime2 transition-all duration-200"
-          // href="#"
         >
           -
         </a>
-      </p>
+      </p> */}
       <div className="mt-5 md:-ml-[16px] ml-0 pr-0 md:pr-2">
         <Chart
           options={chartOptions}
           series={series}
           type="line"
-          height={300}
+          height={310}
         />
       </div>
     </div>
