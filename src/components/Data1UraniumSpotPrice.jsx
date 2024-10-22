@@ -249,17 +249,24 @@
 // export default UraniumPriceChart;
 
 // btns filter chart ========================================================================================================
-
 import React, { useState, useMemo } from "react";
 import Chart from "react-apexcharts";
-import { uranium_price } from "../uranium_price";
+import { uranium_price } from "../uranium_price2";
 
 const UraniumPriceChart = () => {
   const [selectedRange, setSelectedRange] = useState("all");
 
   // Function to filter data based on selected range
   const filteredData = useMemo(() => {
-    const allData = uranium_price.spotPrices.flatMap((yearData) => {
+    const allSpotData = uranium_price.spotPrices.flatMap((yearData) => {
+      return yearData.prices.map((monthData) => ({
+        year: yearData.year,
+        date: new Date(`${yearData.year}-${monthData.month}`),
+        price: monthData.price,
+      }));
+    });
+
+    const allLongTermData = uranium_price.longTermPrices.flatMap((yearData) => {
       return yearData.prices.map((monthData) => ({
         year: yearData.year,
         date: new Date(`${yearData.year}-${monthData.month}`),
@@ -268,7 +275,7 @@ const UraniumPriceChart = () => {
     });
 
     // Find the latest date in the dataset
-    const latestDate = new Date(Math.max(...allData.map((data) => data.date)));
+    const latestDate = new Date(Math.max(...allSpotData.map((data) => data.date)));
 
     const rangeFilters = {
       "1y": (date) =>
@@ -284,11 +291,20 @@ const UraniumPriceChart = () => {
       all: () => true,
     };
 
-    return allData.filter((data) => rangeFilters[selectedRange](data.date));
+    // Filter the spot and long-term data based on the selected range
+    const filteredSpotData = allSpotData.filter((data) => rangeFilters[selectedRange](data.date));
+    const filteredLongTermData = allLongTermData.filter((data) => rangeFilters[selectedRange](data.date));
+
+    return { filteredSpotData, filteredLongTermData };
   }, [selectedRange]);
 
   // Prepare chart data (dates and prices)
-  const chartData = filteredData.map((data) => ({
+  const spotChartData = filteredData.filteredSpotData.map((data) => ({
+    x: data.date.getTime(), // Using timestamp for datetime format
+    y: data.price,
+  }));
+
+  const longTermChartData = filteredData.filteredLongTermData.map((data) => ({
     x: data.date.getTime(), // Using timestamp for datetime format
     y: data.price,
   }));
@@ -300,6 +316,9 @@ const UraniumPriceChart = () => {
       toolbar: { show: false },
       zoom: { enabled: false },
     },
+    legend:{
+      show: false
+    },
     grid: { borderColor: "#3333339f" },
     title: {
       align: "center",
@@ -309,12 +328,11 @@ const UraniumPriceChart = () => {
       type: "datetime", // Using datetime for proper date scaling
       labels: {
         style: { colors: "#9ca3afa2", fontSize: 11.5 },
-        // Dynamically show months for shorter ranges
         format: selectedRange === "all" ? "yyyy" : "MMM yyyy",
         datetimeFormatter: {
-          year: "yyyy",   // Show only year for 'all'
-          month: "MMM 'yy", // Show month and year for smaller ranges
-          day: "dd MMM", 
+          year: "yyyy",
+          month: "MMM 'yy",
+          day: "dd MMM",
         },
       },
       axisBorder: { show: true, color: "#9ca3afa2" },
@@ -330,10 +348,13 @@ const UraniumPriceChart = () => {
       y: { formatter: (value) => `$${value}` },
     },
     markers: { size: 0 },
-    colors: ["#08c089"],
+    colors: ["#04a676", "#cef7ea"], // Different colors for the two lines
   };
 
-  const series = [{ name: uranium_price.title, data: chartData }];
+  const series = [
+    { name: "Spot Prices", data: spotChartData },
+    { name: "Long-Term Prices", data: longTermChartData },
+  ];
 
   return (
     <div className="w-full p-1 py-3 md:p-4 bg-zinc-800/20 rounded-md">
