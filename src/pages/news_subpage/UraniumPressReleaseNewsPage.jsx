@@ -253,7 +253,7 @@ const UraniumPressReleaseNewsPage = () => {
           <span> &gt; </span>
           <Link
             className="hover:text-lime2 font-medium transition-all duration-200"
-            to="/news/uranium-press-release-news"
+            to="/news/uranium-companies-press-release"
           >
             Uranium Companies Press Release
           </Link>

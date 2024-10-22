@@ -247,7 +247,7 @@ const UraniumCompanyNewsPage = () => {
           </Link>
           <span> &gt; </span>
           <Link
-            to="/news/uranium-company-news"
+            to="/news/uranium-latest-news"
             className="hover:text-lime2 font-medium transition-all duration-200"
           >
             Uranium Latest News
