@@ -82,7 +82,7 @@ const Data5SupplyPowerplant = () => {
       "#A6F1E2",
     ],
     legend: {
-      show: true,
+      show: false,
       position: "top",
     },
     grid: {
