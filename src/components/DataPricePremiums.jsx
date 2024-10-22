@@ -4,6 +4,7 @@ import Data1BullMarket from "./Data1BullMarket";
 import Data1UraniumSpotPrice from "./Data1UraniumSpotPrice";
 import Data1PJM2Resource from "./Data1PJM2Resource";
 import Data1CitiBaseTable from "./Data1CitiBaseTable";
+import Data1ForwardUranium from "./Data1ForwardUranium";
 
 const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
   return (
@@ -28,12 +29,17 @@ const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
           </div>
 
           <div className="px-2 md:px-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-8">
-            <a href="/bull-market" className="block">
+            {/* <a href="/bull-market" className="block">
               <Data1BullMarket data={bullMarketData} />
-            </a>
+            </a> */}
+
             <a href="/pjm" className="block">
               <Data1PJM2Resource />
             </a>
+            <a href="/forward-uranium" className="block">
+              <Data1ForwardUranium/>
+            </a>
+
             {/* Add more chart components here as needed */}
           </div>
 
