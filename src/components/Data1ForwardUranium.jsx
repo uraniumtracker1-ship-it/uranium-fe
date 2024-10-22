@@ -102,7 +102,7 @@ const Data1ForwardUranium = () => {
           className="text-white/50 hover:text-lime2 transition-all duration-200"
           // href="#"
         >
-          Citigroup Inc
+          -
         </a>
       </p>
       <div className="mt-5 md:-ml-[16px] ml-0 pr-0 md:pr-2">

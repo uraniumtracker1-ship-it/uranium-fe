@@ -59,6 +59,8 @@ import UraniumCompanyNewsPage from "./pages/news_subpage/UraniumCompanyNewsPage"
 import UraniumStockNewsPage from "./pages/news_subpage/UraniumStockNewsPage";
 import UraniumPressReleaseNewsPage from "./pages/news_subpage/UraniumPressReleaseNewsPage";
 import SputTracker from "./pages/investments_subpage/SputTracker";
+import Data1ForwardUrnm from "./pages/data_subpages/Data1ForwardUrnm";
+
 const App = () => {
   useEffect(() => {
     // Prefetch other pages after Home is loaded
@@ -200,6 +202,7 @@ const App = () => {
               </DataProvider>
             }
           />
+          <Route path="/forward-uranium" element={<Data1ForwardUrnm />} />
           <Route
             path="/swu"
             element={
