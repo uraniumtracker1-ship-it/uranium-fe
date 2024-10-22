@@ -207,7 +207,8 @@ const UraniumPressReleaseNewsPage = () => {
     const filtered = newsData.filter(
       (item) =>
         (item.title && item.title.toLowerCase().includes(query)) ||
-        (item.ticker && item.ticker.toLowerCase().includes(query)) ||
+        (item.ticker_symbol &&
+          item.ticker_symbol.toLowerCase().includes(query)) ||
         (item.publisher && item.publisher.toLowerCase().includes(query))
     );
 
@@ -299,7 +300,7 @@ const UraniumPressReleaseNewsPage = () => {
                   <div className="mt-4 sm:mt-0 sm:ml-8 flex flex-col justify-between">
                     <div>
                       <span className="bg-lime1 text-black font-semibold text-xs px-2 py-1 uppercase">
-                        {item.ticker || "General"}
+                        {item.ticker_symbol || "General"}
                       </span>
                       <h2 className="text-lg md:text-[1.35rem] font-semibold text-white/90 mt-2 tracking-[0.5px] group-hover:text-lime1 transition-all duration-200">
                         {item.title || "Untitled"}
