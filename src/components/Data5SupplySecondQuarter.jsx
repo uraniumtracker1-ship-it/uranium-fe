@@ -133,9 +133,9 @@ const Data5SupplySecondQuarter = () => {
             <a
               target="_blank"
               className="text-white/50 hover:text-lime2 transition-all duration-200"
-              href={data.source} // Assuming your data has a source field
+              href="https://www.eia.gov/uranium/production/quarterly/" // Assuming your data has a source field
             >
-              {data.source} {/* Link to the source */}
+              eia.gov
             </a>
           </p>
         </div>
