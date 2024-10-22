@@ -1,0 +1,999 @@
+{
+    "title": "Uranium Price",
+    "description": "Uranium does not trade on an open market like other commodities. Buyers and sellers negotiate contracts privately.",
+    "priceCalculation": "Cameco calculates industry average prices from the month-end prices published by UxC and TradeTech. Long-term prices prior to May 2004 are not industry-averages, but are from TradeTech only.",
+    "spotPrices": [
+      {
+        "year": 1996,
+        "prices": [
+          { "month": "Jan", "price": 12.95 },
+          { "month": "Feb", "price": 15.33 },
+          { "month": "Mar", "price": 15.83 },
+          { "month": "Apr", "price": 16.13 },
+          { "month": "May", "price": 16.50 },
+          { "month": "Jun", "price": 16.55 },
+          { "month": "Jul", "price": 16.50 },
+          { "month": "Aug", "price": 16.35 },
+          { "month": "Sep", "price": 15.90 },
+          { "month": "Oct", "price": 15.45 },
+          { "month": "Nov", "price": 14.95 },
+          { "month": "Dec", "price": 14.70 }
+        ]
+      },
+      {
+        "year": 1997,
+        "prices": [
+          { "month": "Jan", "price": 14.25 },
+          { "month": "Feb", "price": 13.70 },
+          { "month": "Mar", "price": 13.00 },
+          { "month": "Apr", "price": 12.18 },
+          { "month": "May", "price": 11.45 },
+          { "month": "Jun", "price": 10.60 },
+          { "month": "Jul", "price": 10.50 },
+          { "month": "Aug", "price": 10.25 },
+          { "month": "Sep", "price": 10.93 },
+          { "month": "Oct", "price": 12.63 },
+          { "month": "Nov", "price": 12.75 },
+          { "month": "Dec", "price": 12.10 }
+        ]
+      },
+      {
+        "year": 1998,
+        "prices": [
+          { "month": "Jan", "price": 11.90 },
+          { "month": "Feb", "price": 10.88 },
+          { "month": "Mar", "price": 10.73 },
+          { "month": "Apr", "price": 10.78 },
+          { "month": "May", "price": 10.83 },
+          { "month": "Jun", "price": 10.83 },
+          { "month": "Jul", "price": 10.50 },
+          { "month": "Aug", "price": 10.23 },
+          { "month": "Sep", "price": 9.83 },
+          { "month": "Oct", "price": 8.20 },
+          { "month": "Nov", "price": 8.75 },
+          { "month": "Dec", "price": 8.75 }
+        ]
+      },
+      {
+        "year": 1999,
+        "prices": [
+          { "month": "Jan", "price": 10.50 },
+          { "month": "Feb", "price": 10.85 },
+          { "month": "Mar", "price": 10.85 },
+          { "month": "Apr", "price": 10.63 },
+          { "month": "May", "price": 10.35 },
+          { "month": "Jun", "price": 10.25 },
+          { "month": "Jul", "price": 10.05 },
+          { "month": "Aug", "price": 9.83 },
+          { "month": "Sep", "price": 9.73 },
+          { "month": "Oct", "price": 9.68 },
+          { "month": "Nov", "price": 9.60 },
+          { "month": "Dec", "price": 9.60 }
+        ]
+      },
+      {
+        "year": 2000,
+        "prices": [
+          { "month": "Jan", "price": 9.45 },
+          { "month": "Feb", "price": 9.38 },
+          { "month": "Mar", "price": 9.20 },
+          { "month": "Apr", "price": 8.85 },
+          { "month": "May", "price": 8.43 },
+          { "month": "Jun", "price": 8.13 },
+          { "month": "Jul", "price": 8.08 },
+          { "month": "Aug", "price": 7.75 },
+          { "month": "Sep", "price": 7.43 },
+          { "month": "Oct", "price": 7.20 },
+          { "month": "Nov", "price": 7.13 },
+          { "month": "Dec", "price": 7.10 }
+        ]
+      },
+      {
+        "year": 2001,
+        "prices": [
+          { "month": "Jan", "price": 7.23 },
+          { "month": "Feb", "price": 7.95 },
+          { "month": "Mar", "price": 8.20 },
+          { "month": "Apr", "price": 8.85 },
+          { "month": "May", "price": 8.85 },
+          { "month": "Jun", "price": 8.83 },
+          { "month": "Jul", "price": 8.93 },
+          { "month": "Aug", "price": 9.10 },
+          { "month": "Sep", "price": 9.40 },
+          { "month": "Oct", "price": 9.48 },
+          { "month": "Nov", "price": 9.50 },
+          { "month": "Dec", "price": 9.55 }
+        ]
+      },
+      {
+        "year": 2002,
+        "prices": [
+          { "month": "Jan", "price": 9.70 },
+          { "month": "Feb", "price": 9.93 },
+          { "month": "Mar", "price": 9.83 },
+          { "month": "Apr", "price": 9.90 },
+          { "month": "May", "price": 9.90 },
+          { "month": "Jun", "price": 9.90 },
+          { "month": "Jul", "price": 9.85 },
+          { "month": "Aug", "price": 9.85 },
+          { "month": "Sep", "price": 9.75 },
+          { "month": "Oct", "price": 9.90 },
+          { "month": "Nov", "price": 9.88 },
+          { "month": "Dec", "price": 10.20 }
+        ]
+      },
+      {
+        "year": 2003,
+        "prices": [
+          { "month": "Jan", "price": 10.15 },
+          { "month": "Feb", "price": 10.15 },
+          { "month": "Mar", "price": 10.10 },
+          { "month": "Apr", "price": 10.88 },
+          { "month": "May", "price": 10.95 },
+          { "month": "Jun", "price": 10.90 },
+          { "month": "Jul", "price": 11.05 },
+          { "month": "Aug", "price": 11.30 },
+          { "month": "Sep", "price": 12.23 },
+          { "month": "Oct", "price": 12.73 },
+          { "month": "Nov", "price": 13.75 },
+          { "month": "Dec", "price": 14.45 }
+        ]
+      },
+      {
+        "year": 2004,
+        "prices": [
+          { "month": "Jan", "price": 15.55 },
+          { "month": "Feb", "price": 16.63 },
+          { "month": "Mar", "price": 17.63 },
+          { "month": "Apr", "price": 17.68 },
+          { "month": "May", "price": 17.80 },
+          { "month": "Jun", "price": 18.50 },
+          { "month": "Jul", "price": 18.50 },
+          { "month": "Aug", "price": 19.63 },
+          { "month": "Sep", "price": 20.00 },
+          { "month": "Oct", "price": 20.23 },
+          { "month": "Nov", "price": 20.50 },
+          { "month": "Dec", "price": 20.60 }
+        ]
+      },
+      {
+        "year": 2005,
+        "prices": [
+          { "month": "Jan", "price": 21.00 },
+          { "month": "Feb", "price": 21.75 },
+          { "month": "Mar", "price": 22.55 },
+          { "month": "Apr", "price": 25.00 },
+          { "month": "May", "price": 29.00 },
+          { "month": "Jun", "price": 29.00 },
+          { "month": "Jul", "price": 29.50 },
+          { "month": "Aug", "price": 30.10 },
+          { "month": "Sep", "price": 31.63 },
+          { "month": "Oct", "price": 33.25 },
+          { "month": "Nov", "price": 34.75 },
+          { "month": "Dec", "price": 36.38 }
+        ]
+      },
+      {
+        "year": 2006,
+        "prices": [
+          { "month": "Jan", "price": 37.50 },
+          { "month": "Feb", "price": 38.63 },
+          { "month": "Mar", "price": 40.75 },
+          { "month": "Apr", "price": 41.50 },
+          { "month": "May", "price": 43.00 },
+          { "month": "Jun", "price": 45.75 },
+          { "month": "Jul", "price": 47.38 },
+          { "month": "Aug", "price": 50.25 },
+          { "month": "Sep", "price": 54.88 },
+          { "month": "Oct", "price": 60.13 },
+          { "month": "Nov", "price": 63.50 },
+          { "month": "Dec", "price": 72.00 }
+        ]
+      },
+      {
+        "year": 2007,
+        "prices": [
+          { "month": "Jan", "price": 75.00 },
+          { "month": "Feb", "price": 85.00 },
+          { "month": "Mar", "price": 95.00 },
+          { "month": "Apr", "price": 113.00 },
+          { "month": "May", "price": 125.00 },
+          { "month": "Jun", "price": 136.00 },
+          { "month": "Jul", "price": 120.00 },
+          { "month": "Aug", "price": 90.00 },
+          { "month": "Sep", "price": 85.00 },
+          { "month": "Oct", "price": 85.00 },
+          { "month": "Nov", "price": 93.00 },
+          { "month": "Dec", "price": 90.00 }
+        ]
+      },
+      {
+        "year": 2008,
+        "prices": [
+          { "month": "Jan", "price": 78.00 },
+          { "month": "Feb", "price": 73.00 },
+          { "month": "Mar", "price": 71.00 },
+          { "month": "Apr", "price": 65.00 },
+          { "month": "May", "price": 60.00 },
+          { "month": "Jun", "price": 59.00 },
+          { "month": "Jul", "price": 64.50 },
+          { "month": "Aug", "price": 64.50 },
+          { "month": "Sep", "price": 53.00 },
+          { "month": "Oct", "price": 45.00 },
+          { "month": "Nov", "price": 55.00 },
+          { "month": "Dec", "price": 52.50 }
+        ]
+      },
+      {
+        "year": 2009,
+        "prices": [
+          { "month": "Jan", "price": 48.00 },
+          { "month": "Feb", "price": 45.00 },
+          { "month": "Mar", "price": 42.00 },
+          { "month": "Apr", "price": 44.00 },
+          { "month": "May", "price": 49.00 },
+          { "month": "Jun", "price": 51.50 },
+          { "month": "Jul", "price": 47.00 },
+          { "month": "Aug", "price": 46.00 },
+          { "month": "Sep", "price": 43.50 },
+          { "month": "Oct", "price": 48.00 },
+          { "month": "Nov", "price": 45.00 },
+          { "month": "Dec", "price": 44.50 }
+        ]
+      },
+      {
+        "year": 2010,
+        "prices": [
+          { "month": "Jan", "price": 42.00 },
+          { "month": "Feb", "price": 41.00 },
+          { "month": "Mar", "price": 41.75 },
+          { "month": "Apr", "price": 41.75 },
+          { "month": "May", "price": 40.75 },
+          { "month": "Jun", "price": 41.75 },
+          { "month": "Jul", "price": 45.25 },
+          { "month": "Aug", "price": 45.50 },
+          { "month": "Sep", "price": 48.00 },
+          { "month": "Oct", "price": 52.00 },
+          { "month": "Nov", "price": 60.25 },
+          { "month": "Dec", "price": 62.25 }
+        ]
+      },  
+      {
+        "year": 2011,
+        "prices": [
+          { "month": "Jan", "price": 72.63 },
+          { "month": "Feb", "price": 69.63 },
+          { "month": "Mar", "price": 62.50 },
+          { "month": "Apr", "price": 55.50 },
+          { "month": "May", "price": 55.25 },
+          { "month": "Jun", "price": 54.25 },
+          { "month": "Jul", "price": 51.75 },
+          { "month": "Aug", "price": 49.13 },
+          { "month": "Sep", "price": 52.13 },
+          { "month": "Oct", "price": 52.38 },
+          { "month": "Nov", "price": 51.88 },
+          { "month": "Dec", "price": 51.88 }
+        ]
+      },
+      {
+        "year": 2012,
+        "prices": [
+          { "month": "Jan", "price": 52.13 },
+          { "month": "Feb", "price": 52.00 },
+          { "month": "Mar", "price": 51.05 },
+          { "month": "Apr", "price": 51.20 },
+          { "month": "May", "price": 51.50 },
+          { "month": "Jun", "price": 50.75 },
+          { "month": "Jul", "price": 49.50 },
+          { "month": "Aug", "price": 48.25 },
+          { "month": "Sep", "price": 46.50 },
+          { "month": "Oct", "price": 41.75 },
+          { "month": "Nov", "price": 41.75 },
+          { "month": "Dec", "price": 43.38 }
+        ]
+      },
+      {
+        "year": 2013,
+        "prices": [
+          { "month": "Jan", "price": 43.88 },
+          { "month": "Feb", "price": 42.00 },
+          { "month": "Mar", "price": 42.25 },
+          { "month": "Apr", "price": 40.50 },
+          { "month": "May", "price": 40.45 },
+          { "month": "Jun", "price": 39.60 },
+          { "month": "Jul", "price": 34.50 },
+          { "month": "Aug", "price": 34.50 },
+          { "month": "Sep", "price": 35.00 },
+          { "month": "Oct", "price": 34.50 },
+          { "month": "Nov", "price": 36.08 },
+          { "month": "Dec", "price": 34.50 }
+        ]
+      },
+      {
+        "year": 2014,
+        "prices": [
+          { "month": "Jan", "price": 35.45 },
+          { "month": "Feb", "price": 35.38 },
+          { "month": "Mar", "price": 34.00 },
+          { "month": "Apr", "price": 30.75 },
+          { "month": "May", "price": 28.25 },
+          { "month": "Jun", "price": 28.23 },
+          { "month": "Jul", "price": 28.50 },
+          { "month": "Aug", "price": 31.50 },
+          { "month": "Sep", "price": 35.50 },
+          { "month": "Oct", "price": 36.38 },
+          { "month": "Nov", "price": 44.00 },
+          { "month": "Dec", "price": 35.50 }
+        ]
+      },
+      {
+        "year": 2015,
+        "prices": [
+          { "month": "Jan", "price": 37.25 },
+          { "month": "Feb", "price": 38.13 },
+          { "month": "Mar", "price": 39.50 },
+          { "month": "Apr", "price": 38.25 },
+          { "month": "May", "price": 35.00 },
+          { "month": "Jun", "price": 36.38 },
+          { "month": "Jul", "price": 35.50 },
+          { "month": "Aug", "price": 36.00 },
+          { "month": "Sep", "price": 36.38 },
+          { "month": "Oct", "price": 36.00 },
+          { "month": "Nov", "price": 36.00 },
+          { "month": "Dec", "price": 34.23 }
+        ]
+      },
+      {
+        "year": 2016,
+        "prices": [
+          { "month": "Jan", "price": 34.70 },
+          { "month": "Feb", "price": 32.15 },
+          { "month": "Mar", "price": 28.70 },
+          { "month": "Apr", "price": 27.50 },
+          { "month": "May", "price": 27.25 },
+          { "month": "Jun", "price": 26.40 },
+          { "month": "Jul", "price": 25.45 },
+          { "month": "Aug", "price": 25.25 },
+          { "month": "Sep", "price": 23.00 },
+          { "month": "Oct", "price": 18.75 },
+          { "month": "Nov", "price": 18.00 },
+          { "month": "Dec", "price": 20.25 }
+        ]
+      },
+      {
+        "year": 2017,
+        "prices": [
+          { "month": "Jan", "price": 22.30 },
+          { "month": "Feb", "price": 22.40 },
+          { "month": "Mar", "price": 24.50 },
+          { "month": "Apr", "price": 23.40 },
+          { "month": "May", "price": 19.95 },
+          { "month": "Jun", "price": 20.15 },
+          { "month": "Jul", "price": 20.55 },
+          { "month": "Aug", "price": 20.10 },
+          { "month": "Sep", "price": 20.00 },
+          { "month": "Oct", "price": 19.80 },
+          { "month": "Nov", "price": 22.00 },
+          { "month": "Dec", "price": 23.75 }
+        ]
+      },
+      {
+        "year": 2018,
+        "prices": [
+          { "month": "Jan", "price": 21.88 },
+          { "month": "Feb", "price": 21.38 },
+          { "month": "Mar", "price": 21.05 },
+          { "month": "Apr", "price": 21.00 },
+          { "month": "May", "price": 22.73 },
+          { "month": "Jun", "price": 22.65 },
+          { "month": "Jul", "price": 25.78 },
+          { "month": "Aug", "price": 26.30 },
+          { "month": "Sep", "price": 27.50 },
+          { "month": "Oct", "price": 27.95 },
+          { "month": "Nov", "price": 29.10 },
+          { "month": "Dec", "price": 27.75 }
+        ]
+      },
+      {
+        "year": 2019,
+        "prices": [
+          { "month": "Jan", "price": 28.90 },
+          { "month": "Feb", "price": 28.00 },
+          { "month": "Mar", "price": 25.33 },
+          { "month": "Apr", "price": 25.20 },
+          { "month": "May", "price": 24.05 },
+          { "month": "Jun", "price": 24.60 },
+          { "month": "Jul", "price": 25.38 },
+          { "month": "Aug", "price": 25.30 },
+          { "month": "Sep", "price": 25.68 },
+          { "month": "Oct", "price": 24.25 },
+          { "month": "Nov", "price": 26.05 },
+          { "month": "Dec", "price": 24.93 }
+        ]
+      },
+  {
+    "year": 2020,
+    "prices": [
+      { "month": "Jan", "price": 24.63 },
+      { "month": "Feb", "price": 24.80 },
+      { "month": "Mar", "price": 27.35 },
+      { "month": "Apr", "price": 33.25 },
+      { "month": "May", "price": 33.93 },
+      { "month": "Jun", "price": 32.80 },
+      { "month": "Jul", "price": 32.45 },
+      { "month": "Aug", "price": 30.85 },
+      { "month": "Sep", "price": 29.93 },
+      { "month": "Oct", "price": 29.70 },
+      { "month": "Nov", "price": 29.68 },
+      { "month": "Dec", "price": 30.20 }
+    ]
+  },
+  {
+    "year": 2021,
+    "prices": [
+      { "month": "Jan", "price": 29.63 },
+      { "month": "Feb", "price": 27.98 },
+      { "month": "Mar", "price": 30.95 },
+      { "month": "Apr", "price": 28.90 },
+      { "month": "May", "price": 31.40 },
+      { "month": "Jun", "price": 32.25 },
+      { "month": "Jul", "price": 32.40 },
+      { "month": "Aug", "price": 34.25 },
+      { "month": "Sep", "price": 42.60 },
+      { "month": "Oct", "price": 45.20 },
+      { "month": "Nov", "price": 45.75 },
+      { "month": "Dec", "price": 42.05 }
+    ]
+  },
+  {
+    "year": 2022,
+    "prices": [
+      { "month": "Jan", "price": 43.08 },
+      { "month": "Feb", "price": 48.75 },
+      { "month": "Mar", "price": 58.20 },
+      { "month": "Apr", "price": 53.00 },
+      { "month": "May", "price": 47.75 },
+      { "month": "Jun", "price": 49.75 },
+      { "month": "Jul", "price": 47.75 },
+      { "month": "Aug", "price": 51.25 },
+      { "month": "Sep", "price": 48.38 },
+      { "month": "Oct", "price": 52.28 },
+      { "month": "Nov", "price": 49.88 },
+      { "month": "Dec", "price": 47.68 }
+    ]
+  },
+  {
+    "year": 2023,
+    "prices": [
+      { "month": "Jan", "price": 50.63 },
+      { "month": "Feb", "price": 50.93 },
+      { "month": "Mar", "price": 50.48 },
+      { "month": "Apr", "price": 52.93 },
+      { "month": "May", "price": 54.55 },
+      { "month": "Jun", "price": 56.10 },
+      { "month": "Jul", "price": 56.38 },
+      { "month": "Aug", "price": 59.93 },
+      { "month": "Sep", "price": 71.58 },
+      { "month": "Oct", "price": 74.38 },
+      { "month": "Nov", "price": 81.25 },
+      { "month": "Dec", "price": 91.00 }
+    ]
+  },
+  {
+    "year": 2024,
+    "prices": [
+      { "month": "Jan", "price": 100.25 },
+      { "month": "Feb", "price": 95.00 },
+      { "month": "Mar", "price": 87.75 },
+      { "month": "Apr", "price": 89.00 },
+      { "month": "May", "price": 90.38 },
+      { "month": "Jun", "price": 84.25 },
+      { "month": "Jul", "price": 84.25 },
+      { "month": "Aug", "price": 78.50 },
+      { "month": "Sep", "price": 82.00 },
+      { "month": "Oct", "price": 83.25 },
+      { "month": "Nov", "price": null },
+      { "month": "Dec", "price": null }
+    ]
+  }
+],
+
+"longTermPrices": [
+  {
+    "year": 1996,
+    "prices": [
+      { "month": "Jan", "price": 16.40 },
+      { "month": "Feb", "price": 16.45 },
+      { "month": "Mar", "price": 16.50 },
+      { "month": "Apr", "price": 16.55 },
+      { "month": "May", "price": 16.75 },
+      { "month": "Jun", "price": 16.75 },
+      { "month": "Jul", "price": 16.70 },
+      { "month": "Aug", "price": 16.50 },
+      { "month": "Sep", "price": 16.00 },
+      { "month": "Oct", "price": 16.00 },
+      { "month": "Nov", "price": 15.25 },
+      { "month": "Dec", "price": 15.00 }
+    ]
+  },
+  {
+    "year": 1997,
+    "prices": [
+      { "month": "Jan", "price": 15.00 },
+      { "month": "Feb", "price": 14.75 },
+      { "month": "Mar", "price": 14.25 },
+      { "month": "Apr", "price": 13.75 },
+      { "month": "May", "price": 12.75 },
+      { "month": "Jun", "price": 12.25 },
+      { "month": "Jul", "price": 12.25 },
+      { "month": "Aug", "price": 11.50 },
+      { "month": "Sep", "price": 11.50 },
+      { "month": "Oct", "price": 13.00 },
+      { "month": "Nov", "price": 13.00 },
+      { "month": "Dec", "price": 12.50 }
+    ]
+  },
+  {
+    "year": 1998,
+    "prices": [
+      { "month": "Jan", "price": 12.50 },
+      { "month": "Feb", "price": 11.50 },
+      { "month": "Mar", "price": 11.50 },
+      { "month": "Apr", "price": 11.35 },
+      { "month": "May", "price": 11.35 },
+      { "month": "Jun", "price": 11.10 },
+      { "month": "Jul", "price": 11.10 },
+      { "month": "Aug", "price": 11.10 },
+      { "month": "Sep", "price": 11.10 },
+      { "month": "Oct", "price": 11.10 },
+      { "month": "Nov", "price": 11.10 },
+      { "month": "Dec", "price": 11.10 }
+    ]
+  },
+  {
+    "year": 1999,
+    "prices": [
+      { "month": "Jan", "price": 11.75 },
+      { "month": "Feb", "price": 11.75 },
+      { "month": "Mar", "price": 11.75 },
+      { "month": "Apr", "price": 11.75 },
+      { "month": "May", "price": 11.65 },
+      { "month": "Jun", "price": 11.65 },
+      { "month": "Jul", "price": 11.50 },
+      { "month": "Aug", "price": 11.25 },
+      { "month": "Sep", "price": 11.00 },
+      { "month": "Oct", "price": 10.75 },
+      { "month": "Nov", "price": 10.10 },
+      { "month": "Dec", "price": 10.00 }
+    ]
+  },
+  {
+    "year": 2000,
+    "prices": [
+      { "month": "Jan", "price": 9.85 },
+      { "month": "Feb", "price": 9.85 },
+      { "month": "Mar", "price": 9.50 },
+      { "month": "Apr", "price": 9.50 },
+      { "month": "May", "price": 9.50 },
+      { "month": "Jun", "price": 9.50 },
+      { "month": "Jul", "price": 9.50 },
+      { "month": "Aug", "price": 9.25 },
+      { "month": "Sep", "price": 9.25 },
+      { "month": "Oct", "price": 9.25 },
+      { "month": "Nov", "price": 9.25 },
+      { "month": "Dec", "price": 9.25 }
+    ]
+  },
+  {
+    "year": 2001,
+    "prices": [
+      { "month": "Jan", "price": 9.25 },
+      { "month": "Feb", "price": 9.75 },
+      { "month": "Mar", "price": 9.75 },
+      { "month": "Apr", "price": 10.25 },
+      { "month": "May", "price": 10.50 },
+      { "month": "Jun", "price": 10.10 },
+      { "month": "Jul", "price": 10.10 },
+      { "month": "Aug", "price": 10.10 },
+      { "month": "Sep", "price": 10.50 },
+      { "month": "Oct", "price": 10.50 },
+      { "month": "Nov", "price": 10.50 },
+      { "month": "Dec", "price": 10.50 }
+    ]
+  },
+  {
+    "year": 2002,
+    "prices": [
+      { "month": "Jan", "price": 10.65 },
+      { "month": "Feb", "price": 10.65 },
+      { "month": "Mar", "price": 10.40 },
+      { "month": "Apr", "price": 10.40 },
+      { "month": "May", "price": 10.40 },
+      { "month": "Jun", "price": 10.40 },
+      { "month": "Jul", "price": 10.75 },
+      { "month": "Aug", "price": 10.75 },
+      { "month": "Sep", "price": 10.75 },
+      { "month": "Oct", "price": 10.75 },
+      { "month": "Nov", "price": 10.75 },
+      { "month": "Dec", "price": 10.75 }
+    ]
+  },
+  {
+    "year": 2003,
+    "prices": [
+      { "month": "Jan", "price": 10.75 },
+      { "month": "Feb", "price": 10.60 },
+      { "month": "Mar", "price": 10.60 },
+      { "month": "Apr", "price": 11.75 },
+      { "month": "May", "price": 11.75 },
+      { "month": "Jun", "price": 10.50 },
+      { "month": "Jul", "price": 11.75 },
+      { "month": "Aug", "price": 11.75 },
+      { "month": "Sep", "price": 12.00 },
+      { "month": "Oct", "price": 13.50 },
+      { "month": "Nov", "price": 14.50 },
+      { "month": "Dec", "price": 15.50 }
+    ]
+  },
+  {
+    "year": 2004,
+    "prices": [
+      { "month": "Jan", "price": 16.50 },
+      { "month": "Feb", "price": 17.00 },
+      { "month": "Mar", "price": 17.50 },
+      { "month": "Apr", "price": 17.50 },
+      { "month": "May", "price": 17.00 },
+      { "month": "Jun", "price": 17.00 },
+      { "month": "Jul", "price": 18.00 },
+      { "month": "Aug", "price": 18.75 },
+      { "month": "Sep", "price": 19.00 },
+      { "month": "Oct", "price": 23.00 },
+      { "month": "Nov", "price": 23.00 },
+      { "month": "Dec", "price": 24.00 }
+    ]
+  },
+  {
+    "year": 2005,
+    "prices": [
+      { "month": "Jan", "price": 25.00 },
+      { "month": "Feb", "price": 25.00 },
+      { "month": "Mar", "price": 26.00 },
+      { "month": "Apr", "price": 26.50 },
+      { "month": "May", "price": 27.25 },
+      { "month": "Jun", "price": 28.50 },
+      { "month": "Jul", "price": 30.00 },
+      { "month": "Aug", "price": 30.00 },
+      { "month": "Sep", "price": 31.00 },
+      { "month": "Oct", "price": 32.50 },
+      { "month": "Nov", "price": 34.75 },
+      { "month": "Dec", "price": 36.50 }
+    ]
+  },
+  {
+    "year": 2006,
+    "prices": [
+      { "month": "Jan", "price": 37.00 },
+      { "month": "Feb", "price": 39.50 },
+      { "month": "Mar", "price": 41.50 },
+      { "month": "Apr", "price": 43.75 },
+      { "month": "May", "price": 46.25 },
+      { "month": "Jun", "price": 46.75 },
+      { "month": "Jul", "price": 47.50 },
+      { "month": "Aug", "price": 52.00 },
+      { "month": "Sep", "price": 54.00 },
+      { "month": "Oct", "price": 59.00 },
+      { "month": "Nov", "price": 59.00 },
+      { "month": "Dec", "price": 72.00 }
+    ]
+  },
+  {
+    "year": 2007,
+    "prices": [
+      { "month": "Jan", "price": 75.00 },
+      { "month": "Feb", "price": 85.00 },
+      { "month": "Mar", "price": 85.00 },
+      { "month": "Apr", "price": 95.00 },
+      { "month": "May", "price": 95.00 },
+      { "month": "Jun", "price": 95.00 },
+      { "month": "Jul", "price": 95.00 },
+      { "month": "Aug", "price": 95.00 },
+      { "month": "Sep", "price": 95.00 },
+      { "month": "Oct", "price": 95.00 },
+      { "month": "Nov", "price": 95.00 },
+      { "month": "Dec", "price": 95.00 }
+    ]
+  },
+  {
+    "year": 2008,
+    "prices": [
+      { "month": "Jan", "price": 95.00 },
+      { "month": "Feb", "price": 95.00 },
+      { "month": "Mar", "price": 95.00 },
+      { "month": "Apr", "price": 90.00 },
+      { "month": "May", "price": 87.50 },
+      { "month": "Jun", "price": 82.50 },
+      { "month": "Jul", "price": 80.00 },
+      { "month": "Aug", "price": 80.00 },
+      { "month": "Sep", "price": 75.00 },
+      { "month": "Oct", "price": 70.00 },
+      { "month": "Nov", "price": 70.00 },
+      { "month": "Dec", "price": 70.00 }
+    ]
+  },
+  {
+    "year": 2009,
+    "prices": [
+      { "month": "Jan", "price": 69.50 },
+      { "month": "Feb", "price": 69.50 },
+      { "month": "Mar", "price": 65.00 },
+      { "month": "Apr", "price": 65.00 },
+      { "month": "May", "price": 65.00 },
+      { "month": "Jun", "price": 64.50 },
+      { "month": "Jul", "price": 64.50 },
+      { "month": "Aug", "price": 61.00 },
+      { "month": "Sep", "price": 61.00 },
+      { "month": "Oct", "price": 61.00 },
+      { "month": "Nov", "price": 60.00 },
+      { "month": "Dec", "price": 61.00 }
+    ]
+  },
+  {
+    "year": 2010,
+    "prices": [
+      { "month": "Jan", "price": 59.00 },
+      { "month": "Feb", "price": 59.00 },
+      { "month": "Mar", "price": 59.00 },
+      { "month": "Apr", "price": 59.00 },
+      { "month": "May", "price": 60.00 },
+      { "month": "Jun", "price": 60.00 },
+      { "month": "Jul", "price": 61.00 },
+      { "month": "Aug", "price": 62.00 },
+      { "month": "Sep", "price": 65.00 },
+      { "month": "Oct", "price": 66.00 },
+      { "month": "Nov", "price": 71.50 },
+      { "month": "Dec", "price": 71.50 }
+    ]
+  },
+  {
+    "year": 2011,
+    "prices": [
+      { "month": "Jan", "price": 66.00 },
+      { "month": "Feb", "price": 71.50 },
+      { "month": "Mar", "price": 71.50 },
+      { "month": "Apr", "price": 70.00 },
+      { "month": "May", "price": 69.00 },
+      { "month": "Jun", "price": 68.00 },
+      { "month": "Jul", "price": 68.00 },
+      { "month": "Aug", "price": 64.50 },
+      { "month": "Sep", "price": 63.50 },
+      { "month": "Oct", "price": 63.00 },
+      { "month": "Nov", "price": 62.00 },
+      { "month": "Dec", "price": 62.50 }
+    ]
+  },
+  {
+    "year": 2012,
+    "prices": [
+      { "month": "Jan", "price": 62.00 },
+      { "month": "Feb", "price": 61.00 },
+      { "month": "Mar", "price": 60.00 },
+      { "month": "Apr", "price": 60.50 },
+      { "month": "May", "price": 61.20 },
+      { "month": "Jun", "price": 61.20 },
+      { "month": "Jul", "price": 60.25 },
+      { "month": "Aug", "price": 60.50 },
+      { "month": "Sep", "price": 59.50 },
+      { "month": "Oct", "price": 59.50 },
+      { "month": "Nov", "price": 56.50 },
+      { "month": "Dec", "price": 56.50 }
+    ]
+  },
+  {
+    "year": 2013,
+    "prices": [
+      { "month": "Jan", "price": 56.50 },
+      { "month": "Feb", "price": 56.50 },
+      { "month": "Mar", "price": 56.50 },
+      { "month": "Apr", "price": 57.00 },
+      { "month": "May", "price": 57.00 },
+      { "month": "Jun", "price": 57.00 },
+      { "month": "Jul", "price": 54.50 },
+      { "month": "Aug", "price": 54.50 },
+      { "month": "Sep", "price": 50.00 },
+      { "month": "Oct", "price": 50.00 },
+      { "month": "Nov", "price": 50.00 },
+      { "month": "Dec", "price": 50.00 }
+    ]
+  },
+  {
+    "year": 2014,
+    "prices": [
+      { "month": "Jan", "price": 50.00 },
+      { "month": "Feb", "price": 50.00 },
+      { "month": "Mar", "price": 46.00 },
+      { "month": "Apr", "price": 44.00 },
+      { "month": "May", "price": 44.00 },
+      { "month": "Jun", "price": 45.00 },
+      { "month": "Jul", "price": 45.00 },
+      { "month": "Aug", "price": 45.00 },
+      { "month": "Sep", "price": 45.00 },
+      { "month": "Oct", "price": 45.00 },
+      { "month": "Nov", "price": 49.00 },
+      { "month": "Dec", "price": 49.00 }
+    ]
+  },
+  {
+    "year": 2015,
+    "prices": [
+      { "month": "Jan", "price": 49.00 },
+      { "month": "Feb", "price": 49.00 },
+      { "month": "Mar", "price": 49.00 },
+      { "month": "Apr", "price": 49.00 },
+      { "month": "May", "price": 47.50 },
+      { "month": "Jun", "price": 46.50 },
+      { "month": "Jul", "price": 44.50 },
+      { "month": "Aug", "price": 44.00 },
+      { "month": "Sep", "price": 44.00 },
+      { "month": "Oct", "price": 44.00 },
+      { "month": "Nov", "price": 44.00 },
+      { "month": "Dec", "price": 44.00 }
+    ]
+  },
+  {
+    "year": 2016,
+    "prices": [
+      { "month": "Jan", "price": 44.00 },
+      { "month": "Feb", "price": 44.00 },
+      { "month": "Mar", "price": 43.50 },
+      { "month": "Apr", "price": 43.00 },
+      { "month": "May", "price": 41.00 },
+      { "month": "Jun", "price": 40.00 },
+      { "month": "Jul", "price": 38.00 },
+      { "month": "Aug", "price": 38.00 },
+      { "month": "Sep", "price": 37.50 },
+      { "month": "Oct", "price": 35.50 },
+      { "month": "Nov", "price": 33.00 },
+      { "month": "Dec", "price": 30.00 }
+    ]
+  },
+  {
+    "year": 2017,
+    "prices": [
+      { "month": "Jan", "price": 32.50 },
+      { "month": "Feb", "price": 33.00 },
+      { "month": "Mar", "price": 32.50 },
+      { "month": "Apr", "price": 33.00 },
+      { "month": "May", "price": 32.00 },
+      { "month": "Jun", "price": 31.50 },
+      { "month": "Jul", "price": 30.50 },
+      { "month": "Aug", "price": 31.00 },
+      { "month": "Sep", "price": 30.50 },
+      { "month": "Oct", "price": 30.00 },
+      { "month": "Nov", "price": 31.00 },
+      { "month": "Dec", "price": 30.68 }
+    ]
+  },
+  {
+    "year": 2018,
+    "prices": [
+      { "month": "Jan", "price": 30.00 },
+      { "month": "Feb", "price": 29.50 },
+      { "month": "Mar", "price": 29.00 },
+      { "month": "Apr", "price": 29.00 },
+      { "month": "May", "price": 29.00 },
+      { "month": "Jun", "price": 29.00 },
+      { "month": "Jul", "price": 31.50 },
+      { "month": "Aug", "price": 31.25 },
+      { "month": "Sep", "price": 31.75 },
+      { "month": "Oct", "price": 31.25 },
+      { "month": "Nov", "price": 31.25 },
+      { "month": "Dec", "price": 32.00 }
+    ]
+  },
+  {
+    "year": 2019,
+    "prices": [
+      { "month": "Jan", "price": 32.00 },
+      { "month": "Feb", "price": 32.00 },
+      { "month": "Mar", "price": 32.00 },
+      { "month": "Apr", "price": 32.00 },
+      { "month": "May", "price": 31.00 },
+      { "month": "Jun", "price": 31.50 },
+      { "month": "Jul", "price": 31.50 },
+      { "month": "Aug", "price": 32.00 },
+      { "month": "Sep", "price": 32.00 },
+      { "month": "Oct", "price": 32.00 },
+      { "month": "Nov", "price": 32.50 },
+      { "month": "Dec", "price": 32.50 }
+    ]
+  },
+
+  {
+    "year": 2020,
+    "prices": [
+      { "month": "Jan", "price": 32.50 },
+      { "month": "Feb", "price": 32.50 },
+      { "month": "Mar", "price": 32.50 },
+      { "month": "Apr", "price": 36.00 },
+      { "month": "May", "price": 35.50 },
+      { "month": "Jun", "price": 35.50 },
+      { "month": "Jul", "price": 36.00 },
+      { "month": "Aug", "price": 35.00 },
+      { "month": "Sep", "price": 35.00 },
+      { "month": "Oct", "price": 35.00 },
+      { "month": "Nov", "price": 35.00 },
+      { "month": "Dec", "price": 35.00 }
+    ]
+  },
+  {
+    "year": 2021,
+    "prices": [
+      { "month": "Jan", "price": 34.50 },
+      { "month": "Feb", "price": 33.75 },
+      { "month": "Mar", "price": 33.75 },
+      { "month": "Apr", "price": 33.75 },
+      { "month": "May", "price": 33.50 },
+      { "month": "Jun", "price": 33.50 },
+      { "month": "Jul", "price": 33.50 },
+      { "month": "Aug", "price": 34.25 },
+      { "month": "Sep", "price": 42.50 },
+      { "month": "Oct", "price": 43.00 },
+      { "month": "Nov", "price": 43.00 },
+      { "month": "Dec", "price": 42.75 }
+    ]
+  },
+  {
+    "year": 2022,
+    "prices": [
+      { "month": "Jan", "price": 42.88 },
+      { "month": "Feb", "price": 43.88 },
+      { "month": "Mar", "price": 49.00 },
+      { "month": "Apr", "price": 50.00 },
+      { "month": "May", "price": 50.75 },
+      { "month": "Jun", "price": 51.50 },
+      { "month": "Jul", "price": 51.50 },
+      { "month": "Aug", "price": 51.50 },
+      { "month": "Sep", "price": 51.00 },
+      { "month": "Oct", "price": 51.00 },
+      { "month": "Nov", "price": 52.00 },
+      { "month": "Dec", "price": 52.00 }
+    ]
+  },
+  {
+    "year": 2023,
+    "prices": [
+      { "month": "Jan", "price": 52.50 },
+      { "month": "Feb", "price": 53.00 },
+      { "month": "Mar", "price": 53.00 },
+      { "month": "Apr", "price": 53.50 },
+      { "month": "May", "price": 55.00 },
+      { "month": "Jun", "price": 56.00 },
+      { "month": "Jul", "price": 56.88 },
+      { "month": "Aug", "price": 59.00 },
+      { "month": "Sep", "price": 61.50 },
+      { "month": "Oct", "price": 64.00 },
+      { "month": "Nov", "price": 66.00 },
+      { "month": "Dec", "price": 68.00 }
+    ]
+  },
+  {
+    "year": 2024,
+    "prices": [
+      { "month": "Jan", "price": 72.00 },
+      { "month": "Feb", "price": 75.00 },
+      { "month": "Mar", "price": 77.50 },
+      { "month": "Apr", "price": 77.50 },
+      { "month": "May", "price": 78.50 },
+      { "month": "Jun", "price": 79.50 },
+      { "month": "Jul", "price": 80.50 },
+      { "month": "Aug", "price": 81.00 },
+      { "month": "Sep", "price": 81.50 },
+      { "month": "Oct", "price": 83.25 },
+      { "month": "Nov", "price": null },
+      { "month": "Dec", "price": null }
+    ]
+  }
+]
+}
+
+

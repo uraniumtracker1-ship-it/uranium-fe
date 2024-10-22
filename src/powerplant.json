@@ -1,0 +1,444 @@
+{
+    "title": "Sources of Uranium for U.S. Nuclear Power Plants, 1950-2022",
+    "unit": "Million pounds of uranium oxide",
+    "data": [
+      {
+        "year": 1950,
+        "domestic_concentrate_production": 0.92,
+        "purchased_imports": 5.50,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1951,
+        "domestic_concentrate_production": 1.54,
+        "purchased_imports": 6.10,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1952,
+        "domestic_concentrate_production": 1.74,
+        "purchased_imports": 5.70,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1953,
+        "domestic_concentrate_production": 2.32,
+        "purchased_imports": 3.80,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1954,
+        "domestic_concentrate_production": 3.4,
+        "purchased_imports": 6.50,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1955,
+        "domestic_concentrate_production": 5.56,
+        "purchased_imports": 7.60,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1956,
+        "domestic_concentrate_production": 11.92,
+        "purchased_imports": 12.50,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1957,
+        "domestic_concentrate_production": 16.96,
+        "purchased_imports": 17.10,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1958,
+        "domestic_concentrate_production": 24.88,
+        "purchased_imports": 32.30,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1959,
+        "domestic_concentrate_production": 32.48,
+        "purchased_imports": 36.30,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1960,
+        "domestic_concentrate_production": 35.28,
+        "purchased_imports": 36.00,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1961,
+        "domestic_concentrate_production": 34.7,
+        "purchased_imports": 29.00,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1962,
+        "domestic_concentrate_production": 34.02,
+        "purchased_imports": 24.20,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1963,
+        "domestic_concentrate_production": 28.44,
+        "purchased_imports": 22.40,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1964,
+        "domestic_concentrate_production": 23.7,
+        "purchased_imports": 12.10,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1965,
+        "domestic_concentrate_production": 20.88,
+        "purchased_imports": 8.00,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1966,
+        "domestic_concentrate_production": 21.18,
+        "purchased_imports": 4.60,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1967,
+        "domestic_concentrate_production": 22.51,
+        "purchased_imports": 0.00,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1968,
+        "domestic_concentrate_production": 24.74,
+        "purchased_imports": 0.00,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1969,
+        "domestic_concentrate_production": 23.22,
+        "purchased_imports": 0.00,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1970,
+        "domestic_concentrate_production": 25.81,
+        "purchased_imports": 0.00,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1971,
+        "domestic_concentrate_production": 24.55,
+        "purchased_imports": 0.00,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1972,
+        "domestic_concentrate_production": 25.8,
+        "purchased_imports": 0.00,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1973,
+        "domestic_concentrate_production": 26.47,
+        "purchased_imports": 0.00,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1974,
+        "domestic_concentrate_production": 23.06,
+        "purchased_imports": 0.00,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1975,
+        "domestic_concentrate_production": 23.2,
+        "purchased_imports": 1.40,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1976,
+        "domestic_concentrate_production": 25.49,
+        "purchased_imports": 3.60,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1977,
+        "domestic_concentrate_production": 29.88,
+        "purchased_imports": 5.60,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1978,
+        "domestic_concentrate_production": 36.97,
+        "purchased_imports": 5.20,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1979,
+        "domestic_concentrate_production": 37.47,
+        "purchased_imports": 30.00,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1980,
+        "domestic_concentrate_production": 43.7,
+        "purchased_imports": 3.60,
+        "us_power_plant_purchases_from_domestic_suppliers": null
+      },
+      {
+        "year": 1981,
+        "domestic_concentrate_production": 38.47,
+        "purchased_imports": 6.60,
+        "us_power_plant_purchases_from_domestic_suppliers": 32.60
+      },
+      {
+        "year": 1982,
+        "domestic_concentrate_production": 26.87,
+        "purchased_imports": 17.10,
+        "us_power_plant_purchases_from_domestic_suppliers": 27.10
+      },
+      {
+        "year": 1983,
+        "domestic_concentrate_production": 21.16,
+        "purchased_imports": 8.20,
+        "us_power_plant_purchases_from_domestic_suppliers": 24.20
+      },
+      {
+        "year": 1984,
+        "domestic_concentrate_production": 14.88,
+        "purchased_imports": 12.50,
+        "us_power_plant_purchases_from_domestic_suppliers": 22.50
+      },
+      {
+        "year": 1985,
+        "domestic_concentrate_production": 11.31,
+        "purchased_imports": 11.70,
+        "us_power_plant_purchases_from_domestic_suppliers": 21.70
+      },
+      {
+        "year": 1986,
+        "domestic_concentrate_production": 13.51,
+        "purchased_imports": 13.50,
+        "us_power_plant_purchases_from_domestic_suppliers": 18.90
+      },
+      {
+        "year": 1987,
+        "domestic_concentrate_production": 12.99,
+        "purchased_imports": 15.10,
+        "us_power_plant_purchases_from_domestic_suppliers": 20.80
+      },
+      {
+        "year": 1988,
+        "domestic_concentrate_production": 13.13,
+        "purchased_imports": 15.80,
+        "us_power_plant_purchases_from_domestic_suppliers": 17.60
+      },
+      {
+        "year": 1989,
+        "domestic_concentrate_production": 13.84,
+        "purchased_imports": 13.10,
+        "us_power_plant_purchases_from_domestic_suppliers": 18.40
+      },
+      {
+        "year": 1990,
+        "domestic_concentrate_production": 8.89,
+        "purchased_imports": 23.70,
+        "us_power_plant_purchases_from_domestic_suppliers": 20.50
+      },
+      {
+        "year": 1991,
+        "domestic_concentrate_production": 7.95,
+        "purchased_imports": 16.30,
+        "us_power_plant_purchases_from_domestic_suppliers": 26.80
+      },
+      {
+        "year": 1992,
+        "domestic_concentrate_production": 5.65,
+        "purchased_imports": 23.30,
+        "us_power_plant_purchases_from_domestic_suppliers": 23.40
+      },
+      {
+        "year": 1993,
+        "domestic_concentrate_production": 3.06,
+        "purchased_imports": 21.00,
+        "us_power_plant_purchases_from_domestic_suppliers": 15.50
+      },
+      {
+        "year": 1994,
+        "domestic_concentrate_production": 3.35,
+        "purchased_imports": 36.60,
+        "us_power_plant_purchases_from_domestic_suppliers": 22.70
+      },
+      {
+        "year": 1995,
+        "domestic_concentrate_production": 6.04,
+        "purchased_imports": 41.30,
+        "us_power_plant_purchases_from_domestic_suppliers": 22.30
+      },
+      {
+        "year": 1996,
+        "domestic_concentrate_production": 6.32,
+        "purchased_imports": 45.40,
+        "us_power_plant_purchases_from_domestic_suppliers": 23.70
+      },
+      {
+        "year": 1997,
+        "domestic_concentrate_production": 5.64,
+        "purchased_imports": 43.00,
+        "us_power_plant_purchases_from_domestic_suppliers": 19.40
+      },
+      {
+        "year": 1998,
+        "domestic_concentrate_production": 4.70,
+        "purchased_imports": 43.70,
+        "us_power_plant_purchases_from_domestic_suppliers": 21.60
+      },
+      {
+        "year": 1999,
+        "domestic_concentrate_production": 4.61,
+        "purchased_imports": 47.60,
+        "us_power_plant_purchases_from_domestic_suppliers": 21.40
+      },
+      {
+        "year": 2000,
+        "domestic_concentrate_production": 3.98,
+        "purchased_imports": 44.90,
+        "us_power_plant_purchases_from_domestic_suppliers": 24.30
+      },
+      {
+        "year": 2001,
+        "domestic_concentrate_production": 2.64,
+        "purchased_imports": 46.70,
+        "us_power_plant_purchases_from_domestic_suppliers": 27.50
+      },
+      {
+        "year": 2002,
+        "domestic_concentrate_production": 2.34,
+        "purchased_imports": 52.70,
+        "us_power_plant_purchases_from_domestic_suppliers": 22.70
+      },
+      {
+        "year": 2003,
+        "domestic_concentrate_production": 2,
+        "purchased_imports": 53.00,
+        "us_power_plant_purchases_from_domestic_suppliers": 21.70
+      },
+      {
+        "year": 2004,
+        "domestic_concentrate_production": 2.28,
+        "purchased_imports": 66.10,
+        "us_power_plant_purchases_from_domestic_suppliers": 28.20
+      },
+      {
+        "year": 2005,
+        "domestic_concentrate_production": 2.69,
+        "purchased_imports": 65.50,
+        "us_power_plant_purchases_from_domestic_suppliers": 27.30
+      },
+      {
+        "year": 2006,
+        "domestic_concentrate_production": 4.11,
+        "purchased_imports": 64.80,
+        "us_power_plant_purchases_from_domestic_suppliers": 27.90
+      },
+      {
+        "year": 2007,
+        "domestic_concentrate_production": 4.53,
+        "purchased_imports": 54.10,
+        "us_power_plant_purchases_from_domestic_suppliers": 18.50
+      },
+      {
+        "year": 2008,
+        "domestic_concentrate_production": 3.9,
+        "purchased_imports": 57.10,
+        "us_power_plant_purchases_from_domestic_suppliers": 20.40
+      },
+      {
+        "year": 2009,
+        "domestic_concentrate_production": 3.71,
+        "purchased_imports": 58.90,
+        "us_power_plant_purchases_from_domestic_suppliers": 17.60
+      },
+      {
+        "year": 2010,
+        "domestic_concentrate_production": 4.23,
+        "purchased_imports": 55.30,
+        "us_power_plant_purchases_from_domestic_suppliers": 16.20
+      },
+      {
+        "year": 2011,
+        "domestic_concentrate_production": 3.99,
+        "purchased_imports": 54.40,
+        "us_power_plant_purchases_from_domestic_suppliers": 19.80
+      },
+      {
+        "year": 2012,
+        "domestic_concentrate_production": 4.15,
+        "purchased_imports": 56.20,
+        "us_power_plant_purchases_from_domestic_suppliers": 21.50
+      },
+      {
+        "year": 2013,
+        "domestic_concentrate_production": 4.66,
+        "purchased_imports": 57.40,
+        "us_power_plant_purchases_from_domestic_suppliers": 23.30
+      },
+      {
+        "year": 2014,
+        "domestic_concentrate_production": 4.89,
+        "purchased_imports": 56.50,
+        "us_power_plant_purchases_from_domestic_suppliers": 20.50
+      },
+      {
+        "year": 2015,
+        "domestic_concentrate_production": 3.34,
+        "purchased_imports": 64.20,
+        "us_power_plant_purchases_from_domestic_suppliers": 19.60
+      },
+      {
+        "year": 2016,
+        "domestic_concentrate_production": 2.92,
+        "purchased_imports": 50.70,
+        "us_power_plant_purchases_from_domestic_suppliers": 18.80
+      },
+      {
+        "year": 2017,
+        "domestic_concentrate_production": 2.44,
+        "purchased_imports": 42.10,
+        "us_power_plant_purchases_from_domestic_suppliers": 14.00
+      },
+      {
+        "year": 2018,
+        "domestic_concentrate_production": 1.65,
+        "purchased_imports": 41.50,
+        "us_power_plant_purchases_from_domestic_suppliers": 11.10
+      },
+      {
+        "year": 2019,
+        "domestic_concentrate_production": 0.17,
+        "purchased_imports": 42.90,
+        "us_power_plant_purchases_from_domestic_suppliers": 10.90
+      },
+      {
+        "year": 2020,
+        "domestic_concentrate_production": 0.00,
+        "purchased_imports": 39.60,
+        "us_power_plant_purchases_from_domestic_suppliers": 10.50
+      },
+      {
+        "year": 2021,
+        "domestic_concentrate_production": 0.02,
+        "purchased_imports": 41.30,
+        "us_power_plant_purchases_from_domestic_suppliers": 8.20
+      },
+      {
+        "year": 2022,
+        "domestic_concentrate_production": 0.2,
+        "purchased_imports": 32.10,
+        "us_power_plant_purchases_from_domestic_suppliers": 4.40
+      }
+    ]
+  }
