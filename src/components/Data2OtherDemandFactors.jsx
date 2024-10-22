@@ -31,7 +31,7 @@ const Data2OtherDemandFactors = ({
         </a>
       </div>
 
-      <Data2ODFNationsCommitting data={nationsCommittingData} />
+      {/* <Data2ODFNationsCommitting data={nationsCommittingData} /> */}
       <Data2ODFGlobalPolicy data={globalPolicyData} />
       <Data2ODFAiDataCenter data={aiDataCenterData} />
     </div>
