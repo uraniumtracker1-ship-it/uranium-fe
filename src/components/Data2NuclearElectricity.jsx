@@ -179,130 +179,24 @@
 // export default Data2NuclearElectricity;
 
 import React from "react";
+import { data } from "../nuclear_power_generation"; // Assuming this file exports your data
 import Chart from "react-apexcharts";
 
 const Data2NuclearElectricity = () => {
-  const data = {
-    labels: [
-      "1970",
-      "1971",
-      "1972",
-      "1973",
-      "1974",
-      "1975",
-      "1976",
-      "1977",
-      "1978",
-      "1979",
-      "1980",
-      "1981",
-      "1982",
-      "1983",
-      "1984",
-      "1985",
-      "1986",
-      "1987",
-      "1988",
-      "1989",
-      "1990",
-      "1991",
-      "1992",
-      "1993",
-      "1994",
-      "1995",
-      "1996",
-      "1997",
-      "1998",
-      "1999",
-      "2000",
-      "2001",
-      "2002",
-      "2003",
-      "2004",
-      "2005",
-      "2006",
-      "2007",
-      "2008",
-      "2009",
-      "2010",
-      "2011",
-      "2012",
-      "2013",
-      "2014",
-      "2015",
-      "2016",
-      "2017",
-      "2018",
-      "2019",
-      "2020",
-      "2021",
-      "2022",
-    ],
-    series: [
-      {
-        name: "West & Central Europe",
-        data: [
-          76, 99, 135, 176, 241, 329, 388, 464, 574, 582, 635, 758, 835, 923,
-          1118, 1330, 1448, 1601, 1730, 1836, 1995, 1993, 2072, 2107, 2189,
-          2266, 2254, 2307, 2360, 2460, 2519, 2542, 2501, 2618, 2630, 2660,
-          2618, 2600, 2553, 2630, 2523, 2346, 2364, 2417, 2435, 2476, 2499,
-          2570, 2664, 2546, 2652, 2546, 2599,
-        ],
-      },
-      {
-        name: "South America",
-        data: [
-          0, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 630, 696, 737, 797, 931,
-          1021, 1062, 1115, 1190, 1184, 1224, 1266, 1330, 1378, 1384, 1472,
-          1519, 1536, 1576, 1613, 1636, 1678, 1642, 1654, 1714, 1599, 1454,
-          1470, 1523, 1584, 1635, 1658, 1718, 1824, 1800, 1864, 1870, 1884,
-          1872,
-        ],
-      },
-      {
-        name: "North America",
-        data: [
-          23, 46, 76, 117, 158, 229, 270, 317, 393, 387, 423, 464, 499, 540,
-          628, 693, 734, 793, 929, 1017, 1058, 1111, 1188, 1182, 1223, 1264,
-          1329, 1376, 1381, 1470, 1517, 1534, 1574, 1611, 1634, 1675, 1640,
-          1651, 1710, 1598, 1451, 1468, 1521, 1580, 1633, 1656, 1715, 1821,
-          1798, 1862, 1868, 1882, 1870,
-        ],
-      },
-      {
-        name: "East Europe & Russia",
-        data: [
-          0, 0, 0, 17, 28, 40, 64, 63, 81, 99, 140, 151, 169, 192, 223, 245,
-          287, 328, 398, 398, 439, 451, 469, 492, 521, 515, 557, 598, 627, 639,
-          645, 686, 691, 715, 679, 732, 762, 785, 773, 793, 813, 759, 680, 685,
-          694, 712, 722, 778, 825, 852, 848, 914, 924,
-        ],
-      },
-      {
-        name: "Asia",
-        data: [
-          0, 0, 0, 3, 9, 11, 11, 28, 16, 46, 69, 87, 63, 87, 87, 104, 110, 133,
-          157, 186, 216, 227, 251, 274, 298, 303, 339, 356, 397, 427, 450, 474,
-          474, 475, 491, 493, 444, 503, 520, 520, 514, 502, 526, 555, 472, 343,
-          325, 366, 407, 531, 631, 619, 695,
-        ],
-      },
-      {
-        name: "Africa",
-        data: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 7, 8, 8, 9, 9,
-          10, 10, 11, 11, 12, 12, 13, 13, 13, 13, 12, 12, 12, 13, 13, 13, 12,
-          14, 13, 11, 12, 12, 11, 12, 14, 13, 11,
-        ],
-      },
-    ],
-  };
+  // Prepare the series data and categories for the chart
+  const categories = data.data.map((item) => item.year);
+  const series = data.regions.map((region) => {
+    return {
+      name: region,
+      data: data.data.map((item) => item[region]), // Get the data for each region for each year
+    };
+  });
 
   const chartOptions = {
     chart: {
       type: "bar",
       height: 400,
-      stacked: true,
+      stacked: true, // Set to true for stacked bar graph
       toolbar: {
         show: false,
       },
@@ -313,17 +207,18 @@ const Data2NuclearElectricity = () => {
     plotOptions: {
       bar: {
         horizontal: false,
-        borderRadius: 0,
+        borderRadius: 5,
         dataLabels: {
           position: "top",
+          enabled: false, // Disable data labels
         },
       },
     },
     dataLabels: {
-      enabled: false,
+      enabled: false, // Disable data labels for the entire chart
     },
     xaxis: {
-      categories: data.labels,
+      categories: categories,
       labels: {
         style: {
           colors: "#9ca3afa2",
@@ -331,10 +226,6 @@ const Data2NuclearElectricity = () => {
         },
         rotateAlways: true,
         rotate: -45,
-        formatter: (value, index) => {
-          // Display every second year by checking if the index is even
-          return index % 2 === 0 ? value : "";
-        },
       },
       axisBorder: {
         show: true,
@@ -362,11 +253,18 @@ const Data2NuclearElectricity = () => {
     grid: {
       borderColor: "#2727274b",
     },
-    colors: ["#087d5a", "#4DEBC0", "#A6F1E2", "#1d9579", "#1DBF8D", "#0B4F3A"],
+    colors: [
+      "#087d5a", // color for region 1
+      "#4DEBC0", // color for region 2
+      "#A6F1E2", // color for region 3
+      "#1d9579", // color for region 4
+      "#1DBF8D", // color for region 5
+      "#0B4F3A", // color for region 6
+    ],
   };
 
   return (
-    <div className=" bg-zinc-800/4 p-4 px-7 border border-[#373535] rounded-lg shadow-md">
+    <div className="bg-zinc-800/4 p-4 px-7 border border-[#373535] rounded-lg shadow-md">
       <div>
         <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
           Nuclear Electricity
@@ -391,7 +289,7 @@ const Data2NuclearElectricity = () => {
       <div className="-ml-[16px] pr-2 mt-7">
         <Chart
           options={chartOptions}
-          series={data.series}
+          series={series}
           type="bar"
           height={420}
         />

@@ -1,4 +1,4 @@
-{
+ export const data = {
   "title": "Nuclear Power Generation by Region",
   "unit": "TWh",
   "regions": [
