@@ -165,7 +165,47 @@ const UraniumStockNewsPage = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [filteredNews, setFilteredNews] = useState([]);
 
-  // Function to format the date from API
+  // Color mapping for different tickers
+  const getTickerColor = (ticker) => {
+    const colorMap = {
+      // First ticker colors
+      CCO: "bg-indigo-800 hover:bg-indigo-700",
+      DNN: "bg-emerald-800 hover:bg-emerald-700",
+      UEC: "bg-purple-800 hover:bg-purple-700",
+      URG: "bg-rose-800 hover:bg-rose-700",
+      NXE: "bg-amber-800 hover:bg-amber-700",
+      CCJ: "bg-cyan-800 hover:bg-cyan-700",
+      SMR: "bg-teal-800 hover:bg-teal-700",
+      "BHP.AX": "bg-blue-800 hover:bg-blue-700",
+      EU: "bg-fuchsia-800 hover:bg-fuchsia-700",
+      PALAF: "bg-green-800 hover:bg-green-700",
+      // Secondary ticker colors
+      OKLO: "bg-red-800 hover:bg-red-700",
+      YCA: "bg-orange-800 hover:bg-orange-700",
+      URC: "bg-violet-800 hover:bg-violet-700",
+      LMRXF: "bg-pink-800 hover:bg-pink-700",
+      NFUNF: "bg-sky-800 hover:bg-sky-700",
+      APAAF: "bg-lime-800 hover:bg-lime-700",
+      PTUUF: "bg-amber-900 hover:bg-amber-800",
+      ISENF: "bg-purple-900 hover:bg-purple-800",
+      LAM: "bg-teal-900 hover:bg-teal-800",
+      ISO: "bg-indigo-900 hover:bg-indigo-800",
+      EFR: "bg-emerald-900 hover:bg-emerald-800",
+      UUUU: "bg-cyan-900 hover:bg-cyan-800",
+      // Special color for GENERAL news
+      GENERAL: "bg-zinc-700 hover:bg-zinc-600",
+    };
+
+    return colorMap[ticker] || "bg-slate-700 hover:bg-slate-600";
+  };
+
+  // Function to parse ticker symbols and ensure unique colors
+  const parseTickerSymbols = (tickerString) => {
+    if (!tickerString) return ["GENERAL"];
+    const tickers = tickerString.split(",").map((ticker) => ticker.trim());
+    return [...new Set(tickers.filter((ticker) => ticker))];
+  };
+
   const formatDate = (dateString) => {
     const date = new Date(dateString);
     return date.toLocaleDateString("en-US", {
@@ -175,7 +215,6 @@ const UraniumStockNewsPage = () => {
     });
   };
 
-  // Fetch data from API
   useEffect(() => {
     const fetchNewsData = async () => {
       try {
@@ -199,7 +238,6 @@ const UraniumStockNewsPage = () => {
     fetchNewsData();
   }, []);
 
-  // Handle search
   const handleSearchChange = (e) => {
     const query = e.target.value.toLowerCase();
     setSearchQuery(query);
@@ -214,7 +252,6 @@ const UraniumStockNewsPage = () => {
     setFilteredNews(filtered);
   };
 
-  // Conditional rendering based on loading, error, and data availability
   if (loading) {
     return (
       <div className="py-16 md:py-28 w-full h-full mb-10 featured-news overflow-x-hidden text-center text-white">
@@ -241,29 +278,24 @@ const UraniumStockNewsPage = () => {
 
   return (
     <div>
-      {/* breadcrumb */}
-      <div>
-        <div className="bg-black1 shadow-lg px-6 md:px-20 py-5 fixed top-0 left-0 w-full z-50">
-          <ul className="flex gap-x-1 md:gap-x-2 text-[12px] md:text-sm text-white/40 lato tracking-[0.3px]">
-            <a
-              className="hover:text-lime2 font-medium transition-all duration-200"
-              href="/news"
-            >
-              News
-            </a>
-            <span> &gt; </span>
-            <a
-              className="hover:text-lime2 font-medium transition-all duration-200"
-              href="/news/uranium-stock-news"
-            >
-              Uranium Stock News
-            </a>
-          </ul>
-        </div>
+      <div className="bg-black1 shadow-lg px-6 md:px-20 py-5 fixed top-0 left-0 w-full z-50">
+        <ul className="flex gap-x-1 md:gap-x-2 text-[12px] md:text-sm text-white/40 lato tracking-[0.3px]">
+          <Link
+            className="hover:text-lime2 font-medium transition-all duration-200"
+            to="/news"
+          >
+            News
+          </Link>
+          <span> &gt; </span>
+          <Link
+            className="hover:text-lime2 font-medium transition-all duration-200"
+            to="/news/uranium-stock-news"
+          >
+            Uranium Stock News
+          </Link>
+        </ul>
       </div>
 
-      {/* Search Bar */}
-      {/* Search Bar */}
       <div className="pt-20 px-6 md:px-20 w-full md:w-[76%] mx-auto">
         <input
           type="text"
@@ -274,7 +306,6 @@ const UraniumStockNewsPage = () => {
         />
       </div>
 
-      {/* news */}
       <div className="md:w-[76%] mx-auto px-6 md:px-20 mt-5 py-10 md:py-10 w-full h-full mb-10 featured-news overflow-x-hidden">
         <h2 className="flex items-center text-[1rem] md:text-[1.6rem] font-medium text-white capitalize mb-1">
           <i className="ri-menu-4-fill text-lime1 mr-2 -ml-1"></i>
@@ -301,18 +332,23 @@ const UraniumStockNewsPage = () => {
                   />
                   <div className="mt-4 sm:mt-0 sm:ml-8 flex flex-col justify-between">
                     <div>
-                      <span className="bg-lime1 text-black font-semibold text-xs px-2 py-1 uppercase">
-                        {item.ticker || "General"}
-                      </span>
-                      <a
-                        href={item.news_link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <h2 className="text-lg md:text-[1.35rem] font-semibold text-white/90 mt-2 tracking-[0.5px] group-hover:text-lime1 transition-all duration-200">
-                          {item.title || "Untitled"}
-                        </h2>
-                      </a>
+                      <div className="flex flex-wrap gap-2">
+                        {parseTickerSymbols(item.ticker).map(
+                          (ticker, index) => (
+                            <span
+                              key={index}
+                              className={`${getTickerColor(
+                                ticker
+                              )} text-white font-semibold text-xs px-2 py-1 uppercase rounded transition-colors duration-200`}
+                            >
+                              {ticker}
+                            </span>
+                          )
+                        )}
+                      </div>
+                      <h2 className="text-lg md:text-[1.35rem] font-semibold text-white/90 mt-2 tracking-[0.5px] group-hover:text-lime1 transition-all duration-200">
+                        {item.title || "Untitled"}
+                      </h2>
                     </div>
                     <p className="text-xs mt-2 md:mb-[11px] md:text-[12px] font-medium text-white/25">
                       <span>
@@ -333,10 +369,7 @@ const UraniumStockNewsPage = () => {
         </div>
       </div>
 
-      {/* news cards */}
       <NewsChainReaction />
-
-      {/* footer */}
       <Footer />
     </div>
   );
