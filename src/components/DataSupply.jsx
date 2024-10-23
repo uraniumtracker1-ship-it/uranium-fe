@@ -1,4 +1,5 @@
 import Data1CitiBaseTable from "./Data1CitiBaseTable";
+import Data5SupplyAvailabilityMap from "./Data5SupplyAvailabilityMap";
 import Data5SupplyAvailabilityOfUranium from "./Data5SupplyAvailabilityOfUranium";
 import Data5SupplyPerformanceTable from "./Data5SupplyPerformanceTable";
 import Data5SupplyPowerplant from "./Data5SupplyPowerplant";
@@ -27,7 +28,8 @@ const DataSupply = () => {
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-7">
         <Data5SupplyPowerplant />
         <Data5SupplySecondQuarter />
-        <Data5SupplyAvailabilityOfUranium />
+        {/* <Data5SupplyAvailabilityOfUranium /> */}
+        <Data5SupplyAvailabilityMap/>
         {/* <Data5SupplyPerformanceTable /> */}
         <Data5SupplyUraniumProduction />
         <Data5SupplyUraniumProjects />
