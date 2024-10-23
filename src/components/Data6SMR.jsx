@@ -1,5 +1,6 @@
 import React from "react";
 import Data6SMRCards from "../components/Data6SMRCards";
+import Data6SMRMap from "../components/Data6SMRMap";
 
 const Data6SMR = () => {
   return (
@@ -16,6 +17,8 @@ const Data6SMR = () => {
       </p>
 
       <div className="mt-14 grid grid-cols-1 sm:grid-cols-1 gap-7 ">
+        <div>{/* map  */}</div>
+        <Data6SMRMap />
         <Data6SMRCards />
       </div>
     </div>
