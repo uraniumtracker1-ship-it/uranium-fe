@@ -1,8 +1,9 @@
 import React from "react";
+import { data } from "../nuclear";
 
-const Data2ReactorMostRecentGridConnectionTable = ({ data }) => {
+const Data2ReactorMostRecentGridConnectionTable = () => {
   return (
-    <div className=" rounded-lg shadow-md p- px-">
+    <div className="rounded-lg shadow-md p-4 bg-zinc-800/4">
       <h1 className="font-medium text-white/80 text-start text-[15px] md:text-[20px]">
         Most Recent Grid Connections
       </h1>
@@ -18,51 +19,39 @@ const Data2ReactorMostRecentGridConnectionTable = ({ data }) => {
       </p>
       <div className="mt-4">
         {/* Scrollable container for the table */}
-        <div className="w-full overflow-y-scroll bg-black1 borde  border-[#373535] p-2 rounded-md">
+        <div className="w-full overflow-y-scroll bg-black1 border border-[#373535] p-2 rounded-md">
           {/* Table displaying Most Recent Grid Connections */}
           <table className="w-full text-[10.2px] text-left text-white/60">
-            <thead className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+            <thead className="border-b border-white/5 uppercase text-[13px]">
               <tr>
-                <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                  Reactor Name
-                </th>
-                <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                  Model
-                </th>
-                <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                  Process
-                </th>
-                <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                  Net Capacity (MWe)
-                </th>
-                <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                  Grid Connection Date
-                </th>
-                <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                  Location
-                </th>
+                <th className="px-4 py-2">Reactor Name</th>
+                <th className="px-4 py-2">Model</th>
+                <th className="px-4 py-2">Process</th>
+                <th className="px-4 py-2">Net Capacity (MWe)</th>
+                <th className="px-4 py-2">Grid Connection</th>
+                <th className="px-4 py-2">Location</th>
               </tr>
             </thead>
             <tbody>
-              {data.Most_Recent_Grid_Connections.map((connection, index) => (
-                <tr key={index} className="">
-                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
-                    {connection.Reactor_Name}
+              {data.most_recent_grid_connections.map((connection, index) => (
+                <tr key={index} className="border-b border-white/5">
+                  <td className="px-4 py-2 text-[13px] text-white/60 font-light">
+                    {connection.name}
                   </td>
-                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
-                    {connection.Model}
+                  <td className="px-4 py-2 text-[13px] text-white/60 font-light">
+                    {connection.model}
                   </td>
-                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
-                    {connection.Process}
+                  <td className="px-4 py-2 text-[13px] text-white/60 font-light">
+                    {connection.type}
                   </td>
-                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
-                    {connection.Net_Capacity_MWe}
+                  <td className="px-4 py-2 text-[13px] text-white/60 font-light">
+                    {connection.capacity} MWe
                   </td>
-                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
-                    {connection.Grid_Connection_Date}
+                  <td className="px-4 py-2 text-[13px] text-white/60 font-light">
+                    {connection.date}
                   </td>
-                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
-                    {connection.Location}
+                  <td className="px-4 py-2 text-[13px] text-white/60 font-light">
+                    {connection.country}
                   </td>
                 </tr>
               ))}

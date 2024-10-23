@@ -2,6 +2,12 @@ import React from "react";
 import Data2ReactorMostRecentGridConnection from "./Data2ReactorMostRecentGridConnection";
 import Data2ReactorCountryVoltageData from "./Data2ReactorCountryVoltageData";
 import Data2ReactorTopGeneration from "./Data2ReactorTopGeneration";
+import Data2ReactorUnderConstruction from "./Data2ReactorUnderConstruction";
+import Data2ReactorGlobalNuclearGeneration from "./Data2ReactorGlobalNuclearGeneration";
+import Data2ReactorMostRecentConstructionStarts from "./Data2ReactorMostRecentConstructionStarts";
+import Data2ReactorTopLoadFactor from "./Data2ReactorTopLoadFactor";
+import Data2ReactorTopLifetimeGeneration from "./Data2ReactorTopLifetimeGeneration";
+// import { data } from "../nuclear";
 
 const Data2ReactorOperable = ({ data }) => {
   return (
@@ -20,9 +26,14 @@ const Data2ReactorOperable = ({ data }) => {
         <a href="/reactor-country-voltage">
           <Data2ReactorCountryVoltageData data={data} />
         </a>
+        <Data2ReactorUnderConstruction />
+        <Data2ReactorGlobalNuclearGeneration />
 
         <Data2ReactorMostRecentGridConnection data={data} />
+        <Data2ReactorMostRecentConstructionStarts />
+        <Data2ReactorTopLoadFactor />
         <Data2ReactorTopGeneration data={data} />
+        <Data2ReactorTopLifetimeGeneration />
       </div>
     </div>
   );

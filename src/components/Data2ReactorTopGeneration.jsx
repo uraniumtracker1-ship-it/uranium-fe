@@ -1,12 +1,13 @@
 import React from "react";
+import { data } from "../nuclear";
 
-const Data2ReactorTopGenerationTable = ({ data }) => {
+const Data2ReactorTopGeneration = () => {
   return (
-    <div className="bg-zinc-800/4 borde border-[#373535] rounded-lg shadow-md p- px-">
+    <div className="rounded-lg shadow-md p-4 bg-zinc-800/4">
       <h1 className="font-medium text-white/80 text-start text-[15px] md:text-[20px]">
         Top Generation 2023
       </h1>
-      <p className="mt-1 font-light text-white/70 text-sm ">
+      <p className="mt-1 font-light text-white/70 text-sm">
         source:{" "}
         <a
           target="_blank"
@@ -18,52 +19,39 @@ const Data2ReactorTopGenerationTable = ({ data }) => {
       </p>
       <div className="mt-4">
         {/* Scrollable container for the table */}
-        <div className="w-[100%]  overflow-y-scroll bg-black1 borde  border-[#373535] p-2 rounded-md ">
-          {/* Table displaying Top Generation Reactors */}
-
+        <div className="w-full overflow-y-scroll bg-black1 border border-[#373535] p-2 rounded-md">
+          {/* Table displaying Most Recent Grid Connections */}
           <table className="w-full text-[10.2px] text-left text-white/60">
-            <thead className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+            <thead className="border-b border-white/5 uppercase text-[13px]">
               <tr>
-                <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                  Reactor Name
-                </th>
-                <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                  Model
-                </th>
-                <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                  Process
-                </th>
-                <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                  Net Capacity (MWe)
-                </th>
-                <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                  Total Generation (TWh)
-                </th>
-                <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
-                  Location
-                </th>
+                <th className="px-4 py-2">Reactor Name</th>
+                <th className="px-4 py-2">Model</th>
+                <th className="px-4 py-2">Process</th>
+                <th className="px-4 py-2">Net Capacity (MWe)</th>
+                <th className="px-4 py-2">Total Generation (2023) (TWh)</th>
+                <th className="px-4 py-2">Location</th>
               </tr>
             </thead>
             <tbody>
-              {data.Top_Generation_2023.map((connection, index) => (
-                <tr key={index} className="">
-                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
-                    {connection.Reactor_Name}
+              {data.top_generation_2023.map((connection, index) => (
+                <tr key={index} className="border-b border-white/5">
+                  <td className="px-4 py-2 text-[13px] text-white/60 font-light">
+                    {connection.name}
                   </td>
-                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
-                    {connection.Model}
+                  <td className="px-4 py-2 text-[13px] text-white/60 font-light">
+                    {connection.model}
                   </td>
-                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
-                    {connection.Process}
+                  <td className="px-4 py-2 text-[13px] text-white/60 font-light">
+                    {connection.type}
                   </td>
-                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
-                    {connection.Net_Capacity_MWe}
+                  <td className="px-4 py-2 text-[13px] text-white/60 font-light">
+                    {connection.capacity} MWe
                   </td>
-                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
-                    {connection.Total_Generation_TWh}
+                  <td className="px-4 py-2 text-[13px] text-white/60 font-light">
+                    {connection.generation}
                   </td>
-                  <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
-                    {connection.Location}
+                  <td className="px-4 py-2 text-[13px] text-white/60 font-light">
+                    {connection.country}
                   </td>
                 </tr>
               ))}
@@ -75,4 +63,4 @@ const Data2ReactorTopGenerationTable = ({ data }) => {
   );
 };
 
-export default Data2ReactorTopGenerationTable;
+export default Data2ReactorTopGeneration;

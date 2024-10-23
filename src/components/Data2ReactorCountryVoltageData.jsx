@@ -1,19 +1,22 @@
 import React from "react";
 import Chart from "react-apexcharts";
+import { data } from "../nuclear"; // Adjust this path as necessary
 
-const Data2ReactorCountryVoltageData = ({ data }) => {
-  // Prepare the voltage data by stripping non-numeric characters and converting to integers
-  const voltageData = data.Country_Voltage_Data.map((country) =>
-    parseInt(country.Voltage.replace(/[^\d]/g, ""))
+const Data2ReactorCountryVoltageData = () => {
+  // Prepare the capacity data by stripping non-numeric characters and converting to integers
+  const capacityData = data.total_operable_reactor_net_capacity_top_10.map(
+    (country) => parseInt(country.capacity.replace(/[^\d]/g, ""))
   );
 
   // Prepare chart data
   const chartData = {
-    labels: data.Country_Voltage_Data.map((country) => country.Country), // Country names
+    labels: data.total_operable_reactor_net_capacity_top_10.map(
+      (country) => country.country
+    ),
     series: [
       {
-        // name: "Net Capacity (MWe)",
-        data: voltageData, // Voltage (Net Capacity)
+        name: "Net Capacity (MWe)",
+        data: capacityData, // Capacity data
       },
     ],
   };
@@ -31,17 +34,14 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
       bar: {
         horizontal: true, // Display bars horizontally
         barHeight: "80%", // Adjust bar height if needed
-        // borderRadius: 2,
-        // columnWidth: "76%",
       },
     },
-
     xaxis: {
       categories: chartData.labels,
       labels: {
         style: {
           colors: "#9ca3afa2", // X-axis label color
-          fontSize: "2px", // Font size
+          fontSize: "12px", // Font size
         },
       },
       axisBorder: {
@@ -57,7 +57,7 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
       labels: {
         style: {
           colors: "#9ca3afa2", // Y-axis label color
-          fontSize: "10px", // Font size
+          fontSize: "12px", // Font size
         },
       },
     },
@@ -85,7 +85,7 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
   };
 
   return (
-    <div className="bg-zinc-800/4 ">
+    <div className="bg-zinc-800/4">
       <h1 className="font-medium text-white/80 text-start text-[15px] md:text-[20px] mt-2">
         Total Operable Reactor Net Capacity (Top 10)
       </h1>
@@ -95,12 +95,13 @@ const Data2ReactorCountryVoltageData = ({ data }) => {
           target="_blank"
           className="text-white/50 hover:text-lime2 transition-all duration-200"
           href="https://world-nuclear.org/"
+          rel="noreferrer"
         >
           world-nuclear.org
         </a>
       </p>
       {/* Responsive chart container */}
-      <div className=" p- bg- borde border-[#373535] rounded-md mt-2">
+      <div className="p- bg- borde border-[#373535] rounded-md mt-2">
         <Chart
           options={chartOptions}
           series={chartData.series}
