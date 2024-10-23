@@ -1,3 +1,107 @@
+import baseload from "../assets/UTrackerIntraReturn_Img/Baselode.png";
+import bhp from "../assets/UTrackerIntraReturn_Img/BHP.png";
+import bossenergy from "../assets/UTrackerIntraReturn_Img/Boss-Energy.png";
+import cameco from "../assets/UTrackerIntraReturn_Img/Cameco.png";
+import deepyellow from "../assets/UTrackerIntraReturn_Img/Deep-Yellow.png";
+import denisonmines from "../assets/UTrackerIntraReturn_Img/Denison-Mines.png";
+import efenergy from "../assets/UTrackerIntraReturn_Img/EFEnergy.png";
+import encorelogo from "../assets/UTrackerIntraReturn_Img/encore-logo-white.png";
+import fissionuranium from "../assets/UTrackerIntraReturn_Img/Fission-Uranium.png";
+import globalxuranium from "../assets/UTrackerIntraReturn_Img/Global-X-Uranium.png";
+import globalatomic from "../assets/UTrackerIntraReturn_Img/GlobalAtomic.png";
+import kazatomprom from "../assets/UTrackerIntraReturn_Img/Kazatomprom.png";
+import nexge from "../assets/UTrackerIntraReturn_Img/NexGe.png";
+import paladin from "../assets/UTrackerIntraReturn_Img/Paladin.png";
+import sprottJUMETF from "../assets/UTrackerIntraReturn_Img/Sprott-JUM-ETF.png";
+import sprottPUT from "../assets/UTrackerIntraReturn_Img/Sprott-PUT.png";
+import sprottUMETF from "../assets/UTrackerIntraReturn_Img/Sprott-UM-ETF.png";
+import uec from "../assets/UTrackerIntraReturn_Img/UEC.png";
+import uraniumroyaltycorp from "../assets/UTrackerIntraReturn_Img/Uranium-Royalty-Corp.png";
+import yellowcake from "../assets/UTrackerIntraReturn_Img/Yellow-Cake.png";
+
+const logos = [
+  {
+    name: "Baselode",
+    image: baseload,
+  },
+  {
+    name: "BHP",
+    image: bhp,
+  },
+  {
+    name: "Boss Energy",
+    image: bossenergy,
+  },
+  {
+    name: "Cameco",
+    image: cameco,
+  },
+  {
+    name: "Deep Yellow",
+    image: deepyellow,
+  },
+  {
+    name: "Dension Mines",
+    image: denisonmines,
+  },
+  {
+    name: "EF Energy",
+    image: efenergy,
+  },
+  {
+    name: "Encore",
+    image: encorelogo,
+  },
+  {
+    name: "Fission Uranium",
+    image: fissionuranium,
+  },
+  {
+    name: "Global X Uranium",
+    image: globalxuranium,
+  },
+  {
+    name: "Global Atomic",
+    image: globalatomic,
+  },
+  {
+    name: "Kazatomprom",
+    image: kazatomprom,
+  },
+  {
+    name: "NexGe",
+    image: nexge,
+  },
+  {
+    name: "Paladin",
+    image: paladin,
+  },
+  {
+    name: "Sprott JUM ETF",
+    image: sprottJUMETF,
+  },
+  {
+    name: "Sprott PUT",
+    image: sprottPUT,
+  },
+  {
+    name: "Sprott UM ETF",
+    image: sprottUMETF,
+  },
+  {
+    name: "UEC",
+    image: uec,
+  },
+  {
+    name: "Uranium Royalty Corp",
+    image: uraniumroyaltycorp,
+  },
+  {
+    name: "Yellow Cake",
+    image: yellowcake,
+  },
+];
+
 const InvestmentsTopPerformers = ({ stocksData }) => {
   console.log(stocksData); // Ensure to check the data in the console.
 
@@ -26,17 +130,23 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
                 className={`text-[13px] md:text-[13.8px] ${
                   stock.intraday_percentage >= 0 ? "text-lime1" : "text-red-500"
                 }`}
-              > <span className="text-white/80">Intraday %: </span>
+              >
+                {" "}
+                <span className="text-white/80">Intraday %: </span>
                 {stock.intraday_percentage.toFixed(2)}%
               </p>
               <p
                 className={`text-[13px] md:text-[13.8px] ${
                   stock.intraday_change >= 0 ? "text-lime1" : "text-red-500"
                 }`}
-              > <span className="text-white/80">Intraday Change: </span>
+              >
+                {" "}
+                <span className="text-white/80">Intraday Change: </span>
                 {stock.intraday_change.toFixed(2)}%
               </p>
-              <p className="text-white/90 mb-1 text-[14px] md:text-[14px]">Volume: {stock.volume.toLocaleString()}</p>
+              <p className="text-white/90 mb-1 text-[14px] md:text-[14px]">
+                Volume: {stock.volume.toLocaleString()}
+              </p>
             </div>
           ))
         ) : (
