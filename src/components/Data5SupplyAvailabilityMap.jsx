@@ -17,15 +17,15 @@ const Data5SupplyAvailabilityMap = () => {
         </a>
       </p>
 
-      <div className=" mx-auto mt-5">
+      <div className="w-full mt-5 flex justify-center">
         <iframe
           title="Uranium Availability Map"
           src="https://datawrapper.dwcdn.net/Evbfc/1/"
           width="100%"
-          height="400"
+          height="460"
           frameBorder="0"
           scrolling="no"
-          className=" mx- w-[60%]"
+          className=" max-w-[1000px] w-full md:w-[70%]"
         ></iframe>
       </div>
     </div>
