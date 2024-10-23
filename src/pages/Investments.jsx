@@ -52,9 +52,10 @@ const Investments = () => {
         {/* Content below tabs */}
         <div className="w-full overflow-y-auto mt-6">
           {activeTab === "performers" && (
-            <div className="mb-40">
+            <div className="mb-28">
               {/* <InvestmentsMostFollowed stocksData={mostFollowedSrocksdata} /> */}
-              <InvestmentsMostFollowedStockTable stocksData={mostFollowedSrocksdata}/>
+              {/* <InvestmentsMostFollowedStockTable stocksData={mostFollowedSrocksdata}/> */}
+              <InvestmentsMostFollowed stocksData={mostFollowedSrocksdata}/>
             </div>
           )}
 
