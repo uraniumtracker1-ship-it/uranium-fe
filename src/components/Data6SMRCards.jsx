@@ -47,16 +47,16 @@ const smrData = {
   ],
 };
 
-const BenefitCard = ({ benefit }) => {
-  const [isOpen, setIsOpen] = useState(false);
-
+const BenefitCard = ({ benefit, isOpen, onClick }) => {
   return (
-    <div className="bg-zinc-800/20 rounded-lg shadow-lg p-4">
+    <div className="bg-zinc-800/20 rounded-lg shadow- p-4">
       <div
         className="flex justify-between items-center cursor-pointer"
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={onClick}
       >
-        <h2 className="text-[16px] font-bold text-white">{benefit.title}</h2>
+        <h2 className="text-[16px] font-semibold text-white">
+          {benefit.title}
+        </h2>
         <button
           className={`text-white font-semibold ${
             isOpen ? "text-red-400" : "text-green-400"
@@ -76,7 +76,7 @@ const BenefitCard = ({ benefit }) => {
       {isOpen && (
         <div className="mt-2">
           {benefit.details.map((detail, i) => (
-            <p key={i} className="text-white/70  leading-relaxed">
+            <p key={i} className="text-white/70 font-light leading-relaxed">
               {detail}
             </p>
           ))}
@@ -87,10 +87,22 @@ const BenefitCard = ({ benefit }) => {
 };
 
 const Data6SMRCards = () => {
+  const [openIndex, setOpenIndex] = useState(null);
+
+  const handleToggle = (index) => {
+    // Toggle the accordion; if it's already open, close it
+    setOpenIndex(openIndex === index ? null : index);
+  };
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-1 gap-4">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       {smrData.benefits.map((benefit, index) => (
-        <BenefitCard key={index} benefit={benefit} />
+        <BenefitCard
+          key={index}
+          benefit={benefit}
+          isOpen={openIndex === index}
+          onClick={() => handleToggle(index)}
+        />
       ))}
     </div>
   );
