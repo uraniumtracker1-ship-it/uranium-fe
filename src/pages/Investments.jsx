@@ -14,6 +14,7 @@ import InvestmentsInsiderTransaction2 from "../components/InvestmentsInsiderTran
 import { FaArrowRight } from "react-icons/fa6";
 import TableETF from "../components/TableETF";
 import InvestmentsMostFollowedStockTable from "../components/InvestmentsMostFollowedStockTable";
+import UtrackerIndexesChart from "../components/UtrackerIndexesChart";
 const Investments = () => {
   const { mostFollowedSrocksdata, loading, error } =
     useContext(InvestmentContext);
@@ -54,7 +55,9 @@ const Investments = () => {
           {activeTab === "performers" && (
             <div className="mb-40">
               {/* <InvestmentsMostFollowed stocksData={mostFollowedSrocksdata} /> */}
-              <InvestmentsMostFollowedStockTable stocksData={mostFollowedSrocksdata}/>
+              <InvestmentsMostFollowedStockTable
+                stocksData={mostFollowedSrocksdata}
+              />
             </div>
           )}
 
@@ -65,6 +68,10 @@ const Investments = () => {
           )}
           {activeTab === "uraniumTrackerIndexes" && (
             <div className="mb-40">
+              <div className="mb-20">
+                <UtrackerIndexesChart />
+              </div>
+
               <TableETF />
             </div>
           )}
