@@ -10,6 +10,7 @@ import DataMiscelaneous from "../components/DataMiscelaneous";
 import DataETF from "../components/DataETF";
 import { DataContext } from "../context/DataContext";
 import DataSupply from "../components/DataSupply";
+import DataSMR from "../components/DataSMR";
 
 const Data = () => {
   const [selectedCategory, setSelectedCategory] = useState("pricepremium");
@@ -49,7 +50,6 @@ const Data = () => {
 
       <div className=" md:pb-28 md:pt-7 grid gap-y-8">
         {/* Render components based on the selected category */}
-        
 
         {selectedCategory === "pricepremium" ? (
           <DataPricePremiums
@@ -75,6 +75,7 @@ const Data = () => {
         ) : null}
 
         {selectedCategory === "supply" ? <DataSupply /> : null}
+        {selectedCategory === "smr" ? <DataSMR /> : null}
 
         {selectedCategory === "etf" ? (
           <DataETF etfChartData={etfChartData} />

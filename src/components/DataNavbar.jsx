@@ -1,5 +1,3 @@
-
-
 import { useState } from "react";
 
 const DataNavbar = ({ onSelectCategory }) => {
@@ -78,6 +76,21 @@ const DataNavbar = ({ onSelectCategory }) => {
             </span>
           </a>
         </li> */}
+        <li>
+          <a
+            href="#smr"
+            onClick={(event) => handleLinkClick(event, "#smr", "smr")}
+            className={`border border-white/45 rounded-full px-5 py-2 text-center flex items-center justify-center ${
+              activeLink === "#smr"
+                ? "bg-lime2 text-black1 font-semibold"
+                : "text-white/90 hover:bg-zinc-800/50"
+            } transition-all`}
+          >
+            <span className="frank text-[12px] sm:text-[13px] md:text-[13.4px]">
+              SMR
+            </span>
+          </a>
+        </li>
         <li>
           <a
             href="#miscelaneous"
