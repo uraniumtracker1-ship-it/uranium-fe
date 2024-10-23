@@ -1,6 +1,7 @@
 import { PiNuclearPlantFill } from "react-icons/pi";
 import { MdElectricBolt } from "react-icons/md";
 import { GiReactor } from "react-icons/gi";
+import { data } from "../nuclear";
 
 const Data2ReactorDatabase = () => {
   return (
@@ -14,7 +15,7 @@ const Data2ReactorDatabase = () => {
         {/* 1 */}
         <div className="flex text-start flex-col py-9 bg-zinc-800/20 p-6 shadow-md">
           <h1 className="text-[50px] mt-[-1rem] md:mt-[-2rem] md:text-[70px] text-white/40 font-semibold">
-            439
+            {data.summary_statistics.operating_reactors.total}
           </h1>
           <p className="text-lime1 text-[14px] md:mt-[-14px] flex items-center gap-x-2">
             <span>
@@ -22,12 +23,15 @@ const Data2ReactorDatabase = () => {
             </span>{" "}
             Operable Reactors
           </p>
+          <p className="text-lime1 text-[16px] mt-1 font-semibold flex items-center gap-x-2">
+            {data.summary_statistics.operating_reactors.net_capacity}
+          </p>
         </div>
 
         {/* 2 */}
         <div className="flex text-start flex-col py-9 bg-zinc-800/20 p-6 shadow-md">
           <h1 className="text-[50px] mt-[-1rem] md:mt-[-2rem] md:text-[70px] text-white/40 font-semibold">
-            9%
+            {data.summary_statistics.global_electricity_generation.share}
           </h1>
           <p className="text-lime1 text-[14px] md:mt-[-14px] flex items-center gap-x-2">
             <span>
@@ -35,18 +39,24 @@ const Data2ReactorDatabase = () => {
             </span>{" "}
             Share of Global Electricity Generation
           </p>
+          <p className="text-lime1 text-[16px] mt-1 font-semibold flex items-center gap-x-2">
+            {data.summary_statistics.global_electricity_generation.total}
+          </p>
         </div>
 
         {/* 3 */}
         <div className="flex text-start flex-col py-9 bg-zinc-800/20 p-6 shadow-md">
           <h1 className="text-[50px] mt-[-1rem] md:mt-[-2rem] md:text-[70px] text-white/40 font-semibold">
-            64
+            {data.summary_statistics.reactors_under_construction.total}
           </h1>
           <p className="text-lime1 text-[14px] md:mt-[-14px] flex items-center gap-x-2">
             <span>
               <GiReactor className="text-[16px]" />
             </span>{" "}
             Reactors Under Construction
+          </p>
+          <p className="text-lime1 text-[16px] mt-1 font-semibold flex items-center gap-x-2">
+            {data.summary_statistics.reactors_under_construction.net_capacity}
           </p>
         </div>
       </div>
