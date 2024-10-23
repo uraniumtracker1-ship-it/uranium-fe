@@ -3,7 +3,7 @@ import { data } from "../nuclear";
 
 const Data2ReactorTopGeneration = () => {
   return (
-    <div className="rounded-lg shadow-md p-4 bg-zinc-800/4">
+    <div className="rounded-lg p-4 bg-zinc-800/4">
       <h1 className="font-medium text-white/80 text-start text-[15px] md:text-[20px]">
         Top Generation 2023
       </h1>
