@@ -21,7 +21,7 @@ import yellowcake from "../assets/UTrackerIntraReturn_Img/Yellow-Cake.png";
 
 const logos = [
   {
-    name: "Baselode",
+    name: "Baselode Energy Corp.",
     image: baseload,
   },
   {
@@ -29,39 +29,39 @@ const logos = [
     image: bhp,
   },
   {
-    name: "Boss Energy",
+    name: "Boss Energy Limited",
     image: bossenergy,
   },
   {
-    name: "Cameco",
+    name: "Cameco Corporation",
     image: cameco,
   },
   {
-    name: "Deep Yellow",
+    name: "Deep Yellow Ltd",
     image: deepyellow,
   },
   {
-    name: "Dension Mines",
+    name: "Denison Mines Corporation",
     image: denisonmines,
   },
   {
-    name: "EF Energy",
+    name: "Energy Fuels Incorporated",
     image: efenergy,
   },
   {
-    name: "Encore",
+    name: "enCore Energy Corporation",
     image: encorelogo,
   },
   {
-    name: "Fission Uranium",
+    name: "Fission Uranium Corporation",
     image: fissionuranium,
   },
   {
-    name: "Global X Uranium",
+    name: "Global X Uranium Index",
     image: globalxuranium,
   },
   {
-    name: "Global Atomic",
+    name: "Global Atomic Corporation",
     image: globalatomic,
   },
   {
@@ -69,35 +69,35 @@ const logos = [
     image: kazatomprom,
   },
   {
-    name: "NexGe",
+    name: "NexGen Energy Limited",
     image: nexge,
   },
   {
-    name: "Paladin",
+    name: "Paladin Energy Limited",
     image: paladin,
   },
   {
-    name: "Sprott JUM ETF",
+    name: "Sprott Junior Uranium Miners ETF",
     image: sprottJUMETF,
   },
   {
-    name: "Sprott PUT",
+    name: "Sprott Physical Uranium Trust (SPUT)",
     image: sprottPUT,
   },
   {
-    name: "Sprott UM ETF",
+    name: "Sprott Uranium Miners ETF",
     image: sprottUMETF,
   },
   {
-    name: "UEC",
+    name: "Uranium Energy Corporation",
     image: uec,
   },
   {
-    name: "Uranium Royalty Corp",
+    name: "Uranium Royalty Corp.",
     image: uraniumroyaltycorp,
   },
   {
-    name: "Yellow Cake",
+    name: "Yellow Cake plc",
     image: yellowcake,
   },
 ];
@@ -118,13 +118,25 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
       {/* Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-2 md:gap-2 mt-4">
         {stocksData?.length > 0 ? (
-          stocksData.slice(0, 20).map((stock, index) => (
+          stocksData.slice(0,20).map((stock, index) => (
             <div className="bg-black1 p-4 rounded-sm shadow-sm" key={index}>
               <p className="font-semibold text-[12px] mb-1 md:text-[13.5px] text-white/30">
                 {stock.ticker}
               </p>
+              {logos.map((logo, i) => {
+                if (logo.name === stock.name) {
+                  return (
+                    <img
+                      key={i}
+                      src={logo.image}
+                      alt={logo.name}
+                      className="h-6 mt-3 mb-1"
+                    />
+                  );
+                }
+              })}
               <p className="text-white/90 text-[12px] md:text-[14px]">
-                {/* {stock.name} */}
+                {stock.name}
               </p>
               <p
                 className={`text-[13px] md:text-[13.8px] ${
