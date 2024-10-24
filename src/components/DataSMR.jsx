@@ -1,5 +1,6 @@
 import React from "react";
 import Data6SMR from "./Data6SMR";
+import Data6SMRMarketSizeChart from "./Data6SMRMarketSizeChart";
 
 const DataSMR = () => {
   return (
@@ -21,6 +22,9 @@ const DataSMR = () => {
 
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-7 px-6 md:px-20">
         <Data6SMR />
+        <div className="mb-20">
+          <Data6SMRMarketSizeChart />
+        </div>
       </div>
     </div>
   );
