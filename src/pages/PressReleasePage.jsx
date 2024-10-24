@@ -141,6 +141,8 @@ import { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Loader from "../components/Loader";
+import { FaArrowUp } from "react-icons/fa6";
+import { FaArrowDown } from "react-icons/fa";
 
 const PressReleasePage = () => {
   const { id } = useParams(); // Get the news ID from the URL
@@ -242,6 +244,14 @@ const PressReleasePage = () => {
     return [...new Set(tickers.filter((ticker) => ticker))];
   };
 
+  // ticker box
+  const tick = newsItem.tickers[0].ticker;
+  const intradayChange = newsItem.tickers[0].ticker_data.intraday_change;
+
+  const backgroundColor =
+    intradayChange >= 0 ? "bg-green-100/90" : "bg-red-100";
+  const textColor = intradayChange >= 0 ? "text-green-700" : "text-red-600";
+
   return (
     <div>
       <Navbar />
@@ -249,6 +259,34 @@ const PressReleasePage = () => {
         <div className="flex flex-col md:flex-row px-6 md:px-20 mt-6 space-y-6 md:space-y-0 md:space-x-14">
           <div className="flex-1 space-y-4 md:mb-24 mt-5">
             <div className="pb-4 flex-1 space-y-2">
+              {/* ticker card  */}
+              <div className="bg-zinc-800/20 p-3 w-[190px] rounded-sm shadow-lg my-4">
+                <p
+                  className={`w-fit py-[2px] px-2 rounded-sm text-[12px] font-semibold ${getTickerColor(
+                    tick
+                  )}`}
+                >
+                  {newsItem.tickers[0].ticker}
+                </p>
+                <p className="text-sm mt-3 leading-4">
+                  {" "}
+                  {newsItem.tickers[0].ticker_data.company_name}{" "}
+                </p>
+                <p className="text-sm mt-5 font-semibold">
+                  ${newsItem.tickers[0].ticker_data.current_price.toFixed(2)}
+                </p>
+                <p
+                  className={`mt-1 flex gap-x-1 items-center ${backgroundColor} py-[2px] px-2 ${textColor} rounded-[3px] w-fit font-bold`}
+                >
+                  <span className="text-[12px]">
+                    {" "}
+                    {intradayChange >= 0 ? <FaArrowUp /> : <FaArrowDown />}
+                  </span>
+                  <span className="font-bold text-[13.5px]">
+                    {intradayChange.toFixed(2)}
+                  </span>
+                </p>
+              </div>
               {/* Ticker Symbol */}
               <div className="flex flex-wrap gap-2">
                 {parseTickerSymbols(newsItem.ticker_symbol).map(
