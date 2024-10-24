@@ -369,7 +369,7 @@ const UraniumPressReleaseNewsPage = () => {
           </div>
         </div>
       </div>
-      <NewsChainReaction />
+      {/* <NewsChainReaction /> */}
       <Footer />
     </div>
   );
