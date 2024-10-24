@@ -139,21 +139,6 @@ const DataDemandDatabase = () => {
 
       {/* charts */}
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-4 sm:gap-10">
-        <div className="grid grid-cols-1  sm:grid-cols-1 gap-6 sm:gap-20 px-6 md:px-20">
-          <a href="/demand-nuclear-electricity">
-            <Data2NuclearElectricity />
-          </a>
-          {/* <a href="/demand-nuclear-reactor"> */}
-          {nucleaReactorError ? (
-            <div>Data Unavailable</div>
-          ) : (
-            <Data2NuclearReactor data={nucleaReactorData} />
-          )}
-          {/* </a> */}
-        </div>
-
-        <Data2PrimaryEnergyConsumption />
-
         {reactorOperableError ? (
           <div>Data Unavailable</div>
         ) : (
@@ -175,6 +160,21 @@ const DataDemandDatabase = () => {
           globalPolicyData={globalPolicyError ? null : globalPolicyData}
           aiDataCenterData={aiDataCenterError ? null : aiDataCenterData}
         />
+
+        <div className="grid grid-cols-1  sm:grid-cols-1 gap-6 sm:gap-20 px-6 md:px-20 mt-10">
+          <a href="/demand-nuclear-electricity">
+            <Data2NuclearElectricity />
+          </a>
+          {/* <a href="/demand-nuclear-reactor"> */}
+          {nucleaReactorError ? (
+            <div>Data Unavailable</div>
+          ) : (
+            <Data2NuclearReactor data={nucleaReactorData} />
+          )}
+          {/* </a> */}
+        </div>
+
+        <Data2PrimaryEnergyConsumption />
         <Data2AgeOfReactors />
       </div>
     </div>
