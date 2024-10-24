@@ -260,7 +260,7 @@ const PressReleasePage = () => {
           <div className="flex-1 space-y-4 md:mb-24 mt-5">
             <div className="pb-4 flex-1 space-y-2">
               {/* ticker card  */}
-              <div className="bg-zinc-800/20 p-3 w-[190px] rounded-sm shadow-lg my-4">
+              <div className="bg-zinc-800/20 p-2 w-[150px] -ml-2 rounded-sm shadow-lg my-4">
                 <p
                   className={`w-fit py-[2px] px-2 rounded-sm text-[12px] font-semibold ${getTickerColor(
                     tick
