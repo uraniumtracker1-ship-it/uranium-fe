@@ -170,7 +170,7 @@ const NewsHero2 = ({ newsData }) => {
 
   // Check if newsData exists
   if (!newsData || newsData.length === 0) {
-    return <p className="mt-10 font-normal">No news available</p>;
+    return <p className="mt-10 font-normal">No news available.</p>;
   }
 
   return (
