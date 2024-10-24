@@ -54,7 +54,7 @@ const BenefitCard = ({ benefit, isOpen, onClick }) => {
         className="flex justify-between items-center cursor-pointer"
         onClick={onClick}
       >
-        <h2 className="text-[16px] font-semibold text-white">
+        <h2 className="text-[14px] md:text-[16px] font-semibold text-white">
           {benefit.title}
         </h2>
         <button
@@ -95,7 +95,7 @@ const Data6SMRCards = () => {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 -mt-10 md:-mt-14">
       {smrData.benefits.map((benefit, index) => (
         <BenefitCard
           key={index}
