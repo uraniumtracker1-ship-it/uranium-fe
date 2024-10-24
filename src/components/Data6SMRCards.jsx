@@ -95,7 +95,7 @@ const Data6SMRCards = () => {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 -mt-10 md:-mt-14">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       {smrData.benefits.map((benefit, index) => (
         <BenefitCard
           key={index}
