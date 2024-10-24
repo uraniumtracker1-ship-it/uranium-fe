@@ -1,23 +1,27 @@
 import baseload from "../assets/UTrackerIntraReturn_Img/Baselode.png";
 import bhp from "../assets/UTrackerIntraReturn_Img/BHP.png";
 import bossenergy from "../assets/UTrackerIntraReturn_Img/Boss-Energy.png";
-import cameco from "../assets/UTrackerIntraReturn_Img/Cameco.png";
+import cameco from "../assets/UTrackerIntraReturn_Img/Cameco2.png";
 import deepyellow from "../assets/UTrackerIntraReturn_Img/Deep-Yellow.png";
 import denisonmines from "../assets/UTrackerIntraReturn_Img/Denison-Mines.png";
-import efenergy from "../assets/UTrackerIntraReturn_Img/EFEnergy.png";
+import efenergy from "../assets/UTrackerIntraReturn_Img/EFEnergy2.png";
 import encorelogo from "../assets/UTrackerIntraReturn_Img/encore-logo-white.png";
 import fissionuranium from "../assets/UTrackerIntraReturn_Img/Fission-Uranium.png";
 import globalxuranium from "../assets/UTrackerIntraReturn_Img/Global-X-Uranium.png";
 import globalatomic from "../assets/UTrackerIntraReturn_Img/GlobalAtomic.png";
-import kazatomprom from "../assets/UTrackerIntraReturn_Img/Kazatomprom.png";
+import kazatomprom from "../assets/UTrackerIntraReturn_Img/Kazatomprom2.png";
 import nexge from "../assets/UTrackerIntraReturn_Img/NexGe.png";
 import paladin from "../assets/UTrackerIntraReturn_Img/Paladin.png";
 import sprottJUMETF from "../assets/UTrackerIntraReturn_Img/Sprott-JUM-ETF.png";
 import sprottPUT from "../assets/UTrackerIntraReturn_Img/Sprott-PUT.png";
 import sprottUMETF from "../assets/UTrackerIntraReturn_Img/Sprott-UM-ETF.png";
 import uec from "../assets/UTrackerIntraReturn_Img/UEC.png";
-import uraniumroyaltycorp from "../assets/UTrackerIntraReturn_Img/Uranium-Royalty-Corp.png";
+import uraniumroyaltycorp from "../assets/UTrackerIntraReturn_Img/Uranium-Royalty-Corp2.png";
 import yellowcake from "../assets/UTrackerIntraReturn_Img/Yellow-Cake.png";
+import peninsulaEnergyLimited from "../assets/UTrackerIntraReturn_Img/peninsula-energy-limited.png";
+import urEnergy from "../assets/UTrackerIntraReturn_Img/UREnergy.png";
+import alligatorEnergy from "../assets/UTrackerIntraReturn_Img/AlligatorEnergy.png";
+import goviex from "../assets/UTrackerIntraReturn_Img/goviex.png";
 
 const logos = [
   {
@@ -100,6 +104,22 @@ const logos = [
     name: "Yellow Cake plc",
     image: yellowcake,
   },
+  {
+    name: "Peninsula Energy Limited",
+    image: peninsulaEnergyLimited,
+  },
+  {
+    name: "Ur-Energy Incorporated",
+    image: urEnergy,
+  },
+  {
+    name: "Alligator Energy Limited",
+    image: alligatorEnergy,
+  },
+  {
+    name: "GoviEx Uranium Inc",
+    image: goviex,
+  },
 ];
 
 const InvestmentsTopPerformers = ({ stocksData }) => {
@@ -116,13 +136,10 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
       </h2>
 
       {/* Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-2 md:gap-2 mt-4">
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-3 mt-4">
         {stocksData?.length > 0 ? (
-          stocksData.slice(0,20).map((stock, index) => (
-            <div className="bg-black1 p-4 rounded-sm shadow-sm" key={index}>
-              <p className="font-semibold text-[12px] mb-1 md:text-[13.5px] text-white/30">
-                {stock.ticker}
-              </p>
+          stocksData.slice(0, 20).map((stock, index) => (
+            <div className="bg-black1 p-4 rounded-md shadow-sm" key={index}>
               {logos.map((logo, i) => {
                 if (logo.name === stock.name) {
                   return (
@@ -130,13 +147,53 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
                       key={i}
                       src={logo.image}
                       alt={logo.name}
-                      className="h-6 mt-3 mb-1"
+                      className={`${
+                        stock.name == "Cameco Corporation"
+                          ? "h-7 scale-110 ml-[2px]"
+                          : "h-6"
+                      } ${
+                        stock.name == "enCore Energy Corporation"
+                          ? "h-7"
+                          : "h-6"
+                      } ${
+                        stock.name == "Boss Energy Limited"
+                          ? "h-4 scale-95"
+                          : "h-6"
+                      }  ${
+                        stock.name == "Sprott Uranium Miners ETF"
+                          ? "h-6 scale-125 ml-[2px]"
+                          : "h-6"
+                      } ${
+                        stock.name == "Sprott Junior Uranium Miners ETF"
+                          ? "h-6 scale-110 ml-[2px]"
+                          : "h-6"
+                      } ${
+                        stock.name == "Sprott Physical Uranium Trust (SPUT)"
+                          ? "h-6 scale-110 ml-[2px]"
+                          : "h-6"
+                      } ${
+                        stock.name == "Global X Uranium Index"
+                          ? "h-7 scale-105 ml-[2px]"
+                          : "h-6"
+                      } ${
+                        stock.name == "Alligator Energy Limited"
+                          ? "h-6 scale-95 ml-[2px]"
+                          : "h-6"
+                      } ${
+                        stock.name == "Global Atomic Corporation"
+                          ? "h-6 scale-95 ml-[-3px]"
+                          : "h-6"
+                      } mb-2`}
                     />
                   );
                 }
               })}
+              <p className="font-semibold text-[12px] mt-2 md:text-[13.5px] text-white/30">
+                {stock.ticker}
+              </p>
+
               <p className="text-white/90 text-[12px] md:text-[14px]">
-                {stock.name}
+                {/* {stock.name} */}
               </p>
               <p
                 className={`text-[13px] md:text-[13.8px] ${
