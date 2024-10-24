@@ -156,9 +156,9 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
                 <span className="text-white/80">Intraday Change: </span>
                 {stock.intraday_change.toFixed(2)}%
               </p>
-              <p className="text-white/90 mb-1 text-[14px] md:text-[14px]">
+              {/* <p className="text-white/90 mb-1 text-[14px] md:text-[14px]">
                 Volume: {stock.volume.toLocaleString()}
-              </p>
+              </p> */}
             </div>
           ))
         ) : (
