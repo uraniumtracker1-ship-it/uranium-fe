@@ -164,7 +164,7 @@ const HomeFeaturedNews = () => {
                 <Link
                   to={`/news/${newsItem.site_name}/${newsItem.id}`}
                   key={newsItem.id}
-                  className="w-[47%] flex flex-col sm:flex-row pt-7 pb-4 border-b border-white/10 news-card"
+                  className="w-full md:w-[47%] flex flex-col sm:flex-row pt-7 pb-4 border-b border-white/10 news-card"
                 >
                   <img
                     src={newsItem.image_url || "default-image-url.jpg"}
