@@ -88,7 +88,7 @@ const Data6SMRMarketSizeChart = () => {
   ];
 
   return (
-    <div className="w-full p-1 py-3 md:p-4 bg-zinc-800/20 rounded-md">
+    <div className="w-full mx-auto p-1 py-3 md:p-4 bg-zinc-800/20 rounded-md">
       <h1 className="font-medium text-white text-lg lg:text-xl px-4">
         {title}
       </h1>
