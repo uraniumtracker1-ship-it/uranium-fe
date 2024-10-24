@@ -1,0 +1,1163 @@
+{
+    "SMR_Projects": [
+      {
+        "country": "Argentina",
+        "reactors": [
+          {
+            "name": "CAREM",
+            "full_name": "Central Argentina de Elementos Modulares",
+            "type": "Pressurised water reactor (PWR)",
+            "capacity": "32 MWe",
+            "developer": "CNEA (Comisión Nacional de Energía Atómica)",
+            "status": "Under construction",
+            "deployment": "Atucha site",
+            "key_developments": [
+              "First concrete poured February 2014",
+              "Construction suspended in 2019 due to contractual issues",
+              "Work resumed in August 2020",
+              "Completion expected in 2024"
+            ]
+          }
+        ]
+      },
+      {
+        "country": "Kazakhstan",
+        "reactors": [
+          {
+            "name": "Kazakhstan SMR",
+            "type": "Not specified",
+            "capacity": "Not specified",
+            "developer": "Not specified",
+            "status": "Feasibility study",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Considering SMRs as part of future energy mix",
+              "Collaborating with Rosatom on potential SMR deployment",
+              "No specific reactor design or timeline announced"
+            ]
+          }
+        ]
+      },
+      {
+        "country": "Morocco",
+        "reactors": [
+          {
+            "name": "Morocco SMR",
+            "type": "Not specified",
+            "capacity": "Not specified",
+            "developer": "Not specified",
+            "status": "Feasibility study",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Exploring SMR technology as part of nuclear energy program",
+              "Collaborating with IAEA on SMR feasibility studies",
+              "No specific reactor design or timeline announced"
+            ]
+          }
+        ]
+      },
+      {
+        "country": "Finland",
+        "reactors": [
+          {
+            "name": "VTT SMR",
+            "type": "Not specified",
+            "capacity": "Not specified",
+            "developer": "VTT Technical Research Centre of Finland",
+            "status": "Feasibility study",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Feasibility study for SMR deployment in Finland",
+              "Focusing on district heating applications",
+              "Collaborating with various stakeholders including Fortum and Helen"
+            ]
+          },
+          {
+            "name": "Lappeenranta SMR",
+            "type": "Not specified",
+            "capacity": "Not specified",
+            "developer": "Lappeenranta-Lahti University of Technology (LUT)",
+            "status": "Research project",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Research on SMR integration into district heating systems",
+              "Collaboration with Finnish energy companies",
+              "No specific deployment timeline provided"
+            ]
+          }
+        ]
+      },
+      {
+        "country": "Denmark",
+        "reactors": [
+          {
+            "name": "Seaborg CMSR",
+            "full_name": "Compact Molten Salt Reactor",
+            "type": "Molten salt reactor (MSR)",
+            "capacity": "100 MWe",
+            "developer": "Seaborg Technologies",
+            "status": "Conceptual design",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Designed for floating nuclear power plants",
+              "Received funding from EU Horizon 2020 program",
+              "Target for first deployment in early 2030s"
+            ]
+          },
+          {
+            "name": "Copenhagen Atomics Waste Burner",
+            "type": "Molten salt reactor (MSR)",
+            "capacity": "100 MWth",
+            "developer": "Copenhagen Atomics",
+            "status": "Conceptual design",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Designed to use thorium and nuclear waste as fuel",
+              "Focusing on modular and transportable design",
+              "No specific deployment timeline provided"
+            ]
+          }
+        ]
+      },
+      {
+        "country": "Norway",
+        "reactors": [
+          {
+            "name": "Thorcon",
+            "type": "Molten salt reactor (MSR)",
+            "capacity": "250 MWe",
+            "developer": "ThorCon International",
+            "status": "Conceptual design",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Collaboration with Indonesian government for potential deployment",
+              "Designed for mass production in shipyards",
+              "Target for first plant operation by 2027"
+            ]
+          },
+          {
+            "name": "Norwegian SMR",
+            "type": "Not specified",
+            "capacity": "Not specified",
+            "developer": "Institute for Energy Technology (IFE)",
+            "status": "Research project",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Research on SMR technology and applications",
+              "Focus on thorium-based fuel cycles",
+              "No specific deployment timeline provided"
+            ]
+          }
+        ]
+      },
+      {
+        "country": "Sweden",
+        "reactors": [
+          {
+            "name": "LeadCold SEALER",
+            "full_name": "Swedish Advanced Lead Reactor",
+            "type": "Lead-cooled fast reactor",
+            "capacity": "3-10 MWe",
+            "developer": "LeadCold",
+            "status": "Conceptual design",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Designed for remote locations",
+              "Received funding from Swedish Energy Agency",
+              "Target for first prototype in the late 2020s"
+            ]
+          },
+          {
+            "name": "Swedish SMR",
+            "type": "Not specified",
+            "capacity": "Not specified",
+            "developer": "Vattenfall",
+            "status": "Feasibility study",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Feasibility study for SMR deployment in Sweden",
+              "Collaboration with Estonian Fermi Energia",
+              "Considering various SMR designs"
+            ]
+          }
+        ]
+      },
+      {
+        "country": "Germany",
+        "reactors": [
+          {
+            "name": "Dual Fluid Reactor",
+            "type": "Molten salt reactor (MSR)",
+            "capacity": "300 MWe",
+            "developer": "Dual Fluid Energy Inc.",
+            "status": "Conceptual design",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Innovative design combining liquid fuel and liquid coolant",
+              "Focus on waste reduction and high efficiency",
+              "No specific deployment timeline provided"
+            ]
+          },
+          {
+            "name": "COSMOS",
+            "full_name": "Clean Of-Site Modular Small Reactor",
+            "type": "Pressurized water reactor (PWR)",
+            "capacity": "300 MWe",
+            "developer": "RWTH Aachen University",
+            "status": "Research project",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Academic research project",
+              "Focus on safety and modularity",
+              "No specific deployment timeline provided"
+            ]
+          }
+        ]
+      },      
+      {
+        "country": "Brazil",
+        "reactors": [
+          {
+            "name": "FBNR",
+            "full_name": "Fixed Bed Nuclear Reactor",
+            "type": "Pressurised water reactor (PWR)",
+            "capacity": "70 MWe",
+            "developer": "Federal University of Rio Grande do Sul",
+            "status": "Conceptual design",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Innovative design with fixed fuel bed",
+              "Research project at university level",
+              "No specific deployment timeline provided"
+            ]
+          }
+        ]
+      },
+      {
+        "country": "Canada",
+        "reactors": [
+          {
+            "name": "MMR",
+            "full_name": "Micro Modular Reactor",
+            "type": "High-temperature gas-cooled reactor (HTGR)",
+            "capacity": "5 MWe",
+            "developer": "Ultra Safe Nuclear Corporation (USNC)",
+            "status": "Under review",
+            "deployment": "Chalk River site selected",
+            "key_developments": [
+              "Vendor design review with CNSC",
+              "Environmental assessment process ongoing",
+              "Target for first power is 2026"
+            ]
+          },
+          {
+            "name": "SSR-W",
+            "full_name": "Stable Salt Reactor - Wasteburner",
+            "type": "Molten salt reactor (MSR)",
+            "capacity": "300 MWe",
+            "developer": "Moltex Energy",
+            "status": "Under review",
+            "deployment": "Point Lepreau site selected",
+            "key_developments": [
+              "Vendor design review with CNSC",
+              "CAD 50.5 million funding from Strategic Innovation Fund",
+              "Target operation date of 2030"
+            ]
+          },
+          {
+            "name": "ARC-100",
+            "full_name": "Advanced Reactor Concepts - 100",
+            "type": "Sodium-cooled fast reactor (SFR)",
+            "capacity": "100 MWe",
+            "developer": "ARC Clean Energy",
+            "status": "Under review",
+            "deployment": "Point Lepreau site selected",
+            "key_developments": [
+              "Vendor design review with CNSC",
+              "CAD 20 million funding from New Brunswick government",
+              "Target operation date of 2029"
+            ]
+          },
+          {
+            "name": "IMSR",
+            "full_name": "Integral Molten Salt Reactor",
+            "type": "Molten salt reactor (MSR)",
+            "capacity": "195 MWe",
+            "developer": "Terrestrial Energy",
+            "status": "Under review",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Vendor design review with CNSC",
+              "Feasibility study for Darlington site completed",
+              "Target for commercial operation in 2028"
+            ]
+          },
+          {
+            "name": "BWRX-300",
+            "type": "Boiling water reactor (BWR)",
+            "capacity": "300 MWe",
+            "developer": "GE Hitachi",
+            "status": "Under review",
+            "deployment": "Darlington site selected",
+            "key_developments": [
+              "Selected by Ontario Power Generation for Darlington site",
+              "Vendor design review with CNSC",
+              "Target commercial operation date of 2028"
+            ]
+          },
+          {
+            "name": "Xe-100",
+            "type": "High-temperature gas-cooled reactor (HTGR)",
+            "capacity": "80 MWe",
+            "developer": "X-energy",
+            "status": "Under review",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Vendor design review with CNSC",
+              "Selected for US DOE's Advanced Reactor Demonstration Program",
+              "Target for commercial deployment in 2027-2028"
+            ]
+          },
+          {
+            "name": "SMR-160",
+            "type": "Pressurised water reactor (PWR)",
+            "capacity": "160 MWe",
+            "developer": "Holtec International",
+            "status": "Under review",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Vendor design review with CNSC",
+              "Memorandum of Understanding signed with Energoatom (Ukraine)",
+              "Target for first deployment in early 2030s"
+            ]
+          },
+          {
+            "name": "VOYGR",
+            "type": "Pressurised water reactor (PWR)",
+            "capacity": "77 MWe per module",
+            "developer": "NuScale Power",
+            "status": "Under review",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Vendor design review with CNSC",
+              "Design certification approved by US NRC in 2020",
+              "First US project planned for Idaho National Laboratory"
+            ]
+          },
+          {
+            "name": "UK SMR",
+            "type": "Pressurised water reactor (PWR)",
+            "capacity": "470 MWe",
+            "developer": "Rolls-Royce SMR",
+            "status": "Under review",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Vendor design review with CNSC",
+              "£210 million UK government funding announced in 2021",
+              "First unit planned to be operational by early 2030s"
+            ]
+          },
+          {
+            "name": "eVinci",
+            "type": "Heat pipe reactor",
+            "capacity": "1-5 MWe",
+            "developer": "Westinghouse",
+            "status": "Under review",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Vendor design review with CNSC",
+              "Designed for remote locations and microgrids",
+              "Target for first deployment in 2027"
+            ]
+          },
+          {
+            "name": "UCFR",
+            "full_name": "Ultra-Safe Compact Fast Reactor",
+            "type": "Sodium-cooled fast reactor (SFR)",
+            "capacity": "20 MWe",
+            "developer": "LeadCold Nuclear",
+            "status": "Under review",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Vendor design review with CNSC",
+              "Designed for remote and off-grid applications",
+              "No specific deployment timeline provided"
+            ]
+          }
+        ]
+      },
+      {
+        "country": "China",
+        "reactors": [
+          {
+            "name": "ACP100",
+            "full_name": "Linglong One",
+            "type": "Pressurised water reactor (PWR)",
+            "capacity": "125 MWe",
+            "developer": "CNNC (China National Nuclear Corporation)",
+            "status": "Under construction",
+            "deployment": "Changjiang nuclear power plant, Hainan",
+            "key_developments": [
+              "Construction started in July 2021",
+              "Expected to be completed by May 2025",
+              "First concrete poured on 13 July 2021"
+            ]
+        },
+        {
+          "name": "HTR-PM",
+          "full_name": "High-Temperature gas-cooled Reactor-Pebble bed Module",
+          "type": "High-temperature gas-cooled reactor (HTGR)",
+          "capacity": "210 MWe",
+          "developer": "INET, CNEC & Huaneng",
+          "status": "Operating",
+          "deployment": "Shidao Bay nuclear power plant, Shandong province",
+          "key_developments": [
+            "Construction began in 2012",
+            "First criticality achieved in September 2021",
+            "Connected to grid in December 2021"
+          ]
+        },
+        {
+          "name": "ACPR50S",
+          "full_name": "Advanced Small Modular Reactor",
+          "type": "Pressurised water reactor (PWR)",
+          "capacity": "50 MWe",
+          "developer": "CGN",
+          "status": "Detailed design",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Designed for floating nuclear power plants",
+            "Preliminary design completed in 2016",
+            "No specific deployment timeline provided"
+          ]
+        },
+        {
+          "name": "DHR400",
+          "full_name": "District Heating Reactor",
+          "type": "Pool-type light water reactor",
+          "capacity": "400 MWt",
+          "developer": "CNNC",
+          "status": "Detailed design",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Designed for district heating",
+            "Preliminary safety analysis report completed",
+            "No specific deployment timeline provided"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "Czech Republic",
+      "reactors": [
+        {
+          "name": "Energy Well",
+          "type": "Molten salt reactor (MSR)",
+          "capacity": "20 MWt",
+          "developer": "Czech Technical University",
+          "status": "Conceptual design",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Designed for district heating and industrial applications",
+            "Collaboration with Czech industry partners",
+            "No specific deployment timeline provided"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "Denmark",
+      "reactors": [
+        {
+          "name": "Seaborg CMSR",
+          "full_name": "Compact Molten Salt Reactor",
+          "type": "Molten salt reactor (MSR)",
+          "capacity": "100 MWe",
+          "developer": "Seaborg Technologies",
+          "status": "Conceptual design",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Designed for floating nuclear power plants",
+            "Received funding from EU Horizon 2020 program",
+            "Target for first deployment in early 2030s"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "Estonia",
+      "reactors": [
+        {
+          "name": "Fermi Energia SMR",
+          "type": "Not specified",
+          "capacity": "Not specified",
+          "developer": "Fermi Energia",
+          "status": "Feasibility study",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Feasibility study for SMR deployment in Estonia",
+            "Considering various SMR designs",
+            "Target for deployment in early 2030s"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "France",
+      "reactors": [
+        {
+          "name": "Nuward",
+          "type": "Pressurised water reactor (PWR)",
+          "capacity": "340 MWe",
+          "developer": "EDF",
+          "status": "Basic design",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Conceptual design completed in 2022",
+            "Basic design phase ongoing",
+            "First deployment targeted for 2030-35"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "India",
+      "reactors": [
+        {
+          "name": "IHTR-300",
+          "full_name": "Indian High Temperature Reactor",
+          "type": "High-temperature gas-cooled reactor (HTGR)",
+          "capacity": "300 MWe",
+          "developer": "BARC",
+          "status": "Conceptual design",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Designed for hydrogen production and process heat applications",
+            "Based on earlier CHTR (Compact High Temperature Reactor) design",
+            "No specific deployment timeline provided"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "Indonesia",
+      "reactors": [
+        {
+          "name": "RDE",
+          "full_name": "Reaktor Daya Eksperimental",
+          "type": "High-temperature gas-cooled reactor (HTGR)",
+          "capacity": "10 MWt",
+          "developer": "BATAN",
+          "status": "Detailed design",
+          "deployment": "Serpong Nuclear Area",
+          "key_developments": [
+            "Detailed engineering design completed",
+            "Site license obtained in 2017",
+            "Construction expected to start, pending government approval"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "Italy",
+      "reactors": [
+        {
+          "name": "ALFRED",
+          "full_name": "Advanced Lead Fast Reactor European Demonstrator",
+          "type": "Lead-cooled fast reactor",
+          "capacity": "300 MWe",
+          "developer": "Ansaldo Nucleare",
+          "status": "Conceptual design",
+          "deployment": "Romania (planned)",
+          "key_developments": [
+            "European project led by Ansaldo Nucleare",
+            "Planned to be built in Romania",
+            "Target for operation in the 2030s"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "Japan",
+      "reactors": [
+        {
+          "name": "MRX",
+          "full_name": "Marine Reactor X",
+          "type": "Pressurised water reactor (PWR)",
+          "capacity": "30-100 MWe",
+          "developer": "JAERI (Japan Atomic Energy Research Institute)",
+          "status": "Basic design",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Designed for marine propulsion and offshore power generation",
+            "No recent updates on development progress"
+          ]
+        },
+        {
+          "name": "IMR",
+          "full_name": "Integrated Modular water Reactor",
+          "type": "Pressurised water reactor (PWR)",
+          "capacity": "350 MWe",
+          "developer": "Mitsubishi Heavy Industries",
+          "status": "Basic design",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Basic design completed",
+            "Designed for 30-month construction period",
+            "No recent updates on development progress"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "Jordan",
+      "reactors": [
+        {
+          "name": "JSMR",
+          "full_name": "Jordan Small Modular Reactor",
+          "type": "Not specified",
+          "capacity": "Not specified",
+          "developer": "Jordan Atomic Energy Commission",
+          "status": "Feasibility study",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Feasibility study for SMR deployment in Jordan",
+            "Considering various SMR designs",
+            "No specific deployment timeline provided"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "Poland",
+      "reactors": [
+        {
+          "name": "HTGR",
+          "full_name": "High Temperature Gas-cooled Reactor",
+          "type": "High-temperature gas-cooled reactor",
+          "capacity": "165-280 MWt",
+          "developer": "National Centre for Nuclear Research",
+          "status": "Conceptual design",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Designed for industrial heat applications",
+            "Feasibility study completed",
+            "Target for first unit by 2030"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "Russia",
+      "reactors": [
+        {
+          "name": "RITM-200",
+          "type": "Pressurised water reactor (PWR)",
+          "capacity": "50 MWe",
+          "developer": "OKBM Afrikantov",
+          "status": "Operating",
+          "deployment": "Akademik Lomonosov floating nuclear power plant",
+          "key_developments": [
+            "Two RITM-200 reactors installed on Akademik Lomonosov",
+            "Connected to grid in December 2019",
+            "Land-based version (RITM-200N) under development"
+          ]
+        },
+        {
+            "name": "BREST-OD-300",
+            "full_name": "Bystry Reaktor so Svintsovym Teplonositelem",
+            "type": "Lead-cooled fast reactor",
+            "capacity": "300 MWe",
+            "developer": "NIKIET",
+            "status": "Under construction",
+            "deployment": "Seversk, Tomsk Oblast",
+            "key_developments": [
+              "Construction started in June 2021",
+              "Part of the Proryv (Breakthrough) project",
+              "Expected to be completed by 2026"
+            ]
+          },          
+        {
+          "name": "SVBR-100",
+          "full_name": "Lead-Bismuth Fast Reactor",
+          "type": "Lead-cooled fast reactor",
+          "capacity": "100 MWe",
+          "developer": "AKME Engineering",
+          "status": "Detailed design",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Detailed design completed",
+            "Originally planned for deployment in Dimitrovgrad",
+            "Project currently on hold"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "Saudi Arabia",
+      "reactors": [
+        {
+          "name": "SMART",
+          "full_name": "System-integrated Modular Advanced Reactor",
+          "type": "Pressurised water reactor (PWR)",
+          "capacity": "100 MWe",
+          "developer": "KAERI (South Korea) & K.A.CARE",
+          "status": "Under review",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Agreement with South Korea for SMART deployment",
+            "Pre-project engineering ongoing",
+            "No specific deployment timeline provided"
+          ]
+        }
+      ]
+    },
+    {
+        "country": "United Arab Emirates",
+        "reactors": [
+          {
+            "name": "Barakah Nuclear Power Plant",
+            "type": "Pressurized Water Reactor (PWR)",
+            "capacity": "1,345 MWe per unit (4 units total)",
+            "developer": "Korea Electric Power Corporation (KEPCO)",
+            "status": "Operating/Under Construction",
+            "deployment": "Barakah, Abu Dhabi",
+            "key_developments": [
+              "Unit 1 began commercial operation in April 2021",
+              "Unit 2 began commercial operation in March 2022",
+              "Units 3 and 4 are in advanced stages of construction",
+              "All four units expected to be operational by 2025"
+            ]
+          }
+        ]
+      },
+      {
+        "country": "Rwanda",
+        "reactors": [
+          {
+            "name": "Rwanda SMR Project",
+            "type": "Not specified",
+            "capacity": "Not specified",
+            "developer": "Not specified",
+            "status": "Feasibility study",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Signed agreement with Rosatom in 2018 to assess the feasibility of nuclear technology",
+              "Considering SMRs as a potential future energy source",
+              "No specific reactor design or timeline announced"
+            ]
+          }
+        ]
+      },
+      {
+        "country": "Norway",
+        "reactors": [
+          {
+            "name": "Thorcon",
+            "type": "Molten salt reactor (MSR)",
+            "capacity": "250 MWe",
+            "developer": "ThorCon International",
+            "status": "Conceptual design",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Collaboration with Indonesian government for potential deployment",
+              "Designed for mass production in shipyards",
+              "Target for first plant operation by 2027"
+            ]
+          }
+        ]
+      },
+      {
+        "country": "Romania",
+        "reactors": [
+          {
+            "name": "NuScale SMR",
+            "type": "Pressurised water reactor (PWR)",
+            "capacity": "77 MWe per module",
+            "developer": "NuScale Power",
+            "status": "Under consideration",
+            "deployment": "Doicesti site",
+            "key_developments": [
+              "Agreement signed with NuScale in 2019",
+              "Doicesti site selected for first SMR in 2023",
+              "Target operation date in 2028"
+            ]
+          }
+        ]
+      },
+      {
+        "country": "Netherlands",
+        "reactors": [
+          {
+            "name": "OYSTER",
+            "full_name": "Open-pool-type, YTtrium-based, Small Thermal Experimental Reactor",
+            "type": "Pool-type reactor",
+            "capacity": "Not specified (research reactor)",
+            "developer": "NRG Petten",
+            "status": "Conceptual design",
+            "deployment": "Petten",
+            "key_developments": [
+              "Designed to replace the High Flux Reactor at Petten",
+              "Focus on medical isotope production and materials research",
+              "No specific deployment timeline provided"
+            ]
+          }
+        ]
+      },
+      {
+        "country": "Philippines",
+        "reactors": [
+          {
+            "name": "Philippines SMR",
+            "type": "Not specified",
+            "capacity": "Not specified",
+            "developer": "Not specified",
+            "status": "Feasibility study",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Considering SMRs as part of nuclear energy program",
+              "Collaborating with IAEA on SMR feasibility studies",
+              "No specific reactor design or timeline announced"
+            ]
+          }
+        ]
+      },      
+    {
+      "country": "Slovenia",
+      "reactors": [
+        {
+          "name": "TRIGA",
+          "full_name": "Training, Research, Isotopes, General Atomics",
+          "type": "Pool-type reactor",
+          "capacity": "250 kWt",
+          "developer": "Jožef Stefan Institute",
+          "status": "Operating",
+          "deployment": "Ljubljana",
+          "key_developments": [
+            "Research and training reactor",
+            "Operating since 1966",
+            "Upgraded multiple times"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "South Korea",
+      "reactors": [
+        {
+          "name": "SMART",
+          "full_name": "System-integrated Modular Advanced Reactor",
+          "type": "Pressurised water reactor (PWR)",
+          "capacity": "100 MWe",
+          "developer": "KAERI (Korea Atomic Energy Research Institute)",
+          "status": "Licensed",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Received standard design approval in 2012",
+            "Agreements signed with Saudi Arabia for deployment",
+            "Pre-project engineering ongoing"
+          ]
+        },
+        {
+          "name": "BANDI-60",
+          "type": "Pressurised water reactor (PWR)",
+          "capacity": "60 MWe",
+          "developer": "KEPCO E&C",
+          "status": "Conceptual design",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Conceptual design completed in 2020",
+            "Aimed at export markets",
+            "No specific deployment timeline provided"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "Spain",
+      "reactors": [
+        {
+          "name": "SMR Spain",
+          "type": "Not specified",
+          "capacity": "Not specified",
+          "developer": "CIEMAT",
+          "status": "Feasibility study",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Feasibility study for SMR deployment in Spain",
+            "Considering various SMR designs",
+            "No specific deployment timeline provided"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "Sweden",
+      "reactors": [
+        {
+          "name": "LeadCold SEALER",
+          "full_name": "Swedish Advanced Lead Reactor",
+          "type": "Lead-cooled fast reactor",
+          "capacity": "3-10 MWe",
+          "developer": "LeadCold",
+          "status": "Conceptual design",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Designed for remote locations",
+            "Received funding from Swedish Energy Agency",
+            "Target for first prototype in the late 2020s"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "Turkey",
+      "reactors": [
+        {
+          "name": "TURKSMR",
+          "type": "Not specified",
+          "capacity": "Not specified",
+          "developer": "Turkish Atomic Energy Authority",
+          "status": "Conceptual design",
+          "deployment": "Not specified",
+          "key_developments": [
+            "National SMR development program",
+            "Collaboration with universities and research institutions",
+            "No specific deployment timeline provided"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "Ukraine",
+      "reactors": [
+        {
+          "name": "SMR-160",
+          "type": "Pressurised water reactor (PWR)",
+          "capacity": "160 MWe",
+          "developer": "Holtec International",
+          "status": "Under consideration",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Memorandum of Understanding signed with Energoatom",
+            "Feasibility study for SMR deployment in Ukraine",
+            "No specific deployment timeline provided"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "United Arab Emirates",
+      "reactors": [
+        {
+          "name": "UAE SMR",
+          "type": "Not specified",
+          "capacity": "Not specified",
+          "developer": "Emirates Nuclear Energy Corporation",
+          "status": "Feasibility study",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Feasibility study for SMR deployment in UAE",
+            "Considering various SMR designs",
+            "No specific deployment timeline provided"
+          ]
+        }
+      ]
+    },
+    {
+      "country": "United Kingdom",
+      "reactors": [
+        {
+          "name": "UK SMR",
+          "type": "Pressurised water reactor (PWR)",
+          "capacity": "470 MWe",
+          "developer": "Rolls-Royce SMR",
+          "status": "Under review",
+          "deployment": "Not specified",
+          "key_developments": [
+            "Generic Design Assessment process with ONR and EA ongoing",
+            "£210 million government funding announced in 2021",
+            "First unit planned to be operational by early 2030s"
+          ]
+        },
+        {
+            "name": "U-Battery",
+            "type": "High-temperature gas-cooled reactor (HTGR)",
+            "capacity": "4 MWe",
+            "developer": "Urenco",
+            "status": "Conceptual design",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Advanced Modular Reactor (AMR) feasibility and development project",
+              "Designed for industrial applications and remote locations",
+              "Target for demonstration unit by 2028"
+            ]
+          }          
+      ]
+    },
+    {
+      "country": "USA",
+      "reactors": [
+        {
+          "name": "NuScale",
+          "type": "Pressurised water reactor (PWR)",
+          "capacity": "77 MWe",
+          "developer": "NuScale Power",
+          "status": "Under review",
+          "deployment": "Idaho National Laboratory",
+          "key_developments": [
+            "Design certification approved by NRC in August 2020",
+            "First project planned for Idaho National Laboratory",
+            "Target commercial operation date of 2029"
+          ]
+        },
+        {
+            "name": "VOYGR",
+            "type": "Pressurised water reactor (PWR)",
+            "capacity": "77 MWe per module",
+            "developer": "NuScale Power",
+            "status": "Under review",
+            "deployment": "Idaho National Laboratory",
+            "key_developments": [
+              "Design certification approved by NRC in August 2020",
+              "First project planned for Idaho National Laboratory",
+              "Target commercial operation date of 2029-2030",
+              "Standard plant design includes up to 12 modules"
+            ]
+          },
+          {
+            "name": "MMR",
+            "full_name": "Micro Modular Reactor",
+            "type": "High-temperature gas-cooled reactor (HTGR)",
+            "capacity": "5 MWe",
+            "developer": "Ultra Safe Nuclear Corporation (USNC)",
+            "status": "Under review",
+            "deployment": "University of Illinois Urbana-Champaign",
+            "key_developments": [
+              "Part of the ARDP Risk Reduction program",
+              "Construction permit application expected in 2023",
+              "Target for operation in the late 2020s"
+            ]
+          },                 
+        {
+            "name": "BWRX-300",
+            "type": "Boiling water reactor (BWR)",
+            "capacity": "300 MWe",
+            "developer": "GE Hitachi",
+            "status": "Under review",
+            "deployment": "Ontario Power Generation's Darlington site (Canada)",
+            "key_developments": [
+              "Selected by Ontario Power Generation for Darlington site",
+              "Vendor Design Review with CNSC ongoing",
+              "Target commercial operation date of 2028"
+            ]
+          },
+          {
+            "name": "Xe-100",
+            "type": "High-temperature gas-cooled reactor (HTGR)",
+            "capacity": "80 MWe",
+            "developer": "X-energy",
+            "status": "Under review",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Selected for DOE's Advanced Reactor Demonstration Program",
+              "Conceptual design completed",
+              "Target for commercial deployment in 2027-2028"
+            ]
+          },
+          {
+            "name": "SMR-160",
+            "type": "Pressurised water reactor (PWR)",
+            "capacity": "160 MWe",
+            "developer": "Holtec International",
+            "status": "Under review",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Pre-application activities with NRC",
+              "Memorandum of Understanding signed with Energoatom (Ukraine)",
+              "Target for first deployment in early 2030s"
+            ]
+          },
+          {
+            "name": "Natrium",
+            "type": "Sodium-cooled fast reactor (SFR)",
+            "capacity": "345 MWe",
+            "developer": "TerraPower and GE Hitachi",
+            "status": "Under review",
+            "deployment": "Kemmerer, Wyoming",
+            "key_developments": [
+              "Selected for DOE's Advanced Reactor Demonstration Program",
+              "Site selected in Kemmerer, Wyoming",
+              "Target for operation by 2028"
+            ]
+          },
+          {
+            "name": "eVinci",
+            "type": "Heat pipe reactor",
+            "capacity": "1-5 MWe",
+            "developer": "Westinghouse",
+            "status": "Under review",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Vendor design review with CNSC",
+              "Designed for remote locations and microgrids",
+              "Target for first deployment in 2027"
+            ]
+          },
+          {
+            "name": "Aurora",
+            "type": "Molten salt reactor (MSR)",
+            "capacity": "1.5 MWe",
+            "developer": "Oklo",
+            "status": "Under review",
+            "deployment": "Idaho National Laboratory",
+            "key_developments": [
+              "Combined license application submitted to NRC in 2020",
+              "NRC rejected the application in 2022, Oklo plans to resubmit",
+              "First commercial advanced fission technology application to NRC"
+            ]
+          },
+          {
+            "name": "Hermes",
+            "type": "Molten salt reactor (MSR)",
+            "capacity": "35 MWth",
+            "developer": "Kairos Power",
+            "status": "Under review",
+            "deployment": "East Tennessee Technology Park, Oak Ridge",
+            "key_developments": [
+              "Construction permit application submitted to NRC in 2021",
+              "Demonstration reactor",
+              "Target for operation by 2026"
+            ]
+          },
+          {
+            "name": "PRISM",
+            "full_name": "Power Reactor Innovative Small Module",
+            "type": "Sodium-cooled fast reactor (SFR)",
+            "capacity": "311 MWe",
+            "developer": "GE Hitachi",
+            "status": "Detailed design",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Design originated from the Integral Fast Reactor program",
+              "Considered for plutonium disposition in the UK",
+              "No specific deployment timeline provided"
+            ]
+          },
+          {
+            "name": "Integral MSR",
+            "type": "Molten salt reactor (MSR)",
+            "capacity": "192 MWe",
+            "developer": "Terrestrial Energy",
+            "status": "Conceptual design",
+            "deployment": "Not specified",
+            "key_developments": [
+              "Pre-application activities with NRC",
+              "Vendor design review with CNSC",
+              "Target for commercial operation in late 2020s"
+            ]
+          }
+        ]
+      }
+    ]
+  }
