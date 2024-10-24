@@ -25,7 +25,7 @@ const Data6SMRMap = () => {
   }, []);
 
   return (
-    <div className="w-full h-[500px] md:w-[80%] md:h-[520px] mx-auto relative">
+    <div className="w-full aspect-w-16 aspect-h-9 mx-auto relative mb-10">
       <iframe
         title="Datawrapper Map"
         aria-label="Map"
@@ -33,8 +33,7 @@ const Data6SMRMap = () => {
         src="https://datawrapper.dwcdn.net/7uO3W/1/"
         scrolling="no"
         frameBorder="0"
-        style={{ width: "100%", border: "none" }}
-        height="400"
+        style={{ width: "100%", border: "none", height: "100%" }}
         data-external="1"
       ></iframe>
     </div>
