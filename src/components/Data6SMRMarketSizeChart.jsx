@@ -20,7 +20,7 @@ const Data6SMRMarketSizeChart = () => {
       bar: {
         borderRadius: 0,
         horizontal: false,
-        columnWidth: "75%",
+        columnWidth: "50%",
       },
     },
     dataLabels: {
@@ -31,7 +31,7 @@ const Data6SMRMarketSizeChart = () => {
       show: false,
     },
     grid: {
-      borderColor: "#3333339f",
+      borderColor: "#33333361",
       yaxis: {
         lines: {
           show: true,
@@ -92,14 +92,6 @@ const Data6SMRMarketSizeChart = () => {
       <h1 className="font-medium text-white text-lg lg:text-xl px-4">
         {title}
       </h1>
-      <div className="h-[400px] mt-4">
-        <ReactApexChart
-          options={options}
-          series={series}
-          type="bar"
-          height="100%"
-        />
-      </div>
       <p className="mt-2 font-light text-white/70 text-sm px-4">
         source:{" "}
         <a
@@ -110,6 +102,14 @@ const Data6SMRMarketSizeChart = () => {
           {source}
         </a>
       </p>
+      <div className="h-[340px] mt-4">
+        <ReactApexChart
+          options={options}
+          series={series}
+          type="bar"
+          height="100%"
+        />
+      </div>
     </div>
   );
 };
