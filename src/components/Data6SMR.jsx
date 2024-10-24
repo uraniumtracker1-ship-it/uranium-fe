@@ -18,7 +18,7 @@ const Data6SMR = () => {
 
       <div className="mt-14 grid grid-cols-1 sm:grid-cols-1 gap-7 ">
         <div>{/* map  */}</div>
-        {/* <Data6SMRMap /> */}
+        <Data6SMRMap />
         <Data6SMRCards />
       </div>
     </div>
