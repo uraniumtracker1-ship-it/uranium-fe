@@ -14,6 +14,7 @@ import { HomeContext } from "../context/HomeContext";
 import Loader from "../components/Loader";
 import { VideoProvider } from "../context/VideoContext";
 import HomeInsiderTransactions from "../components/HomeInsiderTransactions";
+import HomeUraniumMarketTable from "../components/HomeUraniumMarketTable";
 
 const Home = () => {
   const { pricesData, uraniumStocksLatestData, loading, error } =
@@ -34,6 +35,7 @@ const Home = () => {
       <HomeHero homeData={pricesData} />
 
       <HomePriceChart homeData={pricesData} />
+      <HomeUraniumMarketTable />
       <HomeTableNews />
       <HomeLosarsTableSec />
       <HomeInsiderTransactions />

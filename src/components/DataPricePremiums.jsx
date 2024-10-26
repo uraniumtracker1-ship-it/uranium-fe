@@ -5,7 +5,7 @@ import Data1UraniumSpotPrice from "./Data1UraniumSpotPrice";
 import Data1PJM2Resource from "./Data1PJM2Resource";
 import Data1CitiBaseTable from "./Data1CitiBaseTable";
 import Data1ForwardUranium from "./Data1ForwardUranium";
-import Data1UraniumMarketsTable from "./Data1UraniumMarketsTable";
+import { FullUraniumMarketsTable } from './Data1UraniumMarketsTable';
 
 const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
   return (
@@ -44,8 +44,8 @@ const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
             {/* Add more chart components here as needed */}
           </div>
 
-          <div className="w-full">
-            <Data1UraniumMarketsTable/>
+          <div className="w-full px-2 md:px-20 bg-zinc-800/20">
+            <FullUraniumMarketsTable/>
 
           </div>
         </div>
