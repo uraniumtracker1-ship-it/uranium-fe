@@ -24,11 +24,11 @@ const Investments = () => {
   const [activeTab, setActiveTab] = useState("performers");
 
   const tabs = [
-    { id: "performers", label: "PERFORMERS" },
-    { id: "investment", label: "INVESTMENT STOCKS" },
-    { id: "uraniumTrackerIndexes", label: "URANIUM TRACKER INDEXES" },
-    { id: "insiderTransactions", label: "INSIDER TRANSACTIONS" },
-    { id: "etf", label: "ETF/TRUST HOLDINGS" },
+    { id: "performers", label: "Performers" },
+    { id: "investment", label: "Investment Stocks" },
+    { id: "uraniumTrackerIndexes", label: "Uranium Tracker Indexes" },
+    { id: "insiderTransactions", label: "Insider Transactions" },
+    { id: "etf", label: "ETF/Trust Holdings" },
   ];
 
   if (loading) {

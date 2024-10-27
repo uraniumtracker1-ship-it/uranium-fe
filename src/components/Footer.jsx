@@ -128,7 +128,7 @@
 
 import { useState } from "react";
 import axios from "axios";
-
+import Button from "./Button";
 const Footer = () => {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -176,13 +176,18 @@ const Footer = () => {
               onChange={(e) => setEmail(e.target.value)}
               required
             />
-            <button
+            {/* <button
               type="submit"
               className="bg-lime1 rounded-sm text-black text-[15px] font-bold px-6 py-2 hover:bg-lime2 transition-all duration-200"
               disabled={isLoading}
             >
               {isLoading ? "Subscribing..." : "Subscribe"}
-            </button>
+            </button> */}
+            <Button
+              text={isLoading ? "Subscribing..." : "Subscribe"}
+              type="submit"
+              disabled={isLoading}
+            />
           </form>
           {message && <p className="mt-2 text-sm">{message}</p>}
           {/* Social Media Icons */}
