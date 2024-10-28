@@ -31,7 +31,7 @@
 import React from "react";
 import * as NavigationMenuPrimitives from "@radix-ui/react-navigation-menu";
 
-// Utility function to combine classes (if you don't have cn/cx utility)
+// Utility function to combine classes
 const cx = (...classes) => classes.filter(Boolean).join(" ");
 
 function getSubtree(options, content) {
@@ -60,8 +60,6 @@ const InvestmentTabs = React.forwardRef(
             // Base styles
             "flex items-center justify-start whitespace-nowrap",
             "overflow-x-auto scrollbar-hide",
-            "border-b border-white/10", // This gives the border at the bottom
-            // Additional styles from your original component
             "mb-10 rounded-md mt-[120px]",
             className
           )}
@@ -80,14 +78,10 @@ const InvestmentTabs = React.forwardRef(
                   "px-4 py-3 cursor-pointer",
                   // Text styles
                   "frank text-sm md:text-base font-medium",
-                  // Hover and focus states
-                  "hover:bg-zinc-800/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime2/50",
-                  // Border and transition
-
-                  // Active state styling with distinct border
+                  // Active state styling
                   activeTab === tab.id
-                    ? "border-b-2 border-lime2 text-lime2" // Set the border color for the active tab
-                    : "text-white/75 hover:text-white/90"
+                    ? "border-b-2 border-lime2 text-lime2" // Active tab style
+                    : "text-white/50" // Inactive tabs have faded text
                 )}
               >
                 {getSubtree(
