@@ -102,13 +102,13 @@ const HomeCardCarousel = () => {
   }, []);
 
   return (
-    <div className="w-full py-16 md:py-28 mt-10 md:mt-28 mb-10">
+    <div className="w-full py-16 md:py-28 mt-10 md:mt-28">
       <div className="max-w-7xl mx-auto px-4">
-        <h2 className="mx-auto w-[80%] text-2xl md:text-4xl frank font-bold text-center text-white mb-16">
+        <h2 className="mx-auto w-[80%] text-2xl md:text-4xl frank font-bold text-center text-white mb-3">
           Why Choose <span className="text-lime2">Uranium Tracker</span>
         </h2>
-        {/* <p className="mb-16 text-white/70 text-[15px] text-center font-[300]">Your Number One Source For complete
-        Uranium and Nuclear Information</p> */}
+        <p className="mb-16 text-white/70 text-[15px] text-center font-[400]"> Uranium Tracker Is Your Number One Source For complete
+        Uranium and Nuclear Information</p>
 
         <div className="overflow-hidden">
           <div

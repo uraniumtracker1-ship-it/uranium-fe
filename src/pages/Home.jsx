@@ -17,9 +17,12 @@ import HomeInsiderTransactions from "../components/HomeInsiderTransactions";
 import HomeUraniumMarketTable from "../components/HomeUraniumMarketTable";
 import HomeHero2 from "../components/HomeHero2";
 import HomeCardCarousel from "../components/HomeCardCarousel";
+
+import HomeTextSec from "../components/HomeGlobeTextSec";
+import HomeGlobeTextSec from "../components/HomeGlobeTextSec";
+
 import HomeNeedForCleanEnergy from "../components/HomeNeedForCleanEnergy";
 import Home2BigTrendsDrivingNuclearDemand from "../components/Home2BigTrendsDrivingNuclearDemand";
-
 const Home = () => {
   const { pricesData, uraniumStocksLatestData, loading, error } =
     useContext(HomeContext);
@@ -55,6 +58,7 @@ const Home = () => {
         {/* <Marquee homeData={uraniumStocksLatestData} /> */}
         <HomeHero2 homeData={pricesData} />
         <HomeCardCarousel />
+        <HomeGlobeTextSec />
 
         <Home2BigTrendsDrivingNuclearDemand />
 
