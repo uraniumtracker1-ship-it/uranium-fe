@@ -597,6 +597,7 @@ import "react-toastify/dist/ReactToastify.css";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import { useAuth } from "../hooks/useAuth";
 import ForumComment from "./ForumComment";
+import Button from "./Button";
 
 const getRelativeTime = (timestamp) => {
   const now = new Date();
@@ -855,13 +856,19 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
               value={commentText}
               onChange={(e) => handleCommentChange(e.target.value)}
             />
-            <button
+            {/* <button
               onClick={handleAddComment}
               className="bg-lime1 hover:bg-lime2 text-black1 font-semibold py-1 px-3 mt-2"
               disabled={isLoading}
             >
               {isLoading ? "Adding..." : "Add Comment"}
-            </button>
+            </button> */}
+            <Button
+              text={isLoading ? "Adding..." : "Add Comment"}
+              onClick={handleAddComment}
+              disabled={isLoading}
+              className="bg-lime1 hover:bg-lime2 text-black1 font-semibold py-1 px-3 mt-2"
+            />
           </div>
         )}
 

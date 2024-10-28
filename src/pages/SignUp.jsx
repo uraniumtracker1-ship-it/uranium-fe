@@ -5,6 +5,7 @@ import API from "../api/auth"; // Axios instance
 import { useAuth } from "../hooks/useAuth";
 import axiosInstance from "../api/axios";
 import { toast } from "react-toastify";
+import Button from "../components/Button";
 
 const SignUp = () => {
   const [name, setName] = useState("");
@@ -159,12 +160,18 @@ const SignUp = () => {
             <p className="text-red-500 mt-1">{errors.confirmPassword}</p>
           )}
         </div>
-        <button
+        {/* <button
           type="submit"
           className="bg-lime1 text-black font-semibold px-4 py-2 rounded-sm hover:bg-lime2 transition-all duration-300 w-full"
         >
           Sign Up
-        </button>
+        </button> */}
+        <Button
+          text="Sign Up"
+          onClick={handleSubmit}
+          className="bg-lime1 text-black font-semibold w-full"
+        />
+
         <div className="mt-4 text-white/90 text-center">
           Already have an account?{" "}
           <NavLink to="/login" className="text-lime1 hover:underline">

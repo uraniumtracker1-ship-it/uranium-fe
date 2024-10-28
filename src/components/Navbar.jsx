@@ -189,6 +189,7 @@ import useLogout from "../hooks/useLogout";
 import { FaUserCircle } from "react-icons/fa";
 import logo from "../assets/logo.png";
 import { jwtDecode } from "jwt-decode";
+import Button from "./Button";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -385,11 +386,11 @@ const Navbar = () => {
           </div>
         ) : (
           <div className="flex items-center gap-x-1 ml-14 md:ml-0">
-            <NavLink
-              to="/login"
-              className="bg-lime1 text-[15px] text-black font-semibold px-3 py-1 hover:bg-lime2 hover:text-black transition-all duration-300 lato"
-            >
-              Log in
+            <NavLink to="/login">
+              <Button
+                text="Log in"
+                className="lato text-[15px]" // Customize additional styling here if needed
+              />
             </NavLink>
           </div>
         )}
