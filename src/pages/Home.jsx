@@ -16,6 +16,7 @@ import { VideoProvider } from "../context/VideoContext";
 import HomeInsiderTransactions from "../components/HomeInsiderTransactions";
 import HomeUraniumMarketTable from "../components/HomeUraniumMarketTable";
 import HomeHero2 from "../components/HomeHero2";
+import HomeCardCarousel from "../components/HomeCardCarousel";
 
 const Home = () => {
   const { pricesData, uraniumStocksLatestData, loading, error } =
@@ -49,11 +50,14 @@ const Home = () => {
 
       {/* Home page 2  */}
       <div>
-      {/* <Marquee homeData={uraniumStocksLatestData} /> */}
+        {/* <Marquee homeData={uraniumStocksLatestData} /> */}
         <HomeHero2 homeData={pricesData} />
+        <HomeCardCarousel />
+
         <VideoProvider>
           <HomeVideoSec />
         </VideoProvider>
+     
       </div>
 
       <Footer />
