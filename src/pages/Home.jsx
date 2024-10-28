@@ -17,6 +17,8 @@ import HomeInsiderTransactions from "../components/HomeInsiderTransactions";
 import HomeUraniumMarketTable from "../components/HomeUraniumMarketTable";
 import HomeHero2 from "../components/HomeHero2";
 import HomeCardCarousel from "../components/HomeCardCarousel";
+import HomeTextSec from "../components/HomeGlobeTextSec";
+import HomeGlobeTextSec from "../components/HomeGlobeTextSec";
 
 const Home = () => {
   const { pricesData, uraniumStocksLatestData, loading, error } =
@@ -53,6 +55,7 @@ const Home = () => {
         {/* <Marquee homeData={uraniumStocksLatestData} /> */}
         <HomeHero2 homeData={pricesData} />
         <HomeCardCarousel />
+        <HomeGlobeTextSec/>
 
         <VideoProvider>
           <HomeVideoSec />
