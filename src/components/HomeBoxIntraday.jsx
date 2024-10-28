@@ -231,9 +231,10 @@ const HomeBoxIntraday = () => {
                       {stock.name}
                     </p>
                     <p className="font-medium text-[13px] text-white/60">
-                      <span className="text-white/50 ">Vol:</span>{" "}
-                      {stock.volume}
-                    </p>
+  <span className="text-white/50">Vol:</span>{" "}
+  {stock.volume.toLocaleString()} {/* Adds commas to the number */}
+</p>
+
                   </div>
                   <div className="flex-grow text-right w-fit">
                     <p className="font-semibold text-sm text-white/70">
