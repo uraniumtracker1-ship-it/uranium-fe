@@ -15,7 +15,7 @@ const HomeHero2 = ({ homeData }) => {
       ></div>
 
       {/* Text Overlay */}
-      <div className="w-[60%] relative z-10 flex flex-col justify-center items-start h-full pl-16 mt-7 text-white">
+      <div className="w-[60%] relative z-10 flex flex-col justify-center items-start h-full pl-16 mt-12 text-white">
         <h1 className="text-[30px] sm:text-[37px] md:text-[48px] lg:text-[53px] frank font-medium capitalize tracking-[-0.5px] leading-[36px] sm:leading-[46px] md:leading-[58px] lg:leading-[67px] sm:mb-5 drop-shadow-md">
           Stay ahead with real-time uranium news, price And analysis
         </h1>
