@@ -11,37 +11,37 @@ import {
 
 const features = [
   {
-    icon: <Newspaper className="w-8 h-8 text-lime2" />,
+    icon: <Newspaper className="w-6 h-6 md:w-8 md:h-8 text-lime2" />,
     title: "Uranium News",
     description:
       "The latest Uranium and Nuclear news, Company press releases and stock news.",
   },
   {
-    icon: <Cast className="w-8 h-8 text-lime2" />,
+    icon: <Cast className="w-6 h-6 md:w-8 md:h-8 text-lime2" />,
     title: "Uranium Stock Screener",
     description:
       "Identify and filter uranium-focused companies based on key factors, financial metrics, and market performance.",
   },
   {
-    icon: <ChartCandlestick className="w-8 h-8 text-lime2" />,
+    icon: <ChartCandlestick className="w-6 h-6 md:w-8 md:h-8 text-lime2" />,
     title: "ETF Holdings and SPUT Tracker",
     description:
       "View up to date holdings and return profiles for Uranium ETFs and track daily SPUT Uranium purchases and valuation metrics",
   },
   {
-    icon: <BadgeDollarSign className="w-8 h-8 text-lime2" />,
+    icon: <BadgeDollarSign className="w-6 h-6 md:w-8 md:h-8 text-lime2" />,
     title: "Insider Transactions",
     description:
       "Track insider transactions in the Uranium space to gain valuable insights each Uranium company",
   },
   {
-    icon: <Activity className="w-8 h-8 text-lime2" />,
+    icon: <Activity className="w-6 h-6 md:w-8 md:h-8 text-lime2" />,
     title: "Uranium Data",
     description:
       "Data and insights into the supply and demand imbalances of uranium.",
   },
   {
-    icon: <Users className="w-8 h-8 text-lime2" />,
+    icon: <Users className="w-6 h-6 md:w-8 md:h-8 text-lime2" />,
     title: "Uranium Community",
     description:
       "A dedicated space for Uranium investors, enthusiasts, and industry professionals to connect, share insights, and discuss the latest trends",
@@ -49,13 +49,13 @@ const features = [
 ];
 
 const Card = ({ icon, title, description, progress }) => (
-  <div className="flex-shrink-0 w-72 p-6 py-9 border border-white/10 rounded-lg mx-4 relative overflow-hidden">
-    <div className="border-[3px] border-white/10 bg-lime1/10 rounded-full p-4 w-16 h-16 flex items-center justify-center mb-5">
+  <div className="flex-shrink-0 w-64 md:w-72 md:p-6 md:py-9 p-4 py-7 border border-white/10 rounded-lg mx-4 relative overflow-hidden">
+    <div className="border-[3px] border-white/10 bg-lime1/10 rounded-full p-3 md:p-4 md:w-16 md:h-16 w-14 h-14 flex items-center justify-center mb-5">
       {icon}
     </div>
-    <h3 className="text-white frank text-[21px] font-semibold mb-4">{title}</h3>
-    <p className="text-white/50 font-light text-[14.4px]">{description}</p>
-    <div className="absolute bottom-0 left-0 w-full h-[3px] bg-zinc-900/90">
+    <h3 className="text-white frank text-[18px] md:text-[21px] font-semibold mb-4">{title}</h3>
+    <p className="text-white/50 font-light text-[13px] md:text-[14.4px]">{description}</p>
+    <div className="absolute bottom-0 left-0 w-full h-[2px] md:h-[3px] bg-zinc-900/90">
       <div
         className="h-full bg-lime2 transition-all duration-300 ease-in-out"
         style={{ width: `${progress}%` }}
@@ -102,9 +102,9 @@ const HomeCardCarousel = () => {
   }, []);
 
   return (
-    <div className="w-full py-16 md:py-28 mt-28 mb-10">
+    <div className="w-full py-16 md:py-28 mt-10 md:mt-28 mb-10">
       <div className="max-w-7xl mx-auto px-4">
-        <h2 className="text-4xl frank font-bold text-center text-white mb-16">
+        <h2 className="mx-auto w-[80%] text-2xl md:text-4xl frank font-bold text-center text-white mb-16">
           Why Choose <span className="text-lime2">Uranium Tracker</span>
         </h2>
         {/* <p className="mb-16 text-white/70 text-[15px] text-center font-[300]">Your Number One Source For complete
