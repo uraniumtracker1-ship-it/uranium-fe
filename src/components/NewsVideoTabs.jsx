@@ -65,7 +65,8 @@ const NewsVideoTabs = React.forwardRef(
               // Base styles for the tabs container
               "flex items-center justify-start whitespace-nowrap",
               "overflow-x-auto scrollbar-hide", // Enable horizontal scrolling
-              "mb-4", // Removed the border from here
+              "mb-4",
+              // Removed the border from here
               className
             )}
           >
@@ -86,7 +87,8 @@ const NewsVideoTabs = React.forwardRef(
                     // Active state: underline only under the active tab
                     activeTab === tab.id
                       ? "border-b-2 border-lime2 text-lime2" // Active tab with lime underline
-                      : "text-white/50" // Inactive tabs have faded text
+                      : "text-white/50", // Inactive tabs have faded text
+                    "hover:text-white/90"
                   )}
                 >
                   {getSubtree(

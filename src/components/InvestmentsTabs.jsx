@@ -81,7 +81,8 @@ const InvestmentTabs = React.forwardRef(
                   // Active state styling
                   activeTab === tab.id
                     ? "border-b-2 border-lime2 text-lime2" // Active tab style
-                    : "text-white/50" // Inactive tabs have faded text
+                    : "text-white/50", // Inactive tabs have faded text
+                  "hover:text-white/90"
                 )}
               >
                 {getSubtree(

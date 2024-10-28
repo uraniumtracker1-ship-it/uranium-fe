@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { FaPlus, FaTimes } from "react-icons/fa";
 
 const smrData = {
   benefits: [
@@ -47,9 +48,72 @@ const smrData = {
   ],
 };
 
+// const BenefitCard = ({ benefit, isOpen, onClick }) => {
+//   return (
+//     <div className="bg-zinc-800/20 rounded-lg shadow- p-4">
+//       <div
+//         className="flex justify-between items-center cursor-pointer"
+//         onClick={onClick}
+//       >
+//         <h2 className="text-[14px] md:text-[16px] font-semibold text-white">
+//           {benefit.title}
+//         </h2>
+//         <button
+//           className={`text-white font-semibold ${
+//             isOpen ? "text-red-400" : "text-green-400"
+//           }`}
+//         >
+//           {isOpen ? (
+//             <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+//               <path d="M7 14l5-5 5 5z" />
+//             </svg>
+//           ) : (
+//             <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+//               <path d="M7 10l5 5 5-5z" />
+//             </svg>
+//           )}
+//         </button>
+//       </div>
+//       {isOpen && (
+//         <div className="mt-2">
+//           {benefit.details.map((detail, i) => (
+//             <p key={i} className="text-white/70 font-light leading-relaxed">
+//               {detail}
+//             </p>
+//           ))}
+//         </div>
+//       )}
+//     </div>
+//   );
+// };
+
+// const Data6SMRCards = () => {
+//   const [openIndex, setOpenIndex] = useState(null);
+
+//   const handleToggle = (index) => {
+//     // Toggle the accordion; if it's already open, close it
+//     setOpenIndex(openIndex === index ? null : index);
+//   };
+
+//   return (
+//     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+//       {smrData.benefits.map((benefit, index) => (
+//         <BenefitCard
+//           key={index}
+//           benefit={benefit}
+//           isOpen={openIndex === index}
+//           onClick={() => handleToggle(index)}
+//         />
+//       ))}
+//     </div>
+//   );
+// };
+
+// export default Data6SMRCards;
+
 const BenefitCard = ({ benefit, isOpen, onClick }) => {
   return (
-    <div className="bg-zinc-800/20 rounded-lg shadow- p-4">
+    <div className="bg-zinc-800/20 rounded-lg shadow-lg p-4">
       <div
         className="flex justify-between items-center cursor-pointer"
         onClick={onClick}
@@ -58,22 +122,22 @@ const BenefitCard = ({ benefit, isOpen, onClick }) => {
           {benefit.title}
         </h2>
         <button
-          className={`text-white font-semibold ${
-            isOpen ? "text-red-400" : "text-green-400"
+          className={`text-white font-semibold transition-transform duration-300 ${
+            isOpen ? "rotate-30" : "rotate-0"
           }`}
         >
           {isOpen ? (
-            <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M7 14l5-5 5 5z" />
-            </svg>
+            <FaTimes className="opacity-100" />
           ) : (
-            <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M7 10l5 5 5-5z" />
-            </svg>
+            <FaPlus className=" opacity-100" />
           )}
         </button>
       </div>
-      {isOpen && (
+      <div
+        className={`overflow-hidden transition-all duration-300 ease-in-out ${
+          isOpen ? "max-h-screen" : "max-h-0"
+        }`}
+      >
         <div className="mt-2">
           {benefit.details.map((detail, i) => (
             <p key={i} className="text-white/70 font-light leading-relaxed">
@@ -81,7 +145,7 @@ const BenefitCard = ({ benefit, isOpen, onClick }) => {
             </p>
           ))}
         </div>
-      )}
+      </div>
     </div>
   );
 };
