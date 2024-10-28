@@ -15,6 +15,7 @@ import Loader from "../components/Loader";
 import { VideoProvider } from "../context/VideoContext";
 import HomeInsiderTransactions from "../components/HomeInsiderTransactions";
 import HomeUraniumMarketTable from "../components/HomeUraniumMarketTable";
+import HomeHero2 from "../components/HomeHero2";
 
 const Home = () => {
   const { pricesData, uraniumStocksLatestData, loading, error } =
@@ -31,21 +32,29 @@ const Home = () => {
   return (
     <div>
       <Navbar />
-      <Marquee homeData={uraniumStocksLatestData} />
-      <HomeHero homeData={pricesData} />
-
-      <HomePriceChart homeData={pricesData} />
-      <HomeUraniumMarketTable />
-      <HomeTableNews />
-      <HomeLosarsTableSec />
-      <HomeInsiderTransactions />
-      <UraniumElementOfOpp />
-      <DidYouKnow />
-      <HomeFeaturedNewsTweets />
+      {/* <Marquee homeData={uraniumStocksLatestData} /> */}
+      {/* <HomeHero homeData={pricesData} /> */}
+      {/* <HomePriceChart homeData={pricesData} /> */}
+      {/* <HomeUraniumMarketTable /> */}
+      {/* <HomeTableNews /> */}
+      {/* <HomeLosarsTableSec /> */}
+      {/* <HomeInsiderTransactions /> */}
+      {/* <UraniumElementOfOpp /> */}
+      {/* <DidYouKnow /> */}
+      {/* <HomeFeaturedNewsTweets /> */}
       {/* <HomeUraniumBlogs /> */}
-      <VideoProvider>
+      {/* <VideoProvider>
         <HomeVideoSec />
-      </VideoProvider>
+      </VideoProvider> */}
+
+      {/* Home page 2  */}
+      <div>
+        <HomeHero2 homeData={pricesData} />
+        <Marquee homeData={uraniumStocksLatestData} />
+        <VideoProvider>
+          <HomeVideoSec />
+        </VideoProvider>
+      </div>
 
       <Footer />
     </div>
