@@ -1,12 +1,59 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import bg from "../assets/Hero bg.png";
 import Button from "./Button";
+import { gsap } from "gsap";
 
 const HomeHero2 = ({ homeData }) => {
+  // References for GSAP animations
+  const bgRef = useRef(null);
+  const textRef = useRef(null);
+  const buttonRef = useRef(null);
+
+  useEffect(() => {
+    // GSAP timeline for background image scaling and opacity
+    gsap.fromTo(
+      bgRef.current,
+      { scale: 0.7, opacity: 0 },
+      {
+        scale: 0.9,
+        opacity: 1,
+        duration: 1.5,
+        ease: "power3.out",
+      }
+    );
+
+    // GSAP timeline for text content animation
+    gsap.fromTo(
+      textRef.current,
+      { x: -50, opacity: 0 },
+      {
+        x: 0,
+        opacity: 1,
+        duration: 1.2,
+        delay: 0.5,
+        ease: "power3.out",
+      }
+    );
+
+    // GSAP animation for the button
+    gsap.fromTo(
+      buttonRef.current,
+      { y: 50, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 1.2,
+        delay: 1,
+        ease: "power3.out",
+      }
+    );
+  }, []);
+
   return (
     <div className="bg-black1 relative h-screen w-full overflow-hidden pb-20">
       {/* Background Image Layer */}
       <div
+        ref={bgRef}
         className="absolute inset-0 bg-cover bg-center opacity-65 -mt-7 -mr-[12rem]"
         style={{
           backgroundImage: `url(${bg})`,
@@ -15,7 +62,10 @@ const HomeHero2 = ({ homeData }) => {
       ></div>
 
       {/* Text Overlay */}
-      <div className="w-[60%] relative z-10 flex flex-col justify-center items-start h-full pl-16 mt-12 text-white">
+      <div
+        ref={textRef}
+        className="w-[60%] relative z-10 flex flex-col justify-center items-start h-full pl-16 text-white"
+      >
         <h1 className="text-[30px] sm:text-[37px] md:text-[48px] lg:text-[53px] frank font-medium capitalize tracking-[-0.5px] leading-[36px] sm:leading-[46px] md:leading-[58px] lg:leading-[67px] sm:mb-5 drop-shadow-md">
           Stay ahead with real-time uranium news, price And analysis
         </h1>
@@ -28,7 +78,11 @@ const HomeHero2 = ({ homeData }) => {
             {homeData?.spot_price || "Loading..."}
           </h2>
         </div>
-        <Button text="Get Started" />
+
+        {/* Button with GSAP ref */}
+        <div ref={buttonRef}>
+          <Button text="Get Started" />
+        </div>
       </div>
     </div>
   );

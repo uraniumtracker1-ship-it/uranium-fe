@@ -49,7 +49,7 @@ const Home = () => {
 
       {/* Home page 2  */}
       <div>
-        <Marquee homeData={uraniumStocksLatestData} />
+      {/* <Marquee homeData={uraniumStocksLatestData} /> */}
         <HomeHero2 homeData={pricesData} />
         <VideoProvider>
           <HomeVideoSec />
