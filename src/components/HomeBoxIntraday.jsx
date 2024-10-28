@@ -155,7 +155,7 @@ const HomeBoxIntraday = () => {
       <h1 className="text-start font-semibold mb-2 frank">Intraday Return %</h1>
 
       {/* cards */}
-      <div >
+      <div>
         {loading ? (
           <p className="text-white/50">Loading...</p>
         ) : error ? (
@@ -231,10 +231,10 @@ const HomeBoxIntraday = () => {
                       {stock.name}
                     </p>
                     <p className="font-medium text-[13px] text-white/60">
-  <span className="text-white/50">Vol:</span>{" "}
-  {stock.volume.toLocaleString()} {/* Adds commas to the number */}
-</p>
-
+                      <span className="text-white/50">Vol:</span>{" "}
+                      {stock.volume.toLocaleString()}{" "}
+                      {/* Adds commas to the number */}
+                    </p>
                   </div>
                   <div className="flex-grow text-right w-fit">
                     <p className="font-semibold text-sm text-white/70">

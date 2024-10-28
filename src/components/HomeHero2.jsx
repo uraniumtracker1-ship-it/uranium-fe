@@ -54,7 +54,7 @@ const HomeHero2 = ({ homeData }) => {
       {/* Background Image Layer */}
       <div
         ref={bgRef}
-        className="absolute inset-0 bg-cover bg-center opacity-60 transform scale-[0.75] md:scale-[0.85] lg:scale-[0.95] md:-mr-20"
+        className="absolute inset-0 bg-cover bg-center opacity-60 transform scale-[0.75] md:scale-[0.85] lg:scale-[0.95] pr-40 md:-mr-20"
         style={{
           backgroundImage: `url(${bg})`,
         }}
@@ -65,11 +65,12 @@ const HomeHero2 = ({ homeData }) => {
         ref={textRef}
         className="relative z-10 flex flex-col justify-center items-start h-full px-6 md:px-16 text-white w-full lg:w-[60%]"
       >
-        <h1 className="text-[24px] sm:text-[34px] md:text-[44px] lg:text-[53px] font-medium capitalize tracking-[-0.5px] leading-[32px] sm:leading-[40px] md:leading-[50px] lg:leading-[67px] drop-shadow-md">
+        <h1 className="text-[24px] sm:text-[34px] md:text-[44px] lg:text-[53px] font-medium capitalize tracking-[-0.5px] leading-[32px] sm:leading-[40px] md:leading-[50px] lg:leading-[60px] drop-shadow-md">
           Stay ahead with real-time uranium news, price And analysis
         </h1>
+        <p className="mt-5 text-white/70 text-[15px]">Our expert analyses and real-time insights will empower you to navigate market fluctuations, identify emerging trends, and capitalize on new opportunities.</p>
 
-        <div className="flex flex-col sm:flex-row gap-y-2 sm:gap-x-3 items-start sm:items-center mt-4">
+        <div className="flex flex-col sm:flex-row gap-y-2 sm:gap-x-3 items-start sm:items-center mt-6">
           <h1 className="text-lime1 capitalize font-semibold text-[14px] sm:text-[15px] md:text-[17px] lg:text-[19px]">
             Spot Uranium:
           </h1>
@@ -79,8 +80,8 @@ const HomeHero2 = ({ homeData }) => {
         </div>
 
         {/* Button with GSAP ref */}
-        <div ref={buttonRef} className="mt-6 sm:mt-4">
-          <Button text="Get Started" />
+        <div ref={buttonRef} className="mt-4 sm:mt-9">
+          <Button text="Get Started" href="/investments" />
         </div>
       </div>
     </div>
