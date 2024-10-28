@@ -54,33 +54,32 @@ const HomeHero2 = ({ homeData }) => {
       {/* Background Image Layer */}
       <div
         ref={bgRef}
-        className="absolute inset-0 bg-cover bg-center opacity-65 -mt-7 -mr-[12rem]"
+        className="absolute inset-0 bg-cover bg-center opacity-60 transform scale-[0.75] md:scale-[0.85] lg:scale-[0.95] md:-mr-20"
         style={{
           backgroundImage: `url(${bg})`,
-          transform: "scale(0.85)",
         }}
       ></div>
 
       {/* Text Overlay */}
       <div
         ref={textRef}
-        className="w-[60%] relative z-10 flex flex-col justify-center items-start h-full pl-16 text-white"
+        className="relative z-10 flex flex-col justify-center items-start h-full px-6 md:px-16 text-white w-full lg:w-[60%]"
       >
-        <h1 className="text-[30px] sm:text-[37px] md:text-[48px] lg:text-[53px] frank font-medium capitalize tracking-[-0.5px] leading-[36px] sm:leading-[46px] md:leading-[58px] lg:leading-[67px] sm:mb-5 drop-shadow-md">
+        <h1 className="text-[24px] sm:text-[34px] md:text-[44px] lg:text-[53px] font-medium capitalize tracking-[-0.5px] leading-[32px] sm:leading-[40px] md:leading-[50px] lg:leading-[67px] drop-shadow-md">
           Stay ahead with real-time uranium news, price And analysis
         </h1>
 
-        <div className="flex flex-col sm:flex-row gap-y-2 sm:gap-x-3 items-start sm:items-center mb-8 justify-start ml-1">
-          <h1 className="text-lime1 capitalize font-semibold text-[14px] sm:text-[15px] md:text-[17px] lg:text-[19px] mt-4 md:mt-0">
+        <div className="flex flex-col sm:flex-row gap-y-2 sm:gap-x-3 items-start sm:items-center mt-4">
+          <h1 className="text-lime1 capitalize font-semibold text-[14px] sm:text-[15px] md:text-[17px] lg:text-[19px]">
             Spot Uranium:
           </h1>
-          <h2 className="text-[13px] mt-[-7px] sm:mt-0 sm:text-[14px] md:text-[16px] lg:text-[17.5px] text-white/90 font-medium lato">
+          <h2 className="text-[13px] sm:text-[14px] md:text-[16px] lg:text-[17.5px] text-white/90 font-medium">
             {homeData?.spot_price || "Loading..."}
           </h2>
         </div>
 
         {/* Button with GSAP ref */}
-        <div ref={buttonRef}>
+        <div ref={buttonRef} className="mt-6 sm:mt-4">
           <Button text="Get Started" />
         </div>
       </div>
