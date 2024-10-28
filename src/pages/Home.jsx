@@ -61,6 +61,7 @@ const Home = () => {
         <HomeGlobeTextSec />
 
         <Home2BigTrendsDrivingNuclearDemand />
+        <DidYouKnow />
 
         <VideoProvider>
           <HomeVideoSec />
