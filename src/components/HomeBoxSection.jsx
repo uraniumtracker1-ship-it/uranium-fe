@@ -6,7 +6,7 @@ import HomeBoxPressRelease from './HomeBoxPressRelease'
 const HomeBoxSection = () => {
   return (
     <div className='pt-20 mt-10 bg-black1'>
-      <div className='flex justify-between w-[85%] mx-auto border-2 border-white/15 p-7 py-8 rounded-xl shadow-xl'>
+      <div className='flex justify-between w-[85%] mx-auto border-2 border-white/10 p-6 py-7 rounded-xl shadow-xl'>
             <HomeBoxTable/>
             <HomeBoxIntraday/>
             <HomeBoxPressRelease/>
