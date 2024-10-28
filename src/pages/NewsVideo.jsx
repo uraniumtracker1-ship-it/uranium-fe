@@ -11,11 +11,11 @@ const NewsVideo = () => {
   const [activeTab, setActiveTab] = useState("all");
 
   const tabs = [
-    { id: "all", label: "ALL" },
-    { id: "featured", label: "FEATURED" },
-    { id: "company", label: "COMPANY" },
-    { id: "podcasts", label: "PODCASTS" },
-    { id: "education", label: "EDUCATION" },
+    { id: "all", label: "All" },
+    { id: "featured", label: "Featured" },
+    { id: "company", label: "Company" },
+    { id: "podcasts", label: "Podcasts" },
+    { id: "education", label: "Education" },
   ];
 
   if (loading) {

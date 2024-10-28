@@ -147,16 +147,14 @@ const DataNavbar = ({ onSelectCategory }) => {
   };
 
   return (
-    <NavigationMenuPrimitives.Root className="relative w-full mt-24">
+    <NavigationMenuPrimitives.Root className="relative w-full mt-5">
       <div className="px-4 md:px-20">
-        {" "}
-        {/* Add padding to space out the border */}
+        {/* Container for tabs with horizontal scroll on small screens */}
         <NavigationMenuPrimitives.List
           className={cx(
             "flex items-center justify-start whitespace-nowrap",
             "overflow-x-auto scrollbar-hide",
-            "mb-6 rounded-md",
-            "border-b border-white/10" // Bottom border
+            "mb-6" // Removed the bottom border from here
           )}
         >
           {tabs.map((tab) => (
@@ -169,11 +167,12 @@ const DataNavbar = ({ onSelectCategory }) => {
                 className={cx(
                   "group relative flex shrink-0 select-none items-center justify-center",
                   "px-4 py-3 cursor-pointer frank text-sm md:text-base font-medium",
-                  "hover:bg-zinc-800/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime2/50",
-                  "border-b-2 transition-all duration-200",
+                  // Active state: underline only under the active tab
                   activeTab === tab.id
-                    ? "border-lime2 text-lime2" // Set the border color for the active tab
-                    : "border-transparent text-white/75 hover:text-white/90"
+                    ? "border-b-2 border-lime2 text-lime2" // Active tab with lime underline
+                    : "border-transparent text-white/50", // Inactive tabs have faded text
+                  // Transition for hover and focus states
+                  "hover:text-white/90"
                 )}
               >
                 <span className="whitespace-nowrap">{tab.label}</span>
