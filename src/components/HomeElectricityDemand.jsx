@@ -63,11 +63,13 @@ const HomeElectricityDemand = () => {
       xaxis: {
         categories: Object.keys(electricityDemandData.chart_data),
         labels: { style: { colors: "#9ca3afa2" } },
-        title: { text: "Year", style: { color: "#9ca3afa2", fontSize: 10 } },
+        title: {
+          //  text: "Year",
+           style: { color: "#9ca3afa2", fontSize: 10 } },
       },
       yaxis: {
         title: {
-          text: "TWh (Terawatt-hour)",
+          // text: "TWh (Terawatt-hour)",
           style: { color: "#9ca3afa2", fontSize: 10 },
         },
         labels: { style: { colors: "#9ca3afa2" } },
