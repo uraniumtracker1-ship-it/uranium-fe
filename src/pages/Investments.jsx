@@ -15,6 +15,7 @@ import { FaArrowRight } from "react-icons/fa6";
 import TableETF from "../components/TableETF";
 import InvestmentsMostFollowedStockTable from "../components/InvestmentsMostFollowedStockTable";
 import UtrackerIndexesChart from "../components/UtrackerIndexesChart";
+import Button from "../components/Button";
 const Investments = () => {
   const { mostFollowedSrocksdata, loading, error } =
     useContext(InvestmentContext);
@@ -90,7 +91,7 @@ const Investments = () => {
                 <Data4ETFChart />
               </div>
 
-              {/* sput btn  */}
+              {/* sput btn 
               <a
                 href="/investments/sput-tracker"
                 className="mt-10 bg-lime1 text-black1 w-fit px-4 py-2 text-[13.9px] rounded-full font-semibold flex gap-x-2 items-center hover:bg-lime2 transition-all duration-200"
@@ -99,7 +100,21 @@ const Investments = () => {
                 <span className="mt-[1.3px] text-[14px] font-normal text-black1/90">
                   <FaArrowRight />
                 </span>
-              </a>
+              </a> */}
+              <Button
+                text={
+                  <>
+                    SPUT Tracker{" "}
+                    <span className="mt-[1.3px] text-[14px] font-normal hover:text-black1/90">
+                      <FaArrowRight />
+                    </span>
+                  </>
+                }
+                onClick={() =>
+                  (window.location.href = "/investments/sput-tracker")
+                } // Navigate to the URL
+                className="mt-10 bg-lime1 text-black1 w-fit px-4 py-2 text-[13.9px] rounded-full font-semibold flex gap-x-2 items-center hover:bg-lime2 transition-all duration-200"
+              />
 
               {/* <InvestmentsETFPerformanceTable /> */}
             </div>
