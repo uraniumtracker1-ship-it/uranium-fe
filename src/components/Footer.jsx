@@ -261,7 +261,7 @@
 // export default Footer;
 import { useState } from "react";
 import axios from "axios";
-import img from "../assets/news-mobile.png"
+import img from "../assets/news-mobile2.png"
 
 const Footer = () => {
   const [email, setEmail] = useState("");
