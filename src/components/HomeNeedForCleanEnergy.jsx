@@ -55,7 +55,7 @@ const HomeNeedForCleanEnergy = () => {
   };
 
   return (
-    <div className="rounded-lg shadow-md pt-5 pb-[12px] px-5">
+    <div className="rounded-lg shadow-md pt-5 pb-[12px] p-1 md:px-5">
       <div className="space-y-[18px] mt-3">
         {energyData.map((item) => (
           <div key={item.source} className="flex items-center">

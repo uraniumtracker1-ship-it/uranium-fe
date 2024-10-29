@@ -82,7 +82,7 @@ const HomeElectricityDemand = () => {
   };
 
   return (
-    <div className="rounded-lg shadow-md p-7 px-7">
+    <div className="rounded-lg shadow-md p-3 md:p-7 md:px-7">
       {/* <h1 className="font-bold text-white text-lg mt-3">
         Electricity Demand estimated To Increase by 165% BY 2050
       </h1> */}
