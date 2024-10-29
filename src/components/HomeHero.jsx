@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import herovdo from "../assets/hero.mp4";
 import { NavLink } from "react-router-dom";
+import Button from "./Button";
 
 const HomeHero = ({ homeData }) => {
   const heroRef = useRef(null);
@@ -55,7 +56,7 @@ const HomeHero = ({ homeData }) => {
   return (
     <div
       ref={heroRef}
-      className="relative overflow-hidden px-5 sm:px-8 md:px-20 lg:px-32 xl:px-40 w-full h-fit py-20 md:h-[78vh] flex items-center justify-start bg-black mb-14"
+      className="relative overflow-hidden px-5 sm:px-8 md:px-20 lg:px-32 xl:px-40 w-full h-fit py-20 md:h-[78vh] flex items-center justify-start bg-black mb-14 mt-24"
     >
       {/* Background video and gradient overlay */}
       <div className="absolute inset-0">
@@ -84,7 +85,7 @@ const HomeHero = ({ homeData }) => {
 
         <div
           ref={flexRef}
-          className="flex flex-col sm:flex-row gap-y-2 sm:gap-x-3 items-start sm:items-center mb-10 sm:mb-12 justify-start ml-1"
+          className="flex flex-col sm:flex-row gap-y-2 sm:gap-x-3 items-start sm:items-center mb-9 justify-start ml-1"
         >
           <h1 className="text-lime1 capitalize font-semibold text-[14px] sm:text-[15px] md:text-[17px] lg:text-[19px] mt-4 md:mt-0">
             Spot Uranium:
@@ -93,13 +94,14 @@ const HomeHero = ({ homeData }) => {
             {homeData?.spot_price || "Loading..."}
           </h2>
         </div>
-        <NavLink
+        {/* <NavLink
           to="/investments"
           ref={buttonRef}
           className="hero-btn bg-lime1 ml-1 text-black text-[14px] sm:text-[15px] px-3 sm:px-6 py-2 sm:py-3 lato font-semibold hover:bg-lime2 transition-all"
         >
           Get Started
-        </NavLink>
+        </NavLink> */}
+        <Button text="Get Started" href="/investments"/>
       </div>
     </div>
   );

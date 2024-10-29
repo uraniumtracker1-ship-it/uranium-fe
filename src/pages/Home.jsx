@@ -40,7 +40,7 @@ const Home = () => {
     <div>
       <Navbar />
       {/* <Marquee homeData={uraniumStocksLatestData} /> */}
-      {/* <HomeHero homeData={pricesData} /> */}
+      <HomeHero homeData={pricesData} />
       {/* <HomePriceChart homeData={pricesData} /> */}
       {/* <HomeUraniumMarketTable /> */}
       {/* <HomeTableNews /> */}
@@ -57,7 +57,7 @@ const Home = () => {
       {/* Home page 2  */}
       <div>
         {/* <Marquee homeData={uraniumStocksLatestData} /> */}
-        <HomeHero2 homeData={pricesData} />
+        {/* <HomeHero2 homeData={pricesData} /> */}
         <HomeBoxSection/>
         <HomeCardCarousel />
         <HomeGlobeTextSec />
