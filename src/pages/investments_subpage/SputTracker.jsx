@@ -41,7 +41,7 @@ const SputTracker = () => {
   // Conditional rendering based on loading, error, and data availability
   if (loading) {
     return (
-      <div id="sput" className="text-center text-white">
+      <div className="text-center text-white">
         <Loader />
       </div>
     );
@@ -55,7 +55,7 @@ const SputTracker = () => {
     );
   }
   return (
-    <div className="px-6 md:px-20 mt-10">
+    <div id="sput" className="px-6 md:px-20 mt-10">
       {/* breadcrumb */}
       {/* <div>
         <div className="bg-black1 shadow-lg px-6 md:px-20 py-5 fixed top-0 left-0 w-full z-50">
