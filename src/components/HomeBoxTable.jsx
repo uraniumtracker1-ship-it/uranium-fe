@@ -2,7 +2,7 @@ import React from "react";
 
 const HomeBoxTable = () => {
   return (
-    <div className="w-full lg:w-[31%] text-white p-1 ">
+    <div className="w-full md:w-[31%] text-white p-1 ">
       <div className="bg-zinc-900/60 p-5 rounded-xl mb-2">
         {/* Title */}
         <h2 className="text-start font-semibold mb-2 frank">

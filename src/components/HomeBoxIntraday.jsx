@@ -151,7 +151,7 @@ const HomeBoxIntraday = () => {
   }, []);
 
   return (
-    <div className="w-[37%] p-4 bg-zinc-900/60 rounded-xl shadow-xl">
+    <div className="w-full md:w-[37%] p-4 bg-zinc-900/60 rounded-xl shadow-xl">
       <h1 className="text-start font-semibold mb-2 frank">Intraday Return %</h1>
 
       {/* cards */}

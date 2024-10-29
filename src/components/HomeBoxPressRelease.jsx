@@ -65,7 +65,7 @@ const HomeBoxPressRelease = () => {
   }
 
   return (
-    <div className=" w-[29%] px-2">
+    <div className="w-full md:w-[29%] px-2">
       <h2 className="text-start font-semibold mb-4 frank">
       
         Press Release
