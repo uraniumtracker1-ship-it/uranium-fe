@@ -12,7 +12,7 @@ const HomeDidYouKnow = () => {
     gsap.from('.did-you-know-left', {
       scrollTrigger: {
         trigger: '.did-you-know-left',
-        start: 'top 80%',
+        start: 'top 100%',
         end: 'bottom 20%',
       },
       opacity: 0,
@@ -25,7 +25,7 @@ const HomeDidYouKnow = () => {
     gsap.from('.did-you-know-images > div', {
       scrollTrigger: {
         trigger: '.did-you-know-images',
-        start: 'top 80%',
+        start: 'top 100%',
         end: 'bottom 20%',
       },
       opacity: 0,
