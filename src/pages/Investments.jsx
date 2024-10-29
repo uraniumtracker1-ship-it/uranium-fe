@@ -32,7 +32,7 @@ const Investments = () => {
     { id: "uraniumTrackerIndexes", label: "UTracker Indexes" },
     { id: "insiderTransactions", label: "Insider Transactions" },
     { id: "etf", label: "ETF/Trust Holdings" },
-    // { id: "sput", label: "SPUT Tracker" },
+    { id: "sput", label: "SPUT Tracker" },
   ];
 
   if (loading) {
@@ -95,7 +95,7 @@ const Investments = () => {
                 <Data4ETFChart />
               </div>
 
-              <SputTracker />
+              {/* <SputTracker /> */}
 
               {/* sput btn 
               <a
@@ -126,11 +126,11 @@ const Investments = () => {
             </div>
           )}
 
-          {/* {activeTab === "sput" && (
+          {activeTab === "sput" && (
             <div className="mb-40">
               <SputTracker />
             </div>
-          )} */}
+          )}
         </div>
       </div>
       <Footer />
