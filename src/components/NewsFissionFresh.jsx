@@ -36,18 +36,18 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
     }
   };
 
-  const firstNews = isNewsDataValid ? newsData[10] : null;
-  const leftNews = isNewsDataValid ? newsData.slice(11, 14) : [];
+  const firstNews = isNewsDataValid ? newsData[11] : null;
+  const leftNews = isNewsDataValid ? newsData.slice(12, 14) : [];
   const rightNews = isNorthernMinerDataValid
-    ? northernMinerData.slice(15, 18)
+    ? northernMinerData.slice(14, 16)
     : [];
 
-  const LeftNewsItem = ({ news, index }) => {
-    const truncateTitle = (title) => {
-      const words = title.split(" ");
-      return words.length > 3 ? `${words.slice(0, 8).join(" ")}...` : title;
-    };
+  const truncateTitle = (title) => {
+    const words = title.split(" ");
+    return words.length > 3 ? `${words.slice(0, 8).join(" ")}...` : title;
+  };
 
+  const LeftNewsItem = ({ news, index }) => {
     return (
       <div className={`bg-zinc-800/40 shadow-lg overflow-hidden rounded-lg `}>
         <Link to={`/news/${news.site_name}/${news.id}`}>
@@ -83,7 +83,7 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
           />
         </div>
         <h3 className="text-[1.1rem] mt-2 leading-[25px] font-semibold text-white/90 hover:text-lime1 transition-all duration-200">
-          {news.title}
+          {truncateTitle(news.title)}
         </h3>
         <p className="text-xs roboto font-medium text-white/50 mt-1">
           <i className="ri-time-line mr-1"></i>
