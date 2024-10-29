@@ -101,20 +101,20 @@ const Investments = () => {
                   <FaArrowRight />
                 </span>
               </a> */}
-              <Button
-                text={
-                  <>
-                    SPUT Tracker{" "}
-                    <span className="mt-[1.3px] text-[14px] font-normal hover:text-black1/90">
-                      <FaArrowRight />
-                    </span>
-                  </>
-                }
-                onClick={() =>
-                  (window.location.href = "/investments/sput-tracker")
-                } // Navigate to the URL
-                className="mt-10 bg-lime1 text-black1 w-fit px-4 py-2 text-[13.9px] rounded-full font-semibold flex gap-x-2 items-center hover:bg-lime2 transition-all duration-200"
-              />
+              <div className="px-2 md:px-12">
+                <Button href="/investments/sput-tracker"
+                  text={
+                    <>
+                      SPUT Tracker{" "}
+                      <span className="ml-2 mt-[1.6px] text-[14px] font-light hover:text-black1/90">
+                        <FaArrowRight />
+                      </span>
+                    </>
+                  }
+                 
+                  className=" mt-10 bg-lime1 text-black1 w-fit px-4 py-2 text-[13.9px] rounded-full font-semibold flex gap-x-2 items-center hover:bg-lime2 transition-all duration-200"
+                />
+              </div>
 
               {/* <InvestmentsETFPerformanceTable /> */}
             </div>

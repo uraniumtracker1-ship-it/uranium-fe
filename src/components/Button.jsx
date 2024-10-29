@@ -1,26 +1,57 @@
-import React from "react";
+import React from 'react';
+import styled from 'styled-components';
 
-const Button = ({
-  text,
-  href,
-  onClick,
-  className,
-  target = "_self",
-  rel = "noopener noreferrer",
-}) => {
+const Button = ({text, href}) => {
   return (
-    <div className="">
-      <a
-        href={href}
-        onClick={onClick}
-        target={target}
-        rel={rel}
-        className={`px-6 py-2 font-medium bg-lime1 text-black1 w-fit transition-all shadow-[3px_3px_0px_#03b076] hover:shadow-none hover:translate-x-[3px] hover:translate-y-[3px] duration-200 ${className}`}
-      >
-        {text}
+    <StyledWrapper>
+      <a className="btn" href={href}> {text}
       </a>
-    </div>
+    </StyledWrapper>
   );
-};
+}
+
+const StyledWrapper = styled.div`
+  .btn {
+   /* width: 5.3em; */
+   padding: 6px 12px;
+   display: flex;
+   align-items: center;
+   width: fit-content;
+   /* height: 2em; */
+   /* margin: 0.5em; */
+   background: #27ECAB;
+   color: black;
+   border: none;
+   border-radius: 0.325em;
+   font-size: 16px;
+   font-weight: 500;
+   cursor: pointer;
+   position: relative;
+   z-index: 1;
+   overflow: hidden;
+  }
+
+  a:hover {
+   color: black;
+  }
+
+  a:after {
+   content: "";
+   background: white;
+   position: absolute;
+   z-index: -1;
+   left: -20%;
+   right: -20%;
+   top: 0;
+   bottom: 0;
+   transform: skewX(-45deg) scale(0, 1);
+   transition: all 0.5s;
+  }
+
+  a:hover:after {
+   transform: skewX(-45deg) scale(1, 1);
+   -webkit-transition: all 0.5s;
+   transition: all 0.5s;
+  }`;
 
 export default Button;

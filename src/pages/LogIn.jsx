@@ -357,13 +357,13 @@ const Login = () => {
             )}
 
             {/* Submit Button */}
-            {/* <button
+            <button
               type="submit"
-              className="w-full bg-lime2 text-black1 py-2 rounded hover:bg-green-600 focus:outline-none"
+              className="w-full bg-lime2 text-black1 py-2 rounded hover:bg-white transition-all duration-200 focus:outline-none"
             >
               Log In
-            </button> */}
-            <Button text="Log In" type="submit" className="w-full" />
+            </button>
+            {/* <Button text="Log In" type="submit" className="w-full" /> */}
           </form>
           <div className="flex md:hidden mt-2 mx-auto justify-center gap-x-2 items-center">
             <span>Don&apos;t have an account?</span>
