@@ -280,13 +280,11 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
               "Domiciled",
               "Mine Location",
               "Market Cap",
-              "STOCK OPEN",
-              "STOCK CLOSE",
-              "INTRADAY CHANGE",
+
               "INTRADAY %",
               "VOLUME",
-              "DAYS 30",
-              "YTD",
+
+              "YTD %",
               "WEEK 52 LOW",
               "WEEK 52 HIGH",
               "URNM",
@@ -327,9 +325,9 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
                 <td className="px-4 py-[18px]">
                   {formatMarketCap(stock.marketcap)}
                 </td>
-                <td className="px-4 py-[18px]">{stock.stock_open}</td>
-                <td className="px-4 py-[18px]">{stock.stock_close}</td>
-                <td
+                {/* <td className="px-4 py-[18px]">{stock.stock_open}</td>
+                <td className="px-4 py-[18px]">{stock.stock_close}</td> */}
+                {/* <td
                   className={`px-4 py-[18px] ${getColorClass(
                     stock.intra_day_change
                   )}`}
@@ -337,7 +335,7 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
                   {stock.intra_day_change
                     ? `${stock.intra_day_change.toFixed(2)}%`
                     : "N/A"}
-                </td>
+                </td> */}
                 <td
                   className={`px-4 py-[18px] ${getColorClass(
                     stock.intraday_percentage
@@ -351,9 +349,9 @@ const InvestmentsStocksTable = ({ displayedData, getColorClass }) => {
                   {stock.volume ? stock.volume.toLocaleString() : "N/A"}
                 </td>
 
-                <td className="px-4 py-[18px]">
+                {/* <td className="px-4 py-[18px]">
                   {stock.days_30 ? `${stock.days_30.toFixed(2)}` : "N/A"}
-                </td>
+                </td> */}
                 <td className={`px-4 py-[18px] ${getColorClass(stock.ytd)}`}>
                   {stock.ytd ? `${stock.ytd.toFixed(2)}%` : "N/A"}
                 </td>
