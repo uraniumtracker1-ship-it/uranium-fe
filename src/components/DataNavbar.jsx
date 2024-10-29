@@ -206,7 +206,7 @@ const tabs = [
   },
   { id: "#supply", label: "Supply", category: "supply" },
   { id: "#smr", label: "SMR", category: "smr" },
-  { id: "#miscellaneous", label: "Miscellaneous", category: "miscellaneous" },
+  { id: "#miscelaneous", label: "Miscellaneous", category: "miscelaneous" },
 ];
 
 const DataNavbar = ({ onSelectCategory }) => {
