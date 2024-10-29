@@ -17,6 +17,7 @@ import InvestmentsMostFollowedStockTable from "../components/InvestmentsMostFoll
 import UtrackerIndexesChart from "../components/UtrackerIndexesChart";
 import Button from "../components/Button";
 import InvestmentsHero from "../components/InvestmentsHero";
+import SputTracker from "./investments_subpage/SputTracker";
 const Investments = () => {
   const { mostFollowedSrocksdata, loading, error } =
     useContext(InvestmentContext);
@@ -31,6 +32,7 @@ const Investments = () => {
     { id: "uraniumTrackerIndexes", label: "UTracker Indexes" },
     { id: "insiderTransactions", label: "Insider Transactions" },
     { id: "etf", label: "ETF/Trust Holdings" },
+    { id: "sput", label: "SPUT Tracker" },
   ];
 
   if (loading) {
@@ -44,7 +46,7 @@ const Investments = () => {
   return (
     <div>
       <Navbar />
-      <InvestmentsHero/>
+      <InvestmentsHero />
       <div className="w-full mx-auto px-2 md:px-20">
         {/* Tabs Navigation */}
         <InvestmentTabs
@@ -103,8 +105,9 @@ const Investments = () => {
                   <FaArrowRight />
                 </span>
               </a> */}
-              <div className="px-2 md:px-12">
-                <Button href="/investments/sput-tracker"
+              {/* <div className="px-2 md:px-12">
+                <Button
+                  href="/investments/sput-tracker"
                   text={
                     <>
                       SPUT Tracker{" "}
@@ -113,12 +116,17 @@ const Investments = () => {
                       </span>
                     </>
                   }
-                 
                   className=" mt-10 bg-lime1 text-black1 w-fit px-4 py-2 text-[13.9px] rounded-full font-semibold flex gap-x-2 items-center hover:bg-lime2 transition-all duration-200"
                 />
-              </div>
+              </div> */}
 
               {/* <InvestmentsETFPerformanceTable /> */}
+            </div>
+          )}
+
+          {activeTab === "sput" && (
+            <div className="mb-40">
+              <SputTracker />
             </div>
           )}
         </div>
