@@ -1,67 +1,65 @@
-import React from "react";
+import React, { useState } from "react";
 import { FaLeaf, FaWater, FaSun, FaWind, FaFire } from "react-icons/fa";
 import { IoIosNuclear } from "react-icons/io";
 import { GiCoalWagon } from "react-icons/gi";
 import { FaOilWell } from "react-icons/fa6";
 
 const HomeNeedForCleanEnergy = () => {
+  const [isExpanded, setIsExpanded] = useState(false);
+
   const energyData = [
     {
       source: "Nuclear",
       value: 3,
-      icon: <IoIosNuclear className="w-6 h-6 text-gray-400" />,
+      icon: <IoIosNuclear className="w-4 h-4 text-white/25" />,
     },
     {
       source: "Wind",
       value: 4,
-      icon: <FaWind className="w-6 h-6 text-gray-400" />,
+      icon: <FaWind className="w-4 h-4 text-white/25" />,
     },
     {
       source: "Solar",
       value: 5,
-      icon: <FaSun className="w-5 h-5 text-gray-400" />,
+      icon: <FaSun className="w-4 h-4 text-white/25" />,
     },
     {
       source: "Hydro",
       value: 34,
-      icon: <FaWater className="w-6 h-6 text-gray-400" />,
+      icon: <FaWater className="w-4 h-4 text-white/25" />,
     },
     {
       source: "Biomass",
       value: 154,
-      icon: <FaLeaf className="w-6 h-6 text-gray-400" />,
+      icon: <FaLeaf className="w-4 h-4 text-white/25" />,
     },
     {
       source: "Natural Gas",
       value: 490,
-      icon: <FaFire className="w-6 h-6 text-gray-400" />,
+      icon: <FaFire className="w-4 h-4 text-white/25" />,
     },
     {
       source: "Oil",
       value: 720,
-      icon: <FaOilWell className="w-5 h-5 text-gray-400" />,
+      icon: <FaOilWell className="w-4 h-4 text-white/25" />,
     },
     {
       source: "Coal",
       value: 820,
-      icon: <GiCoalWagon className="w-5 h-5 text-gray-400" />,
+      icon: <GiCoalWagon className="w-4 h-4 text-white/25" />,
     },
   ];
 
-  return (
-    <div className=" rounded-lg shadow-md p-5 px-5">
-      <h1 className="font-bold text-white text-lg frank">
-        Nuclear has the Lowest Full-Cycle Carbon Footprint
-      </h1>
-      <p className="text-white/35 text-[14px] mt-2 frank">
-        Nuclear energy produces the least CO₂ equivalent emissions versus other
-        energy forms,helping solidify its place in global decarbonization goals.
-      </p>
+  const toggleContent = () => {
+    setIsExpanded((prev) => !prev);
+  };
 
-      <div className="space-y-5 mt-12">
+  return (
+    <div className="rounded-lg shadow-md p-5 px-5">
+      <div className="space-y-[18px] mt-3">
         {energyData.map((item) => (
           <div key={item.source} className="flex items-center">
-            <div className="w-28 text-sm text-gray-400 frank">
+            <div className="w-28 text-[13px] text-white/40 frank">
               {item.source}
             </div>
             <div className="flex-1 flex items-center">
@@ -80,8 +78,27 @@ const HomeNeedForCleanEnergy = () => {
         ))}
       </div>
 
-      <div className="mt-6 text-sm text-gray-500 text-center frank">
-        CO₂ Equivalent Emissions per Gigawatt-Hour
+      <div className="mt-16">
+        <h1 className="font-bold text-white text-lg frank">
+          Nuclear has the Lowest Full-Cycle Carbon Footprint
+        </h1>
+
+        {/* Conditionally render the additional content */}
+        {isExpanded && (
+          <p className="text-white/50 font-light text-md mt-3">
+            Nuclear energy produces the least CO₂ equivalent emissions versus
+            other energy forms, helping solidify its place in global
+            decarbonization goals.
+          </p>
+        )}
+
+        {/* Toggle button */}
+        <button
+          onClick={toggleContent}
+          className="text-lime2 text-[14px] font-light mt-[8px]"
+        >
+          {isExpanded ? "read less" : "read more"}
+        </button>
       </div>
     </div>
   );
