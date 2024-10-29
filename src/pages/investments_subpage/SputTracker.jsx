@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import PerformanceTableSPUT from "../../components/PerformanceTableSPUT";
-import Loader from "../../components/Loader"
+import Loader from "../../components/Loader";
 
 const SputTracker = () => {
   const [performanceTableData, setPerformanceTableData] = useState([]);
@@ -42,7 +42,7 @@ const SputTracker = () => {
   if (loading) {
     return (
       <div className="text-center text-white">
-       <Loader/>
+        <Loader />
       </div>
     );
   }
@@ -55,9 +55,9 @@ const SputTracker = () => {
     );
   }
   return (
-    <div className="px-6 md:px-20 mt-10">
+    <div id="sput" className="px-6 md:px-20 mt-10">
       {/* breadcrumb */}
-      <div>
+      {/* <div>
         <div className="bg-black1 shadow-lg px-6 md:px-20 py-5 fixed top-0 left-0 w-full z-50">
           <ul className="flex gap-x-1 md:gap-x-2 text-[12px] md:text-sm text-white/40 lato tracking-[0.3px]">
             <a
@@ -75,11 +75,11 @@ const SputTracker = () => {
             </a>
           </ul>
         </div>
-      </div>
+      </div> */}
 
       {/* table  */}
       <div className="py-5">
-      <PerformanceTableSPUT performanceTableData={performanceTableData} />
+        <PerformanceTableSPUT performanceTableData={performanceTableData} />
       </div>
     </div>
   );
