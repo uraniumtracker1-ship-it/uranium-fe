@@ -132,14 +132,16 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
     >
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-white capitalize">
         Most Followed Stocks
-        {/* <span className="text-base ml-2 text-white/40"> (Last 30 days)</span> */}
       </h2>
 
       {/* Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-3 mt-4">
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-6 gap-2 md:gap-3 mt-4">
         {stocksData?.length > 0 ? (
           stocksData.slice(0, 20).map((stock, index) => (
-            <div className="bg-black1 p-4 rounded-md shadow-sm" key={index}>
+            <div
+              className="bg-black1 p-4 rounded-sm shadow-sm flex flex-col items-center"
+              key={index}
+            >
               {logos.map((logo, i) => {
                 if (logo.name === stock.name) {
                   return (
@@ -148,74 +150,66 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
                       src={logo.image}
                       alt={logo.name}
                       className={`${
-                        stock.name == "Cameco Corporation"
-                          ? "h-7 scale-110 ml-[2px]"
-                          : "h-6"
+                        stock.name === "Cameco Corporation"
+                          ? "h-9 scale-110"
+                          : "h-8"
                       } ${
-                        stock.name == "enCore Energy Corporation"
-                          ? "h-7"
-                          : "h-6"
+                        stock.name === "enCore Energy Corporation"
+                          ? "h-8"
+                          : "h-7"
                       } ${
-                        stock.name == "Boss Energy Limited"
-                          ? "h-4 scale-95"
-                          : "h-6"
-                      }  ${
-                        stock.name == "Sprott Uranium Miners ETF"
-                          ? "h-6 scale-125 ml-[2px]"
-                          : "h-6"
+                        stock.name === "Boss Energy Limited"
+                          ? "h-7 scale-95"
+                          : "h-8"
                       } ${
-                        stock.name == "Sprott Junior Uranium Miners ETF"
-                          ? "h-6 scale-110 ml-[2px]"
-                          : "h-6"
+                        stock.name === "Sprott Uranium Miners ETF"
+                          ? "h-8 scale-125"
+                          : "h-8"
                       } ${
-                        stock.name == "Sprott Physical Uranium Trust (SPUT)"
-                          ? "h-6 scale-110 ml-[2px]"
-                          : "h-6"
+                        stock.name === "Sprott Junior Uranium Miners ETF"
+                          ? "h-8 scale-110"
+                          : "h-8"
                       } ${
-                        stock.name == "Global X Uranium Index"
-                          ? "h-7 scale-105 ml-[2px]"
-                          : "h-6"
+                        stock.name === "Sprott Physical Uranium Trust (SPUT)"
+                          ? "h-8 scale-110"
+                          : "h-8"
                       } ${
-                        stock.name == "Alligator Energy Limited"
-                          ? "h-6 scale-95 ml-[2px]"
-                          : "h-6"
+                        stock.name === "Global X Uranium Index"
+                          ? "h-9 scale-105"
+                          : "h-8"
                       } ${
-                        stock.name == "Global Atomic Corporation"
-                          ? "h-6 scale-95 ml-[-3px]"
-                          : "h-6"
+                        stock.name === "Alligator Energy Limited"
+                          ? "h-8 scale-95"
+                          : "h-8"
+                      } ${
+                        stock.name === "Global Atomic Corporation"
+                          ? "h-8 scale-95"
+                          : "h-8"
                       } mb-2`}
                     />
                   );
                 }
+                return null;
               })}
-              {/* <p className="font-semibold text-[12px] mt-2 md:text-[13.5px] text-white/30">
-                {stock.ticker}
-              </p> */}
 
-              <p className="text-white/90 text-[12px] md:text-[14px]">
-                {/* {stock.name} */}
-              </p>
-              <p
-                className={`text-[13px] md:text-[13.8px] ${
-                  stock.intraday_percentage >= 0 ? "text-lime1" : "text-red-500"
-                }`}
-              >
-                {" "}
-                <span className="text-white/80">Intraday %: </span>
-                {stock.intraday_percentage.toFixed(2)}%
-              </p>
-              <p
-                className={`text-[13px] md:text-[13.8px] ${
-                  stock.intraday_change >= 0 ? "text-lime1" : "text-red-500"
-                }`}
-              >
-                {" "}
-                <span className="text-white/80">Intraday Change: </span>
-                {stock.intraday_change.toFixed(2)}%
-              </p>
-              {/* <p className="text-white/90 mb-1 text-[14px] md:text-[14px]">
-                Volume: {stock.volume.toLocaleString()}
-              </p> */}
+              <div className="flex space-x-4 text-[13px] md:text-[13.8px] mt-2 text-white/90">
+                <span
+                  className={`inline-flex ${
+                    stock.current_price >= 0 ? "text-lime1" : "text-red-500"
+                  }`}
+                >
+                  {stock.current_price.toFixed(2)}%
+                </span>
+                <span
+                  className={`inline-flex ${
+                    stock.intraday_percentage >= 0
+                      ? "text-lime1"
+                      : "text-red-500"
+                  }`}
+                >
+                  {stock.intraday_percentage.toFixed(2)}%
+                </span>
+              </div>
             </div>
           ))
         ) : (
