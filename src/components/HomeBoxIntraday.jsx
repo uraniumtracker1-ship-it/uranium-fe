@@ -241,9 +241,7 @@ const HomeBoxIntraday = () => {
                       {/* {stock.ticker} */}
                     </p>
                     <p
-                      className={`text-[15px] ${
-                        stock.current_price >= 0 ? "text-lime1" : "text-red-500"
-                      }`}
+                      className={`text-zinc-300 text-[15px]`}
                     >
                       <span className="text-white/80 text-end"></span>$
                       {stock.current_price}
