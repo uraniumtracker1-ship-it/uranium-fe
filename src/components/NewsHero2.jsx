@@ -177,7 +177,7 @@ const NewsHero2 = ({ newsData }) => {
   }
 
   return (
-    <div className="py-16 px-1 md:px-20 md:py-20 mt-5">
+    <div className="py-16 px-1 md:px-[60px] md:py-20 mt-5">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
         {/* Main news item */}
         {filteredNewsData.length > 0 && (
