@@ -198,7 +198,7 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
                     stock.current_price >= 0 ? "text-lime1" : "text-red-500"
                   }`}
                 >
-                  {stock.current_price.toFixed(2)}%
+                  {stock.current_price.toFixed(2)}
                 </span>
                 <span
                   className={`inline-flex ${
