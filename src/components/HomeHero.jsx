@@ -1,18 +1,27 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import herovdo from "../assets/hero.mp4";
-import { NavLink } from "react-router-dom";
+import herovdo from "../assets/heroo.mp4";
 import Button from "./Button";
 
 const HomeHero = ({ homeData }) => {
+  // Create separate refs for each element
   const heroRef = useRef(null);
   const titleRef = useRef(null);
+  const paragraphRef = useRef(null);
   const flexRef = useRef(null);
-  const buttonRef = useRef(null);
+  const buttonWrapperRef = useRef(null); // New ref for button wrapper div
   const videoRef = useRef(null);
 
   useEffect(() => {
-    const tl = gsap.timeline();
+    // GSAP Timeline setup
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: heroRef.current,
+        start: "top 80%", // Adjust as necessary
+      },
+    });
+
+    // Sequential animations for each element
     tl.from(titleRef.current, {
       opacity: 0,
       y: 50,
@@ -20,23 +29,27 @@ const HomeHero = ({ homeData }) => {
       ease: "power2.out",
     })
       .from(
+        paragraphRef.current,
+        { opacity: 0, y: 30, duration: 1, ease: "power2.out" },
+        "-=0.8"
+      )
+      .from(
         flexRef.current,
         { opacity: 0, y: 50, duration: 1, ease: "power2.out" },
         "-=0.8"
       )
       .from(
-        buttonRef.current,
+        buttonWrapperRef.current, // Animate the button wrapper div
         {
           opacity: 0,
           y: 100,
           duration: 1,
           ease: "power2.out",
-          clearProps: "all",
         },
         "-=0.8"
       );
 
-    // Subtle zoom-in effect for background video
+    // Background video subtle zoom
     gsap.from(videoRef.current, {
       scale: 1.1,
       duration: 1.5,
@@ -44,7 +57,7 @@ const HomeHero = ({ homeData }) => {
     });
   }, []);
 
-  // Check if homeData is valid
+  // Display 'No data' if homeData is not available
   if (!homeData || Object.keys(homeData).length === 0) {
     return (
       <div className="relative overflow-hidden px-5 sm:px-8 md:px-20 lg:px-32 xl:px-40 w-full h-fit py-20 md:h-[78vh] flex items-center justify-center bg-black mb-14">
@@ -56,7 +69,7 @@ const HomeHero = ({ homeData }) => {
   return (
     <div
       ref={heroRef}
-      className="relative overflow-hidden px-5 sm:px-8 md:px-20 lg:px-32 xl:px-40 w-full h-fit py-20 md:h-[78vh] flex items-center justify-start bg-black mb-14 mt-24"
+      className="relative overflow-hidden px-5 sm:px-8 md:px-20 lg:px-32 xl:px-40 w-full h-fit py-20 md:h-[85vh] flex items-center justify-start bg-black mb-14 mt-24"
     >
       {/* Background video and gradient overlay */}
       <div className="absolute inset-0">
@@ -68,7 +81,7 @@ const HomeHero = ({ homeData }) => {
           muted
           playsInline
           preload="metadata"
-          className="w-full h-full object-cover  md:object-left pl-0 md:pl-40 opacity-90"
+          className="w-full h-full object-cover md:object-left pl-0 md:pl-40 opacity-90"
         ></video>
 
         <div className="absolute inset-0 bg-gradient-to-r from-[#000000] via-black1/80 to-black1/20"></div>
@@ -78,10 +91,22 @@ const HomeHero = ({ homeData }) => {
       <div className="relative z-10 text-white w-full sm:w-[90%] md:w-[80%] lg:w-[72%]">
         <h1
           ref={titleRef}
-          className="text-[30px] sm:text-[37px] md:text-[48px] lg:text-[55px] frank font-medium capitalize tracking-[-0.5px] leading-[36px] sm:leading-[46px] md:leading-[58px] lg:leading-[67px] sm:mb-5 drop-shadow-md"
+          className="text-[30px] sm:text-[37px] md:text-[48px] lg:text-[53px] frank font-medium capitalize tracking-[-0.5px] leading-[36px] sm:leading-[46px] md:leading-[58px] sm:mb-5 drop-shadow-md"
         >
-          Stay ahead with real-time uranium news, price And analysis
+          Stay ahead with real-time{" "}
+          <span className="bg-gradient-to-b from-lime2 to-lime1/50 bg-clip-text text-transparent">
+            uranium news, price And analysis
+          </span>
         </h1>
+
+        <p
+          ref={paragraphRef}
+          className="w-full md:w-[93%] mt-1 font-normal text-white/70 text-[16px] mb-5"
+        >
+          Our expert analyses and real-time insights will empower you to
+          navigate market fluctuations, identify emerging trends, and capitalize
+          on new opportunities.
+        </p>
 
         <div
           ref={flexRef}
@@ -94,14 +119,11 @@ const HomeHero = ({ homeData }) => {
             {homeData?.spot_price || "Loading..."}
           </h2>
         </div>
-        {/* <NavLink
-          to="/investments"
-          ref={buttonRef}
-          className="hero-btn bg-lime1 ml-1 text-black text-[14px] sm:text-[15px] px-3 sm:px-6 py-2 sm:py-3 lato font-semibold hover:bg-lime2 transition-all"
-        >
-          Get Started
-        </NavLink> */}
-        <Button text="Get Started" href="/investments"/>
+
+        {/* Button Wrapper for Animation */}
+        <div ref={buttonWrapperRef}>
+          <Button text="Get Started" href="/investments" className="ml-1" />
+        </div>
       </div>
     </div>
   );
