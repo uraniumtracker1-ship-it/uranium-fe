@@ -57,7 +57,6 @@ const InvestmentTabs = React.forwardRef(
       >
         <NavigationMenuPrimitives.List
           className={cx(
-            // Base styles
             "flex items-center justify-start whitespace-nowrap",
             "overflow-x-auto scrollbar-hide",
             "mb-10 rounded-md mt-[120px]",
@@ -73,15 +72,12 @@ const InvestmentTabs = React.forwardRef(
                   setActiveTab(tab.id);
                 }}
                 className={cx(
-                  // Base styles
                   "group relative flex shrink-0 select-none items-center justify-center",
                   "px-4 py-3 cursor-pointer",
-                  // Text styles
-                  "frank text-sm md:text-base font-medium",
-                  // Active state styling
+                  "frank text-xs md:text-sm font-medium", // Adjusted font size
                   activeTab === tab.id
-                    ? "border-b-2 border-lime2 text-lime2" // Active tab style
-                    : "text-white/50", // Inactive tabs have faded text
+                    ? "text-lime2 shadow-underline" // Apply custom underline effect
+                    : "text-white/50",
                   "hover:text-white/90"
                 )}
               >

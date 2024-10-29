@@ -115,6 +115,78 @@
 
 // export default DataNavbar;
 
+// import React, { useState } from "react";
+// import * as NavigationMenuPrimitives from "@radix-ui/react-navigation-menu";
+
+// // Utility function to combine classes
+// const cx = (...classes) => classes.filter(Boolean).join(" ");
+
+// const tabs = [
+//   {
+//     id: "#pricepremium",
+//     label: "Price and Premiums",
+//     category: "pricepremium",
+//   },
+//   {
+//     id: "#demanddatabase",
+//     label: "Demand Database",
+//     category: "demanddatabase",
+//   },
+//   { id: "#supply", label: "Supply", category: "supply" },
+//   { id: "#smr", label: "SMR", category: "smr" },
+//   { id: "#miscelaneous", label: "Miscellaneous", category: "miscelaneous" },
+// ];
+
+// const DataNavbar = ({ onSelectCategory }) => {
+//   const [activeTab, setActiveTab] = useState("#pricepremium");
+
+//   const handleTabClick = (event, tabId, category) => {
+//     event.preventDefault();
+//     setActiveTab(tabId);
+//     onSelectCategory(category);
+//   };
+
+//   return (
+//     <NavigationMenuPrimitives.Root className="relative w-full mt-5">
+//       <div className="px-4 md:px-20">
+//         {/* Container for tabs with horizontal scroll on small screens */}
+//         <NavigationMenuPrimitives.List
+//           className={cx(
+//             "flex items-center justify-start whitespace-nowrap",
+//             "overflow-x-auto scrollbar-hide",
+//             "mb-6" // Removed the bottom border from here
+//           )}
+//         >
+//           {tabs.map((tab) => (
+//             <NavigationMenuPrimitives.Item key={tab.id} className="flex">
+//               <NavigationMenuPrimitives.Link
+//                 active={activeTab === tab.id}
+//                 onSelect={(event) =>
+//                   handleTabClick(event, tab.id, tab.category)
+//                 }
+//                 className={cx(
+//                   "group relative flex shrink-0 select-none items-center justify-center",
+//                   "px-4 py-3 cursor-pointer frank text-sm md:text-base font-medium",
+//                   // Active state: underline only under the active tab
+//                   activeTab === tab.id
+//                     ? "border-b-2 border-lime2 text-lime2" // Active tab with lime underline
+//                     : "border-transparent text-white/50", // Inactive tabs have faded text
+//                   // Transition for hover and focus states
+//                   "hover:text-white/90"
+//                 )}
+//               >
+//                 <span className="whitespace-nowrap">{tab.label}</span>
+//               </NavigationMenuPrimitives.Link>
+//             </NavigationMenuPrimitives.Item>
+//           ))}
+//         </NavigationMenuPrimitives.List>
+//       </div>
+//     </NavigationMenuPrimitives.Root>
+//   );
+// };
+
+// export default DataNavbar;
+
 import React, { useState } from "react";
 import * as NavigationMenuPrimitives from "@radix-ui/react-navigation-menu";
 
@@ -134,7 +206,7 @@ const tabs = [
   },
   { id: "#supply", label: "Supply", category: "supply" },
   { id: "#smr", label: "SMR", category: "smr" },
-  { id: "#miscelaneous", label: "Miscellaneous", category: "miscelaneous" },
+  { id: "#miscellaneous", label: "Miscellaneous", category: "miscellaneous" },
 ];
 
 const DataNavbar = ({ onSelectCategory }) => {
@@ -149,12 +221,11 @@ const DataNavbar = ({ onSelectCategory }) => {
   return (
     <NavigationMenuPrimitives.Root className="relative w-full mt-5">
       <div className="px-4 md:px-20">
-        {/* Container for tabs with horizontal scroll on small screens */}
         <NavigationMenuPrimitives.List
           className={cx(
             "flex items-center justify-start whitespace-nowrap",
             "overflow-x-auto scrollbar-hide",
-            "mb-6" // Removed the bottom border from here
+            "mb-6"
           )}
         >
           {tabs.map((tab) => (
@@ -166,12 +237,10 @@ const DataNavbar = ({ onSelectCategory }) => {
                 }
                 className={cx(
                   "group relative flex shrink-0 select-none items-center justify-center",
-                  "px-4 py-3 cursor-pointer frank text-sm md:text-base font-medium",
-                  // Active state: underline only under the active tab
+                  "px-4 py-3 cursor-pointer frank text-xs md:text-sm font-medium",
                   activeTab === tab.id
-                    ? "border-b-2 border-lime2 text-lime2" // Active tab with lime underline
+                    ? "text-lime2 shadow-underline" // Active tab with lime underline effect
                     : "border-transparent text-white/50", // Inactive tabs have faded text
-                  // Transition for hover and focus states
                   "hover:text-white/90"
                 )}
               >
