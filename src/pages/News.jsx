@@ -30,7 +30,7 @@ const News = () => {
       <Navbar />
       {/* <NewsHero newsData={latestNewsData} /> */}
       <div className="">
-        <NewsHero2 newsData={newsHero2Data} />
+        <NewsHero2 newsData={latestNewsData} />
       </div>
 
       {/* sec 1  */}
