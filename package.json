@@ -44,6 +44,7 @@
     "react-toastify": "^10.0.5",
     "recharts": "^2.12.7",
     "redux": "^5.0.1",
+    "styled-components": "^6.1.13",
     "tailwind-scrollbar-hide": "^1.1.7",
     "yup": "^1.4.0"
   },
