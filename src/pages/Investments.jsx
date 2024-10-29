@@ -16,6 +16,7 @@ import TableETF from "../components/TableETF";
 import InvestmentsMostFollowedStockTable from "../components/InvestmentsMostFollowedStockTable";
 import UtrackerIndexesChart from "../components/UtrackerIndexesChart";
 import Button from "../components/Button";
+import InvestmentsHero from "../components/InvestmentsHero";
 const Investments = () => {
   const { mostFollowedSrocksdata, loading, error } =
     useContext(InvestmentContext);
@@ -43,6 +44,7 @@ const Investments = () => {
   return (
     <div>
       <Navbar />
+      <InvestmentsHero/>
       <div className="w-full mx-auto px-2 md:px-20">
         {/* Tabs Navigation */}
         <InvestmentTabs
