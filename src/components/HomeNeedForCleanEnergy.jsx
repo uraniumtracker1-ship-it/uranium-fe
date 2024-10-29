@@ -55,7 +55,7 @@ const HomeNeedForCleanEnergy = () => {
   };
 
   return (
-    <div className="rounded-lg shadow-md p-5 px-5">
+    <div className="rounded-lg shadow-md pt-5 pb-[12px] px-5">
       <div className="space-y-[18px] mt-3">
         {energyData.map((item) => (
           <div key={item.source} className="flex items-center">
@@ -78,24 +78,28 @@ const HomeNeedForCleanEnergy = () => {
         ))}
       </div>
 
-      <div className="mt-16">
-        <h1 className="font-bold text-white text-lg frank">
-          Nuclear has the Lowest Full-Cycle Carbon Footprint
-        </h1>
-
+      <div className="mt-[59px]">
+        <h2 className="text-[19px] font-bold text-white mb-4">
+          02. The Need for Clean Energy
+        </h2>
         {/* Conditionally render the additional content */}
         {isExpanded && (
-          <p className="text-white/50 font-light text-md mt-3">
-            Nuclear energy produces the least CO₂ equivalent emissions versus
-            other energy forms, helping solidify its place in global
-            decarbonization goals.
-          </p>
+          <div>
+            <h1 className="font-bold text-white text-lg frank">
+              Nuclear has the Lowest Full-Cycle Carbon Footprint
+            </h1>
+            <p className="text-white/50 font-light text-md mt-3">
+              Nuclear energy produces the least CO₂ equivalent emissions versus
+              other energy forms, helping solidify its place in global
+              decarbonization goals.
+            </p>
+          </div>
         )}
 
         {/* Toggle button */}
         <button
           onClick={toggleContent}
-          className="text-lime2 text-[14px] font-light mt-[8px]"
+          className="text-lime2 text-[14px] font-light -mt-[3px]"
         >
           {isExpanded ? "read less" : "read more"}
         </button>
