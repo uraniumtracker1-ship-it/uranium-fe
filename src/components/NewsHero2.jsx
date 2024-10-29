@@ -131,14 +131,17 @@
 // };
 
 // export default NewsHero2;
-
 import { useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Link } from "react-router-dom";
 
 const NewsHero2 = ({ newsData }) => {
-  console.log(newsData);
+  // Filter out news items with the publisher "IAEA"
+  const filteredNewsData = newsData?.filter(
+    (news) => news.publisher !== "IAEA"
+  );
+
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
@@ -166,10 +169,10 @@ const NewsHero2 = ({ newsData }) => {
         toggleActions: "play none none none",
       },
     });
-  }, [newsData]);
+  }, [filteredNewsData]);
 
-  // Check if newsData exists
-  if (!newsData || newsData.length === 0) {
+  // Check if filteredNewsData exists
+  if (!filteredNewsData || filteredNewsData.length === 0) {
     return <p className="mt-10 font-normal">No news available.</p>;
   }
 
@@ -177,29 +180,29 @@ const NewsHero2 = ({ newsData }) => {
     <div className="py-16 px-1 md:px-20 md:py-20 mt-5">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
         {/* Main news item */}
-        {newsData.length > 0 && (
+        {filteredNewsData.length > 0 && (
           <div className="w-full rounded-md">
             <Link
-              to={`/news/${newsData[0].site_name}/${newsData[0].id}`}
+              to={`/news/${filteredNewsData[0].site_name}/${filteredNewsData[0].id}`}
               className="block h-full -mt-[px] rounded-md"
             >
               <div className="relative h-[619px] group overflow-hidden animate-large-img rounded-md">
                 <img
-                  src={newsData[0]?.image_url}
-                  alt={newsData[0]?.title || "No Image"}
+                  src={filteredNewsData[0]?.image_url}
+                  alt={filteredNewsData[0]?.title || "No Image"}
                   className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500 object-bottom"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#161616] via-[#161616]/40 to-transparent"></div>
                 <div className="absolute bottom-6 left-5 text-white z-10">
                   <div className="flex gap-x-1 items-center mt-5">
                     <p className="text-[13.5px] lato text-lime1">
-                      {newsData[0]?.publisher || "Unknown Publisher"}{" "}
+                      {filteredNewsData[0]?.publisher || "Unknown Publisher"}{" "}
                       <span className="text-white/80 mx-1">|</span>
                     </p>
                     <p className="text-[13.5px] lato text-white/80 mt-[1px]">
-                      {newsData[0]?.publish_date
+                      {filteredNewsData[0]?.publish_date
                         ? new Date(
-                            newsData[0]?.publish_date
+                            filteredNewsData[0]?.publish_date
                           ).toLocaleDateString("en-US", {
                             year: "numeric",
                             month: "short",
@@ -209,7 +212,7 @@ const NewsHero2 = ({ newsData }) => {
                     </p>
                   </div>
                   <h2 className="text-2xl font-semibold pr-6 mt-1 leading-[35px]">
-                    {newsData[0]?.title || "No Title"}
+                    {filteredNewsData[0]?.title || "No Title"}
                   </h2>
                 </div>
               </div>
@@ -218,9 +221,9 @@ const NewsHero2 = ({ newsData }) => {
         )}
 
         {/* Secondary news items */}
-        {newsData.length > 1 && (
+        {filteredNewsData.length > 1 && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 animate-small-imgs">
-            {newsData.slice(1).map((news, index) => (
+            {filteredNewsData.slice(1, 5).map((news, index) => (
               <Link to={`/news/${news.site_name}/${news.id}`} key={index}>
                 <div className="relative w-full h-[305px] group overflow-hidden rounded-md">
                   <img
