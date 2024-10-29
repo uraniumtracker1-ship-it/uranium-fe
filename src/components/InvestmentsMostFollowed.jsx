@@ -188,9 +188,9 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
                   );
                 }
               })}
-              <p className="font-semibold text-[12px] mt-2 md:text-[13.5px] text-white/30">
+              {/* <p className="font-semibold text-[12px] mt-2 md:text-[13.5px] text-white/30">
                 {stock.ticker}
-              </p>
+              </p> */}
 
               <p className="text-white/90 text-[12px] md:text-[14px]">
                 {/* {stock.name} */}
