@@ -61,7 +61,7 @@ const SignUp = () => {
         });
 
         // Show success toast
-        toast.success("Signup successful!", {
+        toast.success("Signup successful! Please verify your email address to complete the registration.", {
           position: "top-right",
           autoClose: 3000,
         });
