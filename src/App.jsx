@@ -23,6 +23,7 @@ const Calendar = lazy(() => import("./pages/Calendar"));
 const SignUp = lazy(() => import("./pages/SignUp"));
 const LogIn = lazy(() => import("./pages/LogIn"));
 const ForgotPassword = lazy(() => import("./pages/ForgetPassword"));
+const VerifyEmail = lazy(() => import("./pages/VerifyEmail"));
 const ForumCategory = lazy(() => import("./pages/ForumCategory"));
 const NewsVideo = lazy(() => import("./pages/NewsVideo"));
 const PressReleasePage = lazy(() => import("./pages/PressReleasePage"));
@@ -314,6 +315,7 @@ const App = () => {
           <Route path="/signup" element={<SignUp />} />
           <Route path="/login" element={<LogIn />} />
           <Route path="/forgetpassword" element={<ForgotPassword />} />
+          <Route path="/verify-email/:uidb64/:token" element={<VerifyEmail />} />
           <Route path="/profile" element={<Profile />} />
           <Route
             path="/videos"
