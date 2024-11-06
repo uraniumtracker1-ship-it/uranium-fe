@@ -24,6 +24,7 @@ import HomeGlobeTextSec from "../components/HomeGlobeTextSec";
 import HomeNeedForCleanEnergy from "../components/HomeNeedForCleanEnergy";
 import Home2BigTrendsDrivingNuclearDemand from "../components/Home2BigTrendsDrivingNuclearDemand";
 import HomeBoxSection from "../components/HomeBoxSection";
+import HomeNewsCardCarousel from "../components/HomeNewsCardCrousel";
 const Home = () => {
   const { pricesData, uraniumStocksLatestData, loading, error } =
     useContext(HomeContext);
@@ -58,6 +59,7 @@ const Home = () => {
       <div>
         {/* <Marquee homeData={uraniumStocksLatestData} /> */}
         {/* <HomeHero2 homeData={pricesData} /> */}
+        <HomeNewsCardCarousel/>
         <HomeBoxSection/>
         <HomeCardCarousel />
         <HomeGlobeTextSec />
