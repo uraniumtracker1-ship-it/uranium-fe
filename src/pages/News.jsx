@@ -12,6 +12,7 @@ import NewsStockNews from "../components/NewsStockNews";
 import NewsHero2 from "../components/NewsHero2";
 import NewsSecStockNews from "../components/NewsSecStockNews";
 import NewsSecPressRelease from "../components/NewsSecPressRelease";
+import NewsHeroArticle from "../components/NewsHeroArticle";
 
 const News = () => {
   const { latestNewsData, newsHero2Data, loading, error } =
@@ -31,6 +32,7 @@ const News = () => {
       {/* <NewsHero newsData={latestNewsData} /> */}
       <div className="">
         <NewsHero2 newsData={latestNewsData} />
+        <NewsHeroArticle />
       </div>
 
       {/* sec 1  */}
