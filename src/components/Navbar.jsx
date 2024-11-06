@@ -181,9 +181,10 @@
 
 // export default Navbar;
 
+
 import { useState, useEffect, useRef, useCallback } from "react";
 import gsap from "gsap";
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate, useLocation } from "react-router-dom"; // Import useLocation
 import { useAuth } from "../hooks/useAuth";
 import useLogout from "../hooks/useLogout";
 import { FaUserCircle } from "react-icons/fa";
@@ -194,11 +195,13 @@ import Button from "./Button";
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isTokenValid, setIsTokenValid] = useState(true);
+  const [isScrolled, setIsScrolled] = useState(false); // New state for scroll tracking
   const menuRef = useRef(null);
   const menuToggleRef = useRef(null);
   const { auth, setAuth } = useAuth();
   const logout = useLogout();
   const navigate = useNavigate();
+  const location = useLocation(); // Get the current location
 
   const checkTokenExpiration = useCallback(() => {
     if (auth?.accessToken) {
@@ -218,9 +221,6 @@ const Navbar = () => {
   }, [auth, setAuth]);
 
   useEffect(() => {
-    // gsap.from("nav", { opacity: 0, duration: 1, ease: "power2.out" });
-
-    // Check token expiration on component mount and set up interval
     checkTokenExpiration();
     const intervalId = setInterval(checkTokenExpiration, 60000); // Check every minute
 
@@ -288,13 +288,29 @@ const Navbar = () => {
     };
   }, [isMenuOpen]);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      // Set isScrolled to true if the user scrolls beyond 70vh
+      setIsScrolled(window.scrollY > window.innerHeight * 0.7);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   const handleLogout = () => {
     logout();
     setIsTokenValid(false);
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-[10000] bg-black1 py-6 px-4 md:px-12 flex justify-between items-center shadow-lg">
+    <nav
+      className={`fixed top-0 left-0 right-0 z-[10000] py-5 px-4 md:px-12 flex justify-between items-center transition-all duration-300 ${
+        location.pathname === "/" && !isScrolled ? "bg-black1/0" : "bg-black1"
+      }`}
+    >
       <a href="/">
         <img
           className="w-auto h-12 pl-5 scale-[1.6]"
@@ -377,12 +393,6 @@ const Navbar = () => {
             >
               <FaUserCircle />
             </NavLink>
-            {/* <button
-              onClick={handleLogout}
-              className="text-white hover:text-lime2 transition-all duration-300"
-            >
-              Logout
-            </button> */}
           </div>
         ) : (
           <div className="flex items-center gap-x-1 ml-14 md:ml-0">
