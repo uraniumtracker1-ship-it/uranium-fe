@@ -27,7 +27,7 @@ const newsData = [
     id: 4,
     title: "Uranium Is Finally Running Hot, and Miners Can’t Keep Up",
     link: "https://www.wsj.com/finance/commodities-futures/uranium-is-finally-running-hot-and-miners-cant-keep-up-e6a79367",
-    description: "Supply setbacks have contributed to a surge in prices of the nuclear fuel to their highest level since 2008. ADELAIDE, Australia—Miners are struggling to get enough uranium out of the ground. ",
+    description: "Supply setbacks have contributed to a surge in prices of the nuclear fuel to their highest level since 2008. ADELAIDE, Australia—Miners are struggling to get enough uranium out of the ground.",
     publisher: "WSJ",
   },
 ];
@@ -57,19 +57,22 @@ const HomeNewsCardCarousel = () => {
   };
 
   return (
-    <div className="relative overflow-hidden py-6 w-full max-w-[84%]  mx-auto md:pt-20 pb-12">
-        <h1 className="mx-auto w-[80%] text-xl md:text-[29px] frank font-bold text-center text-lime2 mb-10">Nuclear Revival</h1>
+    <div className="relative overflow-hidden py-6 w-[95%] max-w-[90%] mx-auto md:pt-20 pb-12">
+      <h1 className="mx-auto w-[90%] text-lg md:text-[29px] frank font-bold text-center text-lime2 mb-8">
+        Nuclear Revival
+      </h1>
+
       {/* Gradient overlays on left and right */}
-      <div className="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-black1 z-10 pointer-events-none"></div>
-      <div className="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-black1 z-10 pointer-events-none"></div>
+      <div className="absolute left-0 top-0 h-full w-1 md:w-24 bg-gradient-to-r from-black1 z-10 pointer-events-none"></div>
+      <div className="absolute right-0 top-0 h-full w-1 md:w-24 bg-gradient-to-l from-black1 z-10 pointer-events-none"></div>
 
       {/* Carousel container */}
-      <div className="flex justify-center items-center space-x-4 relative">
+      <div className="flex justify-center items-center relative space-x-3 md:space-x-4">
         <button
           onClick={prevSlide}
-          className="absolute left-0 z-20 bg-lime2 text-black1 flex justify-center items-center text-[12px] w-7 h-7 rounded-full hover:bg-zinc-800 hover:text-white"
+          className="absolute left-0 z-20 bg-lime2 text-black1 flex justify-center items-center text-xs md:text-sm w-6 h-6 md:w-7 md:h-7 rounded-full hover:bg-zinc-800 hover:text-white"
         >
-          <span className="mr-[3px]">◀</span>
+          <span className="mr-[2px]">◀</span>
         </button>
 
         <div
@@ -78,19 +81,24 @@ const HomeNewsCardCarousel = () => {
             transform: `translateX(-${
               (currentIndex % totalItems) * (100 / visibleItems)
             }%)`,
-            width: `${((newsData.length * 2) / visibleItems) * 100}%`, // Allows for duplicate items
+            width: `${((newsData.length * 2) / visibleItems) * 100}%`,
           }}
         >
           {[...newsData, ...newsData].map((news, index) => (
             <div
               key={index}
-              className="flex-shrink-0 w-1/3 mx-3  rounded-lg overflow-hidden border-b border-[#0E0E10] hover:border-lime2 bg-[#0E0E10] hover:bg-zinc-800/30 transition-all duration-200 p-4"
+              className="flex-shrink-0 w-[30%] sm:w-1/2 md:w-[33%] ml-2 md:mx-3 rounded-lg overflow-hidden border-b border-[#0E0E10] hover:border-lime2 bg-[#0E0E10] hover:bg-zinc-800/30 transition-all duration-200 p-4"
             >
               <Link target="_blank" to={news.link} className="block">
-              <p className="text-white/40 text-[14px] mb-3 pb-3 border-b border-white/10">{news.publisher}</p>
-                <h3 className="text-[19px] font-semibold frank">{news.title}</h3>
-                <p className="text-white/40 text-sm font-normal mt-2">{news.description}</p>
-
+                <p className="text-white/40 text-xs md:text-sm mb-3 pb-3 border-b border-white/10">
+                  {news.publisher}
+                </p>
+                <h3 className="text-[16px] md:text-[19px] font-semibold frank">
+                  {news.title}
+                </h3>
+                <p className="text-white/40 text-xs md:text-sm font-normal mt-2">
+                  {news.description}
+                </p>
               </Link>
             </div>
           ))}
@@ -98,9 +106,9 @@ const HomeNewsCardCarousel = () => {
 
         <button
           onClick={nextSlide}
-          className="absolute right-0 z-20 bg-lime2 text-black1 flex justify-center items-center text-[12px] w-7 h-7 rounded-full hover:bg-zinc-800 hover:text-white"
+          className="absolute right-0 z-20 bg-lime2 text-black1 flex justify-center items-center text-xs md:text-sm w-6 h-6 md:w-7 md:h-7 rounded-full hover:bg-zinc-800 hover:text-white"
         >
-        <span className="ml-[3px]"> ▶</span>
+          <span className="ml-[2px]">▶</span>
         </button>
       </div>
 
@@ -110,9 +118,7 @@ const HomeNewsCardCarousel = () => {
           <span
             key={index}
             className={`h-2 w-2 rounded-full ${
-              currentIndex % totalItems === index
-                ? "bg-lime2"
-                : "bg-gray-300"
+              currentIndex % totalItems === index ? "bg-lime2" : "bg-gray-300"
             }`}
           />
         ))}
