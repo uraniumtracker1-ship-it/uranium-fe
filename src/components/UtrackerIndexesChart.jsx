@@ -63,7 +63,7 @@ const UtrackerIndexesChart = () => {
         chart: {
           type: "line",
           height: 350,
-          background: "#1a1a1a",
+          background: "#000000",
           animations: {
             enabled: true,
             easing: "easeinout",
@@ -219,11 +219,11 @@ const UtrackerIndexesChart = () => {
   };
 
   return (
-    <div className="w-full p-1 py-3 md:p-4 bg-zinc-800/20 rounded-md">
+    <div className="w-full p-1 py-3 md:p-4 bg-black1 rounded-md">
       <h1 className="font-medium text-white text-lg lg:text-xl px-4">
         Utracker Indexes
       </h1>
-      <p className="text-gray-400 text-sm mt-2 px-4">
+      <p className="text-gray-400 text-sm mt-2 px-4 mb-8">
         A chart showing Utracker Indexes over time.
       </p>
 
