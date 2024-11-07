@@ -130,7 +130,7 @@ const newsData = [
 const NewsGrid = () => {
   return (
     <div className="w-[95%] max-w-[90%] mx-auto md:pt-20 pb-12">
-      <h1 className="mx-auto w-[90%] text-lg md:text-[29px] frank font-bold text-center text-lime2 mb-8">
+      <h1 className="mx-auto w-[90%] text-lg md:text-[29px] frank font-bold text-center text-lime2 mb-16">
         Nuclear Revival
       </h1>
 
