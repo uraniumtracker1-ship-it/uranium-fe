@@ -31,7 +31,7 @@ const News = () => {
       <Navbar />
       {/* <NewsHero newsData={latestNewsData} /> */}
       <div className="">
-        <NewsHero2 newsData={latestNewsData} />
+        {/* <NewsHero2 newsData={latestNewsData} /> */}
         <NewsHeroArticle />
       </div>
 
