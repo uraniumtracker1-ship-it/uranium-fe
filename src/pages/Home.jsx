@@ -17,6 +17,7 @@ import HomeInsiderTransactions from "../components/HomeInsiderTransactions";
 import HomeUraniumMarketTable from "../components/HomeUraniumMarketTable";
 import HomeHero2 from "../components/HomeHero2";
 import HomeCardCarousel from "../components/HomeCardCarousel";
+import HomeNewsCardCarousel2 from "../components/HomeNewsCardCarousel2";
 
 import HomeTextSec from "../components/HomeGlobeTextSec";
 import HomeGlobeTextSec from "../components/HomeGlobeTextSec";
@@ -59,9 +60,11 @@ const Home = () => {
       <div>
         {/* <Marquee homeData={uraniumStocksLatestData} /> */}
         {/* <HomeHero2 homeData={pricesData} /> */}
-        <HomeNewsCardCarousel/>
-        <HomeBoxSection/>
+        {/* <HomeNewsCardCarousel /> */}
+        <HomeNewsCardCarousel2 />
+        <HomeBoxSection />
         <HomeCardCarousel />
+
         <HomeGlobeTextSec />
 
         <Home2BigTrendsDrivingNuclearDemand />
