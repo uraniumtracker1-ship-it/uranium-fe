@@ -1,10 +1,24 @@
-import React from 'react'
+import React from "react";
+
+const options = [
+  { label: "Uranium Company Screener", link: "/uranium-company-screener" },
+  { label: "Uranium Insider Screener", link: "/uranium-insider-screener" },
+  { label: "Popular Uranium Stocks", link: "/popular-uranium-stocks" },
+  { label: "Uranium ETF Holdings", link: "/uranium-etf-holdings" },
+  { label: "SPUT Tracker", link: "/sput-tracker" },
+  { label: "UTracker Indexes", link: "/utracker-indexes" },
+  { label: "Event Calender", link: "/calendar" },
+  { label: "Uranium Reactors", link: "/data" },
+  { label: "Uranium Price", link: "/uranium-price" },
+  { label: "Investment Case", link: "/investment-case" },
+  { label: "Uranium 101", link: "/essentials" },
+];
 
 const HomeLMoreInvestingTools = () => {
   return (
     <div>
-      <div className="flex justify-between border-b border-black1/20 pb-2 mb-6 lg:mb-12">
-        <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold  text-black1/80 capitalize ">
+      <div className="flex justify-between border-b border-black1/20 pb-2 mb-4">
+        <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
           More Investing Tools
         </h2>
 
@@ -12,11 +26,26 @@ const HomeLMoreInvestingTools = () => {
           href="#"
           className="text-green hover:text-green2 text-sm font-bold frank"
         >
-          view all &nbsp; >
+          calendar and tools &nbsp; >
         </a>
       </div>
-    </div>
-  )
-}
 
-export default HomeLMoreInvestingTools
+      {/* tabs */}
+      <div className="flex flex-wrap gap-2">
+        {options.map((option, index) => (
+          <a
+            key={index}
+            href={option.link}
+            className={`px-4 text-sm py-[6px] rounded-full font ${
+              index === 0 ? "bg-green text-white" : "text-black1/70"
+            } border border-green hover:transition-all ease-in-out hover:bg-green2 hover:text-white hover:duration-200`}
+          >
+            {option.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default HomeLMoreInvestingTools;
