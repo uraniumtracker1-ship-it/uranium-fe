@@ -61,6 +61,7 @@ import UraniumStockNewsPage from "./pages/news_subpage/UraniumStockNewsPage";
 import UraniumPressReleaseNewsPage from "./pages/news_subpage/UraniumPressReleaseNewsPage";
 import SputTracker from "./pages/investments_subpage/SputTracker";
 import Data1ForwardUrnm from "./pages/data_subpages/Data1ForwardUrnm";
+import HomeLight from "./pages/HomeLight";
 
 const App = () => {
   useEffect(() => {
@@ -104,7 +105,7 @@ const App = () => {
             index
             element={
               <HomeProvider>
-                <Home />
+                <HomeLight />
               </HomeProvider>
             }
           />
