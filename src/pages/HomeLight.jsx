@@ -9,6 +9,7 @@ import HomeLPressRelease from "../components/HomeLPressRelease";
 import HomeLStockNews from "../components/HomeLStockNews";
 import HomeLPopularTools from "../components/HomeLPopularTools";
 import HomeLMoreInvestingTools from "../components/HomeLMoreInvestingTools";
+import Footer from "../components/Footer";
 
 const HomeLight = () => {
   const { pricesData, loading, error } = useContext(HomeContext);
@@ -41,6 +42,9 @@ const HomeLight = () => {
           <HomeLMoreInvestingTools />
         </div>
       </div>
+
+      {/* footer  */}
+      <Footer/>
     </div>
   );
 };
