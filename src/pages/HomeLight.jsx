@@ -10,6 +10,7 @@ import HomeLStockNews from "../components/HomeLStockNews";
 import HomeLPopularTools from "../components/HomeLPopularTools";
 import HomeLMoreInvestingTools from "../components/HomeLMoreInvestingTools";
 import Footer from "../components/Footer";
+import HomeLAdvertis from "./HomeLAdvertis";
 
 const HomeLight = () => {
   const { pricesData, loading, error } = useContext(HomeContext);
@@ -28,7 +29,7 @@ const HomeLight = () => {
       <HomeHero homeData={pricesData} />
 
       {/* 2 divs  */}
-      <div className="flex justify-between px-3 md:px-12">
+      <div className="flex justify-between px-3 md:px-12 mt-24">
         {/* news sec */}
         <div className="w-full min-h-[80vh] md:w-[64%] flex flex-col gap-y-16">
           <HomeLLatestUraniumNews />
@@ -40,6 +41,7 @@ const HomeLight = () => {
         <div className="w-full min-h-[70vh] md:w-[30%] flex flex-col gap-y-16">
           <HomeLPopularTools />
           <HomeLMoreInvestingTools />
+          <HomeLAdvertis/>
         </div>
       </div>
 
