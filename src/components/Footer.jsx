@@ -259,6 +259,108 @@
 // };
 
 // export default Footer;
+
+// footer with mockup ================================================================================================================
+
+// import { useState } from "react";
+// import axios from "axios";
+// import img from "../assets/news-mobile2.png"
+
+// const Footer = () => {
+//   const [email, setEmail] = useState("");
+//   const [message, setMessage] = useState("");
+//   const [isLoading, setIsLoading] = useState(false);
+
+//   const handleSubmit = async (e) => {
+//     e.preventDefault();
+//     setIsLoading(true);
+//     setMessage("");
+
+//     try {
+//       const response = await axios.post("/api/subscribe", { email });
+//       setMessage("Thank you for subscribing!");
+//       setEmail("");
+//     } catch (error) {
+//       setMessage("An error occurred. Please try again.");
+//       console.error("Subscription error:", error);
+//     } finally {
+//       setIsLoading(false);
+//     }
+//   };
+
+//   return (
+//     <footer className="bg-lime2/5 text-white py-14 px-6 lg:px-20 ">
+//       <div className="lg:w-[94%] mx-auto w-full">
+//         <div className="container mx-auto flex flex-col justify-between lg:flex-row">
+//           {/* Text Content */}
+//           <div className="text-content lg:w-1/2 flex flex-col justify-center">
+//             <h1 className="text-2xl sm:text-[1.5rem] md:text-4xl font-semibold mb-4 leading-tight frank">
+//               Everything You Need to Navigate the Uranium Market – All in One
+//               Place
+//             </h1>
+//             <p className="text-xs sm:text-[13px] md:text-[14.5px] mb-8 text-white/60 font-light">
+//               With demand for clean energy on the rise, many investors are
+//               looking for the next big opportunity in uranium. We're here to
+//               help. Sign up to receive our best insights and updates every week.
+//             </p>
+
+//             {/* Email Subscription Form */}
+//             <form
+//               onSubmit={handleSubmit}
+//               className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0"
+//             >
+//               <input
+//                 type="email"
+//                 placeholder="E-mail address"
+//                 className="p-4 py-2 rounded-l-sm w-full sm:w-72 border border-lime2 bg-transparent text-white placeholder-white/45 placeholder:font-light focus:outline-none  focus:ring-lime2 h-10"
+//                 value={email}
+//                 onChange={(e) => setEmail(e.target.value)}
+//                 required
+//               />
+//               <button
+//                 type="submit"
+//                 disabled={isLoading}
+//                 className={`h-10 px-6 rounded-r-sm bg-lime2 text-black1 ${
+//                   isLoading ? "cursor-not-allowed opacity-50" : ""
+//                 }`}
+//               >
+//                 {isLoading ? "Subscribing..." : "Sign Up Free"}
+//               </button>
+//             </form>
+
+//             {/* Privacy Policy Text */}
+//             <p className="w-full md:w-[90%] text-xs sm:text-[13px] md:text-sm mt-7 text-white/60 font-light">
+//               By entering your email, you will begin receiving occasional
+//               marketing messages. You can unsubscribe at any time.{" "}
+//               <a href="#" className="underline">
+//                 Privacy policy
+//               </a>
+//               .
+//             </p>
+
+//             {message && <p className="mt-4 text-zinc-300">{message}</p>}
+//           </div>
+
+//           {/* Image Content */}
+//           <div className="image-content mt-10 lg:mt-0 lg:w-[35%] flex overflow-hidden">
+//             <img
+//               src={img}
+//               alt="Phone with email example"
+//               className="max-w-xs lg:max-w-sm scale-[] mt- object-cover w-full h-full object-top"
+//             />
+//           </div>
+//         </div>
+//       </div>
+//     </footer>
+//   );
+// };
+
+// export default Footer;
+
+
+// footer with mockup light theme  =================================================================================================================================================================================================================================================================
+
+
 import { useState } from "react";
 import axios from "axios";
 import img from "../assets/news-mobile2.png"
@@ -286,8 +388,8 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-lime2/5 text-white py-14 px-6 lg:px-20 ">
-      <div className="lg:w-[94%] mx-auto w-full">
+    <footer className="bg-gray-100 text-black1 py-14 px-6 md:px-10 ">
+      <div className="lg:w-[96%] mx-auto w-full">
         <div className="container mx-auto flex flex-col justify-between lg:flex-row">
           {/* Text Content */}
           <div className="text-content lg:w-1/2 flex flex-col justify-center">
@@ -295,7 +397,7 @@ const Footer = () => {
               Everything You Need to Navigate the Uranium Market – All in One
               Place
             </h1>
-            <p className="text-xs sm:text-[13px] md:text-[14.5px] mb-8 text-white/60 font-light">
+            <p className="text-xs sm:text-[13px] md:text-[14.5px] mb-8 text-black1/70 font-normal">
               With demand for clean energy on the rise, many investors are
               looking for the next big opportunity in uranium. We're here to
               help. Sign up to receive our best insights and updates every week.
@@ -309,7 +411,7 @@ const Footer = () => {
               <input
                 type="email"
                 placeholder="E-mail address"
-                className="p-4 py-2 rounded-l-sm w-full sm:w-72 border border-lime2 bg-transparent text-white placeholder-white/45 placeholder:font-light focus:outline-none  focus:ring-lime2 h-10"
+                className="p-4 py-2 rounded-l-sm w-full sm:w-72 border border-green2 bg-transparent text-black1 placeholder-black1/75 placeholder:font-light focus:outline-none  focus:ring-green2 h-10"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -317,7 +419,7 @@ const Footer = () => {
               <button
                 type="submit"
                 disabled={isLoading}
-                className={`h-10 px-6 rounded-r-sm bg-lime2 text-black1 ${
+                className={`h-10 px-6 rounded-r-sm bg-green2 text-white font-light frank text-[14px] ${
                   isLoading ? "cursor-not-allowed opacity-50" : ""
                 }`}
               >
@@ -326,7 +428,7 @@ const Footer = () => {
             </form>
 
             {/* Privacy Policy Text */}
-            <p className="w-full md:w-[90%] text-xs sm:text-[13px] md:text-sm mt-7 text-white/60 font-light">
+            <p className="w-full md:w-[90%] text-xs sm:text-[13px] md:text-sm mt-7 text-black1/70 font-normal">
               By entering your email, you will begin receiving occasional
               marketing messages. You can unsubscribe at any time.{" "}
               <a href="#" className="underline">

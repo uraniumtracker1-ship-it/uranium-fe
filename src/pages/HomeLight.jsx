@@ -9,6 +9,7 @@ import HomeLPressRelease from "../components/HomeLPressRelease";
 import HomeLStockNews from "../components/HomeLStockNews";
 import HomeLPopularTools from "../components/HomeLPopularTools";
 import HomeLMoreInvestingTools from "../components/HomeLMoreInvestingTools";
+import Footer from "../components/Footer";
 
 const HomeLight = () => {
   const { pricesData, loading, error } = useContext(HomeContext);
@@ -29,17 +30,22 @@ const HomeLight = () => {
       {/* 2 divs  */}
       <div className="flex justify-between px-3 md:px-12">
         {/* news sec */}
-        <div className="w-full min-h-[80vh] md:w-[64%] flex flex-col gap-y-10">
+        <div className="w-full min-h-[80vh] md:w-[64%] flex flex-col gap-y-16">
           <HomeLLatestUraniumNews />
           <HomeLPressRelease />
           <HomeLStockNews />
         </div>
 
         {/* cards sec  */}
-        <div className="w-full min-h-[70vh] md:w-[30%] flex flex-col gap-y-10">
+        <div className="w-full min-h-[70vh] md:w-[30%] flex flex-col gap-y-16">
           <HomeLPopularTools />
           <HomeLMoreInvestingTools />
         </div>
+      </div>
+
+      {/* footer  */}
+      <div className="mt-32">
+        <Footer />
       </div>
     </div>
   );
