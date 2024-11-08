@@ -29,16 +29,16 @@ const HomeLight = () => {
       <HomeHero homeData={pricesData} />
 
       {/* 2 divs  */}
-      <div className="flex justify-between px-3 md:px-12 mt-24">
+      <div className="flex flex-col md:flex-row justify-between px-3 md:px-12 mt-24">
         {/* news sec */}
-        <div className="w-full min-h-[80vh] md:w-[64%] flex flex-col gap-y-24">
+        <div className="w-full md:w-[64%] flex flex-col gap-y-24">
           <HomeLLatestUraniumNews />
           <HomeLPressRelease />
           <HomeLStockNews />
         </div>
 
         {/* cards sec  */}
-        <div className="w-full min-h-[70vh] md:w-[30%] flex flex-col gap-y-20">
+        <div className="w-full md:w-[30%] flex flex-col gap-y-20">
           <HomeLPopularTools />
           <HomeLMoreInvestingTools />
           <HomeLAdvertis />
