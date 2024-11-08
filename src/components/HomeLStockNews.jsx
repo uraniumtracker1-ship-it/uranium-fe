@@ -1,23 +1,153 @@
-import React from 'react'
+// import React from 'react'
 
-const HomeLStockNews = () => {
+// const HomeLStockNews = () => {
+//   return (
+//     <div>
+//       {/* heading  */}
+//       <div className="flex justify-between border-b border-black1/20 pb-2 mb-6 lg:mb-12">
+//         <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold  text-black1/80 capitalize ">
+//           Uranium Stock News
+//         </h2>
+
+//         <a
+//           href="#"
+//           className="text-green hover:text-green2 text-sm font-bold frank"
+//         >
+//           view all &nbsp; >
+//         </a>
+//       </div>
+//     </div>
+//   )
+// }
+
+// export default HomeLStockNews
+
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import Loader from "./Loader";
+
+const NewsStockNews = () => {
+  const [newsData, setNewsData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  // Function to format date
+  const formatDate = (dateString) => {
+    const options = { year: "numeric", month: "short", day: "numeric" };
+    return new Date(dateString).toLocaleDateString("en-US", options);
+  };
+
+  // Fetch data from API
+  useEffect(() => {
+    const fetchNewsData = async () => {
+      try {
+        const response = await fetch(
+          "https://web-production-d96b.up.railway.app/api/stocknews/"
+        );
+        if (!response.ok) {
+          throw new Error("Failed to fetch news data");
+        }
+        const data = await response.json();
+        setNewsData(data);
+      } catch (err) {
+        console.error("Error fetching news data:", err);
+        setError("Unable to load news data. Please try again later.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchNewsData();
+  }, []);
+
+  if (error) {
+    return (
+      <div className="pb-28 md:mt-5 w-full text-center text-red-500">
+        <h2 className="text-lg font-semibold">{error}</h2>
+      </div>
+    );
+  }
+
+  if (loading) {
+    return <Loader />;
+  }
+
+  if (!newsData || newsData.length === 0) {
+    return (
+      <div className="pb-28 md:mt-5 w-full text-center text-white">
+        <h2 className="text-lg font-semibold">No Stock News Available</h2>
+      </div>
+    );
+  }
+
   return (
     <div>
-      {/* heading  */}
-      <div className="flex justify-between border-b border-black1/20 pb-2 mb-6 lg:mb-12">
-        <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold  text-black1/80 capitalize ">
+      {/* Heading */}
+      <div className="flex justify-between border-b border-black/20 pb-2 mb-6 lg:mb-6">
+        <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
           Uranium Stock News
         </h2>
-
         <a
           href="#"
           className="text-green hover:text-green2 text-sm font-bold frank"
         >
-          view all &nbsp; >
+          view all &nbsp; &gt;
         </a>
       </div>
-    </div>
-  )
-}
 
-export default HomeLStockNews
+      {/* News Layout */}
+      <div className="grid grid-cols-1 md:grid-cols-8 gap-6">
+        {/* Featured News on the left, spanning 4 columns */}
+        <div className="col-span-4">
+          {newsData[0] && (
+            <div className="overflow-hidden hover:underline">
+              <Link to={`/news/stocknews/${newsData[0].id}`}>
+                <img
+                  src={newsData[0].image_url || "/placeholder.jpg"}
+                  alt={newsData[0].title}
+                  className="w-full h-[300px] object-cover rounded-md"
+                />
+                <div className="pt-4">
+                  <h3 className="text-[18px] leading-tight mb-2 frank hover:underline">
+                    {newsData[0].title}
+                  </h3>
+                  <div className="text-[14px] text-black1/60 space-x-2 frank">
+                    <span>{formatDate(newsData[0].publish_date)}</span>
+                    <span>|</span>
+                    <span>{newsData[0].publisher}</span>
+                  </div>
+                </div>
+              </Link>
+            </div>
+          )}
+        </div>
+
+        {/* Vertical List of Smaller News on the right, spanning 4 columns */}
+        <div className="col-span-4 space-y-6">
+          {newsData.slice(1, 5).map((newsItem) => (
+            <div
+              key={newsItem.id}
+              className="flex items-center overflow-hidden hover:underline"
+            >
+              <Link to={`/news/stocknews/${newsItem.id}`} className="flex">
+                <div>
+                  <h3 className="text-[15px] leading-tight mb-1 frank">
+                    {newsItem.title.length > 90
+                      ? `${newsItem.title.slice(0, 90)}...`
+                      : newsItem.title}
+                  </h3>
+                  <div className="text-[12px] text-black1/60 frank">
+                    {formatDate(newsItem.publish_date)}
+                    <div className="border-b border-gray-300 pt-4"></div>
+                  </div>
+                </div>
+              </Link>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default NewsStockNews;
