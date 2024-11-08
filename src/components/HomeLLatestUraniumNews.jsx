@@ -31,7 +31,7 @@ const HomeLatestUraniumNews = () => {
 
   return (
     <div>
-      {/* Heading section from HomeLLatestUraniumNews */}
+      {/* Heading section */}
       <div className="flex justify-between border-b border-black1/20 pb-2 mb-6 lg:mb-4">
         <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
           Latest Uranium News
@@ -51,7 +51,7 @@ const HomeLatestUraniumNews = () => {
           {/* Featured News on the left, spanning 4 columns */}
           <div className="col-span-4">
             {newsData[0] && (
-              <div className="overflow-hidden">
+              <div className="overflow-hidden hover:underline">
                 <a href={`/news/${newsData[0].site_name}/${newsData[0].id}`}>
                   <img
                     src={newsData[0].image_url}
@@ -59,7 +59,7 @@ const HomeLatestUraniumNews = () => {
                     className="w-full h-[300px] object-cover rounded-md"
                   />
                   <div className="pt-4">
-                    <h3 className="text-[18px]  leading-tight mb-2  frank hover:underline">
+                    <h3 className="text-[18px] leading-tight mb-2 frank hover:underline">
                       {newsData[0].title}
                     </h3>
                     <div className="text-[14px] text-black1/60 space-x-2 frank">
@@ -74,11 +74,11 @@ const HomeLatestUraniumNews = () => {
           </div>
 
           {/* Vertical List of Smaller News on the right, spanning 4 columns */}
-          <div className="col-span-4 space-y-4">
+          <div className="col-span-4 space-y-6">
             {newsData.slice(1, 5).map((newsItem) => (
               <div
                 key={newsItem.id}
-                className="flex items-center overflow-hidden"
+                className="flex items-center overflow-hidden hover:underline"
               >
                 <a
                   href={`/news/${newsItem.site_name}/${newsItem.id}`}
@@ -90,11 +90,13 @@ const HomeLatestUraniumNews = () => {
                     className="w-28 h-18 object-cover rounded-md"
                   />
                   <div className="pl-5">
-                    <h3 className="text-[15px] leading-tight mb-1  hover:underline frank">
-                      {newsItem.title.length > 90
-                        ? `${newsItem.title.slice(0, 90)}...`
-                        : newsItem.title}
-                    </h3>
+                    <div className="">
+                      <h3 className="text-[15px] leading-tight mb-1 frank">
+                        {newsItem.title.length > 90
+                          ? `${newsItem.title.slice(0, 90)}...`
+                          : newsItem.title}
+                      </h3>
+                    </div>
                     <div className="text-[12px] text-black1/60 frank">
                       {formatDate(newsItem.publish_date)}
                     </div>
