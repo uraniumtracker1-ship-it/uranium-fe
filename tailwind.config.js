@@ -9,6 +9,8 @@ export default {
         lime2: "#27ecab",
         black: "#19310B",
         black1: "black",
+        green: "#25a66a",
+        green2: "#1c7d50",
       },
     },
   },
