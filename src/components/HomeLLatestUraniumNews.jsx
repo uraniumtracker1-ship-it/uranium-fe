@@ -1,23 +1,112 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+import Loader from "./Loader";
 
-const HomeLLatestUraniumNews = () => {
+const HomeLatestUraniumNews = () => {
+  const [newsData, setNewsData] = useState(null);
+
+  useEffect(() => {
+    const fetchNewsData = async () => {
+      try {
+        const response = await fetch(
+          "https://web-production-d96b.up.railway.app/api/news-articles/?limit=30"
+        );
+        const data = await response.json();
+        setNewsData(data);
+      } catch (error) {
+        console.error("Error fetching news data:", error);
+      }
+    };
+
+    fetchNewsData();
+  }, []);
+
+  const formatDate = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+  };
+
   return (
     <div>
-      {/* heading  */}
-      <div className="flex justify-between border-b border-black1/20 pb-2 mb-6 lg:mb-12">
-        <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold  text-black1/80 capitalize ">
+      {/* Heading section from HomeLLatestUraniumNews */}
+      <div className="flex justify-between border-b border-black1/20 pb-2 mb-6 lg:mb-4">
+        <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
           Latest Uranium News
         </h2>
-
         <a
           href="#"
           className="text-green hover:text-green2 text-sm font-bold frank"
         >
-          view all &nbsp; >
+          view all &nbsp; &gt;
         </a>
       </div>
+
+      {!newsData ? (
+        <Loader />
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-8 gap-6">
+          {/* Featured News on the left, spanning 4 columns */}
+          <div className="col-span-4">
+            {newsData[0] && (
+              <div className="overflow-hidden">
+                <a href={`/news/${newsData[0].site_name}/${newsData[0].id}`}>
+                  <img
+                    src={newsData[0].image_url}
+                    alt={newsData[0].title}
+                    className="w-full h-[300px] object-cover rounded-md"
+                  />
+                  <div className="pt-4">
+                    <h3 className="text-[18px] font-bold leading-tight mb-2 text-black1/80 frank hover:underline">
+                      {newsData[0].title}
+                    </h3>
+                    <div className="text-[14px] text-black1/60 space-x-2 frank">
+                      <span>{formatDate(newsData[0].publish_date)}</span>
+                      <span>|</span>
+                      <span>{newsData[0].publisher}</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            )}
+          </div>
+
+          {/* Vertical List of Smaller News on the right, spanning 4 columns */}
+          <div className="col-span-4 space-y-4">
+            {newsData.slice(1, 5).map((newsItem) => (
+              <div
+                key={newsItem.id}
+                className="flex items-center overflow-hidden"
+              >
+                <a
+                  href={`/news/${newsItem.site_name}/${newsItem.id}`}
+                  className="flex"
+                >
+                  <img
+                    src={newsItem.image_url}
+                    alt={newsItem.title}
+                    className="w-28 h-18 object-cover rounded-md"
+                  />
+                  <div className="pl-5">
+                    <h3 className="text-[15px] font-bold leading-tight mb-1 text-black1/80 hover:underline frank">
+                      {newsItem.title.length > 90
+                        ? `${newsItem.title.slice(0, 90)}...`
+                        : newsItem.title}
+                    </h3>
+                    <div className="text-[12px] text-black1/60 frank">
+                      {formatDate(newsItem.publish_date)}
+                    </div>
+                  </div>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
 
-export default HomeLLatestUraniumNews;
+export default HomeLatestUraniumNews;
