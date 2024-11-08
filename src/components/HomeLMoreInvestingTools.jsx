@@ -2,14 +2,14 @@ import React from "react";
 
 const options = [
   { label: "Uranium Company Screener", link: "/uranium-company-screener" },
-  { label: "Uranium Insider Screener", link: "/uranium-insider-screener" },
+  { label: "Uranium Insider Screener", link: "/investments?tab=insiderTransactions" },
   { label: "Popular Uranium Stocks", link: "/popular-uranium-stocks" },
-  { label: "Uranium ETF Holdings", link: "/uranium-etf-holdings" },
-  { label: "SPUT Tracker", link: "/sput-tracker" },
-  { label: "UTracker Indexes", link: "/utracker-indexes" },
+  { label: "Uranium ETF Holdings", link: "/investments?tab=etf" },
+  { label: "SPUT Tracker", link: "/investments?tab=sput" },
+  { label: "UTracker Indexes", link: "/investments" },
   { label: "Event Calender", link: "/calendar" },
   { label: "Uranium Reactors", link: "/data" },
-  { label: "Uranium Price", link: "/uranium-price" },
+  { label: "Uranium Price", link: "/investments" },
   { label: "Investment Case", link: "/investment-case" },
   { label: "Uranium 101", link: "/essentials" },
 ];
