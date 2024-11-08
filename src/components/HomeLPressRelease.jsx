@@ -1,26 +1,4 @@
-// import React from "react";
 
-// const HomeLPressRelease = () => {
-//   return (
-//     <div>
-//       {/* heading  */}
-//       <div className="flex justify-between border-b border-black1/20 pb-2 mb-6 lg:mb-12">
-//         <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold  text-black1/80 capitalize ">
-//           Uranium Company Press Release
-//         </h2>
-
-//         <a
-//           href="#"
-//           className="text-green hover:text-green2 text-sm font-bold frank"
-//         >
-//           view all &nbsp; >
-//         </a>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default HomeLPressRelease;
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Loader from "./Loader";
@@ -107,7 +85,7 @@ const HomeLPressRelease = () => {
                   className="w-full h-[300px] object-cover rounded-md"
                 />
                 <div className="pt-4">
-                  <h3 className="text-[18px] leading-tight mb-2 frank hover:underline">
+                  <h3 className="text-[18px] font-medium leading-tight mb-2 frank hover:underline">
                     {pressReleases[0].title}
                   </h3>
                   <div className="text-[14px] text-black1/60 space-x-2 frank">
@@ -130,7 +108,7 @@ const HomeLPressRelease = () => {
             >
               <Link to={`news/press-release/${release.id}`} className="flex">
                 <div className="">
-                  <h3 className="text-[15px] leading-tight mb-1 frank">
+                  <h3 className="text-[15px] leading-tight mb-1 frank font-medium">
                     {release.title.length > 90
                       ? `${release.title.slice(0, 90)}...`
                       : release.title}

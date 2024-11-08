@@ -59,7 +59,7 @@ const HomeLatestUraniumNews = () => {
                     className="w-full h-[300px] object-cover rounded-md"
                   />
                   <div className="pt-4">
-                    <h3 className="text-[18px] leading-tight mb-2 frank hover:underline">
+                    <h3 className="text-[18px] font-medium leading-tight mb-2 frank hover:underline">
                       {newsData[0].title}
                     </h3>
                     <div className="text-[14px] text-black1/60 space-x-2 frank">
@@ -91,7 +91,7 @@ const HomeLatestUraniumNews = () => {
                   />
                   <div className="pl-5">
                     <div className="">
-                      <h3 className="text-[15px] leading-tight mb-1 frank">
+                      <h3 className="text-[15px] leading-tight mb-1 frank font-medium">
                         {newsItem.title.length > 90
                           ? `${newsItem.title.slice(0, 90)}...`
                           : newsItem.title}
