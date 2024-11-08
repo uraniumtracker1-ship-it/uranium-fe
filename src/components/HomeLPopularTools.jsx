@@ -11,7 +11,7 @@ const HomeLPopularTools = () => {
         </h2>
 
         <a
-          href="#"
+          href="/investments"
           className="text-green hover:text-green2 text-sm font-bold frank"
         >
           view all &nbsp; >
