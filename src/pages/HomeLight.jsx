@@ -15,6 +15,8 @@ import HomeLHero from "../components/HomeLHero";
 import Marquee from "../components/Marquee";
 import HomeLIntradayReturn from "../components/HomeLIntradayReturn";
 import HomeLUraniumTrackerDashboard from "../components/HomeLUraniumTrackerDashboard";
+import HomeLNewsCardCarousel from "../components/HomeLNewsCardCarousel";
+import HomeLUraniumTrackerRecommends from "../components/HomeLUraniumTrackerRecommends";
 
 const HomeLight = () => {
   const { pricesData, uraniumStocksLatestData, loading, error } =
@@ -51,7 +53,34 @@ const HomeLight = () => {
         </div>
       </div>
 
+      <div className="flex flex-col md:flex-row justify-between px-3 md:px-12 mt-24">
+        {/* news sec */}
+        <div className="w-full md:w-[63%] flex flex-col">
+          <div className="flex items-center space-x-4">
+            <h2 className="text-xl md:text-2xl font-bold text-gray-800 frank">
+              Uranium Tracker Recommends
+            </h2>
+            <div className="w-1/4 h-2 bg-green"></div>{" "}
+            {/* Green Border Line with 50% width */}
+          </div>
+          <HomeLUraniumTrackerRecommends />
+        </div>
+
+        {/* cards sec  */}
+        <div className="w-full md:w-[27%] flex flex-col gap-y-20"></div>
+      </div>
+
       <div className="px-3 md:px-12 mt-20">
+        <div className="mb-28">
+          <div className="flex items-center space-x-4">
+            <h2 className="text-xl md:text-2xl font-bold text-gray-800 frank">
+              The Nuclear Revolution
+            </h2>
+            <div className="w-1/4 h-2 bg-green"></div>{" "}
+            {/* Green Border Line with 50% width */}
+          </div>
+          <HomeLNewsCardCarousel />
+        </div>
         <HomeLUraniumTrackerDashboard />
       </div>
 
