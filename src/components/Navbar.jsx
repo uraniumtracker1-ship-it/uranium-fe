@@ -181,7 +181,6 @@
 
 // export default Navbar;
 
-
 import { useState, useEffect, useRef, useCallback } from "react";
 import gsap from "gsap";
 import { NavLink, useNavigate, useLocation } from "react-router-dom"; // Import useLocation
@@ -291,7 +290,7 @@ const Navbar = () => {
   useEffect(() => {
     const handleScroll = () => {
       // Set isScrolled to true if the user scrolls beyond 70vh
-      setIsScrolled(window.scrollY > window.innerHeight * 0.7);
+      setIsScrolled(window.scrollY > window.innerHeight * 0.3);
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -307,13 +306,13 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-[10000] py-5 px-4 md:px-12 flex justify-between items-center transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-[10000] py-4 px-4 md:px-12 flex justify-between items-center transition-all duration-300 ${
         location.pathname === "/" && !isScrolled ? "bg-black1/0" : "bg-black1"
       }`}
     >
       <a href="/">
         <img
-          className="w-auto h-12 pl-5 scale-[1.6]"
+          className="w-auto h-12 pl-5 scale-[1.5]"
           src={logo}
           alt="Uranium Tracker"
         />
@@ -333,7 +332,7 @@ const Navbar = () => {
           isMenuOpen ? "" : "hidden"
         } md:flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-7 absolute md:relative top-full left-0 right-0 bg-black1 md:bg-transparent pb-4 md:pb-0 shadow-md md:shadow-none w-full md:w-auto`}
       >
-        <ul className="lato text-white tracking-wide capitalize text-[16.2px] pl-10 md:pl-0 mb-4 md:mb-0 font-light flex flex-col md:flex-row gap-y-2 md:gap-y-0 md:gap-x-5 w-full md:w-auto">
+        <ul className="lato text-white tracking-wide capitalize text-[16px] pl-10 md:pl-0 mb-4 md:mb-0 font-light flex flex-col md:flex-row gap-y-2 md:gap-y-0 md:gap-x-5 w-full md:w-auto">
           <NavLink
             to="/"
             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
