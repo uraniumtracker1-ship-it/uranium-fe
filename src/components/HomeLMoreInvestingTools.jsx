@@ -31,7 +31,7 @@ const HomeLMoreInvestingTools = () => {
       </div>
 
       {/* tabs */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1">
         {options.map((option, index) => (
           <a
             key={index}
