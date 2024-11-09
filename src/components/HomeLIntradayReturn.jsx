@@ -31,7 +31,7 @@ const HomeLIntradayReturn = () => {
           </tr>
         </thead>
         <tbody>
-          {stockData.slice(0, 10).map((stock) => (
+          {stockData.slice(0, 8).map((stock) => (
             <tr key={stock.ticker} className="border-b border-gray-200">
               <td className="py-2">
                 <div>
