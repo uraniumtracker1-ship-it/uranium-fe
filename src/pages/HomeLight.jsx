@@ -20,6 +20,7 @@ import HomeLUraniumTrackerRecommends from "../components/HomeLUraniumTrackerReco
 import HomeLTableInsiderTransaction from "../components/HomeLTableInsiderTransaction";
 import HomeInsiderTransactions from "../components/HomeInsiderTransactions";
 import HomeLAdBSD1 from "../components/HomeLAdBSD1";
+import HomeLMostActiveByDollarVolume from "../components/HomeLMostActiveByDollarVolume";
 
 const HomeLight = () => {
   const { pricesData, uraniumStocksLatestData, loading, error } =
@@ -109,8 +110,9 @@ const HomeLight = () => {
           <HomeLUraniumTrackerRecommends />
         </div>
 
-        {/* 3 tables sec  */}
-        <div className="w-full md:w-[28%] flex flex-col gap-y-20"></div>
+        <div className="w-full md:w-[28%] flex flex-col gap-y-20">
+          <HomeLMostActiveByDollarVolume />
+        </div>
       </div>
 
       <div className="px-3 md:px-12 mt-20">
