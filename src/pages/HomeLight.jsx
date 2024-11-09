@@ -57,10 +57,10 @@ const HomeLight = () => {
         {/* news sec */}
         <div className="w-full md:w-[63%] flex flex-col">
           <div className="flex items-center space-x-4">
-            <h2 className="text-xl md:text-2xl font-bold text-gray-800 frank">
+            <h2 className="text-xl md:text-2xl w-[610px] font-bold text-gray-800 frank">
               Uranium Tracker Recommends
             </h2>
-            <div className="w-1/4 h-2 bg-green"></div>{" "}
+            <div className="w-full h-[4px] rounded-lg bg-green/70"></div>{" "}
             {/* Green Border Line with 50% width */}
           </div>
           <HomeLUraniumTrackerRecommends />
