@@ -18,7 +18,7 @@ import HomeLUraniumTrackerDashboard from "../components/HomeLUraniumTrackerDashb
 import HomeLNewsCardCarousel from "../components/HomeLNewsCardCarousel";
 import HomeLUraniumTrackerRecommends from "../components/HomeLUraniumTrackerRecommends";
 import HomeLTableInsiderTransaction from "../components/HomeLTableInsiderTransaction";
-import HomeInsiderTransactions from "../components/HomeInsiderTransactions"
+import HomeInsiderTransactions from "../components/HomeInsiderTransactions";
 import HomeLAdBSD1 from "../components/HomeLAdBSD1";
 
 const HomeLight = () => {
@@ -44,7 +44,7 @@ const HomeLight = () => {
         <div className="w-full md:w-[65%] flex flex-col gap-y-24">
           <HomeLLatestUraniumNews />
           <HomeLPressRelease />
-          <HomeLTableInsiderTransaction/>
+          <HomeLTableInsiderTransaction />
           <HomeLStockNews />
         </div>
 
@@ -52,9 +52,47 @@ const HomeLight = () => {
         <div className="w-full md:w-[28%] flex flex-col gap-y-[3.8rem]">
           <HomeLIntradayReturn />
           <HomeLPopularTools />
-          <HomeLAdBSD1/>
+          <HomeLAdBSD1 />
           <HomeLMoreInvestingTools />
           <HomeLAdvertis />
+        </div>
+      </div>
+
+      {/* 3 tables sec  */}
+      <div className="w-full px-3 md:px-12 mt-24">
+        <div className="w-full flex justify-between bg-gradient-to-b from-green/10 to-green/5 p-8">
+          {/* table 1  */}
+          <div className="w-full md:w-[32%] py-8 p-5 rounded-lg bg-white">
+            <div className="pb-2 mb-4">
+              <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
+                Most Popular Uranium Stocks Intraday %
+              </h2>
+              <p className="my-2 w-10 rounded-md h-1 bg-green/90"> </p>
+            </div>
+            <HomeLIntradayReturn />
+          </div>
+
+          {/* table 2  */}
+          <div className="w-full md:w-[32%] py-8 p-5 rounded-lg bg-white">
+            <div className="pb-2 mb-4">
+              <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
+                North American Uranium Stocks Intraday %
+              </h2>
+              <p className="my-2 w-10 rounded-md h-1 bg-green/90"> </p>
+            </div>
+            <HomeLIntradayReturn />
+          </div>
+
+          {/* table 3  */}
+          <div className="w-full md:w-[32%] py-8 p-5 rounded-lg bg-white">
+            <div className="pb-2 mb-4">
+              <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
+                ASX Uranium Stocks Intraday %
+              </h2>
+              <p className="my-2 w-10 rounded-md h-1 bg-green/90"> </p>
+            </div>
+            <HomeLIntradayReturn />
+          </div>
         </div>
       </div>
 
@@ -72,9 +110,7 @@ const HomeLight = () => {
         </div>
 
         {/* 3 tables sec  */}
-        <div className="w-full md:w-[27%] flex flex-col gap-y-20">
-
-        </div>
+        <div className="w-full md:w-[28%] flex flex-col gap-y-20"></div>
       </div>
 
       <div className="px-3 md:px-12 mt-20">
