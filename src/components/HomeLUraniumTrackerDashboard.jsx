@@ -66,7 +66,7 @@ const HomeLUraniumTrackerDashboard = () => {
               to={feature.link}
               className="group hover:no-underline"
             >
-              <div className="bg-white p-6 rounded-lg shadow-sm flex flex-col justify-between h-full transition-all duration-300 hover:shadow-md hover:-translate-y-1">
+              <div className="bg-white p-6 rounded-lg shadow-md flex flex-col justify-between h-full transition-all duration-300  hover:-translate-y-1">
                 <div>
                   <div className="flex justify-center mb-4 bg-blue-50 rounded-full w-14 h-14 mx-auto items-center group-hover:bg-green-50 transition-colors">
                     {feature.icon}
