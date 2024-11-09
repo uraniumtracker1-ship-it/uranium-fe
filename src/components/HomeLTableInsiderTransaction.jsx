@@ -13,7 +13,7 @@ const HomeLTableInsiderTransaction = () => {
       try {
         const response = await fetch(
           // "https://web-production-d96b.up.railway.app/api/insider-transactions/"
-          "https://web-production-d96b.up.railway.app/api/insider-transactions/?limit=5"
+          "https://web-production-d96b.up.railway.app/api/insider-transactions/"
         ); // Replace with your API endpoint
         if (!response.ok) {
           throw new Error("Failed to fetch data");
@@ -45,7 +45,7 @@ const HomeLTableInsiderTransaction = () => {
         </h2>
 
         <a
-          href="#"
+          href="/investments?tab=insiderTransactions"
           className="text-green hover:text-green2 text-sm font-bold frank"
         >
           view more &nbsp; >

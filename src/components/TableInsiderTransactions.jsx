@@ -192,7 +192,7 @@ const TableInsiderTransactions = ({ homeData, rows }) => {
   return (
     <div className="w-full" id="uranium-table-section">
       <div id="uranium-compo" className="overflow-x-auto bg-white">
-        <table className="w-full uranium-stocks-table min-w-[600px] mb-8">
+        <table className="w-full uranium-stocks-table min-w-[600px]">
           <thead className="bg-green/10 text-black1/70 border- border-gray-200">
             <tr>
               {[
