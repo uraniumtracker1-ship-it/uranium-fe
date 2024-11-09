@@ -56,7 +56,7 @@ const HomeLight = () => {
       </div>
 
       {/* footer  */}
-      <div className="mt-32">
+      <div className="mt-28">
         <Footer />
       </div>
     </div>
