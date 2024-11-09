@@ -14,6 +14,7 @@ import HomeLAdvertis from "../components/HomeLAdvertis";
 import HomeLHero from "../components/HomeLHero";
 import Marquee from "../components/Marquee";
 import HomeLIntradayReturn from "../components/HomeLIntradayReturn";
+import HomeLUraniumTrackerDashboard from "../components/HomeLUraniumTrackerDashboard";
 
 const HomeLight = () => {
   const { pricesData, uraniumStocksLatestData, loading, error } =
@@ -48,6 +49,10 @@ const HomeLight = () => {
           <HomeLMoreInvestingTools />
           <HomeLAdvertis />
         </div>
+      </div>
+
+      <div className="px-3 md:px-12 mt-20">
+        <HomeLUraniumTrackerDashboard />
       </div>
 
       {/* footer  */}
