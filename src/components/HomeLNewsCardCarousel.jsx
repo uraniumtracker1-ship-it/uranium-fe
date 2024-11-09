@@ -57,7 +57,7 @@ const NewsGrid = () => {
         {newsData.map((news) => (
           <div
             key={news.id}
-            className="rounded-lg overflow-hidden border border-gray-300 hover:border-green-500 bg-white hover:bg-gray-50 transition-all duration-200 p-4 shadow-md hover:shadow-lg"
+            className="rounded-lg overflow-hidden border border-gray-300 hover:border-green-500 bg-white hover:bg-green/5 transition-all duration-200 p-4 shado"
           >
             <Link target="_blank" to={news.link} className="block">
               <div className="flex items-center justify-center text-gray-500 h-10 mb-3 pb-3 border-b border-gray-300">
