@@ -37,7 +37,7 @@ const HomeLatestUraniumNews = () => {
           Latest Uranium News
         </h2>
         <a
-          href="#"
+          href="/news/uranium-latest-news"
           className="text-green hover:text-green2 text-sm font-bold frank"
         >
           view all &nbsp; &gt;

@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Loader from "./Loader";
@@ -65,7 +64,7 @@ const NewsStockNews = () => {
           Uranium Stock News
         </h2>
         <a
-          href="#"
+          href="/news/uranium-stock-news"
           className="text-green hover:text-green2 text-sm font-bold frank"
         >
           view all &nbsp; &gt;
