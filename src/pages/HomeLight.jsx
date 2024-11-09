@@ -11,9 +11,12 @@ import HomeLPopularTools from "../components/HomeLPopularTools";
 import HomeLMoreInvestingTools from "../components/HomeLMoreInvestingTools";
 import Footer from "../components/Footer";
 import HomeLAdvertis from "../components/HomeLAdvertis";
+import HomeLHero from "../components/HomeLHero";
+import Marquee from "../components/Marquee";
 
 const HomeLight = () => {
-  const { pricesData, loading, error } = useContext(HomeContext);
+  const { pricesData, uraniumStocksLatestData, loading, error } =
+    useContext(HomeContext);
 
   if (loading) {
     return <Loader />;
@@ -24,9 +27,10 @@ const HomeLight = () => {
   }
   return (
     <div className="bg-white text-black1">
+      
       <Navbar />
-      {/* <Marquee homeData={uraniumStocksLatestData} /> */}
-      <HomeHero homeData={pricesData} />
+      <Marquee homeData={uraniumStocksLatestData} />
+      <HomeLHero homeData={pricesData} />
 
       {/* 2 divs  */}
       <div className="flex flex-col md:flex-row justify-between px-3 md:px-12 mt-24">
