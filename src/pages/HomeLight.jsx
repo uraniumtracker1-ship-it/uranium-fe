@@ -13,6 +13,7 @@ import Footer from "../components/Footer";
 import HomeLAdvertis from "../components/HomeLAdvertis";
 import HomeLHero from "../components/HomeLHero";
 import Marquee from "../components/Marquee";
+import HomeLIntradayReturn from "../components/HomeLIntradayReturn";
 
 const HomeLight = () => {
   const { pricesData, uraniumStocksLatestData, loading, error } =
@@ -27,7 +28,6 @@ const HomeLight = () => {
   }
   return (
     <div className="bg-white text-black1">
-      
       <Navbar />
       <Marquee homeData={uraniumStocksLatestData} />
       <HomeLHero homeData={pricesData} />
@@ -35,14 +35,15 @@ const HomeLight = () => {
       {/* 2 divs  */}
       <div className="flex flex-col md:flex-row justify-between px-3 md:px-12 mt-24">
         {/* news sec */}
-        <div className="w-full md:w-[64%] flex flex-col gap-y-24">
+        <div className="w-full md:w-[63%] flex flex-col gap-y-24">
           <HomeLLatestUraniumNews />
           <HomeLPressRelease />
           <HomeLStockNews />
         </div>
 
         {/* cards sec  */}
-        <div className="w-full md:w-[30%] flex flex-col gap-y-20">
+        <div className="w-full md:w-[27%] flex flex-col gap-y-20">
+          <HomeLIntradayReturn />
           <HomeLPopularTools />
           <HomeLMoreInvestingTools />
           <HomeLAdvertis />
