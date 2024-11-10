@@ -55,7 +55,7 @@ const HomeLatestUraniumNews = () => {
                 <a href={`/news/${newsData[0].site_name}/${newsData[0].id}`}>
                   <img
                     src={newsData[0].image_url}
-                    alt={newsData[0].title}
+                    alt="Article Image"
                     className="w-full h-[300px] object-cover rounded-md"
                   />
                   <div className="pt-4">
