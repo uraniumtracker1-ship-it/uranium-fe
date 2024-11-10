@@ -62,6 +62,7 @@ import UraniumPressReleaseNewsPage from "./pages/news_subpage/UraniumPressReleas
 import SputTracker from "./pages/investments_subpage/SputTracker";
 import Data1ForwardUrnm from "./pages/data_subpages/Data1ForwardUrnm";
 import HomeLight from "./pages/HomeLight";
+import NewsRelatedArticles from "./components/NewsRelatedArticles";
 
 const App = () => {
   useEffect(() => {
@@ -131,6 +132,11 @@ const App = () => {
           />
 
           <Route path="/news/:siteName/:id" element={<NewsPage />} />
+          <Route
+            path="/news/related-news/:siteName/:id"
+            element={<NewsPage />}
+          />
+
           <Route
             path="/news/press-release/:id"
             element={<PressReleasePage />}
@@ -316,7 +322,10 @@ const App = () => {
           <Route path="/signup" element={<SignUp />} />
           <Route path="/login" element={<LogIn />} />
           <Route path="/forgetpassword" element={<ForgotPassword />} />
-          <Route path="/verify-email/:uidb64/:token" element={<VerifyEmail />} />
+          <Route
+            path="/verify-email/:uidb64/:token"
+            element={<VerifyEmail />}
+          />
           <Route path="/profile" element={<Profile />} />
           <Route
             path="/videos"
