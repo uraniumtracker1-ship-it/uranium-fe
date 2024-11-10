@@ -16,7 +16,7 @@ const HomeLMostActiveByDollarVolume = () => {
 
   return (
     <div className="p-3 bg-white">
-      <div className="border-l-4 border-blue-500 pl-2 mb-3">
+      <div className="border-l-4 border-yellow-500 pl-2 mb-3">
         <div className="font-bold  text-gray-800">
           Most Active By Dollar Volume
         </div>
@@ -31,7 +31,7 @@ const HomeLMostActiveByDollarVolume = () => {
             key={stock.symbol}
             className={`flex items-center justify-between px-2 py-1.5 
               border border-gray-200 rounded
-              border-l-4 
+              border-l-[3px]
               ${
                 stock.change.startsWith("+")
                   ? "border-l-green"
