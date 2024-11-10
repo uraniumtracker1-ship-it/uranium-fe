@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Loader from "../components/Loader";
 import { Calendar, User } from "lucide-react"; // Importing icons
+import NewsRelatedArticles from "../components/NewsRelatedArticles";
 
 const NewsPage = () => {
   const { id, siteName } = useParams();
@@ -134,6 +135,8 @@ const NewsPage = () => {
             </div>
           </div>
         </div>
+        {/* Related Articles Section */}
+        <NewsRelatedArticles newsId={id} />
       </div>
       <Footer />
     </div>
