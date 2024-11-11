@@ -23,6 +23,7 @@ import HomeLAdBSD1 from "../components/HomeLAdBSD1";
 import HomeLMostActiveByDollarVolume from "../components/HomeLMostActiveByDollarVolume";
 import HomeLMostPopular from "./HomeLMostPopular";
 import HomeLUraniumSubstacks from "../components/HomeLUraniumSubstacks";
+import HomeLAdUraniumTracker from "../components/HomeLAdUraniumTracker";
 
 const HomeLight = () => {
   const { pricesData, uraniumStocksLatestData, loading, error } =
@@ -61,6 +62,7 @@ const HomeLight = () => {
           <HomeLAdvertis />
           {/* <div className="w-full h-[3px] bg-green rounded-md -mb-3"></div> */}
           <HomeLUraniumSubstacks/>
+          <HomeLAdUraniumTracker/>
         </div>
       </div>
 
