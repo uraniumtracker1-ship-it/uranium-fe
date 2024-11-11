@@ -66,7 +66,7 @@ const SignUp = () => {
           autoClose: 3000,
         });
 
-        navigate("/login");
+        navigate("/verifyemail");
       } catch (error) {
         console.error("Error signing up:", error);
         setErrors({
