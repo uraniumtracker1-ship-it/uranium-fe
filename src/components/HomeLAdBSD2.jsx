@@ -2,7 +2,7 @@ import React from "react";
 
 const HomeLAdBSD2 = () => {
   return (
-    <div className="flex justify-between gap-x-4 w-full rounded-lg p-3 py-5 border-[3px] border-green bg-green/5">
+    <div className="md:-mt-10 flex justify-between gap-x-4 w-full rounded-lg p-3 py-4 border-[3px] border-green bg-green/5">
       {/* Logo Section */}
       <div>
         <div className="text-7xl font-extrabold text-green2 frank">BSD</div>
@@ -16,7 +16,7 @@ const HomeLAdBSD2 = () => {
           exclusive quarterly letters and stock pitches.
         </p>
 
-        <ul className="text-yellow-500 font-semibold list-disc pl-4 mt-1 text-sm">
+        <ul className="text-yellow-500 list-disc pl-4 mt-1 text-[13px] font-semibold">
           <li>Explore a vast repository of hedge fund letters</li>
           <li>Receive tailored alerts</li>
           <li>insightful weekly roundups</li>
@@ -26,7 +26,7 @@ const HomeLAdBSD2 = () => {
         </p>
         <a
           href="#"
-          className="bg-yellow-500 px-4 py-2 text-white font-semibold text-sm rounded-md"
+          className="bg-yellow-500 px-4 py-2 text-white font-semibold text-[13px] rounded-md"
         >
           Learn More
         </a>
