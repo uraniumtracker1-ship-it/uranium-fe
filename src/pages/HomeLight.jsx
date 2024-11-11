@@ -24,6 +24,7 @@ import HomeLMostActiveByDollarVolume from "../components/HomeLMostActiveByDollar
 import HomeLMostPopular from "./HomeLMostPopular";
 import HomeLUraniumSubstacks from "../components/HomeLUraniumSubstacks";
 import HomeLAdUraniumTracker from "../components/HomeLAdUraniumTracker";
+import HomeLAdBSD2 from "../components/HomeLAdBSD2";
 
 const HomeLight = () => {
   const { pricesData, uraniumStocksLatestData, loading, error } =
@@ -50,7 +51,7 @@ const HomeLight = () => {
           <HomeLPressRelease />
           <HomeLTableInsiderTransaction />
           <HomeLStockNews />
-          <HomeLMostPopular/>
+          <HomeLMostPopular />
         </div>
 
         {/* right sec  */}
@@ -61,8 +62,8 @@ const HomeLight = () => {
           <HomeLMoreInvestingTools />
           <HomeLAdvertis />
           {/* <div className="w-full h-[3px] bg-green rounded-md -mb-3"></div> */}
-          <HomeLUraniumSubstacks/>
-          <HomeLAdUraniumTracker/>
+          <HomeLUraniumSubstacks />
+          <HomeLAdUraniumTracker />
         </div>
       </div>
 
@@ -117,7 +118,8 @@ const HomeLight = () => {
           <HomeLUraniumTrackerRecommends />
         </div>
 
-        <div className="w-full md:w-[28%] flex flex-col gap-y-20">
+        <div className="w-full md:w-[28%] flex flex-col gap-y-10">
+        <HomeLAdBSD2/>
           <HomeLMostActiveByDollarVolume />
         </div>
       </div>
