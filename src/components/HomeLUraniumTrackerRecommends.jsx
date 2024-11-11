@@ -83,16 +83,10 @@ const HomeLUraniumTrackerRecommends = () => {
             {/* Content Section */}
             <div className="pt-3 w-full">
               <h3 className="text-base font-semibold text-gray-900 mb-2">
-                {article.title.length > 60
-                  ? `${article.title.slice(0, 60)}...`
-                  : article.title}
+                {article.title}
               </h3>
               <div className="text-sm text-gray-600 mb-1">
-                {article.description
-                  ? article.description.length > 80
-                    ? `${article.description.slice(0, 80)}...`
-                    : article.description
-                  : null}
+                {article.description}
               </div>
               <div className="text-xs text-gray-500">
                 <span>{article.publisher}</span> |{" "}

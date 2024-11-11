@@ -119,7 +119,7 @@ const HomeLight = () => {
         </div>
 
         <div className="w-full md:w-[28%] flex flex-col gap-y-10">
-        <HomeLAdBSD2/>
+          <HomeLAdBSD2 />
           <HomeLMostActiveByDollarVolume />
         </div>
       </div>

@@ -15,7 +15,7 @@ const HomeLMostActiveByDollarVolume = () => {
   ];
 
   return (
-    <div className="p-3 bg-white">
+    <div className="mt-3 bg-white">
       <div className="border-l-4 border-yellow-500 pl-2 mb-3">
         <div className="font-bold  text-gray-800">
           Most Active By Dollar Volume
