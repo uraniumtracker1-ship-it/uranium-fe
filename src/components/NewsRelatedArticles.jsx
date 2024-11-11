@@ -53,7 +53,7 @@ const RelatedArticles = ({ newsId }) => {
   }
 
   return (
-    <div className="w-full h-full mb-28 overflow-x-hidden">
+    <div className="w-full h-full mb-28 overflow-x-hidden px-6 md:px-0">
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] font-medium text-white capitalize mb-6 lg:mb-8">
         <i className="ri-menu-4-fill text-lime1 text-xl mr-2"></i>
         Related Articles
@@ -73,7 +73,7 @@ const RelatedArticles = ({ newsId }) => {
             <img
               src={article.image_url || "default-image-url.jpg"}
               alt={article.title || "Related news"}
-              className="w-48 h-28 md:h-[120px] rounded-lg object-cover hover:opacity-80 transition-all duration-200"
+              className="w-full md:w-48 h-32 md:h-[120px] rounded-lg object-cover hover:opacity-80 transition-all duration-200"
               style={{ minWidth: "12rem" }}
             />
             <div className="mt-3 sm:mt-0 sm:ml-4 flex flex-col justify-between">
