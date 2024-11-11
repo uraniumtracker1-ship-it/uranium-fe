@@ -32,17 +32,7 @@ const uraniumPosts = [
     image:
       "https://dfstudio-d420.kxcdn.com/wordpress/wp-content/uploads/2019/06/digital_camera_photo-1080x675.jpg", // Replace with actual image URL
   },
-  {
-    id: 4,
-    category: "METALS AND MINERS",
-    title:
-      "(URANIUM) YELLOW CAKE CEO: Primary uranium supply WAY BEHIND rapidly growing demand!",
-    author: "READ THE ENTIRE MINING.COM ARTICLE HERE!",
-    readTime: "1 MIN READ",
-    date: "OCT 25",
-    image:
-      "https://dfstudio-d420.kxcdn.com/wordpress/wp-content/uploads/2019/06/digital_camera_photo-1080x675.jpg", // Replace with actual image URL
-  },
+ 
 ];
 
 const HomeLUraniumSubstacks = () => {

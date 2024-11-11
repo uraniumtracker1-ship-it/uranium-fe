@@ -2,7 +2,10 @@ import React from "react";
 
 const options = [
   { label: "Uranium Company Screener", link: "/investments" },
-  { label: "Uranium Insider Screener", link: "/investments?tab=insiderTransactions" },
+  {
+    label: "Uranium Insider Screener",
+    link: "/investments?tab=insiderTransactions",
+  },
   // { label: "Popular Uranium Stocks", link: "/popular-uranium-stocks" },
   { label: "Uranium ETF Holdings", link: "/investments?tab=etf" },
   { label: "SPUT Tracker", link: "/investments?tab=sput" },
