@@ -56,7 +56,7 @@ const RelatedArticles = ({ newsId }) => {
     <div className="w-full h-full mb-28 overflow-x-hidden px-6 md:px-0">
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] font-medium text-white capitalize mb-6 lg:mb-8">
         <i className="ri-menu-4-fill text-lime1 text-xl mr-2"></i>
-        Related Articles
+        Related News
       </h2>
 
       <div className="w-full flex justify-between flex-wrap text-white">
