@@ -62,7 +62,6 @@ import UraniumPressReleaseNewsPage from "./pages/news_subpage/UraniumPressReleas
 import SputTracker from "./pages/investments_subpage/SputTracker";
 import Data1ForwardUrnm from "./pages/data_subpages/Data1ForwardUrnm";
 import HomeLight from "./pages/HomeLight";
-import NewsRelatedArticles from "./components/NewsRelatedArticles";
 import ThankYou from "./pages/ThankYou";
 import EmailSent from "./pages/EmailSent";
 
@@ -143,7 +142,15 @@ const App = () => {
             path="/news/press-release/:id"
             element={<PressReleasePage />}
           />
+          <Route
+            path="/news/press-release-related-news/:id"
+            element={<PressReleasePage />}
+          />
           <Route path="/news/stocknews/:id" element={<StockNewsPage />} />
+          <Route
+            path="/news/stocks-related-news/:id"
+            element={<StockNewsPage />}
+          />
           {/* <Route
             path="/investments"
             element={
