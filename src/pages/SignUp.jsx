@@ -61,12 +61,15 @@ const SignUp = () => {
         });
 
         // Show success toast
-        toast.success("Signup successful! Please verify your email address to complete the registration.", {
-          position: "top-right",
-          autoClose: 3000,
-        });
+        // toast.success(
+        //   "Signup successful! Please verify your email address to complete the registration.",
+        //   {
+        //     position: "top-right",
+        //     autoClose: 3000,
+        //   }
+        // );
 
-        navigate("/verifyemail");
+        navigate("/emailsent");
       } catch (error) {
         console.error("Error signing up:", error);
         setErrors({
