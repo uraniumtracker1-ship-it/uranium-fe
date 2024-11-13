@@ -111,6 +111,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Loader from "../components/Loader";
 import { Calendar, User } from "lucide-react";
+import NewsStockRelatedArticles from "../components/NewsStocksRelatedArticles";
 
 const StockNewsPage = () => {
   const { id } = useParams();
@@ -256,6 +257,8 @@ const StockNewsPage = () => {
             </div>
           </div>
         </div>
+        {/* Related Articles Section */}
+        <NewsStockRelatedArticles newsId={id} />
       </div>
       <Footer />
     </div>
