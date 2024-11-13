@@ -360,6 +360,7 @@ import Footer from "../components/Footer";
 import Loader from "../components/Loader";
 import { FaArrowUp } from "react-icons/fa6";
 import { FaArrowDown } from "react-icons/fa";
+import NewsPressRRelatedArticles from "../components/NewsPressRRelatedArticles";
 
 const PressReleasePage = () => {
   const { id } = useParams();
@@ -634,6 +635,8 @@ const PressReleasePage = () => {
             </div>
           </div>
         </div>
+        {/* Related Articles Section */}
+        <NewsPressRRelatedArticles newsId={id} />
       </div>
       <Footer />
     </div>
