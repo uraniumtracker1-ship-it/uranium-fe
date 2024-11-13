@@ -64,6 +64,7 @@ import Data1ForwardUrnm from "./pages/data_subpages/Data1ForwardUrnm";
 import HomeLight from "./pages/HomeLight";
 import NewsRelatedArticles from "./components/NewsRelatedArticles";
 import ThankYou from "./pages/ThankYou";
+import EmailSent from "./pages/EmailSent";
 
 const App = () => {
   useEffect(() => {
@@ -321,7 +322,7 @@ const App = () => {
             }
           />
           <Route path="/signup" element={<SignUp />} />
-          <Route path="/verifyemail" element={<VerifyEmail />} />
+          <Route path="/emailsent" element={<EmailSent />} />
           <Route path="/thankyou" element={<ThankYou />} />
           <Route path="/login" element={<LogIn />} />
           <Route path="/forgetpassword" element={<ForgotPassword />} />
