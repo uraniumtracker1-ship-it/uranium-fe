@@ -10,7 +10,7 @@ const RelatedArticles = ({ newsId }) => {
     const fetchRelatedArticles = async () => {
       try {
         const response = await fetch(
-          `https://web-production-d96b.up.railway.app/api/nearest-press-release/${newsId}/`
+          `https://web-production-d96b.up.railway.app/api/nearest-articles/${newsId}/`
         );
         if (!response.ok) {
           throw new Error("Failed to fetch related articles data");
