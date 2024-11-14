@@ -5,6 +5,7 @@ const RelatedArticles = ({ newsId }) => {
   const [relatedArticles, setRelatedArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  console.log(newsId);
 
   useEffect(() => {
     const fetchRelatedArticles = async () => {
