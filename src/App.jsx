@@ -64,6 +64,7 @@ import Data1ForwardUrnm from "./pages/data_subpages/Data1ForwardUrnm";
 import HomeLight from "./pages/HomeLight";
 import ThankYou from "./pages/ThankYou";
 import EmailSent from "./pages/EmailSent";
+import SubstackPage from "./pages/SubstackDetailPage";
 
 const App = () => {
   useEffect(() => {
@@ -151,6 +152,8 @@ const App = () => {
             path="/news/stocks-related-news/:id"
             element={<StockNewsPage />}
           />
+
+          <Route path="/substacks/:id" element={<SubstackPage />} />
           {/* <Route
             path="/investments"
             element={
