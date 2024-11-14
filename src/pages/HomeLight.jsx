@@ -13,7 +13,9 @@ import Footer from "../components/Footer";
 import HomeLAdvertis from "../components/HomeLAdvertis";
 import HomeLHero from "../components/HomeLHero";
 import Marquee from "../components/Marquee";
-import HomeLIntradayReturn from "../components/HomeLIntradayReturn";
+import HomeLMostPopularIntradayReturn from "../components/HomeLMostPopularIntradayReturn";
+import HomeLNorthAmericanIntradayReturn from "../components/HomeLNorthAmericanIntradayReturn";
+import HomeLASXIntradayReturn from "../components/HomeLASXIntradayReturn";
 import HomeLUraniumTrackerDashboard from "../components/HomeLUraniumTrackerDashboard";
 import HomeLNewsCardCarousel from "../components/HomeLNewsCardCarousel";
 import HomeLUraniumTrackerRecommends from "../components/HomeLUraniumTrackerRecommends";
@@ -56,7 +58,7 @@ const HomeLight = () => {
 
         {/* right sec  */}
         <div className="w-full md:w-[28%] flex flex-col gap-y-[3.8rem]">
-          <HomeLIntradayReturn />
+          <HomeLMostPopularIntradayReturn />
           <HomeLPopularTools />
           <HomeLAdBSD1 />
           <HomeLMoreInvestingTools />
@@ -78,7 +80,7 @@ const HomeLight = () => {
               </h2>
               <p className="my-2 w-10 rounded-md h-1 bg-green/90"> </p>
             </div>
-            <HomeLIntradayReturn />
+            <HomeLMostPopularIntradayReturn />
           </div>
 
           {/* table 2  */}
@@ -89,7 +91,7 @@ const HomeLight = () => {
               </h2>
               <p className="my-2 w-10 rounded-md h-1 bg-green/90"> </p>
             </div>
-            <HomeLIntradayReturn />
+            <HomeLNorthAmericanIntradayReturn />
           </div>
 
           {/* table 3  */}
@@ -100,7 +102,7 @@ const HomeLight = () => {
               </h2>
               <p className="my-2 w-10 rounded-md h-1 bg-green/90"> </p>
             </div>
-            <HomeLIntradayReturn />
+            <HomeLASXIntradayReturn />
           </div>
         </div>
       </div>
