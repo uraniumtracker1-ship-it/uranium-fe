@@ -1,41 +1,30 @@
-import React from "react";
-
-const uraniumPosts = [
-  {
-    id: 1,
-    category: "EXCELSIOR PROSPERITY SUBSTACK",
-    title: "Commodity Global Expo - Gold, Silver, Copper, and Uranium",
-    author: "Excelsior Prosperity w/ Shad Marquitz (10/29/2024)",
-    readTime: "11 MIN READ",
-    date: "OCT 30",
-    image:
-      "https://dfstudio-d420.kxcdn.com/wordpress/wp-content/uploads/2019/06/digital_camera_photo-1080x675.jpg", // Replace with actual image URL
-  },
-  {
-    id: 2,
-    category: "METALS AND MINERS",
-    title:
-      "(URANIUM) YELLOW CAKE CEO: Primary uranium supply WAY BEHIND rapidly growing demand!",
-    author: "READ THE ENTIRE MINING.COM ARTICLE HERE!",
-    readTime: "1 MIN READ",
-    date: "OCT 25",
-    image:
-      "https://dfstudio-d420.kxcdn.com/wordpress/wp-content/uploads/2019/06/digital_camera_photo-1080x675.jpg", // Replace with actual image URL
-  },
-  {
-    id: 3,
-    category: "EXCELSIOR PROSPERITY SUBSTACK",
-    title: "Commodity Global Expo - Gold, Silver, Copper, and Uranium",
-    author: "Excelsior Prosperity w/ Shad Marquitz (10/29/2024)",
-    readTime: "11 MIN READ",
-    date: "OCT 30",
-    image:
-      "https://dfstudio-d420.kxcdn.com/wordpress/wp-content/uploads/2019/06/digital_camera_photo-1080x675.jpg", // Replace with actual image URL
-  },
- 
-];
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 
 const HomeLUraniumSubstacks = () => {
+  const [uraniumPosts, setUraniumPosts] = useState([]);
+
+  useEffect(() => {
+    // Fetch data from the API
+    fetch("https://web-production-d96b.up.railway.app/api/substack-data")
+      .then((response) => response.json())
+      .then((data) => {
+        const formattedPosts = data.map((post) => ({
+          id: post.id || Math.random().toString(36).substr(2, 9),
+          category: post.category || "Category not found",
+          title: post.title || "Title not found",
+          author: post.author || "Author not found",
+          readTime: post.readTime || "Read time not found",
+          date: post.date || "Date not found",
+          image: post.image_srcset
+            ? post.image_srcset.split(",")[0].split(" ")[0]
+            : post.image || "https://via.placeholder.com/150",
+        }));
+        setUraniumPosts(formattedPosts);
+      })
+      .catch((error) => console.error("Error fetching posts:", error));
+  }, []);
+
   return (
     <div className="max-w-3xl mx-auto">
       <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-gray-800 capitalize border-b border-gray-300 pb-2 mb-4">
@@ -43,13 +32,10 @@ const HomeLUraniumSubstacks = () => {
       </h2>
       <div className="space-y-6">
         {uraniumPosts.map((post) => (
-          <div
+          <Link
             key={post.id}
-            className={`flex items-start justify-between space-x-4 pb-4 ${
-              post.id === uraniumPosts[uraniumPosts.length - 1].id
-                ? ""
-                : "border-b border-gray-300"
-            }`}
+            to={`/substacks/${post.id}`} // Navigate with only id
+            className="flex items-start justify-between space-x-4 pb-4 cursor-pointer"
           >
             <div className="flex flex-col flex-grow">
               <p className="text-xs font-semibold text-gray-600">
@@ -71,7 +57,7 @@ const HomeLUraniumSubstacks = () => {
                 />
               </div>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </div>
