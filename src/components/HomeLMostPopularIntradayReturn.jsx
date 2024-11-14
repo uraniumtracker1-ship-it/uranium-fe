@@ -103,7 +103,7 @@ const HomeLMostPopularIntradayReturn = () => {
                 <div>
                   <strong className="text-green">{stock.symbol}</strong>
                 </div>
-                <div className="text-black1/70">{stock.name || "N/A"}</div>
+                {/* <div className="text-black1/70">{stock.name || "N/A"}</div> */}
               </td>
               <td className="py-2 text-right">
                 <div>${stock.current_price.toFixed(2)}</div>
