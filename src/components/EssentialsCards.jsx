@@ -80,24 +80,24 @@ const EssentialsCards = () => {
 
   return (
     <div className="px-2 pb-20 mt-16 lg:mt-16 lg:w-[90%] mx-auto w-[90%] lg:px-[1rem]">
-      <div className="container mt-[3rem] lg:mt-28">
+      <div className="mt-[3rem] lg:mt-28">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-11">
           {cardData.map((card, index) => (
             <a
               key={index}
               href={card.href}
-              className="card relative group w-full h-[290px] overflow-hidden rounded-sm flex flex-col"
+              className="card relative group w-full h-[290px] overflow-hidden rounded-md flex flex-col shadow-[0_4px_6px_rgba(0,0,0,0.1),0_1px_3px_rgba(0,0,0,0.06)] transition-shadow duration-300 ease-in-out hover:shadow-[0_10px_15px_rgba(0,0,0,0.2),0_4px_6px_rgba(0,0,0,0.1)]"
             >
               <div
                 className="w-full h-[62%] bg-center bg-cover bg-no-repeat transition-transform duration-300 ease-in-out group-hover:scale-105 overflow-hidden"
                 style={{ backgroundImage: `url(${card.image})` }}
               ></div>
-              <div className="w-full h-[37%] bg-zinc-800/30 text-white flex flex-col justify-center p-4 relative transition-all duration-300 group-hover:bg-white group-hover:text-black">
+              <div className="w-full h-[38%] bg-gray-100 text-black1/80 flex flex-col justify-center pb-0 px-4 relative transition-all duration-300 group-hover:bg-gray-200 group-hover:text-black1/80">
                 <div className="relative z-10">
                   <h2 className="text-[18px] capitalize font-semibold mb-2 frank">
                     {card.title}
                   </h2>
-                  <p className="text-sm text-left text-white/50 group-hover:text-black/60 transition-colors duration-500">
+                  <p className="text-sm text-left text-lightgray group-hover:text-gray-700 transition-colors duration-500">
                     {card.description}
                   </p>
                 </div>
