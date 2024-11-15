@@ -50,7 +50,7 @@ const YearCalendar = ({ calendarData, selectedYear, setSelectedYear }) => {
   const eventColors = [
     "bg-[#bc7ebc]",
     "bg-[#d88e9b]",
-    "bg-[#71b571]",
+    "bg-[#f1b316]",
     "bg-[#7abde1]",
   ];
 
@@ -75,31 +75,31 @@ const YearCalendar = ({ calendarData, selectedYear, setSelectedYear }) => {
       <div className="flex items-center justify-center mb-12">
         <button
           onClick={handlePrevYear}
-          className="mr-4 text-white hover:text-lime2"
+          className="mr-4 text-black1/90 hover:text-green"
         >
           <ChevronLeft size={24} />
         </button>
-        <h2 className="text-3xl font-bold text-center text-white frank">
+        <h2 className="text-3xl font-bold text-center text-black1/90 frank">
           {selectedYear} Yearly Calendar
         </h2>
         <button
           onClick={handleNextYear}
-          className="ml-4 text-white hover:text-lime2"
+          className="ml-4 text-black1/90 hover:text-green"
         >
           <ChevronRight size={24} />
         </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-1">
+      <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-2">
         {Array.from({ length: 12 }).map((_, month) => (
           <div
             key={month}
-            className="bg-zinc-800/20 shadow-md rounded-sm p-4 relative"
+            className="bg-green/10 border border-date/20 rounded-md p-4 relative"
           >
-            <h3 className="text-lg font-medium mb-4 text-center text-white ">
+            <h3 className="text-lg font-medium mb-4 text-center text-black1/90 ">
               {dayjs().month(month).format("MMMM")}
             </h3>
-            <div className="grid grid-cols-7 gap-1 text-center text-[13px] text-white">
+            <div className="grid grid-cols-7 gap-1 text-center text-[13px] text-lightgray">
               {["S", "M", "T", "W", "T", "F", "S"].map((day) => (
                 <div key={day} className="w-6 h-6 text-[13px]">
                   {day}
@@ -119,7 +119,7 @@ const YearCalendar = ({ calendarData, selectedYear, setSelectedYear }) => {
                         ? calendarData.indexOf(events[0]) % eventColors.length
                         : 0
                     ]
-                  : "bg-zinc-800/70";
+                  : "bg-green2/70";
                 const textColor = hasEvents ? "text-black1" : "text-white";
 
                 return (
@@ -135,7 +135,7 @@ const YearCalendar = ({ calendarData, selectedYear, setSelectedYear }) => {
                       <>
                         {/* Tooltip for sm to md screens */}
                         <div className="absolute z-50 left-full ml-1 overflow-auto top-1/2 transform -translate-y-1/2 whitespace-nowrap lg:hidden">
-                          <div className="bg-yellow-300 text-wrap text-black text-sm rounded-md px-2 py-1 flex flex-col">
+                          <div className="bg-yellow-500 text-wrap text-black1/90 text-sm rounded-md px-2 py-1 flex flex-col">
                             {events.map((event, index) => (
                               <div key={index} className="flex">
                                 <span className="mr-1 font-bold">*</span>
@@ -169,52 +169,58 @@ const YearCalendar = ({ calendarData, selectedYear, setSelectedYear }) => {
         ))}
       </div>
 
-      <div className="mt-16 space-y-6">
+      <div className="my-20 space-y-6">
         {calendarData.map((event, index) => (
           <div
             key={index}
-            className="bg-zinc-800/20 text-white p-6 rounded-sm shadow-lg flex flex-col md:flex-row overflow-hidden"
+            className="bg-green/10 text-black1/90 p-6 rounded-lg border border-date/20 flex flex-col md:flex-row overflow-hidden"
           >
-            <div className="flex flex-col items-center justify-center pr-6 border-b md:border-r border-white/5 md:border-b-0 mb-4 md:mb-0">
+            <div className="flex flex-col items-center justify-center pr-6 border-b md:border-r border-black1/5 md:border-b-0 mb-4 md:mb-0">
               <span className="text-lg font-bold pb-3 md:pb-0">
                 {formatEventDate(event.date)}
               </span>
             </div>
 
             <div className="flex-grow pl-0 md:pl-6">
-              <h3 className="text-xl font-semibold text-lime1 mb-3 frank">
+              <h3 className="text-xl font-bold text-green2 mb-3 frank">
                 {event.title}
               </h3>
               <div className="space-y-2">
                 <p>
-                  <span className="font-semibold mr-2">Location:</span>
+                  <span className="font-semibold mr-2 text-lightgray">
+                    Location:
+                  </span>
                   <a
                     href={event.location_link}
-                    className="hover:text-blue-400 transition-colors text-white/60"
+                    className="hover:text-blue-400 transition-colors text-lightgray"
                   >
                     {event.location}
                   </a>
                 </p>
                 <p>
-                  <span className="font-semibold mr-2">Sponsor:</span>
+                  <span className="font-semibold mr-2 text-lightgray">
+                    Sponsor:
+                  </span>
                   <a
                     href={event.sponsor_link}
-                    className="hover:text-blue-400 transition-colors text-white/60"
+                    className="hover:text-blue-400 transition-colors text-lightgray"
                   >
                     {event.sponsor}
                   </a>
                 </p>
                 {event.contact !== "N/A" && (
                   <p>
-                    <span className="font-semibold mr-2">Contact:</span>
-                    <span className="text-white/60">{event.contact}</span>
+                    <span className="font-semibold mr-2 text-lightgray">
+                      Contact:
+                    </span>
+                    <span className="text-lightgray">{event.contact}</span>
                   </p>
                 )}
-                <p className="mt-3 text-white/60">{event.description}</p>
+                <p className="mt-3 text-lightgray">{event.description}</p>
                 <div className="mt-4">
                   <a
                     href={event.link}
-                    className="inline-flex items-center py-1 text-white/40 hover:text-lime2 text-[11px] md:text-[14px]"
+                    className="inline-flex items-center py-1 text-green hover:text-green2 text-[11px] md:text-[14px]"
                   >
                     View More
                     <i className="ri-arrow-right-s-line ml-1 text-lg"></i>
