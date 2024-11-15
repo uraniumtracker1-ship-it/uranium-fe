@@ -11,8 +11,11 @@ export default {
         black1: "black",
         green: "#25a66a",
         green2: "#1c7d50",
+        lightgray: "#292929",
+        date: "#282828b9"
       },
     },
   },
   plugins: [],
 };
+

@@ -63,7 +63,7 @@ const popularItems = [
 const HomeLMostPopular = () => {
   return (
     <div className="">
-      <h2 className="text-xl font-bold text-gray-800 border- border-gray-300 pb-2 mb-4">
+      <h2 className="text-xl font-bold text-black1/80 border- border-gray-300 pb-2 mb-4">
         Most Popular
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -73,7 +73,7 @@ const HomeLMostPopular = () => {
               {index + 1}
             </span>
             <div className="flex gap-2 border-b border-gray-300 pb-4">
-              <h3 className="text-[14.5px] group-hover:underline transition-all duration-200 font-medium text-gray-800 mb-1">
+              <h3 className="text-[14.5px] group-hover:underline transition-all duration-200 font-medium text-lightgray mb-1">
                 {item.title}
               </h3>
               <img
