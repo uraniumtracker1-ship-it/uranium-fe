@@ -3,15 +3,15 @@ import { data } from "../nuclear";
 
 const Data2ReactorTopGeneration = () => {
   return (
-    <div className="rounded-lg p-4 bg-zinc-800/4">
-      <h1 className="font-medium text-white/80 text-start text-[15px] md:text-[20px]">
+    <div className="rounded-lg p- bg-green/0 borde border-date/20">
+      <h1 className="font-medium text-black1/90 text-start text-[15px] md:text-[20px]">
         Top Generation 2023
       </h1>
-      <p className="mt-1 font-light text-white/70 text-sm">
+      <p className="mt-1 font-medium text-date text-sm">
         source:{" "}
         <a
           target="_blank"
-          className="text-white/50 hover:text-lime2 transition-all duration-200"
+          className="text-date hover:text-lime2 transition-all duration-200"
           href="https://world-nuclear.org/"
         >
           world-nuclear.org
@@ -19,10 +19,11 @@ const Data2ReactorTopGeneration = () => {
       </p>
       <div className="mt-4">
         {/* Scrollable container for the table */}
-        <div className="w-full overflow-y-scroll bg-black1 border border-[#373535] p-2 rounded-md">
+        <div className="w-full overflow-y-scroll bg-green/10 border border-date/10 p-2 rounded-md">
           {/* Table displaying Most Recent Grid Connections */}
-          <table className="w-full text-[10.2px] text-left text-white/60">
-            <thead className="border-b border-white/5 uppercase text-[13px]">
+          <table className="w-full text-[10.2px] text-left text-lightgray">
+            {" "}
+            <thead className="border-b border-date/10 uppercase text-[13px]">
               <tr>
                 <th className="px-4 py-2">Reactor Name</th>
                 <th className="px-4 py-2">Model</th>
@@ -34,23 +35,23 @@ const Data2ReactorTopGeneration = () => {
             </thead>
             <tbody>
               {data.top_generation_2023.map((connection, index) => (
-                <tr key={index} className="border-b border-white/5">
-                  <td className="px-4 py-2 text-[13px] text-white/60 font-light">
+                <tr key={index} className="border-b border-date/10">
+                  <td className="px-4 py-2 text-[13px] text-date font-normal">
                     {connection.name}
                   </td>
-                  <td className="px-4 py-2 text-[13px] text-white/60 font-light">
+                  <td className="px-4 py-2 text-[13px] text-date font-normal">
                     {connection.model}
                   </td>
-                  <td className="px-4 py-2 text-[13px] text-white/60 font-light">
+                  <td className="px-4 py-2 text-[13px] text-date font-normal">
                     {connection.type}
                   </td>
-                  <td className="px-4 py-2 text-[13px] text-white/60 font-light">
+                  <td className="px-4 py-2 text-[13px] text-date font-normal">
                     {connection.capacity} MWe
                   </td>
-                  <td className="px-4 py-2 text-[13px] text-white/60 font-light">
+                  <td className="px-4 py-2 text-[13px] text-date font-normal">
                     {connection.generation}
                   </td>
-                  <td className="px-4 py-2 text-[13px] text-white/60 font-light">
+                  <td className="px-4 py-2 text-[13px] text-date font-normal">
                     {connection.country}
                   </td>
                 </tr>

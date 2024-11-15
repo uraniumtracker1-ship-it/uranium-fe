@@ -40,7 +40,7 @@ const Data2ReactorCountryVoltageData = () => {
       categories: chartData.labels,
       labels: {
         style: {
-          colors: "#9ca3afa2", // X-axis label color
+          colors: "#494949a1", // X-axis label color
           fontSize: "12px", // Font size
         },
       },
@@ -56,20 +56,20 @@ const Data2ReactorCountryVoltageData = () => {
     yaxis: {
       labels: {
         style: {
-          colors: "#9ca3afa2", // Y-axis label color
+          colors: "#494949a1", // Y-axis label color
           fontSize: "12px", // Font size
         },
       },
     },
     grid: {
-      borderColor: "#2727274b", // Grid line color
+      borderColor: "#3333333e", // Grid line color
     },
     tooltip: {
       enabled: true, // Enable tooltips
-      theme: "dark", // Tooltip theme
+      theme: "light", // Tooltip theme
       style: {
         fontSize: "12px", // Tooltip font size
-        color: "#9ca3afa2", // Tooltip text color
+        color: "#494949a1", // Tooltip text color
       },
       x: {
         show: true, // Show x value
@@ -85,15 +85,15 @@ const Data2ReactorCountryVoltageData = () => {
   };
 
   return (
-    <div className="bg-zinc-800/4">
-      <h1 className="font-medium text-white/80 text-start text-[15px] md:text-[20px] mt-2">
+    <div className="p-4 bg-green/0 border border-date/20 rounded-md">
+      <h1 className="font-medium text-black1/90 text-start text-[15px] md:text-[20px] mt-2">
         Total Operable Reactor Net Capacity (Top 10)
       </h1>
-      <p className="mt-1 font-light text-white/70 text-sm">
+      <p className="mt-1 font-medium text-date text-sm">
         source:{" "}
         <a
           target="_blank"
-          className="text-white/50 hover:text-lime2 transition-all duration-200"
+          className="text-date hover:text-green transition-all duration-200"
           href="https://world-nuclear.org/"
           rel="noreferrer"
         >

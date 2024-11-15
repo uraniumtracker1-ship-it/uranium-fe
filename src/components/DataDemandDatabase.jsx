@@ -126,11 +126,14 @@ const DataDemandDatabase = () => {
       id="demanddatabase"
       className="border- border-white/10  py-8 rounded-md"
     >
-      <h2 className="flex px-6 md:px-20 items-center text-[1rem] md:text-[1.6rem] frank mb-2 lg:mb-3 font-semibold text-white capitalize">
-        <i className="ri-menu-4-fill text-lime1 mr-[7px]"></i>
-        Demand Database
-      </h2>
-      <p className="text-white/90 px-6 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-8">
+      <div className="flex md:flex-row flex-col items-center md:space-x-4 px-6 md:px-20">
+        <h2 className="text-xl text-center md:text-start md:text-2xl w-auto md:w-[280px] font-bold text-black1/90 frank">
+          Demand Database
+        </h2>
+        <div className="w-full h-[4px] rounded-lg bg-green/70 mt-1 md:mt-0"></div>{" "}
+        {/* Green Border Line with 50% width */}
+      </div>
+      <p className="text-lightgray px-6 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-normal mb-3 md:mb-8">
         A detailed overview of key nuclear energy metrics and reactor data. It
         features several charts, including global Nuclear Electricity
         Generation, showing a modest recovery in 2023 after previous declines,
