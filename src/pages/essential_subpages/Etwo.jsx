@@ -17,19 +17,19 @@ const Etwo = () => {
       />
 
       {/* <!-- sec 2  --> */}
-      <div className="py-7 bg-zinc-800/30 w-full mt-6 md:mt-14">
+      <div className="py-7 bg-green/5 w-full mt-6 md:mt-14">
         <div className="px-6 md:px-20 py-10 md:py-20 mt-10">
           <div className="flex flex-col md:flex-row justify-between">
             <div className="w-full md:w-[25.7%] mb-8 md:mb-0">
               {/* <!-- heading  --> */}
               <div>
-                <h2 className="ml-0 flex items-start text-[1rem] md:text-[1.4rem] frank mb-4 font-semibold text-white capitalize">
+                <h2 className="ml-0 flex items-start text-[1rem] md:text-[1.4rem] frank mb-4 font-semibold text-black1/90 capitalize">
                   {/* <!-- <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3 mt-[2px]"></i> --> */}
                   The Properties Of Uranium That Enable Fission
                 </h2>
               </div>
 
-              <p className="font-normal text-white/30 text-[17px]">
+              <p className="font-normal text-lightgray text-[17px]">
                 Uranium’s ability to undergo nuclear fission is rooted in its
                 unique atomic structure and the specific characteristics of its
                 isotopes, particularly Uranium-235 (U-235) and Uranium-238
@@ -38,8 +38,8 @@ const Etwo = () => {
             </div>
 
             <div className="w-full md:w-[68%] mt-2 md:mt-0">
-              <div className="border-b pb-6 border-white/5">
-                <h1 className="text-white frank flex items-center text-[16px] md:text-[18px] capitalize font-semibold inter">
+              <div className="border-b pb-6 border-date/20">
+                <h1 className="text-black1/90 frank flex items-center text-[16px] md:text-[18px] capitalize font-semibold inter">
                   <span>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -50,7 +50,7 @@ const Etwo = () => {
                       stroke-width="2"
                       stroke-linecap="round"
                       stroke-linejoin="round"
-                      className="feather feather-target text-lime2 mr-3 scale-[0.9] md:scale-1"
+                      className="feather feather-target text-green2 mr-3 scale-[0.9] md:scale-1"
                       viewBox="0 0 24 24"
                     >
                       <circle cx="12" cy="12" r="10"></circle>
@@ -60,7 +60,7 @@ const Etwo = () => {
                   </span>
                   Isotopic Composition
                 </h1>
-                <p className="text-[16px] text-white/45 font-light lato ml-[2.1rem] mt-2">
+                <p className="text-[16px] text-lightgray lato ml-[2.1rem] mt-2">
                   Natural Uranium consists primarily of two isotopes: U-238,
                   which makes up about 99.3% of natural Uranium, and U-235,
                   which constitutes about 0.7%. U-235 is the isotope that is
@@ -71,8 +71,8 @@ const Etwo = () => {
                 </p>
               </div>
 
-              <div className="border-b py-6 border-white/5">
-                <h1 className="text-white frank flex items-center text-[16px] md:text-[18px] capitalize font-semibold inter">
+              <div className="border-b py-6 border-date/20">
+                <h1 className="text-black1/90 frank flex items-center text-[16px] md:text-[18px] capitalize font-semibold inter">
                   <span>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -83,7 +83,7 @@ const Etwo = () => {
                       stroke-width="2"
                       stroke-linecap="round"
                       stroke-linejoin="round"
-                      className="feather feather-git-branch text-lime2 mr-3"
+                      className="feather feather-git-branch text-green2 mr-3"
                       viewBox="0 0 24 24"
                     >
                       <line x1="6" y1="3" x2="6" y2="15"></line>
@@ -94,7 +94,7 @@ const Etwo = () => {
                   </span>
                   Fissile vs. Fertile
                 </h1>
-                <p className="text-[16px] text-white/45 font-light lato ml-[2.1rem] mt-2">
+                <p className="text-[16px] text-lightgray lato ml-[2.1rem] mt-2">
                   The distinction between fissile and fertile isotopes is
                   critical in nuclear science. Fissile isotopes, like U-235, can
                   be split by thermal (slow-moving) neutrons, making them
@@ -109,7 +109,7 @@ const Etwo = () => {
               </div>
 
               <div className="py-6">
-                <h1 className="text-white frank flex items-center text-[16px] md:text-[18px] capitalize font-semibold inter">
+                <h1 className="text-black1/90 frank flex items-center text-[16px] md:text-[18px] capitalize font-semibold inter">
                   <span>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -120,7 +120,7 @@ const Etwo = () => {
                       stroke-width="2"
                       stroke-linecap="round"
                       stroke-linejoin="round"
-                      className="feather feather-radio text-lime2 mr-3"
+                      className="feather feather-radio text-green2 mr-3"
                       viewBox="0 0 24 24"
                     >
                       <circle cx="12" cy="12" r="2"></circle>
@@ -130,7 +130,7 @@ const Etwo = () => {
                   </span>
                   Neutron Cross Section
                 </h1>
-                <p className="text-[16px] text-white/45 font-light lato ml-[2.1rem] mt-2">
+                <p className="text-[16px] text-lightgray lato ml-[2.1rem] mt-2">
                   The effectiveness of Uranium-235 in sustaining a chain
                   reaction is partly due to its neutron cross-section, a measure
                   of the probability that a neutron will interact with the
@@ -183,11 +183,11 @@ const Etwo = () => {
       <div>
         <div className="py-20 md:py-32">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="flex items-center text-base sm:text-lg md:text-xl lg:text-2xl frank mb-4 md:mb-6 font-semibold text-white capitalize">
-              <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i>
+            <h2 className="flex items-center text-base sm:text-lg md:text-xl lg:text-2xl frank mb-4 md:mb-6 font-semibold text-black1/90 capitalize">
+              {/* <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i> */}
               Primary Uranium Minerals
             </h2>
-            <p className="text-white/40 font-normal mt-2 text-sm sm:text-base leading-relaxed">
+            <p className="text-lightgray font-normal mt-2 text-sm sm:text-base leading-relaxed">
               <b>Primary Uranium Minerals</b> are those in which Uranium is a
               major component of the mineral’s composition. These minerals are
               typically formed during the initial cooling and solidification of
@@ -195,9 +195,9 @@ const Etwo = () => {
               of Uranium in most deposits.
             </p>
             <div className="overflow-x-auto mt-8">
-              <table className="w-full border rounded-sm border-white/5 bg-zinc-800/30 text-sm sm:text-base">
+              <table className="w-full border rounded-sm border-date/20 bg-green/10 text-sm sm:text-base">
                 <thead>
-                  <tr className="border-b border-white/10 bg-lime2 text-xs sm:text-sm md:text-base font-bold text-black uppercase">
+                  <tr className="border-b border-white/10 bg-green text-xs sm:text-sm md:text-base font-bold text-black1/90 uppercase">
                     <th className="px-3 py-2 sm:px-4 sm:py-3 text-left">
                       Properties
                     </th>
@@ -212,9 +212,9 @@ const Etwo = () => {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="bg-bg text-white/35">
-                  <tr className="border-b border-white/10 hover:bg-black1">
-                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-semibold text-lime2">
+                <tbody className="bg-bg text-lightgray">
+                  <tr className="border-b border-date/20 hover:bg-green/10">
+                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-semibold text-green2">
                       Primary Composition
                     </td>
                     <td className="px-3 py-2 sm:px-4 sm:py-3">
@@ -230,8 +230,8 @@ const Etwo = () => {
                       includes iron and thorium.
                     </td>
                   </tr>
-                  <tr className="border-b border-white/10 hover:bg-black1">
-                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-semibold text-lime2">
+                  <tr className="border-b border-date/20 hover:bg-green/10">
+                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-semibold text-green2">
                       Crystal Structure
                     </td>
                     <td className="px-3 py-2 sm:px-4 sm:py-3">
@@ -248,8 +248,8 @@ const Etwo = () => {
                     </td>
                   </tr>
                   {/* <!-- Additional rows... --> */}
-                  <tr className="border-b border-white/10 py-3 hover:bg-black1">
-                    <td className="px-5 py-4 font-semibold text-lime2">
+                  <tr className="border-b border-date/20 py-3 hover:bg-green/10">
+                    <td className="px-5 py-4 font-semibold text-green2">
                       Formation
                     </td>
                     <td className="px-5 py-4">
@@ -266,8 +266,8 @@ const Etwo = () => {
                       ilmenite and rutile.
                     </td>
                   </tr>
-                  <tr className="border-b border-white/10 py-3 hover:bg-black1">
-                    <td className="px-5 py-4 font-semibold text-lime2">
+                  <tr className="border-b border-date/20 py-3 hover:bg-green/10">
+                    <td className="px-5 py-4 font-semibold text-green2">
                       Key Locations
                     </td>
                     <td className="px-5 py-4">
@@ -283,8 +283,8 @@ const Etwo = () => {
                       Athabasca Basin.
                     </td>
                   </tr>
-                  <tr className="border-b border-white/10 py-3 hover:bg-black1">
-                    <td className="px-5 py-4 font-semibold text-lime2">
+                  <tr className="border-b border-date/20 py-3 hover:bg-green/10">
+                    <td className="px-5 py-4 font-semibold text-green2">
                       Economic Value
                     </td>
                     <td className="px-5 py-4">
@@ -307,11 +307,11 @@ const Etwo = () => {
           </div>
 
           <div className="max-w-7xl mx-auto mt-20 md:mt-36 px-4 sm:px-6 lg:px-8">
-            <h2 className="flex items-center text-base sm:text-lg md:text-xl lg:text-2xl frank mb-4 md:mb-6 font-semibold text-white capitalize">
-              <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i>
+            <h2 className="flex items-center text-base sm:text-lg md:text-xl lg:text-2xl frank mb-4 md:mb-6 font-semibold text-black1/90 capitalize">
+              {/* <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i> */}
               Secondary Uranium Minerals
             </h2>
-            <p className="text-white/40 font-normal mt-2 text-sm sm:text-base leading-relaxed">
+            <p className="text-lightgray font-normal mt-2 text-sm sm:text-base leading-relaxed">
               <b>Secondary Uranium minerals</b> are formed through the
               weathering and alteration of primary Uranium minerals. These
               minerals often occur near the surface and are the product of
@@ -319,9 +319,9 @@ const Etwo = () => {
               and other elements in the environment.
             </p>
             <div className="overflow-x-auto mt-8">
-              <table className="w-full border rounded-sm border-white/5 bg-zinc-800/30 text-sm sm:text-base">
+              <table className="w-full border rounded-sm border-date/20 bg-green/10 text-sm sm:text-base">
                 <thead>
-                  <tr className="border-b border-white/10 bg-lime2 text-xs sm:text-sm md:text-base font-bold text-black uppercase">
+                  <tr className="border-b border-white/10 bg-green text-xs sm:text-sm md:text-base font-bold text-black1/90 uppercase">
                     <th className="px-3 py-2 sm:px-4 sm:py-3 text-left">
                       Properties
                     </th>
@@ -339,9 +339,9 @@ const Etwo = () => {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="bg-bg text-white/35">
-                  <tr className="border-b border-white/10 hover:bg-black1">
-                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-semibold text-lime2">
+                <tbody className="bg-bg text-lightgray">
+                  <tr className="border-b border-date/20 hover:bg-green/10">
+                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-semibold text-green2">
                       Primary Composition
                     </td>
                     <td className="px-3 py-2 sm:px-4 sm:py-3">
@@ -362,8 +362,8 @@ const Etwo = () => {
                       fluorescence.
                     </td>
                   </tr>
-                  <tr className="border-b border-white/10 hover:bg-black1">
-                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-semibold text-lime2">
+                  <tr className="border-b border-date/20 hover:bg-green/10">
+                    <td className="px-3 py-2 sm:px-4 sm:py-3 font-semibold text-green2">
                       Fluorescence / Crystal Structure
                     </td>
                     <td className="px-3 py-2 sm:px-4 sm:py-3">
@@ -380,8 +380,8 @@ const Etwo = () => {
                     </td>
                   </tr>
                   {/* <!-- Additional rows... --> */}
-                  <tr className="border-b border-white/10 py-3 hover:bg-black1">
-                    <td className="px-5 py-4 font-semibold text-lime2">
+                  <tr className="border-b border-date/20 py-3 hover:bg-green/10">
+                    <td className="px-5 py-4 font-semibold text-green2">
                       Formation
                     </td>
                     <td className="px-5 py-4">
@@ -405,8 +405,8 @@ const Etwo = () => {
                       deposits.
                     </td>
                   </tr>
-                  <tr className="border-b border-white/10 py-3 hover:bg-black1">
-                    <td className="px-5 py-4 font-semibold text-lime2">
+                  <tr className="border-b border-date/20 py-3 hover:bg-green/10">
+                    <td className="px-5 py-4 font-semibold text-green2">
                       Key Locations
                     </td>
                     <td className="px-5 py-4">
@@ -423,8 +423,8 @@ const Etwo = () => {
                       Portugal.
                     </td>
                   </tr>
-                  <tr className="border-b border-white/10 py-3 hover:bg-black1">
-                    <td className="px-5 py-4 font-semibold text-lime2">
+                  <tr className="border-b border-date/20 py-3 hover:bg-green/10">
+                    <td className="px-5 py-4 font-semibold text-green2">
                       Economic Value
                     </td>
                     <td className="px-5 py-4">
@@ -457,14 +457,14 @@ const Etwo = () => {
 
       {/* <!-- sec 5  --> */}
       <div>
-        <div className="py-20 bg-zinc-800/30">
+        <div className="py-20 bg-green/10">
           <div className="px-6 md:px-20 py-3 md:pt-18 md:pb-20">
-            <h2 className="ml-0 flex items-center text-[1rem] md:text-[1.4rem] frank mb-7 md:mb-3 font-semibold text-white capitalize">
-              <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i>
+            <h2 className="ml-0 flex items-center text-[1rem] md:text-[1.4rem] frank mb-7 md:mb-3 font-semibold text-black1/90 capitalize">
+              {/* <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i> */}
               geological formations hosting uranium deposits
             </h2>
 
-            <p className="font-normal text-white/35 text-[17px]">
+            <p className="font-normal text-lightgray text-[17px]">
               Uranium deposits are found in a variety of geological formations
               around the world. These formations are the result of complex
               geological processes that concentrate uranium from its widespread,
@@ -476,37 +476,37 @@ const Etwo = () => {
             </p>
 
             <div className="mt-12">
-              <h1 className="mt-3 text-white frank font-semibold capitalize text-[18px]">
+              <h1 className="mt-3 text-black1/90 frank font-semibold capitalize text-[18px]">
                 Key Geological formations That host uranium deposits
               </h1>
               <div className="flex flex-wrap gap-3 mt-4">
-                <div className="border border-lime2 py-2 px-4 rounded-sm text-[14.2px] publicsans hover:bg-black1 group bg-lime2 transition duration-300">
-                  <h2 className="text-black1 group-hover:text-lime2 lato text-[15px] tracking-wide font-semibold">
+                <div className="border border-green1 py-2 px-4 rounded-sm text-[14.2px] publicsans hover:bg-green2 group bg-green transition duration-300">
+                  <h2 className="text-black1 group-hover:text-white lato text-[15px] tracking-wide font-semibold">
                     1. Unconformity-Related Uranium Deposits
                   </h2>
                 </div>
-                <div className="border border-lime2 py-2 px-4 rounded-sm text-[14.2px] publicsans hover:bg-black1 group bg-lime2 transition duration-300">
-                  <h2 className="text-black1 group-hover:text-lime2 lato text-[15px] tracking-wide font-semibold">
+                <div className="border border-green1 py-2 px-4 rounded-sm text-[14.2px] publicsans hover:bg-green2 group bg-green transition duration-300">
+                  <h2 className="text-black1 group-hover:text-white lato text-[15px] tracking-wide font-semibold">
                     2. Sandstone-Hosted Uranium Deposits
                   </h2>
                 </div>
-                <div className="border border-lime2 py-2 px-4 rounded-sm text-[14.2px] publicsans hover:bg-black1 group bg-lime2 transition duration-300">
-                  <h2 className="text-black1 group-hover:text-lime2 lato text-[15px] tracking-wide font-semibold">
+                <div className="border border-green1 py-2 px-4 rounded-sm text-[14.2px] publicsans hover:bg-green2 group bg-green transition duration-300">
+                  <h2 className="text-black1 group-hover:text-white lato text-[15px] tracking-wide font-semibold">
                     3. Intrusive-Related Uranium Deposits
                   </h2>
                 </div>
-                <div className="border border-lime2 py-2 px-4 rounded-sm text-[14.2px] publicsans hover:bg-black1 group bg-lime2 transition duration-300">
-                  <h2 className="text-black1 group-hover:text-lime2 lato text-[15px] tracking-wide font-semibold">
+                <div className="border border-green1 py-2 px-4 rounded-sm text-[14.2px] publicsans hover:bg-green2 group bg-green transition duration-300">
+                  <h2 className="text-black1 group-hover:text-white lato text-[15px] tracking-wide font-semibold">
                     4. Breccia Complex Uranium Deposits
                   </h2>
                 </div>
-                <div className="border border-lime2 py-2 px-4 rounded-sm text-[14.2px] publicsans hover:bg-black1 group bg-lime2 transition duration-300">
-                  <h2 className="text-black1 group-hover:text-lime2 lato text-[15px] tracking-wide font-semibold">
+                <div className="border border-green1 py-2 px-4 rounded-sm text-[14.2px] publicsans hover:bg-green2 group bg-green transition duration-300">
+                  <h2 className="text-black1 group-hover:text-white lato text-[15px] tracking-wide font-semibold">
                     5. Lignite and Phosphate Uranium Deposits
                   </h2>
                 </div>
-                <div className="border border-lime2 py-2 px-4 rounded-sm text-[14.2px] publicsans hover:bg-black1 group bg-lime2 transition duration-300">
-                  <h2 className="text-black1 group-hover:text-lime2 lato text-[15px] tracking-wide font-semibold">
+                <div className="border border-green1 py-2 px-4 rounded-sm text-[14.2px] publicsans hover:bg-green2 group bg-green transition duration-300">
+                  <h2 className="text-black1 group-hover:text-white lato text-[15px] tracking-wide font-semibold">
                     6. Other Uranium-Bearing Geological Formations
                   </h2>
                 </div>
