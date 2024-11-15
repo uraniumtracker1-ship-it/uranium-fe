@@ -91,7 +91,7 @@ const Data2AgeOfReactorsChart = () => {
       align: "center", // Align the title to center
       margin: 10, // Margin between chart and title
       style: {
-        color: "#9ca3afa2", // Title color
+        color: "#494949a1", // Title color
         fontSize: "13px", // Title font size
         fontWeight: 300,
       },
@@ -101,40 +101,40 @@ const Data2AgeOfReactorsChart = () => {
       title: {
         text: "Age of Reactor (years)",
         style: {
-          color: "#9ca3afa2", // X-axis title color
+          color: "#494949a1", // X-axis title color
           fontSize: 12,
           fontWeight: 200,
         },
       },
       axisBorder: {
         show: true,
-        color: "#9ca3afa2", // Change this to the desired color for the X-axis line
+        color: "#494949a1", // Change this to the desired color for the X-axis line
       },
       axisTicks: {
         show: true,
-        color: "#9ca3afa2", // Change this to the desired color for the tick marks
+        color: "#494949a1", // Change this to the desired color for the tick marks
       },
       labels: {
         style: {
-          colors: "#9ca3afa2", // X-axis labels color
+          colors: "#494949a1", // X-axis labels color
         },
       },
       grid: {
-        color: "#2727274b", // Gridline color
+        color: "#3333333e", // Gridline color
       },
     },
     yaxis: {
       title: {
         text: "Capacity Factor (%)",
         style: {
-          color: "#9ca3afa2", // Y-axis title color
+          color: "#494949a1", // Y-axis title color
           fontSize: 12,
           fontWeight: 200,
         },
       },
       labels: {
         style: {
-          colors: "#9ca3afa2", // Y-axis labels color
+          colors: "#494949a1", // Y-axis labels color
         },
       },
       grid: {
@@ -144,7 +144,7 @@ const Data2AgeOfReactorsChart = () => {
       max: 100, // Set max y-axis value
     },
     tooltip: {
-      theme: "dark", // Tooltip theme
+      theme: "light", // Tooltip theme
       y: {
         formatter: (value) => `${value}%`, // Tooltip format
       },
@@ -157,7 +157,7 @@ const Data2AgeOfReactorsChart = () => {
   return (
     <div>
       <div
-        className="border border-[#373535] rounded-lg shadow-md p-7 px-7 mt-8"
+        className="border border-date/20 rounded-lg  p-7 px-7 mt-8"
         style={{ height: "400px" }}
       >
         <Chart

@@ -1,4 +1,3 @@
-
 import React from "react";
 import { data } from "../nuclear_power_generation"; // Assuming this file exports your data
 import Chart from "react-apexcharts";
@@ -41,7 +40,7 @@ const Data2NuclearElectricity = () => {
       categories: categories,
       labels: {
         style: {
-          colors: "#9ca3afa2",
+          colors: "#494949a1",
           fontSize: "10px",
         },
         rotateAlways: true,
@@ -49,17 +48,17 @@ const Data2NuclearElectricity = () => {
       },
       axisBorder: {
         show: true,
-        color: "#9ca3afa2",
+        color: "#494949a1",
       },
       axisTicks: {
         show: true,
-        color: "#9ca3afa2",
+        color: "#494949a1",
       },
     },
     yaxis: {
       labels: {
         style: {
-          colors: "#9ca3afa2",
+          colors: "#494949a1",
         },
       },
       min: 0,
@@ -69,7 +68,7 @@ const Data2NuclearElectricity = () => {
       show: false,
     },
     tooltip: {
-      theme: "dark",
+      theme: "light",
       shared: true,
       intersect: false,
       formatter: function (val, { series, seriesIndex, dataPointIndex }) {
@@ -94,7 +93,7 @@ const Data2NuclearElectricity = () => {
       },
     },
     grid: {
-      borderColor: "#2727274b",
+      borderColor: "#3333333e",
     },
     colors: [
       "#087d5a", // color for region 1
@@ -107,23 +106,23 @@ const Data2NuclearElectricity = () => {
   };
 
   return (
-    <div className="bg-zinc-800/4 p-4 px-7 border border-[#373535] rounded-lg shadow-md">
+    <div className="bg-zinc-800/4 p-4 px-7 border border-date/20 rounded-lg">
       <div>
-        <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
+        <h1 className="font-semibold text-black1/90 text-lg lg:text-xl mt-2">
           Nuclear Electricity
         </h1>
-        <p className="text-white/70 text-[15px] mt-2 font-light">
+        <p className="text-lightgray text-[15px] mt-2 font-normal">
           Nuclear reactors generated a total of 2602 TWh of electricity in 2023,
           up 58 TWh from 2544 TWh in 2022, but still down 51 TWh on the 2653 TWh
           generated in 2021. A key contributor to the recovery in 2023 was the
           42 TWh increase in generation in France.
         </p>
-        <p className="mt-2 font-light text-white/70 text-sm">
+        <p className="mt-2 font-medium text-date text-sm">
           source:{" "}
           <a
             target="_blank"
             rel="noopener noreferrer"
-            className="text-white/50 hover:text-lime2 transition-all duration-200"
+            className="text-date hover:text-green transition-all duration-200"
             href="https://world-nuclear.org/"
           >
             world-nuclear.org
