@@ -44,8 +44,8 @@ const NewsVideoFeatured = ({ videos }) => {
   }, []);
 
   return (
-    <div className="bg-zinc-800/30 p-8 rounded-md mb-7">
-      <h2 className="text-[1rem] md:text-[1.25rem] lg:mb-6 font-semibold tracking-tight text-white">
+    <div className="bg-green2/10 p-8 rounded-md mb-7">
+      <h2 className="text-[1rem] md:text-[1.25rem] lg:mb-6 font-semibold tracking-tight text-black1/90">
         Featured
       </h2>
 
@@ -71,21 +71,21 @@ const NewsVideoFeatured = ({ videos }) => {
                 </div>
               </div>
               <div className="flex gap-x-2 items-center -mt-1">
-                <p className="text-[12px] text-white/30">
+                <p className="text-[12px] text-date">
                   {item.channel_name || "Unknown Channel"}
                 </p>
-                <span className="mt-[-6px] text-white/30"> | </span>
-                <p className="text-[12px] text-white/30">
+                <span className="mt-[-6px] text-date"> | </span>
+                <p className="text-[12px] text-date">
                   {item.date || "Unknown Date"}
                 </p>
               </div>
-              <h1 className="mt-[3px] text-[15px] leading-[24px] font-medium text-white/90">
+              <h1 className="mt-[3px] text-[15px] leading-[24px] font-medium text-black1/90">
                 {item.title || "No Title Available"}
               </h1>
             </div>
           ))
         ) : (
-          <p className="text-white/50">No Featured Videos Available</p>
+          <p className="text-black1/90">No Featured Videos Available</p>
         )}
       </div>
 
