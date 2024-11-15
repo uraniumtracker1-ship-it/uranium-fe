@@ -86,18 +86,18 @@ const EssentialsCards = () => {
             <a
               key={index}
               href={card.href}
-              className="card relative group w-full h-[290px] overflow-hidden rounded-md flex flex-col shadow-[0_4px_6px_rgba(0,0,0,0.1),0_1px_3px_rgba(0,0,0,0.06)] transition-shadow duration-300 ease-in-out hover:shadow-[0_10px_15px_rgba(0,0,0,0.2),0_4px_6px_rgba(0,0,0,0.1)]"
+              className="card relative group w-full h-[290px] overflow-hidden rounded-md flex flex-col shadow-[0_4px_6px_rgba(0,0,0,0.1),0_1px_3px_rgba(0,0,0,0.06)] transition-shadow duration-300 ease-in-out hover:shadow-[0_3px_2px_rgba(0,0,0,0.1),0_4px_6px_rgba(0,0,0,0.1)]"
             >
               <div
                 className="w-full h-[62%] bg-center bg-cover bg-no-repeat transition-transform duration-300 ease-in-out group-hover:scale-105 overflow-hidden"
                 style={{ backgroundImage: `url(${card.image})` }}
               ></div>
-              <div className="w-full h-[38%] bg-gray-100 text-black1/80 flex flex-col justify-center pb-0 px-4 relative transition-all duration-300 group-hover:bg-gray-200 group-hover:text-black1/80">
+              <div className="w-full h-[38%] bg-green/10 text-black1/80 flex flex-col justify-center pb-0 px-4 relative transition-all duration-300 group-hover:bg-green/20 group-hover:text-black1/80">
                 <div className="relative z-10">
                   <h2 className="text-[18px] capitalize font-semibold mb-2 frank">
                     {card.title}
                   </h2>
-                  <p className="text-sm text-left text-lightgray group-hover:text-gray-700 transition-colors duration-500">
+                  <p className="text-sm text-left text-lightgray group-hover:text-lightgray transition-colors duration-500">
                     {card.description}
                   </p>
                 </div>
