@@ -16,7 +16,7 @@ const E1EarlyUrUses = () => {
               <p className="text-4xl md:text-6xl font-extrabold tracking-wide frank shadow-lg text-black1 mb-2">
                 EARLY
               </p>
-              <p className="text-4xl md:text-6xl font-extrabold tracking-wide frank shadow-lg mb-2 text-green">
+              <p className="text-4xl md:text-6xl font-extrabold tracking-wide frank shadow-lg mb-2 text-green2">
                 URANIUM
               </p>
               <p className="text-4xl md:text-6xl font-extrabold tracking-wide frank shadow-lg text-black1 mb-2">
