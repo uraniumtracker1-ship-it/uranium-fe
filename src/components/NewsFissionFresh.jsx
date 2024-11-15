@@ -9,7 +9,7 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
 
   if (!isNewsDataValid && !isNorthernMinerDataValid) {
     return (
-      <div className="flex justify-center items-center h-64 text-white">
+      <div className="flex justify-center items-center h-64 text-black1">
         No data available
       </div>
     );
@@ -49,8 +49,8 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
 
   const LeftNewsItem = ({ news, index }) => {
     return (
-      <div className={`bg-zinc-800/40 shadow-lg overflow-hidden rounded-lg `}>
-        <Link to={`/news/${news.site_name}/${news.id}`}>
+      <div className={`bg-green/20 overflow-hidden rounded-lg `}>
+        <Link to={`/news/${news.site_name}/${news.id}`} className="group">
           <div className="relative w-full h-44 overflow-hidden">
             <img
               src={news.image_url}
@@ -59,7 +59,7 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
             />
           </div>
           <div className="p-4">
-            <h3 className="text-[1.1rem] font-semibold text-white/90 hover:text-lime1 transition-all duration-200">
+            <h3 className="text-[1.1rem] font-semibold text-black1/90 group-hover:text-green transition-all duration-200">
               {truncateTitle(news.title)}
             </h3>
             {/* <p className="text-xs roboto font-medium text-white/50 mt-1">
@@ -74,7 +74,7 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
 
   const RightNewsItem = ({ news }) => (
     <div className="mb-">
-      <Link to={`/news/${news.site_name}/${news.id}`}>
+      <Link to={`/news/${news.site_name}/${news.id}`} className="group">
         <div className="w-full h-[10.5rem] overflow-hidden rounded-lg">
           <img
             src={news.image_url}
@@ -82,10 +82,10 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
             className="w-full h-full object-cover hover:opacity-80 transition-all duration-200"
           />
         </div>
-        <h3 className="text-[1.1rem] mt-2 leading-[25px] font-semibold text-white/90 hover:text-lime1 transition-all duration-200">
+        <h3 className="text-[1.1rem] mt-2 leading-[25px] font-semibold text-black1/90 group-hover:text-green transition-all duration-200">
           {truncateTitle(news.title)}
         </h3>
-        <p className="text-xs roboto font-medium text-white/50 mt-1">
+        <p className="text-xs roboto font-medium text-date mt-1">
           <i className="ri-time-line mr-1"></i>
           {timeAgo(news.publish_date)}
         </p>
@@ -95,7 +95,7 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
 
   return (
     <div className="py-16 px-6 md:px-20 md:pb-28 md:pt-20 bg-zinc-800/2">
-      <h2 className="uranium-news-headline flex items-center ml-[-2px] text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-9 font-semibold text-white capitalize">
+      <h2 className="uranium-news-headline flex items-center ml-[-2px] text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-9 font-semibold text-black1/90 capitalize">
         {/* <i className="ri-menu-4-fill text-lime2 text-bold text-xl mr-2"></i> */}
         {/* Fission Fresh Uranium News */}
       </h2>
@@ -117,7 +117,7 @@ const NewsFissionFresh = ({ newsData, northernMinerData }) => {
               <div className="absolute inset-0 bg-gradient-to-t from-[rgba(0,0,0,0.5)] to-transparent"></div>
 
               <div className="uranium-news-overlay absolute bottom-2 left-3 text-start w-full text-white p-4">
-                <span className="bg-lime1 text-black font-semibold text-xs px-2 py-1 uppercase">
+                <span className="bg-lime2 text-black font-semibold text-xs px-2 py-1 uppercase">
                   {firstNews.category}
                 </span>
                 <h2 className="text-[1.3rem] text-white/90 font-semibold pr-6 mt-4 leading-[35px] truncate-2-lines hover:text-lime2 transition-all duration-200">

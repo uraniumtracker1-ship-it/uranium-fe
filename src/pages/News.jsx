@@ -36,15 +36,15 @@ const News = () => {
       </div>
 
       {/* sec 1  */}
-      <div className="flex bg-zinc-800/20 py-32 flex-col md:flex-row flex-wrap justify-between px-6 md:px-20 mt-10">
+      <div className="flex bg-green/5 py-32 flex-col md:flex-row flex-wrap justify-between px-6 md:px-20">
         {/* Trending News Section */}
         <div className="w-full md:w-[28%] mb-10 md:mb-0">
           <NewsTrending newsData={latestNewsData} />
           <a
             href="/news/uranium-latest-news"
-            className="text-sm md:text-[15px] hover:text-lime1 w-fit text-white/70 font-light mt-4 block"
+            className="text-sm md:text-[15px] hover:text-green2 w-fit text-green font-normal mt-4 block"
           >
-            see more
+            view more
           </a>
         </div>
 
@@ -53,9 +53,9 @@ const News = () => {
           <NewsSecPressRelease />
           <a
             href="/news/uranium-companies-press-release"
-            className="text-sm md:text-[15px] hover:text-lime1 w-fit text-white/70 font-light mt-4 block"
+            className="text-sm md:text-[15px] hover:text-green2 w-fit text-green font-normal mt-4 block"
           >
-            see more
+            view more
           </a>
         </div>
 
@@ -64,9 +64,9 @@ const News = () => {
           <NewsSecStockNews />
           <a
             href="/news/uranium-stock-news"
-            className="text-sm md:text-[15px] hover:text-lime1 w-fit text-white/70 font-light mt-4 block"
+            className="text-sm md:text-[15px] hover:text-green2 w-fit text-green font-normal mt-4 block"
           >
-            see more
+            view more
           </a>
         </div>
       </div>

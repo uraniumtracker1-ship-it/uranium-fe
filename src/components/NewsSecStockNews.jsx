@@ -42,7 +42,7 @@ const NewsStockNews = () => {
   // Conditional rendering based on loading, error, and data availability
   if (loading) {
     return (
-      <div className="bg-zinc-800/20 py-16 px-6 md:px-52 md:py-28 w-full h-full mb-10 featured-news overflow-x-hidden text-center text-white">
+      <div className="bg-zinc-800/20 py-16 px-6 md:px-52 md:py-28 w-full h-full mb-10 featured-news overflow-x-hidden text-center text-black1">
         <h2 className="text-lg font-semibold">Loading...</h2>
       </div>
     );
@@ -58,7 +58,7 @@ const NewsStockNews = () => {
 
   if (!newsData || newsData.length === 0) {
     return (
-      <div className="bg-zinc-800/20 py-16 px-6 md:px-52 md:py-28 w-full h-full mb-10 featured-news overflow-x-hidden text-center text-white">
+      <div className="bg-zinc-800/20 py-16 px-6 md:px-52 md:py-28 w-full h-full mb-10 featured-news overflow-x-hidden text-center text-black1">
         <h2 className="text-lg font-semibold">No Data Available</h2>
       </div>
     );
@@ -71,8 +71,7 @@ const NewsStockNews = () => {
 const NewsSecStockNews = ({ newsData, formatDate }) => {
   return (
     <div className=" mt-5 w-full">
-      <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-9 font-semibold text-white capitalize">
-        <i className="ri-menu-4-fill text-lime2 text-bold text-xl mr-2"></i>
+      <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/90 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
         Uranium Stock News
       </h2>
 
@@ -97,14 +96,14 @@ const NewsSecStockNews = ({ newsData, formatDate }) => {
 
               {/* Text Section */}
               <div className="w-[70%] md:w-[75%]">
-                <h1 className="text-[14px] md:text-[16.5px] mt-[2px] leading-snug capitalize text-white/90 font-medium hover:text-lime2 transition-colors duration-200">
+                <h1 className="text-[14px] md:text-[16.5px] mt-[2px] leading-snug capitalize text-black1/90 font-medium hover:underline transition-colors duration-200">
                   {newsItem.title
                     ? `${newsItem.title.substring(0, 55)}${
                         newsItem.title.length > 55 ? "..." : ""
                       }`
                     : "Untitled"}
                 </h1>
-                <p className="text-[11px] md:text-[12px] lato font-medium text-white/40 mt-2">
+                <p className="text-[11px] md:text-[12px] lato font-medium text-date mt-2">
                   <span>{formatDate(newsItem.publish_date) || "N/A"}</span>
                   &nbsp; | &nbsp;<span>{newsItem.publisher || "N/A"}</span>
                 </p>

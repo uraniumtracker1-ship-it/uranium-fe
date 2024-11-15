@@ -16,7 +16,7 @@ const NewsTrending = ({ newsData }) => {
   // Check if newsData is null, undefined, or an empty array
   if (!newsData || (Array.isArray(newsData) && newsData.length === 0)) {
     return (
-      <div className="pb-28 mt-5 w-full text-center text-white">
+      <div className="pb-28 mt-5 w-full text-center text-black1">
         <h2 className="text-lg font-semibold">No Data Available</h2>
       </div>
     );
@@ -29,9 +29,8 @@ const NewsTrending = ({ newsData }) => {
 
   return (
     <div className="mt-5 w-full">
-      <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 lg:mb-9 font-semibold text-white capitalize">
-        <i className="ri-menu-4-fill text-lime2 text-bold text-xl mr-2"></i>
-        Uranium Latest News
+      <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/90 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
+        Latest Uranium News
       </h2>
 
       <div className="flex flex-col space-y-8">
@@ -55,7 +54,7 @@ const NewsTrending = ({ newsData }) => {
 
               {/* Text Section */}
               <div className="w-[70%] md:w-[75%]">
-                <h1 className="text-[14px] md:text-[16.5px] mt-[2px] leading-snug capitalize text-white/90 font-medium hover:text-lime2 transition-colors duration-200">
+                <h1 className="text-[14px] md:text-[16.5px] mt-[2px] leading-snug capitalize text-black1/90 font-medium hover:underline transition-colors duration-200">
                   {/* {newsItem.title || "N/A"} */}
                   {newsItem.title
                     ? `${newsItem.title.substring(0, 55)}${
@@ -63,7 +62,7 @@ const NewsTrending = ({ newsData }) => {
                       }`
                     : "Untitled"}
                 </h1>
-                <p className="text-[11px] md:text-[12px] lato font-medium text-white/40 mt-2">
+                <p className="text-[11px] md:text-[12px] lato font-medium text-date mt-2">
                   <span>{formatDate(newsItem.publish_date) || "N/A"}</span>
                   &nbsp; | &nbsp;<span>{newsItem.publisher || "N/A"}</span>
                 </p>
