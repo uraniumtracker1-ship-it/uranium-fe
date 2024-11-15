@@ -80,7 +80,7 @@
 //   }, [isMenuOpen]);
 
 //   return (
-//     <nav className="fixed top-0 left-0 right-0 z-[10000] bg-black1 py-6 px-4 md:px-12 flex justify-between items-center shadow-lg">
+//     <nav className="fixed top-0 left-0 right-0 z-[10000] bg-white py-6 px-4 md:px-12 flex justify-between items-center shadow-lg">
 //       <a href="/">
 //         <img
 //           className="w-auto h-12 pl-5 scale-[1.6]"
@@ -101,55 +101,55 @@
 //         ref={menuRef}
 //         className={`${
 //           isMenuOpen ? "" : "hidden"
-//         } md:flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-7 absolute md:relative top-full left-0 right-0 bg-black1 md:bg-transparent pb-4 md:pb-0 shadow-md md:shadow-none w-full md:w-auto`}
+//         } md:flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-7 absolute md:relative top-full left-0 right-0 bg-white md:bg-transparent pb-4 md:pb-0 shadow-md md:shadow-none w-full md:w-auto`}
 //       >
 //         <ul className="lato text-white tracking-wide capitalize text-[16.2px] pl-10 md:pl-0 mb-4 md:mb-0 font-light flex flex-col md:flex-row gap-y-2 md:gap-y-0 md:gap-x-5 w-full md:w-auto">
 //           <NavLink
 //             to="/"
-//             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
+//             className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"
 //           >
 //             Home
 //           </NavLink>
 //           <NavLink
 //             to="/news"
-//             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
+//             className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"
 //           >
 //             News
 //           </NavLink>
 //           {/* Add other NavLinks here */}
 //           <NavLink
 //             to="/investments"
-//             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
+//             className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"
 //           >
 //             Uranium Investments
 //           </NavLink>
 //           <NavLink
 //             to="/forum"
-//             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
+//             className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"
 //           >
 //             Forum
 //           </NavLink>
 //           <NavLink
 //             to="/videos"
-//             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
+//             className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"
 //           >
 //             Videos
 //           </NavLink>
 //           <NavLink
 //             to="/data"
-//             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
+//             className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"
 //           >
 //             Data
 //           </NavLink>
 //           <NavLink
 //             to="/calendar"
-//             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
+//             className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"
 //           >
 //             Calendar
 //           </NavLink>
 //           <NavLink
 //             to="/essentials"
-//             className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
+//             className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"
 //           >
 //             Uranium 101
 //           </NavLink>
@@ -159,7 +159,7 @@
 //           <div className="flex items-center gap-x-4 ml-14 md:ml-0">
 //             <NavLink
 //               to="/profile"
-//               className="text-white text-2xl hover:text-lime2 transition-all duration-300"
+//               className="text-white text-2xl hover:text-green2 transition-all duration-300"
 //             >
 //               <FaUserCircle />
 //             </NavLink>
@@ -307,7 +307,7 @@ const Navbar = () => {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-[10000] py-4 px-4 md:px-12 flex justify-between items-center transition-all duration-300 ${
-        location.pathname === "/" && !isScrolled ? "bg-black1/0" : "bg-black1"
+        location.pathname === "/" && !isScrolled ? "bg-white/0" : "bg-white"
       }`}
     >
       <a href="/">
@@ -320,7 +320,7 @@ const Navbar = () => {
 
       <button
         ref={menuToggleRef}
-        className="md:hidden text-white text-2xl"
+        className="md:hidden text-black1 text-2xl"
         onClick={toggleMenu}
       >
         <i className={isMenuOpen ? "ri-close-line" : "ri-menu-3-line"}></i>
@@ -330,55 +330,55 @@ const Navbar = () => {
         ref={menuRef}
         className={`${
           isMenuOpen ? "" : "hidden"
-        } md:flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-7 absolute md:relative top-full left-0 right-0 bg-black1 md:bg-transparent pb-4 md:pb-0 shadow-md md:shadow-none w-full md:w-auto`}
+        } md:flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-7 absolute md:relative top-full left-0 right-0 bg-white md:bg-transparent pb-4 md:pb-0 shadow-md md:shadow-none w-full md:w-auto`}
       >
-        <ul className="lato text-white tracking-wide capitalize text-[16px] pl-10 md:pl-0 mb-4 md:mb-0 font-light flex flex-col md:flex-row gap-y-2 md:gap-y-0 md:gap-x-5 w-full md:w-auto">
+        <ul className="lato text-black1/90 tracking-wide capitalize text-[16px] pl-10 md:pl-0 mb-4 md:mb-0 font-normal flex flex-col md:flex-row gap-y-2 md:gap-y-0 md:gap-x-5 w-full md:w-auto">
           <NavLink
             to="/"
-            className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
+            className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
             Home
           </NavLink>
           <NavLink
             to="/news"
-            className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
+            className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
             News
           </NavLink>
           {/* Add other NavLinks here */}
           <NavLink
             to="/investments"
-            className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
+            className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
             Uranium Investments
           </NavLink>
           <NavLink
             to="/forum"
-            className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
+            className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
             Community
           </NavLink>
           <NavLink
             to="/videos"
-            className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
+            className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
             Videos
           </NavLink>
           <NavLink
             to="/data"
-            className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
+            className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
             Data
           </NavLink>
           <NavLink
             to="/calendar"
-            className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
+            className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
             Calendar
           </NavLink>
           <NavLink
             to="/essentials"
-            className="hover:text-lime2 transition-all duration-300 block py-2 px-4 md:p-0"
+            className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
             Uranium 101
           </NavLink>
@@ -388,7 +388,7 @@ const Navbar = () => {
           <div className="flex items-center gap-x-4 ml-14 md:ml-0">
             <NavLink
               to="/profile"
-              className="text-white text-2xl hover:text-lime2 transition-all duration-300"
+              className="text-white text-2xl hover:text-green2 transition-all duration-300"
             >
               <FaUserCircle />
             </NavLink>

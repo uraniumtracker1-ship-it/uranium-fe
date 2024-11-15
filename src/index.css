@@ -90,16 +90,11 @@ html {
 
 /* fonts  */
 
-.play {
-  font-family: "Playfair Display", serif;
-}
+
 .lato {
   font-family: "Lato", sans-serif;
 }
-.poppins {
-  font-family: "Poppins", sans-serif;
-  color: #27ecab;
-}
+
 .frank {
   font-family: "Raleway", sans-serif;
 }
@@ -111,12 +106,12 @@ html {
 
 /* active link  ===========================================*/
 .active {
-  color: #27ecab;
-  border-bottom: 2px solid #27ecaa97;
+  color: #1c7d50;
+  border-bottom: 2px solid #1c7d50c5;
   width: fit-content;
 }
 .active:hover {
-  color: #27ecab;
+  color: #1c7d50;
 }
 
 /* Custom styles for play/pause button */
