@@ -52,7 +52,7 @@ const EssentialSubHero = ({ heading, subheading }) => {
   return (
     <div className="hero px-6 md:px-20 py-10 md:pt-20 flex flex-col md:flex-row justify-between items-center mt-10 bg-green/10">
       <div className="w-full md:w-[57%]">
-        <h1 className="frank text-2xl md:text-4xl font-bold text-green hero-heading">
+        <h1 className="frank text-2xl md:text-4xl font-bold text-green2 hero-heading">
           {heading}
         </h1>
         <p className="mt-5 font-normal text-lightgray text-[16px] md:text-[17px] hero-subheading">
