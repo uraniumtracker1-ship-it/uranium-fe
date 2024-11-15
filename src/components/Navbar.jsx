@@ -306,8 +306,8 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-[10000] py-4 px-4 md:px-12 flex justify-between items-center transition-all duration-300 ${
-        location.pathname === "/" && !isScrolled ? "bg-white/0" : "bg-white"
+      className={`fixed top-0 left-0 right-0 z-[10000] shadow-sm py-4 px-4 md:px-12 flex justify-between items-center transition-all duration-300 ${
+        location.pathname === "/" && !isScrolled ? "bg-white" : "bg-white"
       }`}
     >
       <a href="/">

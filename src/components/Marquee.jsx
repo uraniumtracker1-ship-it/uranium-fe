@@ -34,7 +34,7 @@ const StockMarquee = ({ homeData }) => {
   }
 
   return (
-    <div className="bg-black1 text-white my-0 py-2 lato w-full overflow-hidden mt-[4.2rem]">
+    <div className="bg-yellow-500 text-black1/90 my-0 py-2 lato w-full font-semibold overflow-hidden mt-[5rem]">
       <Marquee
         pauseOnHover={true}
         speed={90}
@@ -52,12 +52,12 @@ const StockMarquee = ({ homeData }) => {
               : Number(current_price) || 0;
 
           // Determine color based on change
-          const changeColor = chnage_1d >= 0 ? "text-lime1" : "text-red-600";
+          const changeColor = chnage_1d >= 0 ? "text-green2" : "text-red-600";
 
           return (
-            <span key={index} className="ml-12 font-medium text-[13px]">
+            <span key={index} className="ml-12 font-semibold text-[13px]">
               {symbols} ${cprice.toFixed(2)}
-              <span className={`${changeColor} font-medium text-[13px]`}>
+              <span className={`${changeColor} font-semibold text-[13px]`}>
                 {chnage_1d >= 0
                   ? ` ▲${(chnage_1d * 1).toFixed(2)}%`
                   : ` ▼${Math.abs(chnage_1d * 1).toFixed(2)}%`}
