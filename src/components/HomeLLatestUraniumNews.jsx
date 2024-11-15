@@ -33,7 +33,7 @@ const HomeLatestUraniumNews = () => {
     <div>
       {/* Heading section */}
       <div className="flex justify-between border-b border-black1/20 pb-2 mb-6 lg:mb-4">
-        <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
+        <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
           Latest Uranium News
         </h2>
         <a
@@ -62,7 +62,7 @@ const HomeLatestUraniumNews = () => {
                     <h3 className="text-[18px] font-medium leading-tight mb-2 frank hover:underline">
                       {newsData[0].title}
                     </h3>
-                    <div className="text-[14px] text-black1/60 space-x-2 frank">
+                    <div className="text-[14px] text-date space-x-2 frank">
                       <span>{formatDate(newsData[0].publish_date)}</span>
                       <span>|</span>
                       <span>{newsData[0].publisher}</span>
@@ -97,7 +97,7 @@ const HomeLatestUraniumNews = () => {
                           : newsItem.title}
                       </h3>
                     </div>
-                    <div className="text-[12px] text-black1/60 frank">
+                    <div className="text-[12px] text-date frank">
                       {formatDate(newsItem.publish_date)}
                     </div>
                   </div>
