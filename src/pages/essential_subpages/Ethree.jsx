@@ -1056,29 +1056,29 @@ const Ethree = () => {
       </div>
 
       {/* <!-- sec 3  --> */}
-      <div className="w-full bg-zinc-800/30">
+      <div className="w-full bg-green/5">
         <div className="px-6 md:px-20 py-10 md:py-24 mt-10">
-          <h2 className="ml-0 flex items-center text-[1rem] md:text-[1.4rem] frank mb-4 md:mb-2 font-semibold text-white capitalize">
-            <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i>
+          <h2 className="ml-0 flex items-center text-[1rem] md:text-[1.4rem] frank mb-4 md:mb-2 font-semibold text-black1/90 capitalize">
+            {/* <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i> */}
             Geopolitical and economic implications of uranium distribution
           </h2>
 
-          <p className="lato text-white/40 mt- ml-1">
+          <p className="lato text-lightgray mt- ml-1">
             The global distribution of Uranium resources has significant
             geopolitical and economic implications, influencing international
             relations, trade policies, and market dynamics.
           </p>
 
-          <div className="container mx-auto mt-12">
+          <div className=" mx-auto mt-12">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
-              <div className="bg-zinc-800/30 shadow-sm rounded-sm p-6">
+              <div className="bg-green/10 shadow-sm rounded-sm p-6 ">
                 <div className="flex items-center space-x-3 mb-3">
-                  <i className="fas fa-shield-alt text-lime2 text-[17px]"></i>
-                  <h2 className="text-white frank text-xl font-semibold ml-2">
+                  {/* <i className="fas fa-shield-alt text-green2 text-[17px]"></i> */}
+                  <h2 className="text-black1/90 frank text-xl font-semibold ml-2">
                     Supply Security and Strategic Reserves
                   </h2>
                 </div>
-                <p className="text-white/60 leading-relaxed text-[16px] font-light ml-7">
+                <p className="text-lightgray leading-relaxed text-[16px] ml-7">
                   Countries with large nuclear programs secure Uranium through
                   long-term contracts, strategic reserves, and foreign
                   investments. Those lacking domestic resources rely heavily on
@@ -1087,9 +1087,9 @@ const Ethree = () => {
                 </p>
               </div>
 
-              <div className="bg-zinc-800/30 shadow-sm rounded-sm p-6">
+              <div className="bg-green/10 shadow-sm rounded-sm p-6">
                 <div className="flex items-center space-x-3 mb-3">
-                  <i className="fas fa-chart-bar text-lime2 text-[17px]"></i>
+                  <i class="fas fa-chart-bar"></i>
                   <h2 className="text-white frank text-xl font-semibold ml-2">
                     Market Dynamics and Pricing
                   </h2>
