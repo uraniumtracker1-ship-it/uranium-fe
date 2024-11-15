@@ -39,7 +39,7 @@ const Data1ForwardUranium = () => {
       categories: dates,
       labels: {
         style: {
-          colors: "#9ca3afa2",
+          colors: "#494949a1",
           fontSize: "10px",
         },
         offsetY: 10,
@@ -48,11 +48,11 @@ const Data1ForwardUranium = () => {
       },
       axisBorder: {
         show: true,
-        color: "#9ca3afa2",
+        color: "#494949a1",
       },
       axisTicks: {
         show: true,
-        color: "#9ca3afa2",
+        color: "#494949a1",
       },
     },
     yaxis: {
@@ -62,19 +62,19 @@ const Data1ForwardUranium = () => {
       labels: {
         formatter: (val) => `${val.toFixed(0)}`, // Ensure Y-axis shows 4 decimals
         style: {
-          colors: "#9ca3afa2",
+          colors: "#494949a1",
         },
       },
       title: {
         // text: data.unit, // Show the unit (USD/Pound)
         style: {
-          color: "#9ca3afa2",
+          color: "#494949a1",
           fontSize: "11px",
         },
       },
     },
     tooltip: {
-      theme: "dark",
+      theme: "light",
       x: {
         formatter: (val, { dataPointIndex }) => {
           // Format the tooltip to show date
@@ -86,14 +86,14 @@ const Data1ForwardUranium = () => {
       },
     },
     grid: {
-      borderColor: "#2727274b",
+      borderColor: "#3333333e",
     },
     colors: ["#07c391"], // Color for the line
   };
 
   return (
-    <div className="bg-zinc-800/4 border md:border-none border-[#373535] rounded-lg shadow-md p-4">
-      <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
+    <div className=" bg-green/0 border border-date/20 rounded-lg p-4">
+      <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-2">
         {data.title}
       </h1>
       {/* <p className="mt-2 font-light text-white/70 text-sm">
@@ -111,7 +111,7 @@ const Data1ForwardUranium = () => {
           options={chartOptions}
           series={series}
           type="line"
-          height={310}
+          height={327}
         />
       </div>
     </div>

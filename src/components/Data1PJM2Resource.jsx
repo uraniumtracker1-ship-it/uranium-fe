@@ -24,7 +24,7 @@ const Data1PJM2Resource = () => {
     options: {
       chart: {
         background: "#",
-        foreColor: "#9ca3afa2",
+        foreColor: "#494949a1",
         toolbar: { show: false },
         zoom: { enabled: false },
       },
@@ -57,26 +57,26 @@ const Data1PJM2Resource = () => {
           "2025",
         ],
         labels: {
-          style: { colors: "#9ca3afa2", fontSize: "12.9px" },
+          style: { colors: "#494949a1", fontSize: "12.9px" },
           // rotate: 90,
           // trim: true,
           // offsetX: 0,
           offsetY: 5,
         },
-        axisBorder: { show: true, color: "#9ca3afa2" },
-        axisTicks: { show: true, color: "#9ca3afa2" },
+        axisBorder: { show: true, color: "#494949a1" },
+        axisTicks: { show: true, color: "#494949a1" },
       },
       yaxis: [
         {
-          labels: { style: { colors: "#9ca3afa2", fontSize: 10 } },
+          labels: { style: { colors: "#494949a1", fontSize: 10 } },
         },
         {
           opposite: true,
-          labels: { style: { colors: "#9ca3afa2" } },
+          labels: { style: { colors: "#494949a1" } },
         },
       ],
-      grid: { borderColor: "#2727274b" },
-      tooltip: { theme: "dark" },
+      grid: { borderColor: "#3333333e" },
+      tooltip: { theme: "light" },
       legend: {
         show: false,
       },
@@ -84,15 +84,15 @@ const Data1PJM2Resource = () => {
   });
 
   return (
-    <div className="bg-zinc-800/4 border md:border-none border-[#373535] rounded-lg shadow-md p-4">
-       <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
+    <div className=" bg-green/0 border border-date/20  rounded-lg p-4">
+       <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-2">
         PJM resource clearing price versus U3O8*
       </h1>
-      <p className="mt-2 font-light text-white/70 text-sm">
+      <p className="mt-2 font-medium text-date text-sm">
           source:{" "}
           <a
             target="_blank"
-            className="text-white/50 hover:text-lime2 transition-all duration-200"
+            className="text-date hover:text-lime2 transition-all duration-200"
             // href="#"
           >
             Citigroup Inc

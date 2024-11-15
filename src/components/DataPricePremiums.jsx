@@ -5,17 +5,20 @@ import Data1UraniumSpotPrice from "./Data1UraniumSpotPrice";
 import Data1PJM2Resource from "./Data1PJM2Resource";
 import Data1CitiBaseTable from "./Data1CitiBaseTable";
 import Data1ForwardUranium from "./Data1ForwardUranium";
-import { FullUraniumMarketsTable } from './Data1UraniumMarketsTable';
+import { FullUraniumMarketsTable } from "./Data1UraniumMarketsTable";
 
 const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
   return (
     <div id="pricepremium" className="w-full overflow-hidden -mb-0 md:-mb-28">
       <div className="border- border-white/10  py-8 rounded-md">
-        <h2 className="flex px-6 md:px-20 items-center text-[1rem] md:text-[1.6rem] frank mb-2 lg:mb-3 font-semibold text-white capitalize">
-          <i className="ri-menu-4-fill text-lime1 mr-2"></i>
-          Price and Premiums
-        </h2>
-        <p className="text-white/90 px-6 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-16">
+        <div className="flex md:flex-row flex-col items-center md:space-x-4 px-6 md:px-20">
+          <h2 className="text-xl text-center md:text-start md:text-2xl w-auto md:w-[280px] font-bold text-black1/90 frank">
+            Price and Premiums
+          </h2>
+          <div className="w-full h-[4px] rounded-lg bg-green/70 mt-1 md:mt-0"></div>{" "}
+          {/* Green Border Line with 50% width */}
+        </div>
+        <p className="text-lightgray px-6 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-normal mb-3 md:mb-16">
           The Price and Premiums section offers insights into key uranium market
           trends through five charts. Together, these charts provide a snapshot
           of uranium pricing, market momentum, cost dynamics, and nuclear power
@@ -38,15 +41,14 @@ const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
               <Data1PJM2Resource />
             </a>
             <a href="/forward-uranium" className="block">
-              <Data1ForwardUranium/>
+              <Data1ForwardUranium />
             </a>
 
             {/* Add more chart components here as needed */}
           </div>
 
-          <div className="w-full px-2 md:px-20 bg-zinc-800/20">
-            <FullUraniumMarketsTable/>
-
+          <div className="w-full px-2 md:px-20 bg-green/10">
+            <FullUraniumMarketsTable />
           </div>
         </div>
       </div>
