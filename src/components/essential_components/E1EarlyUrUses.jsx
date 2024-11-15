@@ -13,33 +13,33 @@ const E1EarlyUrUses = () => {
             />
             {/* <!-- Absolute Positioned Text Div --> */}
             <div className="absolute top-4 left-4 text-white font-bold text-[18px] frank">
-              <p className="text-4xl md:text-6xl font-extrabold tracking-wide frank shadow-lg text-gray-300 mb-2">
+              <p className="text-4xl md:text-6xl font-extrabold tracking-wide frank shadow-lg text-black1 mb-2">
                 EARLY
               </p>
-              <p className="text-4xl md:text-6xl font-extrabold tracking-wide frank shadow-lg mb-2 text-lime2">
+              <p className="text-4xl md:text-6xl font-extrabold tracking-wide frank shadow-lg mb-2 text-green">
                 URANIUM
               </p>
-              <p className="text-4xl md:text-6xl font-extrabold tracking-wide frank shadow-lg text-gray-300 mb-2">
+              <p className="text-4xl md:text-6xl font-extrabold tracking-wide frank shadow-lg text-black1 mb-2">
                 USES
               </p>
             </div>
           </div>
 
           {/* <!-- Descriptive Text Section (Narrower Width) --> */}
-          <div className="w-full md:w-[85%] text-white">
-            <p className="text-white/50 leading-6 text-[17px] lato mb-6">
+          <div className="w-full md:w-[85%] text-lightgray">
+            <p className=" leading-6 text-[17px] lato mb-6">
               In the 19th century, <br />
               Uranium was primarily used as a coloring agent in ceramics and
               glass, giving them a characteristic
               <span className="text-yellow-400"> YELLOW </span> or
-              <span className="text-green-400"> GREEN hue</span>.
+              <span className="text-green2"> GREEN hue</span>.
             </p>
-            <p className="text-white/50 leading-6 text-[17px] lato mb-6">
+            <p className=" leading-6 text-[17px] lato mb-6">
               Its radioactive properties were not understood at this time, and
               it was considered a relatively obscure element with limited
               industrial use.
             </p>
-            <p className="text-white/50 leading-6 text-[17px] lato">
+            <p className=" leading-6 text-[17px] lato">
               By the late 19th and early 20th centuries, uranium began to be
               used in early radiological studies and some medical treatments,
               despite its hazardous nature being only partially understood. Its
