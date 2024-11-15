@@ -199,7 +199,7 @@ const StockNewsPage = () => {
   return (
     <div>
       <Navbar />
-      <div className="bg-black1 min-h-screen mt-[86px] sec-1 w-full md:w-[82%] mx-auto">
+      <div className="bg-white min-h-screen mt-[86px] sec-1 w-full md:w-[82%] mx-auto">
         <div className="flex flex-col md:flex-row px-6 md:px-20 mt-6 space-y-6 md:space-y-0 md:space-x-14">
           <div className="flex-1 space-y-4 md:mb-24 mt-5">
             <div className="pb-4 flex-1 space-y-4">
@@ -217,19 +217,19 @@ const StockNewsPage = () => {
                 ))}
               </div>
 
-              <h1 className="text-[25px] sm:text-[30px] font-extrabold leading-[34px] sm:leading-[40px] text-white/90">
+              <h1 className="text-[25px] sm:text-[30px] font-extrabold leading-[34px] sm:leading-[40px] text-black1/90">
                 {newsItem.title}
               </h1>
               <div className="flex gap-x-4 items-center text-sm flex-wrap space-y-2 sm:space-y-0">
-                <p className="flex items-center font-medium text-white/80">
+                <p className="flex items-center font-medium text-lightgray">
                   Publisher:{" "}
-                  <span className="font-normal text-white/60 ml-1">
+                  <span className="font-normal text-date ml-1">
                     {newsItem.publisher}
                   </span>
                 </p>
-                <p className="flex items-center text-white/80 font-medium">
+                <p className="flex items-center text-lightgray font-medium">
                   Published on:{" "}
-                  <span className="font-normal text-white/60 ml-1">
+                  <span className="font-normal text-date ml-1">
                     {new Date(newsItem.publish_date).toLocaleDateString(
                       "en-US",
                       {
@@ -242,14 +242,14 @@ const StockNewsPage = () => {
                 </p>
               </div>
             </div>
-            <hr className="border-white/10" />
+            <hr className="border-date" />
             <div className="py-4">
               <img
                 className="w-fit h-[400px]"
                 src={newsItem.image_url}
                 alt="News"
               />
-              <div className="text-[17.5px] text-white/60 font-light mt-4 space-y-4">
+              <div className="text-[17.5px] text-lightgray font-normal mt-4 space-y-4">
                 {combinedParagraphs.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}

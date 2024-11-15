@@ -458,7 +458,7 @@ const PressReleasePage = () => {
   return (
     <div>
       <Navbar />
-      <div className="bg-black1 min-h-screen mt-[86px] sec-1 w-full md:w-[82%] mx-auto">
+      <div className="bg-white min-h-screen mt-[86px] sec-1 w-full md:w-[82%] mx-auto">
         <div className="flex flex-col md:flex-row px-6 md:px-20 mt-6 space-y-6 md:space-y-0 md:space-x-14">
           <div className="flex-1 space-y-4 md:mb-24 mt-5">
             <div className="pb-4 flex-1 space-y-2">
@@ -519,7 +519,7 @@ const PressReleasePage = () => {
                   );
                 })}
               </div> */}
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-4 mb-8">
                 {newsItem.tickers?.map((tickerData, index) => {
                   // Check if ticker_data exists and has required properties
                   if (!tickerData?.ticker_data) return null;
@@ -539,10 +539,10 @@ const PressReleasePage = () => {
                   return (
                     <div
                       key={index}
-                      className="border border-[#373535] rounded-lg shadow-md p-3 w-[150px]"
+                      className="border border-date/30 bg-green/10 rounded-lg  p-3 w-[150px]"
                     >
                       <p
-                        className={`w-fit py-[2px] px-2 rounded-sm text-[12px] font-semibold ${getTickerColor(
+                        className={`w-fit py-[2px] text-white px-2 rounded-sm text-[12px] font-semibold ${getTickerColor(
                           tickerData.ticker
                         )}`}
                       >
@@ -595,25 +595,25 @@ const PressReleasePage = () => {
                 )}
               </div> */}
 
-              <p className="py-1 w-fit text-lime1 font-semibold tracking-wide uppercase text-[13px]">
+              <p className="py-1 w-fit text-green font-semibold tracking-wide uppercase text-[13px]">
                 FISSION URANIUM HAS RELEASED AN UPDATE
               </p>
 
-              <h1 className="text-[25px] sm:text-[30px] font-extrabold leading-[34px] sm:leading-[40px] text-white/90 mb-2">
+              <h1 className="text-[25px] sm:text-[30px] font-extrabold leading-[34px] sm:leading-[40px] text-black1/90 mb-2">
                 {newsItem.title}
               </h1>
 
               <div className="flex gap-x-4 items-center text-sm flex-wrap space-y-2 sm:space-y-0">
-                <p className="flex items-center font-medium text-white/80">
+                <p className="flex items-center font-medium text-lightgay">
                   Publisher:{" "}
-                  <span className="font-normal text-white/60 ml-1">
+                  <span className="font-normal text-date ml-1">
                     {newsItem.publisher}
                   </span>
                 </p>
 
-                <p className="flex items-center text-white/80 font-medium">
+                <p className="flex items-center text-lightgay font-medium">
                   Published on:{" "}
-                  <span className="font-normal text-white/60 ml-1">
+                  <span className="font-normal text-date ml-1">
                     {new Date(newsItem.date).toLocaleDateString("en-US", {
                       year: "numeric",
                       month: "short",
@@ -624,10 +624,10 @@ const PressReleasePage = () => {
               </div>
             </div>
 
-            <hr className="border-white/10" />
+            <hr className="border-date" />
 
             <div className="py-4">
-              <div className="text-[17.5px] text-white/60 font-light mt-4 space-y-4">
+              <div className="text-[17.5px] text-lightgray font-normal mt-4 space-y-4">
                 {combinedParagraphs.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}

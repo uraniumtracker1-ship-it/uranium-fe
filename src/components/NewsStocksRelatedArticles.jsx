@@ -38,7 +38,7 @@ const RelatedArticles = ({ newsId }) => {
   };
 
   if (loading) {
-    return <div className="text-white text-center py-10">Loading...</div>;
+    return <div className="text-black1 text-center py-10">Loading...</div>;
   }
 
   if (error) {
@@ -47,7 +47,7 @@ const RelatedArticles = ({ newsId }) => {
 
   if (relatedArticles.length === 0) {
     return (
-      <div className="text-white text-center py-10">
+      <div className="text-black1 text-center py-10">
         No related articles found
       </div>
     );
@@ -55,17 +55,16 @@ const RelatedArticles = ({ newsId }) => {
 
   return (
     <div className="w-full h-full mb-28 overflow-x-hidden px-6 md:px-0">
-      <h2 className="flex items-center text-[1rem] md:text-[1.4rem] font-medium text-white capitalize mb-6 lg:mb-8">
-        <i className="ri-menu-4-fill text-lime1 text-xl mr-2"></i>
+       <h2 className="flex frank items-center text-xl md:text-2xl font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
         Read More
       </h2>
 
-      <div className="w-full flex justify-between flex-wrap text-white">
+      <div className="w-full flex justify-between flex-wrap text-black1">
         {relatedArticles.slice(0, 6).map((article) => (
           <Link
             to={`/news/stocks-related-news/${article.id}`}
             key={article.id}
-            className="w-full md:w-[47%] flex flex-col sm:flex-row pt-5 pb-4 border-b border-white/10 news-card"
+            className="w-full md:w-[47%] flex flex-col sm:flex-row pt-5 pb-4 border-b border-date/10 news-card"
             onClick={(e) => {
               e.preventDefault(); // Prevent default React Router handling
               window.location.href = `/news/stocks-related-news/${article.id}`; // Force page reload
@@ -74,12 +73,12 @@ const RelatedArticles = ({ newsId }) => {
             <img
               src={article.image_url || "default-image-url.jpg"}
               alt={article.title || "Related news"}
-              className="w-full md:w-48 h-32 md:h-[120px] rounded-lg object-cover hover:opacity-80 transition-all duration-200"
+              className="w-full border md:w-48 h-32 md:h-[120px] rounded-lg object-cover hover:opacity-80 transition-all duration-200"
               style={{ minWidth: "12rem" }}
             />
             <div className="mt-3 sm:mt-0 sm:ml-4 flex flex-col justify-between">
               <div>
-                <span className="text-lime1 uppercase text-[0.75rem] font-semibold mt-[-10px]">
+                <span className="text-green uppercase text-[0.75rem] font-semibold mt-[-10px]">
                   {article.category || "General"}
                 </span>
                 <a
@@ -87,12 +86,12 @@ const RelatedArticles = ({ newsId }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <h3 className="text-base md:text-lg font-medium text-white/90 mt-2 tracking-[0.4px] hover:text-lime1 transition-all duration-200">
-                    {article.title || "Untitled"}
+                  <h3 className="text-base md:text-lg font-medium text-black1/90 mt-2 tracking-[0.4px] hover:underline transition-all duration-200">
+                  {article.title.substring(0,80)+"..." || "Untitled"}
                   </h3>
                 </a>
               </div>
-              <p className="text-[0.75rem] mt-3 font-medium text-white/25">
+              <p className="text-[0.75rem] mt-3 font-medium text-date">
                 <span>
                   {formatDate(article.publish_date) || "Unknown Date"}
                 </span>
