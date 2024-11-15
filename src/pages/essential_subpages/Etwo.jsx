@@ -17,7 +17,7 @@ const Etwo = () => {
       />
 
       {/* <!-- sec 2  --> */}
-      <div className="py-7 bg-green/5 w-full mt-6 md:mt-14">
+      <div className="py-7  w-full mt-6 md:mt-14">
         <div className="px-6 md:px-20 py-10 md:py-20 mt-10">
           <div className="flex flex-col md:flex-row justify-between">
             <div className="w-full md:w-[25.7%] mb-8 md:mb-0">
@@ -183,10 +183,11 @@ const Etwo = () => {
       <div>
         <div className="py-20 md:py-32">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="flex items-center text-base sm:text-lg md:text-xl lg:text-2xl frank mb-4 md:mb-6 font-semibold text-black1/90 capitalize">
+            <h2 className="flex items-center text-base sm:text-lg md:text-xl lg:text-2xl frank mb-4 md:mb-6 font-semibold text-black1/90 capitalize pb-2 border-b border-date/20">
               {/* <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i> */}
               Primary Uranium Minerals
             </h2>
+            {/* <hr className="bg-gray-300 my-3" /> */}
             <p className="text-lightgray font-normal mt-2 text-sm sm:text-base leading-relaxed">
               <b>Primary Uranium Minerals</b> are those in which Uranium is a
               major component of the mineral’s composition. These minerals are
@@ -307,7 +308,7 @@ const Etwo = () => {
           </div>
 
           <div className="max-w-7xl mx-auto mt-20 md:mt-36 px-4 sm:px-6 lg:px-8">
-            <h2 className="flex items-center text-base sm:text-lg md:text-xl lg:text-2xl frank mb-4 md:mb-6 font-semibold text-black1/90 capitalize">
+            <h2 className="flex items-center text-base sm:text-lg md:text-xl lg:text-2xl frank mb-4 md:mb-6 font-semibold text-black1/90 capitalize pb-2 border-b border-date/20">
               {/* <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i> */}
               Secondary Uranium Minerals
             </h2>
@@ -459,7 +460,7 @@ const Etwo = () => {
       <div>
         <div className="py-20 bg-green/10">
           <div className="px-6 md:px-20 py-3 md:pt-18 md:pb-20">
-            <h2 className="ml-0 flex items-center text-[1rem] md:text-[1.4rem] frank mb-7 md:mb-3 font-semibold text-black1/90 capitalize">
+            <h2 className="ml-0 flex items-center text-[1rem] md:text-[1.4rem] frank mb-7 md:mb-3 font-semibold text-black1/90 capitalize ">
               {/* <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i> */}
               geological formations hosting uranium deposits
             </h2>
