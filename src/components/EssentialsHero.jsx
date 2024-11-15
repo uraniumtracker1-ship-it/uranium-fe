@@ -78,7 +78,7 @@ const EssentialsHero = () => {
         <div className="lg:w-[70%] md:w-[90%] w-[90%]">
           <h2
             ref={headingRef}
-            className="custom-heading frank text-[0.6rem] sm:text-[0.8rem] md:text-[0.9rem] font-semibold bg-lime2 text-black inline-block px-3 py-[2px] uppercase"
+            className="custom-heading frank text-[0.6rem] sm:text-[0.8rem] md:text-[0.9rem] font-semibold bg-green text-black1 inline-block px-3 py-[2px] uppercase"
           >
             Understanding Uranium
           </h2>
