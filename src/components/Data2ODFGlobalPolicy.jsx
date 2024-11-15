@@ -3,14 +3,14 @@ import Data2ODFGlobalPolicyChart from "./Data2ODFGlobalPolicyChart";
 
 const Data2ODFGlobalPolicy = ({ data }) => {
   return (
-    <div className="border border-[#373535] rounded-lg shadow-md p-7 px-7 mt-14">
-      <h1 className="font-bold text-white text-xl">
+    <div className="border border-date/20 rounded-lg p-7 px-7 mt-14">
+      <h1 className="font-bold text-black1/90 text-xl">
         3. {data.nuclearPolicyChart.title}
       </h1>
-      <p className="text-white/35 text-[14px] mt-2">
+      <p className="text-lightgray text-[14px] mt-2">
         {data.nuclearPolicyChart.introduction}
       </p>
-      <p className="mt-1 font-light text-white/70 text-sm">
+      <p className="mt-1 font-medium text-date text-sm">
         source:{" "} World Nuclear News, Bloomberg, Sprott Asset Management LP; WMC Energy
       </p>
 

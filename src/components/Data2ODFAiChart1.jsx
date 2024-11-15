@@ -52,14 +52,14 @@ const Data2ODFAiChart1 = ({ data }) => {
         title: {
           // text: "Years / Scenarios",
           style: {
-            color: "#9ca3afa2", // X-axis title color
+            color: "#494949a1", // X-axis title color
             fontSize: 8,
             fontWeight: 200,
           },
         },
         labels: {
           style: {
-            colors: "#9ca3afa2", // X-axis labels color
+            colors: "#494949a1", // X-axis labels color
             fontSize: 10,
           },
         },
@@ -68,27 +68,27 @@ const Data2ODFAiChart1 = ({ data }) => {
         title: {
           text: "Electricity Consumption (TWh)",
           style: {
-            color: "#9ca3afa2", // Y-axis title color
+            color: "#494949a1", // Y-axis title color
             fontSize: 8,
             fontWeight: 200,
           },
         },
         labels: {
           style: {
-            colors: "#9ca3afa2", // Y-axis labels color
+            colors: "#494949a1", // Y-axis labels color
             fontSize: 10,
           },
         },
         min: 0, // Start y-axis at 0
       },
       tooltip: {
-        theme: "dark", // Tooltip theme
+        theme: "light", // Tooltip theme
         y: {
           formatter: (value) => `${value} TWh`, // Tooltip format
         },
       },
       grid: {
-        borderColor: "#2727274b", // Grid line color
+        borderColor: "#3333333e", // Grid line color
       },
       legend: {
         show: false, // Disable legend for clarity
@@ -98,7 +98,7 @@ const Data2ODFAiChart1 = ({ data }) => {
 
   return (
     <div className="bg-transparent rounded-md w-full">
-      <p className="text-white/35 text-[14px] mt-2">
+      <p className="text-lightgray text-[14px] mt-2">
         Data Center Electricity Consumption Chart
       </p>
       {/* Chart */}

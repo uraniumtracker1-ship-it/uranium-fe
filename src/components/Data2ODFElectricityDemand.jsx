@@ -40,13 +40,13 @@ const Data2ODFElectricityDemand = ({ data }) => {
         categories: Object.keys(data.chart_data),
         labels: {
           style: {
-            colors: "#9ca3afa2", // Maintain dark theme
+            colors: "#494949a1", // Maintain dark theme
           },
         },
         title: {
           text: "Year",
           style: {
-            color: "#9ca3afa2", // Dark theme consistency
+            color: "#494949a1", // Dark theme consistency
             fontWeight: 100,
             fontSize: 10,
           },
@@ -56,14 +56,14 @@ const Data2ODFElectricityDemand = ({ data }) => {
         title: {
           text: "TWh (Terawatt-hour)",
           style: {
-            color: "#9ca3afa2", // Keep text white for dark theme
+            color: "#494949a1", // Keep text white for dark theme
             fontWeight: 100,
             fontSize: 10,
           },
         },
         labels: {
           style: {
-            colors: "#9ca3afa2", // Dark theme consistency
+            colors: "#494949a1", // Dark theme consistency
           },
         },
       },
@@ -71,29 +71,29 @@ const Data2ODFElectricityDemand = ({ data }) => {
         // text: data.title,
         align: "left",
         style: {
-          color: "#9ca3afa2", // Maintain white text for title
+          color: "#494949a1", // Maintain white text for title
         },
       },
       tooltip: {
-        theme: "dark", // Ensure tooltip fits dark theme
+        theme: "light", // Ensure tooltip fits dark theme
       },
       colors: ["#1DBF8D"], // Preserve the original color scheme
       grid: {
-        borderColor: "#2727274b", // Subtle grid lines to match dark theme
+        borderColor: "#3333333e", // Subtle grid lines to match dark theme
       },
       legend: {
         labels: {
-          colors: "#9ca3afa2", // Keep legend white
+          colors: "#494949a1", // Keep legend white
         },
       },
     },
   };
 
   return (
-    <div className="border border-[#373535] rounded-lg shadow-md p-7 px-7">
-      <h1 className="font-bold text-white text-lg mt-3">1. {data.title}</h1>
-      <p className="text-white/35 text-[14px] mt-2">{data.headline}</p>
-      <p className="mt-1 font-light text-white/70 text-sm">
+    <div className="border border-date/20 rounded-lg p-7 px-7">
+      <h1 className="font-bold text-back1/90 text-lg mt-3">1. {data.title}</h1>
+      <p className="text-lightgray text-[14px] mt-2">{data.headline}</p>
+      <p className="mt-1 font-normal text-date text-sm">
         source:{" "} IEA World Energy Outlook 2023 Net Zero Emissions Scenario
        
       </p>

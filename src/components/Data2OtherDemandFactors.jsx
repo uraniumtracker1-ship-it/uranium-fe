@@ -10,11 +10,11 @@ const Data2OtherDemandFactors = ({
   aiDataCenterData,
 }) => {
   return (
-    <div className="bg-zinc-800/20 py-20 px-6 md:px-20 rounded-sm w-full -mt-10">
-      <h1 className="font-bold frank text-white text-start text-[16px] md:text-[25px] mt-3 py-1 w-fit">
+    <div className="bg-green/10 py-20 px-6 md:px-20 rounded-sm w-full -mt-10">
+      <h2 className="flex frank items-center text-[1rem] md:text-[1.4rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
         Other Demand Factors
-      </h1>
-      <p className="text-white/90 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-16">
+      </h2>
+      <p className="text-lightgray text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-16">
         The Other Demand Factors section explores key drivers of future power
         demand, including a projected 165% increase in electricity demand by
         2050 and the widespread adoption of Net-Zero Emissions Targets. Nuclear
