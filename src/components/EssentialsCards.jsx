@@ -80,13 +80,13 @@ const EssentialsCards = () => {
 
   return (
     <div className="px-2 pb-20 mt-16 lg:mt-16 lg:w-[90%] mx-auto w-[90%] lg:px-[1rem]">
-      <div className="container mt-[3rem] lg:mt-28">
+      <div className="mt-[3rem] lg:mt-28">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-11">
           {cardData.map((card, index) => (
             <a
               key={index}
               href={card.href}
-              className="card relative group w-full h-[290px] overflow-hidden rounded-sm flex flex-col shadow-[0_4px_6px_rgba(0,0,0,0.1),0_1px_3px_rgba(0,0,0,0.06)] transition-shadow duration-300 ease-in-out hover:shadow-[0_10px_15px_rgba(0,0,0,0.2),0_4px_6px_rgba(0,0,0,0.1)]"
+              className="card relative group w-full h-[290px] overflow-hidden rounded-md flex flex-col shadow-[0_4px_6px_rgba(0,0,0,0.1),0_1px_3px_rgba(0,0,0,0.06)] transition-shadow duration-300 ease-in-out hover:shadow-[0_10px_15px_rgba(0,0,0,0.2),0_4px_6px_rgba(0,0,0,0.1)]"
             >
               <div
                 className="w-full h-[62%] bg-center bg-cover bg-no-repeat transition-transform duration-300 ease-in-out group-hover:scale-105 overflow-hidden"
