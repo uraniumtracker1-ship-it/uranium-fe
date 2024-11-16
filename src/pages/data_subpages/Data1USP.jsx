@@ -37,27 +37,29 @@ const Data1USP = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-14 mb-16">
             {/* Spot Price Table */}
             <div>
-              <h2 className="text-[17px] font-medium mb-4 mt-3">Spot Price</h2>
+              <h2 className="text-[17px] text-black1/90 font-semibold mb-4 mt-3">
+                Spot Price
+              </h2>
               <div className="overflow-x-auto">
-                <table className="min-w-full border-collapse text-start border-b border-white/5 bg-zinc-800/20 rounded-md p-3">
+                <table className="min-w-full border-collapse text-start border border-date/20 bg-whitw rounded-lg p-3">
                   <thead>
                     <tr>
-                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
                         Month
                       </th>
-                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
                         2020
                       </th>
-                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
                         2021
                       </th>
-                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
                         2022
                       </th>
-                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
                         2023
                       </th>
-                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
                         2024
                       </th>
                     </tr>
@@ -65,17 +67,19 @@ const Data1USP = () => {
                   <tbody>
                     {Object.keys(spot_price || {}).map((month) => (
                       <tr key={month}>
-                        <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
+                        <td className="text-start border-b border-date/10 px-4 py-2 text-[13px] text-lightgray font-normal">
                           {month}
                         </td>
-                        {Object.values(spot_price[month]).map((price, index) => (
-                          <td
-                            key={index}
-                            className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light"
-                          >
-                            {price}
-                          </td>
-                        ))}
+                        {Object.values(spot_price[month]).map(
+                          (price, index) => (
+                            <td
+                              key={index}
+                              className="text-start border-b border-date/10 px-4 py-2 text-[13px] text-lightgray font-normal"
+                            >
+                              {price}
+                            </td>
+                          )
+                        )}
                       </tr>
                     ))}
                   </tbody>
@@ -85,29 +89,29 @@ const Data1USP = () => {
 
             {/* Long Term Price Table */}
             <div>
-              <h2 className="text-[17px] font-medium mb-4 mt-3">
+              <h2 className="text-[17px] text-black1/90 font-semibold mb-4 mt-3">
                 Long Term Price
               </h2>
               <div className="overflow-x-auto">
-                <table className="min-w-full border-collapse text-start border-b border-white/5 bg-zinc-800/20 rounded-md p-3">
+                <table className="min-w-full border-collapse text-start border border-date/20 bg-white rounded-lg p-3">
                   <thead>
                     <tr>
-                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
                         Month
                       </th>
-                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
                         2020
                       </th>
-                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
                         2021
                       </th>
-                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
                         2022
                       </th>
-                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
                         2023
                       </th>
-                      <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
                         2024
                       </th>
                     </tr>
@@ -115,17 +119,19 @@ const Data1USP = () => {
                   <tbody>
                     {Object.keys(long_term_price || {}).map((month) => (
                       <tr key={month}>
-                        <td className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light">
+                        <td className="text-start border-b border-date/10 px-4 py-2 text-[13px] text-date font-light">
                           {month}
                         </td>
-                        {Object.values(long_term_price[month]).map((price, index) => (
-                          <td
-                            key={index}
-                            className="text-start border-b border-white/5 px-4 py-2 text-[13px] text-white/60 font-light"
-                          >
-                            {price}
-                          </td>
-                        ))}
+                        {Object.values(long_term_price[month]).map(
+                          (price, index) => (
+                            <td
+                              key={index}
+                              className="text-start border-b border-date/10 px-4 py-2 text-[13px] text-date font-light"
+                            >
+                              {price}
+                            </td>
+                          )
+                        )}
                       </tr>
                     ))}
                   </tbody>
@@ -134,11 +140,11 @@ const Data1USP = () => {
             </div>
           </div>
 
-          <h1 className="text-2xl font-bold text-lime2 mb-5">
+          <h1 className="text-2xl font-bold text-green mb-5">
             U3O8 3-Year Spot Price Overview
           </h1>
 
-          <p className="text-white/60 font-light mt-5">
+          <p className="text-lightgray font-normal mt-5">
             From March 17, 2021, to July 30, 2024, uranium spot prices have
             exhibited a strong upward trend, with notable fluctuations. Starting
             around $30 in early 2021, prices climbed due to increasing demand,
@@ -146,7 +152,7 @@ const Data1USP = () => {
             end of 2021, prices had risen to approximately $50.
           </p>
           <br />
-          <p className="text-white/60 font-light">
+          <p className="text-lightgray font-normal">
             In 2022, uranium prices continued to fluctuate, peaking around $70
             before settling at $60 by year-end. This volatility was influenced
             by geopolitical tensions and shifts in energy markets. The trend of
@@ -157,7 +163,7 @@ const Data1USP = () => {
             supply and demand began to rebalance.
           </p>
           <br />
-          <p className="text-white/60 font-light">
+          <p className="text-lightgray font-normal">
             Overall, from early 2021 to late 2023, uranium prices experienced a
             significant range from $30 to $105, illustrating the impact of
             global energy transitions and geopolitical events on the market.

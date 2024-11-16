@@ -2,25 +2,25 @@ import React from "react";
 
 const Data2ODFAiDataArticleData = () => {
   return (
-    <div className="bg-zinc-800/20 py-16 px-1 md:px-20 md:pb-28 md:pt-7">
+    <div className="bg-green/10 py-16 px-1 md:px-20 md:pb-28 md:pt-7">
       {/* Article content */}
-      <h1 className="text-2xl font-bold text-lime2 mb-5 mt-12">
+      <h1 className="text-2xl font-bold text-green mb-5 mt-12">
         The AI industry is pushing a nuclear power revival — partly to fuel
         itself
       </h1>
-      <p className="text-white/60  text-lg">
+      <p className="text-lightgray font-normal">
         A nuclear startup backed by OpenAI chief Sam Altman wants to power data
         centers and homes alike. It's racing against surging demand while
         working to satisfy regulators.
       </p>
       <br />
-      <p className="text-white/60 ">
+      <p className="text-date font-normal">
         March 7, 2024, 7:00 PM GMT+5:30
         <br />
         By Bella Aldrete, Jacob Ward and Emily Pandise
       </p>
       <br />
-      <p className="text-white/60 font-light">
+      <p className="text-lightgray font-normal">
         Tech firms and Silicon Valley billionaires have been pouring money into
         nuclear energy for years, pitching the sustainable power source as
         crucial to the green transition. Now they have another incentive to
@@ -32,7 +32,7 @@ const Data2ODFAiDataArticleData = () => {
         them.
       </p>
       <br />
-      <p className="text-white/60 font-light">
+      <p className="text-lightgray font-normal">
         "If you were to integrate large language models, GPT-style models into
         search engines, it's going to cost five times as much environmentally as
         standard search," said Sarah Myers West, managing director of the AI Now
@@ -45,7 +45,7 @@ const Data2ODFAiDataArticleData = () => {
         giant companies."
       </p>
       <br />
-      <p className="text-white/60 font-light">
+      <p className="text-lightgray font-normal">
         Oklo is one of the nuclear startups backed by Sam Altman, the CEO of
         OpenAI who has described AI and cheap, green energy as mutually
         reinforcing essentials to achieving a future marked by "abundance."
@@ -60,7 +60,7 @@ const Data2ODFAiDataArticleData = () => {
         company AltC, didn't respond to a request for comment.
       </p>
       <br />
-      <p className="text-white/60 font-light">
+      <p className="text-lightgray font-normal">
         In rural southeastern Idaho, Oklo is working to build a small-scale
         nuclear powerhouse that could fuel data centers like the ones OpenAI and
         its competitors need. But the company also wants to supply mixed-use
@@ -72,7 +72,7 @@ const Data2ODFAiDataArticleData = () => {
         electrify those processes, you're going to need even more."
       </p>
       <br />
-      <p className="text-white/60 font-light">
+      <p className="text-lightgray font-normal">
         Oklo has found getting regulators on board harder than finding potential
         customers. In 2022, the federal Nuclear Regulatory Commission, which
         oversees commercial nuclear power plants and materials, denied the
@@ -87,7 +87,7 @@ const Data2ODFAiDataArticleData = () => {
         requirements."
       </p>
       <br />
-      <p className="text-white/60 font-light">
+      <p className="text-lightgray font-normal">
         Oklo's proposed 13,000-square-foot Aurora powerhouse, featuring a
         15-megawatt fission reactor, is smaller than earlier plants and looks
         more like a sleek ski chalet than the Cold War-era ones with their
@@ -98,7 +98,7 @@ const Data2ODFAiDataArticleData = () => {
         coolant rather than water.
       </p>
       <br />
-      <p className="text-white/60 font-light">
+      <p className="text-lightgray font-normal">
         The nuclear power industry hasn't meaningfully expanded its share of the
         U.S. energy mix for decades. It has chugged along despite popular
         opposition fueled by infrequent but devastating accidents like those in
@@ -114,7 +114,7 @@ const Data2ODFAiDataArticleData = () => {
         power will be needed by 2050 to meet current green energy targets.
       </p>
       <br />
-      <p className="text-white/60 font-light">
+      <p className="text-lightgray font-normal">
         But as tech firms sprint toward AI, many data centers are already
         struggling to add capacity fast enough to remain affordable, with data
         center rents jumping nearly 16% between 2022 and last year alone. The
@@ -128,7 +128,7 @@ const Data2ODFAiDataArticleData = () => {
         company General Fusion.
       </p>
       <br />
-      <p className="text-white/60 font-light">
+      <p className="text-lightgray font-normal">
         For tech firms, it makes sense to tap directly into nuclear plants
         "instead of sourcing electricity from the grid," said Ross
         Matzkin-Bridger, a senior director at the Nuclear Threat Initiative, a
@@ -142,7 +142,7 @@ const Data2ODFAiDataArticleData = () => {
         kinds of energies are going to fuel our population."
       </p>
       <br />
-      <p className="text-white/60 font-light">
+      <p className="text-lightgray font-normal">
         But some experts warn that efforts to expand nuclear power shouldn't be
         rushed, no matter how fast demand is growing. "We need nuclear power to
         get to a low-carbon future," said Ahmed Abdulla, assistant mechanical
