@@ -361,3 +361,8 @@ input[type="checkbox"]:checked::before {
   -webkit-transition: all 0.5s;
   transition: all 0.5s;
 }
+
+/* calendar icon   */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0%) sepia(0%) saturate(0%) brightness(0) contrast(100%);
+}

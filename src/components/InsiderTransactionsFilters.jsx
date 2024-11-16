@@ -87,14 +87,14 @@ const InsiderTransactionsFilters = ({
         <div className="relative w-28 flex flex-col mb-6">
           <label
             htmlFor="country"
-            className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
+            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
           >
             Country
           </label>
           <select
             id="country"
             onChange={handleCountrySelection}
-            className="p-2 bg-black1 text-white rounded border border-gray-400/10 focus:outline-none"
+            className="p-2 bg-white text-black1/90 rounded border border-date/10 focus:outline-none"
           >
             {countries.map((country) => (
               <option key={country} value={country}>
@@ -108,14 +108,14 @@ const InsiderTransactionsFilters = ({
         <div className="relative w-28 flex flex-col mb-6">
           <label
             htmlFor="symbol"
-            className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
+            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
           >
             Symbol
           </label>
           <select
             id="symbol"
             onChange={handleSymbolChange}
-            className="p-2 bg-black1 text-white rounded border border-gray-400/10 focus:outline-none"
+            className="p-2 bg-white text-black1/90 rounded border border-date/10 focus:outline-none"
           >
             {symbols.map((symbol) => (
               <option key={symbol} value={symbol}>
@@ -129,7 +129,7 @@ const InsiderTransactionsFilters = ({
         <div className="relative w-28 flex flex-col mb-6">
           <label
             htmlFor="tradeType"
-            className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
+            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
           >
             Trade Type
           </label>
@@ -137,7 +137,7 @@ const InsiderTransactionsFilters = ({
             id="tradeType"
             value={selectedTradeType}
             onChange={handleTradeTypeChange}
-            className="p-2 bg-black1 text-white rounded border border-gray-400/10 focus:outline-none"
+            className="p-2 bg-white text-black1/90 rounded border border-date/10 focus:outline-none"
           >
             {tradeTypes.map((type) => (
               <option key={type} value={type}>
@@ -151,7 +151,7 @@ const InsiderTransactionsFilters = ({
         <div className="relative w-34 flex flex-col mb-6">
           <label
             htmlFor="startDate"
-            className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
+            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
           >
             Start Date
           </label>
@@ -160,7 +160,7 @@ const InsiderTransactionsFilters = ({
             id="startDate"
             value={selectedStartDate}
             onChange={handleStartDateChange}
-            className="p-2 bg-black1 text-white rounded border border-gray-400/10 focus:outline-none"
+            className="p-2 bg-white text-black1/90 rounded border border-date/10 focus:outline-none"
           />
         </div>
 
@@ -168,7 +168,7 @@ const InsiderTransactionsFilters = ({
         <div className="relative w-34 flex flex-col mb-6">
           <label
             htmlFor="endDate"
-            className="absolute top-[-8px] left-[8px] px-1 bg-black1 text-lime1 text-[0.7rem] rounded-lg"
+            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
           >
             End Date
           </label>
@@ -177,7 +177,7 @@ const InsiderTransactionsFilters = ({
             id="endDate"
             value={selectedEndDate}
             onChange={handleEndDateChange}
-            className="p-2 bg-black1 text-white rounded border border-gray-400/10 focus:outline-none"
+            className="p-2 bg-white text-black1/90 rounded border border-date/10 focus:outline-none"
           />
         </div>
       </div>
