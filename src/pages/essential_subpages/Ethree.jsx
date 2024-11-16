@@ -43,10 +43,10 @@ const Ethree = () => {
       <EssentialSubHero heading={heading} subheading={subheading} />
 
       {/* <!-- sec 1  --> */}
-      <div className="w-full bg-zinc-800/30 sec-1 mt-0">
+      <div className="w-full  sec-1 mt-0">
         <div className="px-6 md:px-20 py-10 md:py-20 mt-10">
-          <h2 className="ml-0 flex items-center text-[1rem] md:text-[1.4rem] frank mb-4 md:mb-9 font-semibold text-white capitalize">
-            <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i>
+          <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-9 font-semibold text-black1/90 capitalize pb-2 border-b border-date/20 ">
+            {/* <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i> */}
             major uranium producing countries
           </h2>
 
@@ -760,7 +760,7 @@ const Ethree = () => {
 
       {/* <!-- sec 2  --> */}
       <div className="px-6 md:px-20 py-10 md:py-20 mt-10">
-        <h2 className="ml-0 flex items-center text-[1rem] md:text-[1.4rem] frank mb-4 md:mb-9 font-semibold text-black1/90 capitalize">
+        <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-9 font-semibold text-black1/90 capitalize border-b border-date/20 pb-2">
           {/* <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i> */}
           major uranium producing countries
         </h2>

@@ -16,10 +16,13 @@ const Eseven = () => {
       {/* <!-- sec 1 cards  --> */}
       <div className="px-4 sm:px-6 md:px-20 py-8 sm:py-10 md:py-20 sec-1">
         <div className="overflow-x-hidden">
-          <h2 className="ml-0 flex items-center text-[1rem] text-xl md:text-2xl frank mb-4 md:mb-2 font-bold text-black1/90 capitalize">
-            {/* <i className="ri-menu-4-fill text-green2 font-bold text-xl mr-3"></i> */}
-            Steps Of Uranium Processing
-          </h2>
+          <div className="flex md:flex-row flex-col items-center ">
+            <h2 className="ml-0 flex  text-[1rem] text-xl md:text-2xl frank mb-4 md:mb-2 font-bold text-black1/90 capitalize w-auto md:w-[480px] ">
+              {/* <i className="ri-menu-4-fill text-green2 font-bold text-xl mr-3"></i> */}
+              Steps Of Uranium Processing
+            </h2>
+            <div className="w-full h-[4px] rounded-lg bg-green/70"></div>{" "}
+          </div>
 
           <div className="container mx-auto py-8">
             <div className="grid grid-cols-1 gap-7">
