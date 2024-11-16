@@ -38,7 +38,7 @@ html {
 }
 
 .placeholder::placeholder {
-  color: rgba(255, 255, 255, 0.171);
+  color: rgba(29, 29, 29, 0.467);
   font-size: 15px;
   opacity: 1; /* Ensure full visibility */
 }
