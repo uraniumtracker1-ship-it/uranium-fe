@@ -27,7 +27,7 @@ const Eseven = () => {
           <div className="container mx-auto py-8">
             <div className="grid grid-cols-1 gap-7">
               {/* <!-- Mining --> */}
-              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 border border-date/20">
+              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 border border-date/20 rounded-md">
                 <div className="bg-green/10 p-6 rounded-sm w-full">
                   <div className="flex space-x-3 mb-3 items-start">
                     <i className="ri-hammer-fill text-xl text-green2 mt-[1px]"></i>
@@ -61,8 +61,8 @@ const Eseven = () => {
               </div>
 
               {/* <!-- Milling --> */}
-              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 transform md:translate-x-[7rem] md:pr-5 w-full md:w-[91.5%] ">
-                <div className="bg-green/10 p-6 rounded-sm w-full border border-date/20">
+              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 transform md:translate-x-[7rem] md:pr-5 w-full md:w-[91.5%]  ">
+                <div className="bg-green/10 p-6 rounded-md w-full border border-date/20">
                   <div className="flex space-x-3 mb-3 items-start">
                     <i className="ri-building-3-fill text-xl text-green2 mt-[-1px]"></i>
                     <h2 className="text-xl font-semibold text-black1/90 mb-2 text-start frank">
@@ -95,8 +95,8 @@ const Eseven = () => {
               </div>
 
               {/* <!-- Conversion --> */}
-              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 border border-date/20">
-                <div className="bg-green/10 p-6 rounded-sm w-full">
+              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 border border-date/20 rounded-md">
+                <div className="bg-green/10 p-6  w-full">
                   <div className="flex space-x-3 mb-3 items-start">
                     <i className="ri-group-3-fill text-xl text-green2 mt-[0px]"></i>
                     <h2 className="text-xl font-semibold text-black1/90 mb-2 text-start frank">
@@ -128,7 +128,7 @@ const Eseven = () => {
 
               {/* <!-- Reprocessing (Optional) --> */}
               <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 transform md:translate-x-[7rem] md:pr-5 w-full md:w-[91.5%] ">
-                <div className="bg-green/10 p-6 rounded-sm w-full border border-date/20">
+                <div className="bg-green/10 p-6 rounded-md w-full border border-date/20">
                   <div className="flex space-x-3 mb-3 items-start">
                     <i className="ri-settings-4-fill text-xl text-green2 mt-[px]"></i>
                     <h2 className="text-xl font-semibold text-black1/90 mb-2 text-start frank">
@@ -161,7 +161,7 @@ const Eseven = () => {
               </div>
 
               {/* <!-- Fuel Fabrication --> */}
-              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 border border-date/20">
+              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 border border-date/20 rounded-md">
                 <div className="bg-green/10 p-6 rounded-sm w-full">
                   <div className="flex space-x-3 mb-3 items-start">
                     <i className="ri-gas-station-fill text-xl text-green2 mt-[0px]"></i>
@@ -190,7 +190,7 @@ const Eseven = () => {
 
               {/* <!-- Enrichment --> */}
               <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 transform md:translate-x-[7rem] md:pr-5 w-full md:w-[91.5%] ">
-                <div className="bg-green/10 p-6 rounded-sm w-full border border-date/20">
+                <div className="bg-green/10 p-6 rounded-md w-full border border-date/20">
                   <div className="flex space-x-3 mb-3 items-start">
                     <i className="ri-hand-coin-fill text-xl text-green2 mt-[-1px]"></i>
                     <h2 className="text-xl font-semibold text-black1/90 mb-2 text-start frank">
@@ -219,7 +219,7 @@ const Eseven = () => {
               </div>
 
               {/* <!-- Waste Management -->  */}
-              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 border border-date/20">
+              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 border border-date/20 rounded-md">
                 {" "}
                 <div className="bg-green/10 p-6 rounded-sm w-full">
                   {" "}
@@ -260,7 +260,7 @@ const Eseven = () => {
               {/* <!-- Safety and Environmental Consideration --> */}
               <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 transform md:translate-x-[7rem] md:pr-5 w-full md:w-[91.5%] ">
                 {" "}
-                <div className="bg-green/10 p-6 rounded-sm w-full border border-date/20">
+                <div className="bg-green/10 p-6 rounded-md w-full border border-date/20">
                   {" "}
                   <div className="flex space-x-3 mb-3 items-start">
                     {" "}
