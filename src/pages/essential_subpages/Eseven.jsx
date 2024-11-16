@@ -16,27 +16,27 @@ const Eseven = () => {
       {/* <!-- sec 1 cards  --> */}
       <div className="px-4 sm:px-6 md:px-20 py-8 sm:py-10 md:py-20 sec-1">
         <div className="overflow-x-hidden">
-          <h2 className="ml-0 flex items-center text-[1rem] sm:text-[1.2rem] md:text-[1.4rem] frank mb-4 md:mb-2 font-semibold text-white capitalize">
-            <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i>
+          <h2 className="ml-0 flex items-center text-[1rem] text-xl md:text-2xl frank mb-4 md:mb-2 font-bold text-black1/90 capitalize">
+            {/* <i className="ri-menu-4-fill text-green2 font-bold text-xl mr-3"></i> */}
             Steps Of Uranium Processing
           </h2>
 
           <div className="container mx-auto py-8">
             <div className="grid grid-cols-1 gap-7">
               {/* <!-- Mining --> */}
-              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5">
-                <div className="bg-zinc-800/30 p-6 rounded-sm w-full">
+              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 border border-date/20">
+                <div className="bg-green/10 p-6 rounded-sm w-full">
                   <div className="flex space-x-3 mb-3 items-start">
-                    <i className="ri-hammer-fill text-xl text-lime2 mt-[1px]"></i>
-                    <h2 className="text-xl font-semibold text-white mb-2 text-start frank">
+                    <i className="ri-hammer-fill text-xl text-green2 mt-[1px]"></i>
+                    <h2 className="text-xl font-semibold text-black1/90 mb-2 text-start frank">
                       Mining
                     </h2>
                   </div>
-                  <p className="text-sm mb-4 text-white/50">
+                  <p className="text-sm mb-4 text-lightgray">
                     Uranium mining involves extracting uranium ore from the
                     ground. There are three primary methods:
                   </p>
-                  <ul className="text-[15px] font-light list-disc pl-5 space-y-2 text-white/50">
+                  <ul className="text-[15px]  list-disc pl-5 space-y-2 text-lightgray">
                     <li>
                       <strong>Open-Pit Mining:</strong> Used when uranium ore is
                       located near the surface. Large quantities of overburden
@@ -58,19 +58,19 @@ const Eseven = () => {
               </div>
 
               {/* <!-- Milling --> */}
-              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 transform md:translate-x-[7rem] md:pr-5 w-full md:w-[91.5%]">
-                <div className="bg-zinc-800/30 p-6 rounded-sm w-full">
+              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 transform md:translate-x-[7rem] md:pr-5 w-full md:w-[91.5%] ">
+                <div className="bg-green/10 p-6 rounded-sm w-full border border-date/20">
                   <div className="flex space-x-3 mb-3 items-start">
-                    <i className="ri-building-3-fill text-xl text-lime2 mt-[-1px]"></i>
-                    <h2 className="text-xl font-semibold text-white mb-2 text-start frank">
+                    <i className="ri-building-3-fill text-xl text-green2 mt-[-1px]"></i>
+                    <h2 className="text-xl font-semibold text-black1/90 mb-2 text-start frank">
                       Milling
                     </h2>
                   </div>
-                  <p className="text-sm mb-4 text-white/50">
+                  <p className="text-sm mb-4 text-lightgray">
                     Milling is the process of extracting uranium from the mined
                     ore.
                   </p>
-                  <ul className="text-[15px] font-light list-disc pl-5 space-y-2 text-white/50">
+                  <ul className="text-[15px]  list-disc pl-5 space-y-2 text-lightgray">
                     <li>
                       <strong>Crushing and Grinding:</strong> The ore is crushed
                       and ground into fine particles to increase the surface
@@ -92,20 +92,20 @@ const Eseven = () => {
               </div>
 
               {/* <!-- Conversion --> */}
-              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5">
-                <div className="bg-zinc-800/30 p-6 rounded-sm w-full">
+              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 border border-date/20">
+                <div className="bg-green/10 p-6 rounded-sm w-full">
                   <div className="flex space-x-3 mb-3 items-start">
-                    <i className="ri-group-3-fill text-xl text-lime2 mt-[0px]"></i>
-                    <h2 className="text-xl font-semibold text-white mb-2 text-start frank">
+                    <i className="ri-group-3-fill text-xl text-green2 mt-[0px]"></i>
+                    <h2 className="text-xl font-semibold text-black1/90 mb-2 text-start frank">
                       Conversion
                     </h2>
                   </div>
-                  <p className="text-sm mb-4 text-white/50">
+                  <p className="text-sm mb-4 text-lightgray">
                     Conversion is the process of transforming yellowcake into
                     uranium hexafluoride (UF<sub>6</sub>), which is suitable for
                     enrichment.
                   </p>
-                  <ul className="text-[15px] font-light list-disc pl-5 space-y-2 text-white/50">
+                  <ul className="text-[15px]  list-disc pl-5 space-y-2 text-lightgray">
                     <li>
                       <strong>Chemical Conversion:</strong> Yellowcake is
                       chemically converted into uranium dioxide (UO<sub>2</sub>)
@@ -124,19 +124,19 @@ const Eseven = () => {
               </div>
 
               {/* <!-- Reprocessing (Optional) --> */}
-              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 transform md:translate-x-[7rem] md:pr-5 w-full md:w-[91.5%]">
-                <div className="bg-zinc-800/30 p-6 rounded-sm w-full">
+              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 transform md:translate-x-[7rem] md:pr-5 w-full md:w-[91.5%] ">
+                <div className="bg-green/10 p-6 rounded-sm w-full border border-date/20">
                   <div className="flex space-x-3 mb-3 items-start">
-                    <i className="ri-settings-4-fill text-xl text-lime2 mt-[px]"></i>
-                    <h2 className="text-xl font-semibold text-white mb-2 text-start frank">
+                    <i className="ri-settings-4-fill text-xl text-green2 mt-[px]"></i>
+                    <h2 className="text-xl font-semibold text-black1/90 mb-2 text-start frank">
                       Reprocessing (Optional)
                     </h2>
                   </div>
-                  <p className="text-sm mb-4 text-white/50">
+                  <p className="text-sm mb-4 text-lightgray">
                     Reprocessing involves treating spent nuclear fuel to extract
                     usable materials.
                   </p>
-                  <ul className="text-[15px] font-light list-disc pl-5 space-y-2 text-white/50">
+                  <ul className="text-[15px]  list-disc pl-5 space-y-2 text-lightgray">
                     <li>
                       <strong>Dissolution:</strong> Spent fuel rods are
                       dissolved in acid to separate the uranium and plutonium
@@ -158,19 +158,19 @@ const Eseven = () => {
               </div>
 
               {/* <!-- Fuel Fabrication --> */}
-              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5">
-                <div className="bg-zinc-800/30 p-6 rounded-sm w-full">
+              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 border border-date/20">
+                <div className="bg-green/10 p-6 rounded-sm w-full">
                   <div className="flex space-x-3 mb-3 items-start">
-                    <i className="ri-gas-station-fill text-xl text-lime2 mt-[0px]"></i>
-                    <h2 className="text-xl font-semibold text-white mb-2 text-start frank">
+                    <i className="ri-gas-station-fill text-xl text-green2 mt-[0px]"></i>
+                    <h2 className="text-xl font-semibold text-black1/90 mb-2 text-start frank">
                       Fuel Fabrication
                     </h2>
                   </div>
-                  <p className="text-sm mb-4 text-white/50">
+                  <p className="text-sm mb-4 text-lightgray">
                     Enriched uranium is fabricated into fuel assemblies for use
                     in nuclear reactors.
                   </p>
-                  <ul className="text-[15px] font-light list-disc pl-5 space-y-2 text-white/50">
+                  <ul className="text-[15px] list-disc pl-5 space-y-2 text-lightgray">
                     <li>
                       <strong>Pelletization:</strong> Uranium dioxide powder is
                       pressed into small pellets and sintered at high
@@ -186,19 +186,19 @@ const Eseven = () => {
               </div>
 
               {/* <!-- Enrichment --> */}
-              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 transform md:translate-x-[7rem] md:pr-5 w-full md:w-[91.5%]">
-                <div className="bg-zinc-800/30 p-6 rounded-sm w-full">
+              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 transform md:translate-x-[7rem] md:pr-5 w-full md:w-[91.5%] ">
+                <div className="bg-green/10 p-6 rounded-sm w-full border border-date/20">
                   <div className="flex space-x-3 mb-3 items-start">
-                    <i className="ri-hand-coin-fill text-xl text-lime2 mt-[-1px]"></i>
-                    <h2 className="text-xl font-semibold text-white mb-2 text-start frank">
+                    <i className="ri-hand-coin-fill text-xl text-green2 mt-[-1px]"></i>
+                    <h2 className="text-xl font-semibold text-black1/90 mb-2 text-start frank">
                       Enrichment
                     </h2>
                   </div>
-                  <p className="text-sm mb-4 text-white/50">
+                  <p className="text-sm mb-4 text-lightgray">
                     Enrichment increases the concentration of uranium-235
                     isotope in uranium hexafluoride (UF<sub>6</sub>).
                   </p>
-                  <ul className="text-[15px] font-light list-disc pl-5 space-y-2 text-white/50">
+                  <ul className="text-[15px]  list-disc pl-5 space-y-2 text-lightgray">
                     <li>
                       <strong>Gas Centrifugation:</strong> Uranium hexafluoride
                       gas is spun at high speeds in centrifuges to separate
@@ -216,24 +216,24 @@ const Eseven = () => {
               </div>
 
               {/* <!-- Waste Management -->  */}
-              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5">
+              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 border border-date/20">
                 {" "}
-                <div className="bg-zinc-800/30 p-6 rounded-sm w-full">
+                <div className="bg-green/10 p-6 rounded-sm w-full">
                   {" "}
                   <div className="flex space-x-3 mb-3 items-start">
                     {" "}
-                    <i className="ri-delete-bin-6-fill text-[18.5px] text-lime2 mt-[0px]"></i>{" "}
-                    <h2 className="text-xl font-semibold text-white mb-2 text-start frank">
+                    <i className="ri-delete-bin-6-fill text-[18.5px] text-green2 mt-[0px]"></i>{" "}
+                    <h2 className="text-xl font-semibold text-black1/90 mb-2 text-start frank">
                       {" "}
                       Waste Management{" "}
                     </h2>{" "}
                   </div>{" "}
-                  <p className="text-sm mb-4 text-white/50">
+                  <p className="text-sm mb-4 text-lightgray">
                     {" "}
                     Management of radioactive waste generated during the nuclear
                     fuel cycle.{" "}
                   </p>{" "}
-                  <ul className="text-[15px] font-light list-disc pl-5 space-y-2 text-white/50">
+                  <ul className="text-[15px]  list-disc pl-5 space-y-2 text-lightgray">
                     {" "}
                     <li>
                       {" "}
@@ -255,33 +255,31 @@ const Eseven = () => {
               </div>
 
               {/* <!-- Safety and Environmental Consideration --> */}
-              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 transform md:translate-x-[7rem] md:pr-5 w-full md:w-[91.5%]">
+              <div className="inline-flex flex-col md:flex-row space-y-5 md:space-y-0 md:space-x-5 transform md:translate-x-[7rem] md:pr-5 w-full md:w-[91.5%] ">
                 {" "}
-                <div className="bg-zinc-800/30 p-6 rounded-sm w-full">
+                <div className="bg-green/10 p-6 rounded-sm w-full border border-date/20">
                   {" "}
                   <div className="flex space-x-3 mb-3 items-start">
                     {" "}
-                    <i className="ri-shield-check-fill text-xl text-lime2 mt-[-1px]"></i>{" "}
-                    <h2 className="text-xl font-semibold text-white mb-2 text-start frank">
+                    <i className="ri-shield-check-fill text-xl text-green2 mt-[-1px]"></i>{" "}
+                    <h2 className="text-xl font-semibold text-black1/90 mb-2 text-start frank">
                       {" "}
                       Safety and Environmental Consideration{" "}
                     </h2>{" "}
                   </div>{" "}
-                  <p className="text-sm mb-4 text-white/50">
+                  <p className="text-sm mb-4 text-lightgray">
                     {" "}
                     Throughout each stage, strict safety protocols and
                     environmental protections are in place to minimize radiation
                     exposure and environmental impact.{" "}
                   </p>{" "}
-                  <ul className="text-[15px] font-light list-disc pl-5 space-y-2 text-white/50">
+                  <ul className="text-[15px]  list-disc pl-5 space-y-2 text-lightgray">
                     {" "}
                     <li>
                       {" "}
-                      <b>
-                        Radiation Protection: Workers are monitored for
-                        radiation exposure, and facilities are designed to
-                        contain and control radioactive materials
-                      </b>{" "}
+                      <b>Radiation Protection:</b> Workers are monitored for
+                      radiation exposure, and facilities are designed to contain
+                      and control radioactive materials{" "}
                     </li>{" "}
                     <li>
                       {" "}
