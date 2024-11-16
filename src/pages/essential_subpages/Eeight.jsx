@@ -32,7 +32,7 @@ const Eeight = () => {
         }
       />
 
-      <div className="w-full bg-zinc-800/30 sec-1">
+      <div className="w-full  sec-1">
         <div className="px-6 md:px-20 py-10 md:py-20 mt-10">
           <div
             id="cardContainer"
