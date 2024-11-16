@@ -42,7 +42,7 @@ const ForumCategory = () => {
     const now = new Date();
     const pastDate = new Date(dateString);
     const diffInMs = now - pastDate; // Difference in milliseconds
-  
+
     const seconds = Math.floor(diffInMs / 1000);
     const minutes = Math.floor(seconds / 60);
     const hours = Math.floor(minutes / 60);
@@ -50,7 +50,7 @@ const ForumCategory = () => {
     const weeks = Math.floor(days / 7);
     const months = Math.floor(days / 30);
     const years = Math.floor(days / 365);
-  
+
     if (years > 0) return `${years} year${years > 1 ? "s" : ""} ago`;
     if (months > 0) return `${months} month${months > 1 ? "s" : ""} ago`;
     if (weeks > 0) return `${weeks} week${weeks > 1 ? "s" : ""} ago`;
@@ -59,7 +59,6 @@ const ForumCategory = () => {
     if (minutes > 0) return `${minutes} minute${minutes > 1 ? "s" : ""} ago`;
     return `${seconds} second${seconds > 1 ? "s" : ""} ago`;
   };
-  
 
   const posts = filteredPosts.map((post) => ({
     id: post.id,
@@ -90,12 +89,12 @@ const ForumCategory = () => {
   return (
     <div>
       <Navbar />
-      <div className="bg-black1 min-h-screen mt-[84px] sec-1">
+      <div className=" min-h-screen mt-[84px] sec-1">
         {/* Search bar */}
         <div className="px-6 md:px-20 flex justify-start pt-8">
           <input
             type="text"
-            className="p-2 rounded-sm w-full max-w-lg bg-zinc-800/20 text-sm text-white/90 placeholder:text-white/30"
+            className="p-2 rounded-sm w-full max-w-lg bg-green/10 text-sm text-black1/90 placeholder:text-lightgray"
             placeholder="Search posts by title..."
             value={searchQuery}
             onChange={handleSearchChange}
@@ -108,7 +107,7 @@ const ForumCategory = () => {
             {posts.length > 0 ? (
               <ForumPostList categoryPosts={posts} />
             ) : (
-              <div className="text-center text-white">No results found</div>
+              <div className="text-center text-black1/90">No results found</div>
             )}
           </div>
           {/** Right side (if needed for additional components) */}
