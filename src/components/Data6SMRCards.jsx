@@ -113,16 +113,16 @@ const smrData = {
 
 const BenefitCard = ({ benefit, isOpen, onClick }) => {
   return (
-    <div className="bg-zinc-800/20 rounded-lg shadow-lg p-4">
+    <div className="bg-green/10 rounded-lg border border-date/10 p-4">
       <div
         className="flex justify-between items-center cursor-pointer"
         onClick={onClick}
       >
-        <h2 className="text-[14px] md:text-[16px] font-semibold text-white">
+        <h2 className="text-[14px] md:text-[16px] font-semibold text-black1/90">
           {benefit.title}
         </h2>
         <button
-          className={`text-white font-semibold transition-transform duration-300 ${
+          className={`text-lightgray hover:text-black1/90 font-semibold transition-transform duration-300 ${
             isOpen ? "rotate-30" : "rotate-0"
           }`}
         >
@@ -140,7 +140,7 @@ const BenefitCard = ({ benefit, isOpen, onClick }) => {
       >
         <div className="mt-2">
           {benefit.details.map((detail, i) => (
-            <p key={i} className="text-white/70 font-light leading-relaxed">
+            <p key={i} className="text-date font-normal leading-relaxed">
               {detail}
             </p>
           ))}

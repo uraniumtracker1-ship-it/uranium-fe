@@ -55,7 +55,7 @@ const Data5SupplySecondQuarter = () => {
       categories: years,
       labels: {
         style: {
-          colors: "#9ca3afa2",
+          colors: "#494949a1",
           fontSize: "11px",
         },
         rotateAlways: true,
@@ -63,24 +63,24 @@ const Data5SupplySecondQuarter = () => {
       },
       axisBorder: {
         show: true,
-        color: "#9ca3afa2",
+        color: "#494949a1",
       },
       axisTicks: {
         show: true,
-        color: "#9ca3afa2",
+        color: "#494949a1",
       },
     },
     yaxis: {
       title: {
         // text: data.unit, // Assuming your data has a unit field
         style: {
-          color: "#9ca3afa2",
+          color: "#494949a1",
           fontSize: "11px",
         },
       },
       labels: {
         style: {
-          colors: "#9ca3afa2",
+          colors: "#494949a1",
         },
       },
       min: 0,
@@ -89,7 +89,7 @@ const Data5SupplySecondQuarter = () => {
       show: false,
     },
     tooltip: {
-      theme: "dark",
+      theme: "light",
       shared: true, // Enable shared tooltip
       intersect: false, // Disable intersection for better visibility
       formatter: function (val, { series, seriesIndex, dataPointIndex }) {
@@ -108,7 +108,7 @@ const Data5SupplySecondQuarter = () => {
       },
     },
     grid: {
-      borderColor: "#2727274b",
+      borderColor: "#3333333e",
     },
     colors: [
       "#087d5a", // color for Q1
@@ -120,19 +120,19 @@ const Data5SupplySecondQuarter = () => {
 
   return (
     <div className="px-6 md:px-20 mb-24">
-      <div className="bg-zinc-800/4 p-4 px-7 border border-[#373535] rounded-lg shadow-md">
+      <div className="bg-zinc-800/4 p-4 px-7 border border-date/20 rounded-lg">
         <div>
-          <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
+          <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-2">
             {data.title} {/* Display the chart title */}
           </h1>
-          <p className="text-white/70 text-[15px] mt-2 font-light">
+          <p className="text-lightgray text-[15px] mt-2 font-light">
             This chart illustrates the production in each quarter.
           </p>
-          <p className="mt-2 font-light text-white/70 text-sm">
+          <p className="mt-2 font-normal text-date text-sm">
             source:{" "}
             <a
               target="_blank"
-              className="text-white/50 hover:text-lime2 transition-all duration-200"
+              className="text-date hover:text-green transition-all duration-200"
               href="https://www.eia.gov/uranium/production/quarterly/" // Assuming your data has a source field
             >
               eia.gov

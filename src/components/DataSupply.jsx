@@ -13,11 +13,14 @@ const DataSupply = () => {
       id="supply"
       className="border- border-white/10  pt-8 rounded-md md:-mb-28"
     >
-      <h2 className="flex items-center px-6 md:px-20 text-[1rem] md:text-[1.6rem] frank mb-2 lg:mb-3 font-semibold text-white capitalize">
-        <i className="ri-menu-4-fill text-lime1 mr-[7px]"></i>
-        Supply
-      </h2>
-      <p className="text-white/90 px-6 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-0">
+      <div className="flex md:flex-row flex-col items-center md:space-x-4 px-6 md:px-20">
+        <h2 className="text-xl text-center md:text-start md:text-2xl w-auto md:w-[80px] font-bold text-black1/90 frank">
+          Supply
+        </h2>
+        <div className="w-full h-[4px] rounded-lg bg-green/70 mt-1 md:mt-0"></div>{" "}
+        {/* Green Border Line with 50% width */}
+      </div>
+      <p className="text-lightgray px-6 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-normal mb-3 md:mb-0">
         Explore comprehensive data on uranium availability and production across
         leading countries, offering key insights into global supply trends. Stay
         informed with up-to-date statistics shaping the future of the uranium
@@ -29,7 +32,7 @@ const DataSupply = () => {
         <Data5SupplyPowerplant />
         <Data5SupplySecondQuarter />
         {/* <Data5SupplyAvailabilityOfUranium /> */}
-        <Data5SupplyAvailabilityMap/>
+        <Data5SupplyAvailabilityMap />
         {/* <Data5SupplyPerformanceTable /> */}
         <Data5SupplyUraniumProduction />
         <Data5SupplyUraniumProjects />
