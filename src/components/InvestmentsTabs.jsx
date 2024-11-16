@@ -74,11 +74,11 @@ const InvestmentTabs = React.forwardRef(
                 className={cx(
                   "group relative flex shrink-0 select-none items-center justify-center",
                   "px-4 py-3 cursor-pointer",
-                  "frank text-xs md:text-sm font-medium", // Adjusted font size
+                  "frank text-xs md:text-sm font-semibold", // Adjusted font size
                   activeTab === tab.id
-                    ? "text-lime2 shadow-underline" // Apply custom underline effect
-                    : "text-white/50",
-                  "hover:text-white/90"
+                      ? "text-green border-b-2 border-[#1c7d50b0]"
+                      : "text-lightgray",
+                    "hover:text-green"
                 )}
               >
                 {getSubtree(

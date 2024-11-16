@@ -128,9 +128,9 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
   return (
     <div
       id="performers"
-      className="bg-zinc-800/30 p-2 py-4 md:p-8 rounded-md mb-7"
+      className="bg-green/10 border border-date/20 p-2 py-4 md:p-8 rounded-lg mb-7"
     >
-      <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-white capitalize">
+      <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-semibold text-black1/90 capitalize">
         Most Followed Stocks
       </h2>
 
@@ -139,7 +139,7 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
         {stocksData?.length > 0 ? (
           stocksData.slice(0, 20).map((stock, index) => (
             <div
-              className="bg-black1 p-4 rounded-sm shadow-sm flex flex-col items-center"
+              className="bg-white p-4 rounded-sm border border-date/10 flex flex-col items-center"
               key={index}
             >
               {logos.map((logo, i) => {
@@ -192,10 +192,10 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
                 return null;
               })}
 
-              <div className="flex space-x-4 text-[13px] md:text-[13.8px] mt-2 text-white/90">
+              <div className="flex space-x-4 font-semibold text-[13px] md:text-[13.8px] mt-2 text-black1/90">
                 <span
                   className={`inline-flex ${
-                    stock.current_price >= 0 ? "text-lime1" : "text-red-500"
+                    stock.current_price >= 0 ? "text-green" : "text-red-500"
                   }`}
                 >
                   ${stock.current_price.toFixed(2)}
@@ -203,7 +203,7 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
                 <span
                   className={`inline-flex ${
                     stock.intraday_percentage >= 0
-                      ? "text-lime1"
+                      ? "text-green"
                       : "text-red-500"
                   }`}
                 >
