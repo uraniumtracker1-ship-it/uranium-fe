@@ -52,7 +52,7 @@ const Ethree = () => {
 
           <div className="mt-7 grid gap-4 lg:grid-cols-3 md:grid-cols-2 grid-cols-1">
             {/* <!-- Card 1 - Kazakhstan --> */}
-            <div className="bg-cyan-900/10 rounded-sm p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <div className="bg-cyan-900/10 rounded-sm p-6 border border-date/10 ">
               <div className="flex space-x-3">
                 <div className="flex items-center justify-center mb-4">
                   {/* <!-- Icon --> */}
@@ -260,11 +260,11 @@ const Ethree = () => {
                     ></path>
                   </svg>
                 </div>
-                <h3 className="text-lg font-semibold mb-3 text-center frank text-cyan-200">
+                <h3 className="text-lg font-semibold mb-3 text-center frank text-cyan-800">
                   Kazakhstan
                 </h3>
               </div>
-              <ul className="space-y-2 text-sm text-cyan-100 list-disc ml-14">
+              <ul className="space-y-2 text-sm text-lightgray list-disc ml-14">
                 <li>
                   World's largest Uranium producer, contributing about 40% of
                   global production.
@@ -279,7 +279,7 @@ const Ethree = () => {
             </div>
 
             {/* <!-- Card 2 - Canada --> */}
-            <div className="bg-red-900/10 rounded-sm p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <div className="bg-red-900/10 rounded-sm p-6 border border-date/10 ">
               <div className="flex space-x-3">
                 <div className="flex items-center justify-center mb-4">
                   {/* <!-- Icon --> */}
@@ -314,11 +314,11 @@ const Ethree = () => {
                     ></path>
                   </svg>
                 </div>
-                <h3 className="text-lg font-semibold mb-3 text-center frank text-red-200">
+                <h3 className="text-lg font-semibold mb-3 text-center frank text-red-800">
                   Canada
                 </h3>
               </div>
-              <ul className="space-y-2 text-sm text-red-100 list-disc ml-14">
+              <ul className="space-y-2 text-sm text-lightgray list-disc ml-14">
                 <li>
                   Second-largest producer; known for exceptionally high-grade
                   Uranium deposits.
@@ -330,7 +330,7 @@ const Ethree = () => {
             </div>
 
             {/* <!-- Card 3 - Australia --> */}
-            <div className="bg-blue-900/10 rounded-sm p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <div className="bg-blue-900/10 rounded-sm p-6 border border-date/10">
               <div className="flex space-x-3">
                 <div className="flex items-center justify-center mb-4">
                   {/* <!-- Icon --> */}
@@ -414,11 +414,11 @@ const Ethree = () => {
                     ></path>
                   </svg>
                 </div>
-                <h3 className="text-lg font-semibold mb-3 text-center frank text-blue-200">
+                <h3 className="text-lg font-semibold mb-3 text-center frank text-blue-800">
                   Australia
                 </h3>
               </div>
-              <ul className="space-y-2 text-sm text-blue-100 list-disc ml-14">
+              <ul className="space-y-2 text-sm text-lightgray list-disc ml-14">
                 <li>
                   Holds the largest known recoverable Uranium resources
                   globally.
@@ -436,7 +436,7 @@ const Ethree = () => {
             </div>
 
             {/* <!-- Card 4 - Namibia --> */}
-            <div className="bg-green-900/10 rounded-sm p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <div className="bg-green/10 rounded-sm p-6 border border-date/10">
               <div className="flex space-x-3">
                 <div className="flex items-center justify-center mb-4">
                   {/* <!-- Icon --> */}
@@ -487,11 +487,11 @@ const Ethree = () => {
                     ></path>
                   </svg>
                 </div>
-                <h3 className="text-lg font-semibold mb-3 text-center frank text-green-200">
+                <h3 className="text-lg font-semibold mb-3 text-center frank text-green2">
                   Namibia
                 </h3>
               </div>
-              <ul className="space-y-2 text-sm text-green-100 list-disc ml-14">
+              <ul className="space-y-2 text-sm text-lightgray list-disc ml-14">
                 <li>
                   Leading African producer; significant Uranium resources in the
                   Erongo Region.
@@ -505,7 +505,7 @@ const Ethree = () => {
             </div>
 
             {/* <!-- Card 5 - Niger --> */}
-            <div className="bg-orange-900/10 rounded-sm p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <div className="bg-orange-900/10 rounded-sm p-6 border border-date/10">
               <div className="flex space-x-3">
                 <div className="flex items-center justify-center mb-4">
                   {/* <!-- Icon --> */}
@@ -537,11 +537,11 @@ const Ethree = () => {
                     <circle cx="16" cy="16" r="3" fill="#d05b26"></circle>
                   </svg>
                 </div>
-                <h3 className="text-lg font-semibold mb-3 text-center frank text-orange-200">
+                <h3 className="text-lg font-semibold mb-3 text-center frank text-orange-800">
                   Niger
                 </h3>
               </div>
-              <ul className="space-y-2 text-sm text-orange-100 list-disc ml-14">
+              <ul className="space-y-2 text-sm text-lightgray list-disc ml-14">
                 <li>
                   Top African producer; major Uranium deposits in the Tim Mersoi
                   Basin.
@@ -557,7 +557,7 @@ const Ethree = () => {
             </div>
 
             {/* <!-- Card 6 - Russia --> */}
-            <div className="bg-purple-900/10 rounded-sm p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <div className="bg-purple-900/10 rounded-sm p-6 border border-date/10">
               <div className="flex space-x-3">
                 <div className="flex items-center justify-center mb-4">
                   {/* <!-- Icon --> */}
@@ -588,11 +588,11 @@ const Ethree = () => {
                     ></path>
                   </svg>
                 </div>
-                <h3 className="text-lg font-semibold mb-3 text-center frank text-purple-200">
+                <h3 className="text-lg font-semibold mb-3 text-center frank text-purple-800">
                   Russia
                 </h3>
               </div>
-              <ul className="space-y-2 text-sm text-purple-100 list-disc ml-14">
+              <ul className="space-y-2 text-sm text-lightgray list-disc ml-14">
                 <li>
                   Significant Uranium resources with production domestically and
                   through international mining operations.
@@ -608,7 +608,7 @@ const Ethree = () => {
             </div>
 
             {/* <!-- Card 7 - USA --> */}
-            <div className="bg-red-900/10 rounded-sm p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <div className="bg-red-900/10 rounded-sm p-6 border border-date/10">
               <div className="flex space-x-3">
                 <div className="flex items-center justify-center mb-4">
                   {/* <!-- Icon --> */}
@@ -736,11 +736,11 @@ const Ethree = () => {
                     ></path>
                   </svg>
                 </div>
-                <h3 className="text-lg font-semibold mb-3 text-center frank text-red-200">
+                <h3 className="text-lg font-semibold mb-3 text-center frank text-red-800">
                   USA
                 </h3>
               </div>
-              <ul className="space-y-2 text-sm text-red-100 list-disc ml-14">
+              <ul className="space-y-2 text-sm text-lightgray list-disc ml-14">
                 <li>
                   Significant resources in western states like Wyoming, New
                   Mexico, and Texas.
@@ -767,7 +767,7 @@ const Ethree = () => {
 
         <div className="mt-7 grid gap-4 lg:grid-cols-2 md:grid-cols-2 grid-cols-1">
           {/* <!-- Card 1 - Uzbekistan --> */}
-          <div className="bg-blue-900/10 rounded-sm p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+          <div className="bg-blue-900/10 rounded-sm p-6 border border-date/10">
             <div className="flex space-x-3">
               <div className="flex items-center justify-center mb-4">
                 {/* <!-- Icon --> */}
@@ -816,11 +816,11 @@ const Ethree = () => {
                   ></path>
                 </svg>
               </div>
-              <h3 className="text-lg font-semibold mb-3 text-center frank text-cyan-200">
+              <h3 className="text-lg font-semibold mb-3 text-center frank text-cyan-800">
                 Uzbekistan
               </h3>
             </div>
-            <ul className="space-y-2 text-sm text-cyan-100 list-disc ml-14">
+            <ul className="space-y-2 text-sm text-lightgray list-disc ml-14">
               <li>
                 Significant sandstone-hosted Uranium deposits, similar to
                 Kazakhstan
@@ -834,7 +834,7 @@ const Ethree = () => {
           </div>
 
           {/* <!-- Card 2 - Brazil --> */}
-          <div className="bg-green-900/10 rounded-sm p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+          <div className="bg-green/10 rounded-sm p-6 border border-date/10">
             <div className="flex space-x-3">
               <div className="flex items-center justify-center mb-4">
                 {/* <!-- Icon --> */}
@@ -873,11 +873,11 @@ const Ethree = () => {
                   ></path>
                 </svg>
               </div>
-              <h3 className="text-lg font-semibold mb-3 text-center frank text-red-200">
+              <h3 className="text-lg font-semibold mb-3 text-center frank text-green2">
                 Brazil
               </h3>
             </div>
-            <ul className="space-y-2 text-sm text-red-100 list-disc ml-14">
+            <ul className="space-y-2 text-sm text-lightgray list-disc ml-14">
               <li>
                 Significant Uranium resources, especially in the Lagoa Real
                 region of Bahia.
@@ -894,7 +894,7 @@ const Ethree = () => {
           </div>
 
           {/* <!-- Card 3 - South Africa --> */}
-          <div className="bg-red-800/5 rounded-sm p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+          <div className="bg-red-800/5 rounded-sm p-6 border border-date/10">
             <div className="flex space-x-3">
               <div className="flex items-center justify-center mb-4">
                 {/* <!-- Icon --> */}
@@ -904,71 +904,29 @@ const Ethree = () => {
                   height="32"
                   viewBox="0 0 32 32"
                 >
-                  <rect
-                    x="1"
-                    y="4"
-                    width="30"
-                    height="24"
-                    rx="4"
-                    ry="4"
-                    fill="#061b65"
-                  ></rect>
                   <path
-                    d="M6.5,13.774v2.226h4v-2.227l3.037,2.227h2.463v-1.241l-3.762-2.759h3.762v-4h-2.74l2.74-2.009v-1.991h-1.441l-4.059,2.977v-2.977H6.5v2.794l-3.257-2.389c-.767,.374-1.389,.983-1.786,1.738l2.532,1.858H1s0,0,0,0v4h3.763l-3.763,2.76v1.24H3.464l3.036-2.226Z"
+                    d="M5,28H27c2.209,0,4-1.791,4-4v-8H1v8c0,2.209,1.791,4,4,4Z"
+                    fill="#030a85"
+                  ></path>
+                  <path
+                    d="M31,8c0-2.209-1.791-4-4-4H5c-2.209,0-4,1.791-4,4v9H31V8Z"
+                    fill="#d04839"
+                  ></path>
+                  <path d="M2.271,26.911l12.729-10.911L2.271,5.089c-.778,.73-1.271,1.76-1.271,2.911V24c0,1.151,.493,2.181,1.271,2.911Z"></path>
+                  <path
+                    d="M5.61,4h-.61c-1.058,0-2.014,.419-2.729,1.089l12.729,10.911L2.271,26.911c.715,.671,1.671,1.089,2.729,1.089h.61l10.5-9h14.89v-6h-14.89L5.61,4Z"
                     fill="#fff"
                   ></path>
                   <path
-                    d="M1.805,5.589l3.285,2.411h1.364L2.359,4.995c-.204,.18-.39,.377-.554,.594Z"
-                    fill="#d22d32"
+                    d="M2.271,5.089c-.768,.72-1.254,1.733-1.267,2.866l9.386,8.045L1.005,24.045c.013,1.133,.499,2.146,1.267,2.866l12.729-10.911L2.271,5.089Z"
+                    fill="#f5bd45"
                   ></path>
                   <path
-                    fill="#d22d32"
-                    d="M1 16L6.454 12 6.454 13 2.363 16 1 16z"
+                    d="M4.175,4.087c-1.419,.298-2.544,1.354-2.974,2.72l10.725,9.193L1.201,25.193c.429,1.366,1.555,2.422,2.974,2.72l11.565-9.913h15.26v-4H15.74L4.175,4.087Z"
+                    fill="#33764c"
                   ></path>
                   <path
-                    id="1705926025352-5861297_Star7"
-                    d="M6.838,18.741l.536,1.666,1.636-.62-.968,1.457,1.505,.893-1.743,.152,.24,1.733-1.205-1.268-1.205,1.268,.24-1.733-1.743-.152,1.505-.893-.968-1.457,1.636,.62,.536-1.666Z"
-                    fill="#fff"
-                  ></path>
-                  <path
-                    id="1705926025352-5861297_Star7-2"
-                    d="M23.113,21.755l.291,.906,.89-.337-.527,.793,.819,.486-.948,.082,.131,.943-.656-.69-.656,.69,.131-.943-.948-.082,.819-.486-.527-.793,.89,.337,.291-.906Z"
-                    fill="#fff"
-                  ></path>
-                  <path
-                    id="1705926025352-5861297_Star7-3"
-                    d="M20.166,13.127l.291,.906,.89-.337-.527,.793,.819,.486-.948,.082,.131,.943-.656-.69-.656,.69,.131-.943-.948-.082,.819-.486-.527-.793,.89,.337,.291-.906Z"
-                    fill="#fff"
-                  ></path>
-                  <path
-                    id="1705926025352-5861297_Star7-4"
-                    d="M23.43,7.127l.291,.906,.89-.337-.527,.793,.819,.486-.948,.082,.131,.943-.656-.69-.656,.69,.131-.943-.948-.082,.819-.486-.527-.793,.89,.337,.291-.906Z"
-                    fill="#fff"
-                  ></path>
-                  <path
-                    id="1705926025352-5861297_Star7-5"
-                    d="M28.132,10.817l.291,.906,.89-.337-.527,.793,.819,.486-.948,.082,.131,.943-.656-.69-.656,.69,.131-.943-.948-.082,.819-.486-.527-.793,.89,.337,.291-.906Z"
-                    fill="#fff"
-                  ></path>
-                  <path
-                    id="1705926025352-5861297_Star5"
-                    d="M25.742,16l.23,.565,.608,.045-.466,.393,.146,.592-.518-.321-.518,.321,.146-.592-.466-.393,.608-.045,.23-.565Z"
-                    fill="#fff"
-                  ></path>
-                  <path
-                    fill="#d22d32"
-                    d="M9.5 16L7.5 16 7.5 11 1 11 1 9 7.5 9 7.5 4 9.5 4 9.5 9 16 9 16 11 9.5 11 9.5 16z"
-                  ></path>
-                  <path
-                    fill="#d22d32"
-                    d="M16 15.667L11 12 11 13 15.091 16 16 16 16 15.667z"
-                  ></path>
-                  <path
-                    fill="#d22d32"
-                    d="M16 4L15.752 4 10.291 8.004 11.655 8.004 16 4.818 16 4z"
-                  ></path>
-                  <path
-                    d="M27,4H5c-2.209,0-4,1.791-4,4V24c0,2.209,1.791,4,4,4H27c2.209,0,4-1.791,4-4V8c0-2.209-1.791-4-4-4Zm3,20c0,1.654-1.346,3-3,3H5c-1.654,0-3-1.346-3-3V8c0-1.654,1.346-3,3-3H27c1.654,0,3,1.346,3,3V24Z"
+                    d="M5,28H27c2.209,0,4-1.791,4-4V8c0-2.209-1.791-4-4-4H5c-2.209,0-4,1.791-4,4V24c0,2.209,1.791,4,4,4ZM2,8c0-1.654,1.346-3,3-3H27c1.654,0,3,1.346,3,3V24c0,1.654-1.346,3-3,3H5c-1.654,0-3-1.346-3-3V8Z"
                     opacity=".15"
                   ></path>
                   <path
@@ -978,11 +936,11 @@ const Ethree = () => {
                   ></path>
                 </svg>
               </div>
-              <h3 className="text-lg font-semibold mb-3 text-center frank text-blue-200">
+              <h3 className="text-lg font-semibold mb-3 text-center frank text-blue-800">
                 South Africa
               </h3>
             </div>
-            <ul className="space-y-2 text-sm text-blue-100 list-disc ml-14">
+            <ul className="space-y-2 text-sm text-lightgray list-disc ml-14">
               <li>
                 Holds the largest known recoverable Uranium resources globally.
               </li>
@@ -999,7 +957,7 @@ const Ethree = () => {
           </div>
 
           {/* <!-- Card 4 - India -->  */}
-          <div className="bg-[#865f17]/10 rounded-sm p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+          <div className="bg-[#865f17]/10 rounded-sm p-6 border border-date/10">
             <div className="flex space-x-3">
               <div className="flex items-center justify-center mb-4">
                 {/* <!-- Icon --> */}
@@ -1034,11 +992,11 @@ const Ethree = () => {
                   ></path>
                 </svg>
               </div>
-              <h3 className="text-lg font-semibold mb-3 text-center frank text-green-200">
+              <h3 className="text-lg font-semibold mb-3 text-center frank text-orange-800">
                 India
               </h3>
             </div>
-            <ul className="space-y-2 text-sm text-green-100 list-disc ml-14">
+            <ul className="space-y-2 text-sm text-lightgray list-disc ml-14">
               <li>
                 Modest Resources: Relatively modest Uranium resources, including
                 the Jaduguda mines in Jharkhand.
