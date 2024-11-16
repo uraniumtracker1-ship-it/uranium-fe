@@ -65,6 +65,7 @@ import HomeLight from "./pages/HomeLight";
 import ThankYou from "./pages/ThankYou";
 import EmailSent from "./pages/EmailSent";
 import SubstackPage from "./pages/SubstackDetailPage";
+import NewsPageWithAds from "./pages/NewspageWithAds";
 
 const App = () => {
   useEffect(() => {
@@ -133,10 +134,15 @@ const App = () => {
             element={<UraniumPressReleaseNewsPage />}
           />
 
-          <Route path="/news/:siteName/:id" element={<NewsPage />} />
-          <Route
+          {/* <Route path="/news/:siteName/:id" element={<NewsPage />} /> */}
+          <Route path="/news/:siteName/:id" element={<NewsPageWithAds />} />
+          {/* <Route
             path="/news/related-news/:siteName/:id"
             element={<NewsPage />}
+          /> */}
+          <Route
+            path="/news/related-news/:siteName/:id"
+            element={<NewsPageWithAds />}
           />
 
           <Route
