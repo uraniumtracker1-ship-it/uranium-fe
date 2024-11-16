@@ -15,8 +15,8 @@ const PerformanceTableSPUT = ({ performanceTableData }) => {
   ];
 
   return (
-    <div className="overflow-x-auto bg-zinc-800/2 border-zinc-700/40 border mt-10 p-2 py-4 md:p-8  rounded-lg w-full">
-      <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-lime1 capitalize">
+    <div className="overflow-x-auto bg-zinc-800/2 border-date/20 border mt-10 p-2 py-4 md:p-8  rounded-lg w-full">
+      <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-green capitalize">
         Sprott Physical Uranium Trust
       </h2>
 
@@ -25,16 +25,16 @@ const PerformanceTableSPUT = ({ performanceTableData }) => {
           {Object.keys(data).map((key, index) => (
             <tr
               key={index}
-              className={`border-b border-white/5 ${
+              className={`border-b border-date/10 ${
                 highlightedRows.includes(key)
-                  ? "bg-zinc-800/40 text-lime2 font-bold"
-                  : "text-white/80"
+                  ? "bg-green/10 text-green font-bold"
+                  : "text-black1/90"
               }`}
             >
               <td className="px-6 py-3 text-[12px] md:text-[14px] font-semibold tracking-[0.5px]">
                 {key}
               </td>
-              <td className="px-6 py-3 text-[12px] md:text-[14px] text-white/40">
+              <td className="px-6 py-3 text-[12px] md:text-[14px] text-black1/90">
                 {data[key]}
               </td>
             </tr>

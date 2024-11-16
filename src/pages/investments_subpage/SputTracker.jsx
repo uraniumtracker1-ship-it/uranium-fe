@@ -41,7 +41,7 @@ const SputTracker = () => {
   // Conditional rendering based on loading, error, and data availability
   if (loading) {
     return (
-      <div className="text-center text-white">
+      <div className="text-center text-black1">
         <Loader />
       </div>
     );
