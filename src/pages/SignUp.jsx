@@ -82,61 +82,61 @@ const SignUp = () => {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-black1">
+    <div className="flex justify-center items-center min-h-screen bg-green/20">
       <form
         onSubmit={handleSubmit}
         className="bg-black2 p-6 rounded-lg  w-full max-w-md"
       >
-        <h1 className="text-[28px]  font-bold text-white/90 mb-6 frank">
+        <h1 className="text-[28px]  font-bold text-black1/90 mb-6 frank">
           Sign Up
         </h1>
         {errors.form && <p className="text-red-500 mb-4">{errors.form}</p>}
         <div className="mb-4">
-          <label htmlFor="name" className="block text-white/90 mb-2">
+          <label htmlFor="name" className="block text-lightgray mb-2">
             Name
           </label>
-          <div className="flex items-center bg-zinc-800/20 rounded-sm border border-zinc-700/30 shadow-sm">
+          <div className="flex items-center bg-white rounded-md border border-zinc-700/30 shadow-sm">
             <FaUser className="text-zinc-400 mx-2 mr-3" />
             <input
               type="text"
               id="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full ml-[-5px] p-2 bg-transparent placeholder  text-white/90 rounded-sm outline-none"
+              className="w-full ml-[-5px] p-2 bg-transparent placeholder  text-lightgray rounded-sm outline-none"
               placeholder="Enter name"
             />
           </div>
           {errors.name && <p className="text-red-500 mt-1">{errors.name}</p>}
         </div>
         <div className="mb-4">
-          <label htmlFor="email" className="block text-white/90 mb-2">
+          <label htmlFor="email" className="block text-lightgray mb-2">
             Email
           </label>
-          <div className="flex items-center bg-zinc-800/20 rounded-sm border border-zinc-700/30 shadow-sm">
+          <div className="flex items-center bg-white rounded-md border border-zinc-700/30 shadow-sm">
             <FaEnvelope className="text-zinc-400 mx-2 mr-3" />
             <input
               type="email"
               id="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full ml-[-5px] p-2 bg-transparent placeholder  text-white/90 rounded-sm outline-none"
+              className="w-full ml-[-5px] p-2 bg-transparent placeholder  text-lightgray rounded-sm outline-none"
               placeholder="Enter email"
             />
           </div>
           {errors.email && <p className="text-red-500 mt-1">{errors.email}</p>}
         </div>
         <div className="mb-4">
-          <label htmlFor="password" className="block text-white/90 mb-2">
+          <label htmlFor="password" className="block text-lightgray mb-2">
             Password
           </label>
-          <div className="flex items-center bg-zinc-800/20 rounded-sm border border-zinc-700/30 shadow-sm">
+          <div className="flex items-center bg-white rounded-md border border-zinc-700/30 shadow-sm">
             <FaLock className="text-zinc-400 mx-2 mr-3" />
             <input
               type="password"
               id="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full ml-[-5px] p-2 bg-transparent placeholder  text-white/90 rounded-sm outline-none"
+              className="w-full ml-[-5px] p-2 bg-transparent placeholder  text-lightgray rounded-sm outline-none"
               placeholder="Enter password"
             />
           </div>
@@ -145,17 +145,20 @@ const SignUp = () => {
           )}
         </div>
         <div className="mb-4">
-          <label htmlFor="confirmPassword" className="block text-white/90 mb-2">
+          <label
+            htmlFor="confirmPassword"
+            className="block text-lightgray mb-2"
+          >
             Confirm Password
           </label>
-          <div className="flex items-center bg-zinc-800/20 rounded-sm border border-zinc-700/30 shadow-sm">
+          <div className="flex items-center bg-white rounded-md border border-zinc-700/30 shadow-sm">
             <FaLock className="text-zinc-400 mx-2 mr-3" />
             <input
               type="password"
               id="confirmPassword"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full ml-[-5px] p-2 bg-transparent placeholder  text-white/90 rounded-sm outline-none"
+              className="w-full ml-[-5px] p-2 bg-transparent placeholder  text-lightgray rounded-sm outline-none"
               placeholder="Confirm password"
             />
           </div>
@@ -165,19 +168,19 @@ const SignUp = () => {
         </div>
         <button
           type="submit"
-          className="bg-lime1 text-black font-semibold px-4 py-2 rounded-sm hover:bg-white transition-all duration-300 w-full"
+          className="bg-green text-white font-semibold px-4 py-2 rounded-sm hover:bg-green2 transition-all duration-300 w-full"
         >
           Sign Up
         </button>
         {/* <Button
           text="Sign Up"
           onClick={handleSubmit}
-          className="bg-lime1 text-black font-semibold w-full"
+          className="bg-green text-black font-semibold w-full"
         /> */}
 
-        <div className="mt-4 text-white/90 text-center">
+        <div className="mt-4 text-lightgray text-center">
           Already have an account?{" "}
-          <NavLink to="/login" className="text-lime1 hover:underline">
+          <NavLink to="/login" className="text-green hover:underline">
             Log in
           </NavLink>
         </div>
