@@ -26,8 +26,8 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
         className={`mx-1 px-[10px] text-[16px] py-1 rounded ${
-          currentPage === 1 ? "" : "text-lime2"
-        } text-lime2`}
+          currentPage === 1 ? "" : "text-green"
+        } text-green`}
       >
         <IoIosArrowBack />
       </button>
@@ -38,8 +38,10 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
           key={page}
           onClick={() => onPageChange(page)}
           className={`mx-1 px-[10px] text-[12px] py-1 rounded ${
-            page === currentPage ? "bg-[#18956b]" : "bg-lime1 hover:bg-lime2"
-          } text-black1`}
+            page === currentPage
+              ? "bg-[#18956b]"
+              : "bg-green/80 hover:bg-green2"
+          } text-white`}
         >
           {page}
         </button>
@@ -50,10 +52,8 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
         className={`mx-1 px-[10px] text-[16px] py-1 rounded ${
-          currentPage === totalPages
-            ? ""
-            : "text-lime2"
-        } text-lime2`}
+          currentPage === totalPages ? "" : "text-green"
+        } text-green`}
       >
         <IoIosArrowForward />
       </button>

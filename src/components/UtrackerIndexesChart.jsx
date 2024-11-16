@@ -63,7 +63,7 @@ const UtrackerIndexesChart = () => {
         chart: {
           type: "line",
           height: 350,
-          background: "#000000",
+          background: "#ffffff0",
           animations: {
             enabled: true,
             easing: "easeinout",
@@ -89,7 +89,7 @@ const UtrackerIndexesChart = () => {
           width: 3,
           lineCap: "round",
         },
-        colors: ["#056849", "#1C826A", "#3B6D5F", "#75E2D8"],
+        colors: ["#027f3a", "#1C826A", "#30822d", "#12bc51"],
         markers: {
           size: 0,
           hover: {
@@ -99,7 +99,7 @@ const UtrackerIndexesChart = () => {
         },
         grid: {
           show: true,
-          borderColor: "#333333",
+          borderColor: "#3333333e",
           strokeDashArray: 3,
           position: "back",
           xaxis: {
@@ -116,7 +116,7 @@ const UtrackerIndexesChart = () => {
           },
         },
         theme: {
-          mode: "dark",
+          mode: "light",
           palette: "palette1",
         },
         xaxis: {
@@ -129,7 +129,7 @@ const UtrackerIndexesChart = () => {
             },
             rotate: 0,
             style: {
-              colors: "#888888",
+              colors: "#494949a1",
               fontSize: "12px",
             },
           },
@@ -154,7 +154,7 @@ const UtrackerIndexesChart = () => {
           labels: {
             formatter: (value) => (value ? value.toFixed(2) : "0.00"),
             style: {
-              colors: "#888888",
+              colors: "#494949a1",
               fontSize: "12px",
             },
           },
@@ -162,7 +162,7 @@ const UtrackerIndexesChart = () => {
         tooltip: {
           shared: true,
           intersect: false,
-          theme: "dark",
+          theme: "light",
           y: {
             formatter: function (y) {
               if (typeof y !== "undefined") {
@@ -183,7 +183,7 @@ const UtrackerIndexesChart = () => {
           horizontalAlign: "center",
           fontSize: "14px",
           labels: {
-            colors: "#888888",
+            colors: "#494949a1",
           },
           markers: {
             width: 12,
@@ -219,17 +219,17 @@ const UtrackerIndexesChart = () => {
   };
 
   return (
-    <div className="w-full p-1 py-3 md:p-4 bg-black1 rounded-md">
-      <h1 className="font-medium text-white text-lg lg:text-xl px-4">
+    <div className="w-full p-1 py-3 md:p-4 bg-green/10 border border-date/20 rounded-md">
+      <h1 className="font-semibold text-black1/90 text-lg lg:text-xl px-4">
         Utracker Indexes
       </h1>
-      <p className="text-gray-400 text-sm mt-2 px-4 mb-8">
+      <p className="text-lightgray text-sm mt-2 px-4 mb-8">
         A chart showing Utracker Indexes over time.
       </p>
 
       {loading ? (
         <div className="flex items-center justify-center h-[450px]">
-          <p className="text-gray-400">Loading data...</p>
+          <p className="text-date">Loading data...</p>
         </div>
       ) : error ? (
         <div className="flex items-center justify-center h-[450px]">

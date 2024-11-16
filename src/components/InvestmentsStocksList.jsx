@@ -44,7 +44,7 @@ const InvestmentsStocksList = () => {
     currentPage * PAGE_SIZE
   );
 
-  const getColorClass = (value) => (value < 0 ? "text-red-500" : "text-lime1");
+  const getColorClass = (value) => (value < 0 ? "text-red-500" : "text-green");
 
   // Fetch stock data from the API
   const fetchStocksData = async () => {
@@ -70,24 +70,24 @@ const InvestmentsStocksList = () => {
   }, []);
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <div className="text-black1">Loading...</div>;
   }
 
   if (error) {
-    return <div>Error fetching data: {error.message}</div>;
+    return <div className="text-black1">Error fetching data: {error.message}</div>;
   }
 
   return (
     <div
       id="investment"
-      className="w-full bg-zinc-800/30 p-2 py-4 md:p-8 rounded-md mb-24"
+      className="w-full bg-green/10 border border-date/20 p-2 py-4 md:p-8 rounded-lg mb-24"
     >
-      <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-white capitalize">
+      <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-semibold text-black1/90 capitalize">
         Uranium Stock Universe
       </h2>
 
       {stocksInvestmentsTable.length === 0 ? (
-        <p className="text-white/50">No investment stocks available.</p>
+        <p className="text-black1/90">No investment stocks available.</p>
       ) : (
         <>
           <StockFilters
