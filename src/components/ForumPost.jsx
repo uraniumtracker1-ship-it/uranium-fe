@@ -758,7 +758,7 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
 
   return (
     <div
-      className={`bg-green/10 rounded-md border border-date/10 p-5 ${
+      className={`bg-white rounded-md border border-date/20 p-5 ${
         !isLastPost ? "mb-5" : ""
       }`}
     >
@@ -829,7 +829,7 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
         </span>
       </div>
 
-      <hr className="my-4 border border-date/10" />
+      <hr className="my-4 border border-date/20" />
 
       <div className="flex gap-2">
         <button
