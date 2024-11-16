@@ -89,12 +89,12 @@ const ForumCategory = () => {
   return (
     <div>
       <Navbar />
-      <div className=" min-h-screen mt-[84px] sec-1">
+      <div className="bg-green/10 min-h-screen mt-[84px] sec-1">
         {/* Search bar */}
         <div className="px-6 md:px-20 flex justify-start pt-8">
           <input
             type="text"
-            className="p-2 rounded-sm w-full max-w-lg bg-green/10 text-sm text-black1/90 placeholder:text-lightgray"
+            className="p-2 rounded-sm w-full max-w-lg bg-white text-sm text-black1/90 placeholder:text-lightgray"
             placeholder="Search posts by title..."
             value={searchQuery}
             onChange={handleSearchChange}

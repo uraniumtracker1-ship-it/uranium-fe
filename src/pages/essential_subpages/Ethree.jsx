@@ -52,7 +52,7 @@ const Ethree = () => {
 
           <div className="mt-7 grid gap-4 lg:grid-cols-3 md:grid-cols-2 grid-cols-1">
             {/* <!-- Card 1 - Kazakhstan --> */}
-            <div className="bg-cyan-900/10 rounded-sm p-6 border border-date/10 ">
+            <div className="bg-cyan-900/10 rounded-md p-6 border border-date/10 ">
               <div className="flex space-x-3">
                 <div className="flex items-center justify-center mb-4">
                   {/* <!-- Icon --> */}
@@ -279,7 +279,7 @@ const Ethree = () => {
             </div>
 
             {/* <!-- Card 2 - Canada --> */}
-            <div className="bg-red-900/10 rounded-sm p-6 border border-date/10 ">
+            <div className="bg-red-900/10 rounded-md p-6 border border-date/10 ">
               <div className="flex space-x-3">
                 <div className="flex items-center justify-center mb-4">
                   {/* <!-- Icon --> */}
@@ -330,7 +330,7 @@ const Ethree = () => {
             </div>
 
             {/* <!-- Card 3 - Australia --> */}
-            <div className="bg-blue-900/10 rounded-sm p-6 border border-date/10">
+            <div className="bg-blue-900/10 rounded-md p-6 border border-date/10">
               <div className="flex space-x-3">
                 <div className="flex items-center justify-center mb-4">
                   {/* <!-- Icon --> */}
@@ -436,7 +436,7 @@ const Ethree = () => {
             </div>
 
             {/* <!-- Card 4 - Namibia --> */}
-            <div className="bg-green/10 rounded-sm p-6 border border-date/10">
+            <div className="bg-green/10 rounded-md p-6 border border-date/10">
               <div className="flex space-x-3">
                 <div className="flex items-center justify-center mb-4">
                   {/* <!-- Icon --> */}
@@ -505,7 +505,7 @@ const Ethree = () => {
             </div>
 
             {/* <!-- Card 5 - Niger --> */}
-            <div className="bg-orange-900/10 rounded-sm p-6 border border-date/10">
+            <div className="bg-orange-900/10 rounded-md p-6 border border-date/10">
               <div className="flex space-x-3">
                 <div className="flex items-center justify-center mb-4">
                   {/* <!-- Icon --> */}
@@ -557,7 +557,7 @@ const Ethree = () => {
             </div>
 
             {/* <!-- Card 6 - Russia --> */}
-            <div className="bg-purple-900/10 rounded-sm p-6 border border-date/10">
+            <div className="bg-purple-900/10 rounded-md p-6 border border-date/10">
               <div className="flex space-x-3">
                 <div className="flex items-center justify-center mb-4">
                   {/* <!-- Icon --> */}
@@ -608,7 +608,7 @@ const Ethree = () => {
             </div>
 
             {/* <!-- Card 7 - USA --> */}
-            <div className="bg-red-900/10 rounded-sm p-6 border border-date/10">
+            <div className="bg-red-900/10 rounded-md p-6 border border-date/10">
               <div className="flex space-x-3">
                 <div className="flex items-center justify-center mb-4">
                   {/* <!-- Icon --> */}
@@ -767,7 +767,7 @@ const Ethree = () => {
 
         <div className="mt-7 grid gap-4 lg:grid-cols-2 md:grid-cols-2 grid-cols-1">
           {/* <!-- Card 1 - Uzbekistan --> */}
-          <div className="bg-blue-900/10 rounded-sm p-6 border border-date/10">
+          <div className="bg-blue-900/10 rounded-md p-6 border border-date/10">
             <div className="flex space-x-3">
               <div className="flex items-center justify-center mb-4">
                 {/* <!-- Icon --> */}
@@ -834,7 +834,7 @@ const Ethree = () => {
           </div>
 
           {/* <!-- Card 2 - Brazil --> */}
-          <div className="bg-green/10 rounded-sm p-6 border border-date/10">
+          <div className="bg-green/10 rounded-md p-6 border border-date/10">
             <div className="flex space-x-3">
               <div className="flex items-center justify-center mb-4">
                 {/* <!-- Icon --> */}
@@ -894,7 +894,7 @@ const Ethree = () => {
           </div>
 
           {/* <!-- Card 3 - South Africa --> */}
-          <div className="bg-red-800/5 rounded-sm p-6 border border-date/10">
+          <div className="bg-red-800/5 rounded-md p-6 border border-date/10">
             <div className="flex space-x-3">
               <div className="flex items-center justify-center mb-4">
                 {/* <!-- Icon --> */}
@@ -957,7 +957,7 @@ const Ethree = () => {
           </div>
 
           {/* <!-- Card 4 - India -->  */}
-          <div className="bg-[#865f17]/10 rounded-sm p-6 border border-date/10">
+          <div className="bg-[#865f17]/10 rounded-md p-6 border border-date/10">
             <div className="flex space-x-3">
               <div className="flex items-center justify-center mb-4">
                 {/* <!-- Icon --> */}
@@ -1031,7 +1031,7 @@ const Ethree = () => {
           <div className=" mx-auto mt-12">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
               {/* Supply Security and Strategic Reserves Section */}
-              <div className="bg-green/10 border border-date/20 rounded-sm p-6">
+              <div className="bg-green/10 border border-date/20 rounded-md p-6">
                 <div className="flex items-center space-x-3 mb-3">
                   <FaShieldAlt className="text-green2 text-[17px]" />{" "}
                   {/* Shield icon */}
@@ -1049,7 +1049,7 @@ const Ethree = () => {
               </div>
 
               {/* Market Dynamics and Pricing Section */}
-              <div className="bg-green/10 border border-date/20 rounded-sm p-6">
+              <div className="bg-green/10 border border-date/20 rounded-md p-6">
                 <div className="flex items-center space-x-3 mb-3">
                   <FaChartBar className="text-green2 text-[17px]" />{" "}
                   {/* Chart icon */}
@@ -1066,7 +1066,7 @@ const Ethree = () => {
                 </p>
               </div>
 
-              <div className="bg-green/10 border border-date/20 rounded-sm p-6">
+              <div className="bg-green/10 border border-date/20 rounded-md p-6">
                 <div className="flex items-center space-x-3 mb-3">
                   <FaGlobe className="text-green2 text-[17px]" />{" "}
                   {/* Replace Font Awesome globe icon with React Icons */}
@@ -1082,7 +1082,7 @@ const Ethree = () => {
                 </p>
               </div>
 
-              <div className="bg-green/10 border border-date/20 rounded-sm p-6">
+              <div className="bg-green/10 border border-date/20 rounded-md p-6">
                 <div className="flex items-center space-x-3 mb-3">
                   <FaLeaf className="text-green2 text-[17px]" />{" "}
                   {/* Replace Font Awesome with React Icons */}

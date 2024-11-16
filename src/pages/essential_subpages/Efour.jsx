@@ -21,7 +21,7 @@ const Efour = () => {
         <section className="text-black1/90 py-20 rounded-md">
           <div
             id="one"
-            className="bg-green/10 py-5 px-3 md:p-10 rounded-sm border border-date/20 mb-5"
+            className="bg-green/10 py-5 px-3 md:p-10 rounded-md border border-date/20 mb-5"
           >
             <div>
               <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-black1/90 capitalize">
@@ -199,7 +199,7 @@ const Efour = () => {
           {/* <!-- 2nd main point --> */}
           <div
             id="two"
-            className="bg-green/10 py-5 px-3 md:p-10 rounded-sm border border-date/20 mb-5"
+            className="bg-green/10 py-5 px-3 md:p-10 rounded-md border border-date/20 mb-5"
           >
             <div>
               <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-black1/90 capitalize">
@@ -426,7 +426,7 @@ const Efour = () => {
 
           <div
             id="three"
-            className="bg-green/10 py-5 px-3 md:p-10 rounded-sm border border-date/20 mb-5"
+            className="bg-green/10 py-5 px-3 md:p-10 rounded-md border border-date/20 mb-5"
           >
             <div>
               <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-black1/90 capitalize">
@@ -484,7 +484,7 @@ const Efour = () => {
 
           <div
             id="four"
-            className="bg-green/10 py-5 px-3 md:p-10 rounded-sm border border-date/20 mb-5"
+            className="bg-green/10 py-5 px-3 md:p-10 rounded-md border border-date/20 mb-5"
           >
             <div>
               <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-black1/90 capitalize">
@@ -646,7 +646,7 @@ const Efour = () => {
           </div>
           <div
             id="five"
-            className="bg-green/10 py-5 px-3 md:p-10 rounded-sm border border-date/20 mb-5"
+            className="bg-green/10 py-5 px-3 md:p-10 rounded-md border border-date/20 mb-5"
           >
             <div>
               <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-black1/90 capitalize">
