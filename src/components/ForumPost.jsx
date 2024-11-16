@@ -758,7 +758,7 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
 
   return (
     <div
-      className={`bg-zinc-800/30 rounded-md shadow-md p-5 ${
+      className={`bg-green/10 rounded-md border border-date/10 p-5 ${
         !isLastPost ? "mb-5" : ""
       }`}
     >
@@ -769,10 +769,10 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
           className="w-8 h-8 rounded-full mr-4 object-cover"
         />
         <div>
-          <h2 className="font-medium text-white/95 mb-[2px]">
+          <h2 className="font-medium text-black1/90 mb-[2px]">
             {post.user.name}
           </h2>
-          <p className="text-[13px] text-white/40 flex items-center space-x-1">
+          <p className="text-[13px] text-lightgray flex items-center space-x-1">
             <i className="ri-earth-fill text-sm mt-[2px]"></i>
             <span>{post.user.visibility}</span>
             <span>{post.user.timeAgo}</span>
@@ -792,12 +792,12 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
         {post.content}
       </p> */}
 
-      <h1 className="text-white/95 mb-4 font-medium text-xl md:text-2xl">
+      <h1 className="text-black1/90 mb-4 font-medium text-xl md:text-2xl">
         {post.title}
       </h1>
 
       <p
-        className={`text-white/60 text-[14px] md:text-[16px] font-light transition-all px-1 ${
+        className={`text-lightgray text-[14px] md:text-[16px]  transition-all px-1 ${
           postVisibility ? "" : "line-clamp-4"
         }`}
         dangerouslySetInnerHTML={{
@@ -808,7 +808,7 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
       {hasMoreThan115Words(post.content) && (
         <button
           onClick={handleReadMoreClick}
-          className="text-lime1 hover:underline mb-2 px-1 text-sm"
+          className="text-green hover:underline mb-2 px-1 text-sm"
         >
           {postVisibility ? "read less" : "read more"}
         </button>
@@ -823,17 +823,17 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
         />
       )}
 
-      <div className="flex justify-end text-[11px] md:text-sm text-white/30 mb-4 hover:underline cursor-pointer">
+      <div className="flex justify-end text-[11px] md:text-sm text-lightgray mb-4 hover:underline cursor-pointer">
         <span onClick={handleCommentListClick}>
           {post.stats.comments} Comments
         </span>
       </div>
 
-      <hr className="my-4 border-white/10" />
+      <hr className="my-4 border border-date/10" />
 
       <div className="flex gap-2">
         <button
-          className="flex items-center text-white/40 font-normal hover:text-lime1 px-4 py-2 rounded"
+          className="flex items-center text-lightgray font-normal hover:text-green2 px-4 py-2 rounded"
           onClick={handleCommentInputClick}
         >
           <i className="ri-chat-3-line mr-2"></i> Comment
@@ -842,7 +842,7 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
 
       <div className={`mt-4 ${commentListVisibility ? "" : "hidden"}`}>
         {showLoginMessage && !auth.user && (
-          <p className="text-red-500 mt-4 mb-4 border border-red-600 inline-block p-2 rounded-sm">
+          <p className="text-red-600 mt-4 mb-4 border border-red-600 inline-block p-2 rounded-sm">
             Please log in to comment
           </p>
         )}
@@ -852,13 +852,13 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
             <textarea
               rows="2"
               placeholder="Write a comment..."
-              className="w-full p-2 rounded-sm bg-black1 text-white/80 focus:outline-none placeholder:text-white/40"
+              className="w-full p-2 rounded-sm bg-green/5 text-lightgray focus:outline-none placeholder:text-lightgray"
               value={commentText}
               onChange={(e) => handleCommentChange(e.target.value)}
             />
             <button
               onClick={handleAddComment}
-              className="bg-lime1 hover:bg-lime2 text-black1 font-normal rounded-md py-1 px-3 mt-2"
+              className="bg-green hover:bg-green2 text-black1 font-normal rounded-md py-1 px-3 mt-2"
               disabled={isLoading}
             >
               {isLoading ? "Adding..." : "Add Comment"}

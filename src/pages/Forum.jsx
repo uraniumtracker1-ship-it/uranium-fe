@@ -52,9 +52,9 @@ const Forum = () => {
           //   category.last_post_created_at
           // ) : "--",
           lastPostTime: category.last_post_created_at
-          ? timeAgoFormat(category.last_post_created_at)
-          : "--",
-        
+            ? timeAgoFormat(category.last_post_created_at)
+            : "--",
+
           categoryImage: GeneralHelpers.getImageUrl(category.category_image),
           userAvatar: category.user_avatar
             ? GeneralHelpers.getImageUrl(category.user_avatar)
@@ -83,7 +83,7 @@ const Forum = () => {
   return (
     <div>
       <Navbar />
-      <div className="bg-black1 px-6 md:px-20 text-white mt-20 sec-1">
+      <div className=" px-6 md:px-20  mt-20 sec-1">
         <div className="grid grid-cols-1 md:grid-cols-3 md:gap-8">
           {/* Left Section */}
           <div className="md:col-span-3">
