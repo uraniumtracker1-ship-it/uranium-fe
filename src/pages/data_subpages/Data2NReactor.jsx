@@ -29,11 +29,11 @@ const Data2NReactor = () => {
 
         {/* detail  */}
         <div className="mt-10">
-          <h1 className="text-2xl font-bold text-lime2 mb-5">
+          <h1 className="text-2xl font-bold text-green mb-5">
             Nuclear Reactor
           </h1>
 
-          <p className="text-white/60 font-light">
+          <p className="text-lightgray font-normal">
             Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nisi
             aspernatur, et, est magnam nemo animi debitis voluptatum consequatur
             exercitationem, atque provident accusantium saepe cum? Adipisci
@@ -50,7 +50,7 @@ const Data2NReactor = () => {
 
           <br />
 
-          <p className="text-white/60 font-light">
+          <p className="text-lightgray font-normal">
             Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nisi
             aspernatur, et, est magnam nemo animi debitis voluptatum consequatur
             exercitationem, atque provident accusantium saepe cum? Adipisci

@@ -8,11 +8,14 @@ const DataSMR = () => {
       id="smr"
       className="border- border-white/10  pt-8 rounded-md md:-mb-28"
     >
-      <h2 className="flex items-center px-6 md:px-20 text-[1rem] md:text-[1.6rem] frank mb-2 lg:mb-3 font-semibold text-white capitalize">
-        <i className="ri-menu-4-fill text-lime1 mr-[7px]"></i>
-        Small Modular Reactors(SMRs)
-      </h2>
-      <p className="text-white/90 px-6 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-0">
+      <div className="flex md:flex-row flex-col items-center md:space-x-4 px-6 md:px-20">
+        <h2 className="text-xl text-center md:text-start md:text-2xl w-auto md:w-[490px] font-bold text-black1/90 frank">
+          Small Modular Reactors(SMRs)
+        </h2>
+        <div className="w-full h-[4px] rounded-lg bg-green/70 mt-1 md:mt-0"></div>{" "}
+        {/* Green Border Line with 50% width */}
+      </div>
+      <p className="text-lightgray px-6 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-normal mb-3 md:mb-0">
         Small modular reactors offer a lower initial capital investment, greater
         scalability, and siting flexibility for locations unable to accommodate
         more traditional larger reactors. They also have the potential for

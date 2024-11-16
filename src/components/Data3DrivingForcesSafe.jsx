@@ -10,14 +10,14 @@ import { RiOilLine } from "react-icons/ri";
 import { GiCoalPile } from "react-icons/gi";
 
 const mortalityData = [
-  {icon: <PiSolarPanelFill/> , source: "Solar", rate: 0.02 },
-  {icon: <PiNuclearPlantLight/> , source: "Nuclear", rate: 0.03 },
-  {icon: <MdOutlineWindPower/> , source: "Wind", rate: 0.04 },
-  {icon: <PiSpinnerBallDuotone/> , source: "Hydro", rate: 1.3 },
-  {icon: <RiLeafLine/> , source: "Natural Gas", rate: 2.8 },
-  {icon: <LiaFlaskSolid/> , source: "Biomass", rate: 4.6 },
-  {icon: <RiOilLine/> , source: "Oil", rate: 18.4 },
-  {icon: <GiCoalPile/> , source: "Coal", rate: 24.6 },
+  { icon: <PiSolarPanelFill />, source: "Solar", rate: 0.02 },
+  { icon: <PiNuclearPlantLight />, source: "Nuclear", rate: 0.03 },
+  { icon: <MdOutlineWindPower />, source: "Wind", rate: 0.04 },
+  { icon: <PiSpinnerBallDuotone />, source: "Hydro", rate: 1.3 },
+  { icon: <RiLeafLine />, source: "Natural Gas", rate: 2.8 },
+  { icon: <LiaFlaskSolid />, source: "Biomass", rate: 4.6 },
+  { icon: <RiOilLine />, source: "Oil", rate: 18.4 },
+  { icon: <GiCoalPile />, source: "Coal", rate: 24.6 },
 ];
 
 const Data3DrivingForcesSafe = () => {
@@ -47,14 +47,14 @@ const Data3DrivingForcesSafe = () => {
         title: {
           text: "Years Ex-Reactor",
           style: {
-            color: "#ffffff", // White title text for dark theme
+            color: "#494949a1", // White title text for dark theme
             fontSize: 10,
             fontWeight: 200,
           },
         },
         labels: {
           style: {
-            colors: "#ffffff", // White X-axis ticks for dark theme
+            colors: "#494949a1", // White X-axis ticks for dark theme
           },
         },
       },
@@ -62,14 +62,14 @@ const Data3DrivingForcesSafe = () => {
         title: {
           text: "Activity",
           style: {
-            color: "#ffffff", // White Y-axis title for dark theme
+            color: "#494949a1", // White Y-axis title for dark theme
             fontSize: 10,
             fontWeight: 200,
           },
         },
         labels: {
           style: {
-            colors: "#ffffff", // White Y-axis ticks for dark theme
+            colors: "#494949a1", // White Y-axis ticks for dark theme
           },
         },
       },
@@ -77,12 +77,12 @@ const Data3DrivingForcesSafe = () => {
         enabled: false, // Disable data labels for a cleaner look
       },
       grid: {
-        borderColor: "#444", // Dark grid lines for subtle contrast
+        borderColor: "#3333333e", // Dark grid lines for subtle contrast
       },
       colors: ["#1DA77C"], // Keep the same color for the line
       legend: {
         labels: {
-          colors: "#ffffff", // White legend text for dark theme
+          colors: "#494949a1", // White legend text for dark theme
         },
       },
       title: {
@@ -90,19 +90,21 @@ const Data3DrivingForcesSafe = () => {
         align: "left",
         style: {
           fontSize: "16px",
-          color: "#ffffff", // White title for dark theme
+          color: "#494949a1", // White title for dark theme
         },
       },
       tooltip: {
-        theme: "dark", // Dark theme for tooltips
+        theme: "light", // Dark theme for tooltips
       },
     },
   });
 
   return (
-    <div className=" border border-[#373535] rounded-lg shadow-md p-5 mt-10">
-      <h1 className="font-bold text-white text-lg lg:text-xl mt-4">3. Safe</h1>
-      <ul className="text-white/35 text-[14px] mt-1 list-disc pl-4">
+    <div className=" border border-date/20 rounded-lg  p-5 mt-10">
+      <h1 className="font-bold text-black1/90 text-lg lg:text-xl mt-4">
+        3. Safe
+      </h1>
+      <ul className="text-lightgray text-[14px] mt-1 list-disc pl-4">
         <li>
           Uranium is responsible for the lowest mortality rate per terawatt hour
           (TWh) of energy produced
@@ -112,11 +114,11 @@ const Data3DrivingForcesSafe = () => {
           years
         </li>
       </ul>
-      <p className="mt-1 font-light text-white/70 text-sm">
+      <p className="mt-1 font-normal text-date text-sm">
         source:{" "}
         <a
           target="_blank"
-          className="text-white/50 hover:text-lime2 transition-all duration-200"
+          className="text-date hover:text-green transition-all duration-200"
           href="https://ourworldindata.org/nuclear-energy"
         >
           ourworldindata.org/nuclear-energy
@@ -125,20 +127,18 @@ const Data3DrivingForcesSafe = () => {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
         {/* Mortality Rate Table */}
-        <div className="bg-zinc-800/20 h-fit rounded-md shadow-l p-8 mt-10 w-full">
-          <h2 className="font-bold text-white text-md mb-4">
+        <div className="bg-green/10 border border-date/10 h-fit rounded-md  p-8 mt-10 w-full">
+          <h2 className="font-bold text-black1/90 text-md mb-4">
             Mortality Rate per TWh of Energy Produced
           </h2>
           <table className="min-w-full table-auto">
             <thead>
               <tr>
-                <th className="px-4 py-2 text-white/90 text-[13px] border-b border-white/5 text-left">
-                  
-                </th>
-                <th className="px-4 py-2 text-white/90 text-[13px] border-b border-white/5 text-left">
+                <th className="px-4 py-2 text-date text-[13px] border-b border-date/10 text-left"></th>
+                <th className="px-4 py-2 text-date text-[13px] border-b border-date/10 text-left">
                   Energy Source
                 </th>
-                <th className="px-4 py-2 text-white/90 text-[13px] border-b border-white/5 text-left">
+                <th className="px-4 py-2 text-date text-[13px] border-b border-date/10 text-left">
                   Mortality Rate (per TWh)
                 </th>
               </tr>
@@ -146,13 +146,13 @@ const Data3DrivingForcesSafe = () => {
             <tbody>
               {mortalityData.map((item, index) => (
                 <tr key={index}>
-                  <td className="border-b border-white/5 font-normal text-[15px] px-8 py-[6px] text-white/40">
+                  <td className="border-b border-date/10 font-normal text-[15px] px-8 py-[6px] text-date">
                     {item.icon}
                   </td>
-                  <td className="border-b border-white/5 font-normal text-[13px] px-4 py-[6px] text-white/40">
+                  <td className="border-b border-date/10 font-normal text-[13px] px-4 py-[6px] text-date">
                     {item.source}
                   </td>
-                  <td className="border-b border-white/5 font-normal text-[13px] px-4 py-[6px] text-white/40">
+                  <td className="border-b border-date/10 font-normal text-[13px] px-4 py-[6px] text-date">
                     {item.rate}
                   </td>
                 </tr>
@@ -162,8 +162,8 @@ const Data3DrivingForcesSafe = () => {
         </div>
 
         {/* Post Reactor Radiation Levels Chart */}
-        <div className="bg-black1 p-6 mt-10 w-full">
-          <h2 className="font-bold text-white text-md mb-4">
+        <div className="bg-green/10 rounded-lg border border-date/10 p-6 mt-10 w-full">
+          <h2 className="font-bold text-black1/90 text-md mb-4">
             Post Reactor Radiation Levels (years)
           </h2>
           <div className="py-1 px-5 w-full mx-auto">

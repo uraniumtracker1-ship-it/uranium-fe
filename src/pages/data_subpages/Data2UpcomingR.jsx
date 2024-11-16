@@ -11,7 +11,9 @@ const Data2UpcomingR = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://web-production-d96b.up.railway.app/reactor/nuclear/");
+        const response = await fetch(
+          "https://web-production-d96b.up.railway.app/reactor/nuclear/"
+        );
         if (!response.ok) {
           throw new Error("Failed to fetch data");
         }
@@ -47,11 +49,11 @@ const Data2UpcomingR = () => {
 
         {/* detail */}
         <div className="mt-10">
-          <h1 className="text-2xl font-bold text-lime2 mb-5">
+          <h1 className="text-2xl font-bold text-green mb-5">
             Upcoming Reactor
           </h1>
 
-          <p className="text-white/60 font-light">
+          <p className="text-lightgray font-normal">
             This chart represents the gross megawatt electrical (MWe) capacity
             of various nuclear reactors. Displayed as a smooth wave-like area
             chart, it visually captures the capacity of each reactor in an
@@ -66,7 +68,7 @@ const Data2UpcomingR = () => {
 
           <br />
 
-          <p className="text-white/60 font-light">
+          <p className="text-lightgray font-normal">
             Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nisi
             aspernatur, et, est magnam nemo animi debitis voluptatum consequatur
             exercitationem, atque provident accusantium saepe cum? Adipisci

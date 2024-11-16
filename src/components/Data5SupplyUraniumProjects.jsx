@@ -14,36 +14,36 @@ const UraniumProjectsTable = () => {
   return (
     <div className="overflow-x-auto py-10 w-full px-6 md:px-20">
       {/* Heading */}
-      <h1 className="font-semibold frank text-white text-start text-[16px] md:text-[24px] mt- py-1 w-fit">
+      <h1 className="flex frank items-center text-[1rem] md:text-[1.3rem] font-bold text-black1/80 capitalize">
         Uranium Project
       </h1>
 
-      <div className="overflow-x-auto bg-zinc-800/2 border border-[#373535] p-6 rounded-lg mt-7">
-        <table className="min-w-full border-collapse text-start border-b border-white/5">
-          <thead className="bg-bg  border-b border-white/10">
+      <div className="overflow-x-auto bg-zinc-800/2 border border-date/20 p-6 rounded-lg mt-7">
+        <table className="min-w-full border-collapse text-start border-b border-date.10">
+          <thead className="bg-bg  border-b border-date/20">
             <tr>
-              <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+              <th className="text-start border-b border-date.10 px-4 py-2 uppercase text-[13px]">
                 Company
               </th>
-              <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+              <th className="text-start border-b border-date.10 px-4 py-2 uppercase text-[13px]">
                 Project
               </th>
-              <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+              <th className="text-start border-b border-date.10 px-4 py-2 uppercase text-[13px]">
                 Type
               </th>
-              <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+              <th className="text-start border-b border-date.10 px-4 py-2 uppercase text-[13px]">
                 Jurisdiction
               </th>
-              <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+              <th className="text-start border-b border-date.10 px-4 py-2 uppercase text-[13px]">
                 LOM Production (Mlbs)
               </th>
-              <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+              <th className="text-start border-b border-date.10 px-4 py-2 uppercase text-[13px]">
                 Annual Production
               </th>
-              <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+              <th className="text-start border-b border-date.10 px-4 py-2 uppercase text-[13px]">
                 AISC (LOM)
               </th>
-              <th className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]">
+              <th className="text-start border-b border-date.10 px-4 py-2 uppercase text-[13px]">
                 LOM (years)
               </th>
 
@@ -51,18 +51,18 @@ const UraniumProjectsTable = () => {
               {allProductionYears.map((year) => (
                 <th
                   key={year}
-                  className="text-start border-b border-white/5 px-4 py-2 uppercase text-[13px]"
+                  className="text-start border-b border-date.10 px-4 py-2 uppercase text-[13px]"
                 >
                   {year}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="bg-bg text-white/60 font-light">
+          <tbody className="bg-bg text-date font-normal">
             {projects.map((project, index) => (
               <tr
                 key={index}
-                className="hover:bg-zinc-800/30 border-b border-white/10 text-[13px]"
+                className="hover:bg-green/10 border-b border-date/20 text-[13px]"
               >
                 <td className="px-4 py-[15px] whitespace-nowrap">
                   {project.company}

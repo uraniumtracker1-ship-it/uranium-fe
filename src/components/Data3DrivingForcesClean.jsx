@@ -5,7 +5,7 @@ const Data3DrivingForcesClean = () => {
   const chartOptions = {
     chart: {
       type: "bar",
-      background: "#", // Dark background
+      background: "#", // theme background
       toolbar: { show: false },
     },
     plotOptions: {
@@ -17,7 +17,7 @@ const Data3DrivingForcesClean = () => {
     title: {
       // text: 'CO2 Emissions by Energy Source',
       style: {
-        color: "white",
+        color: "494949a1",
         fontSize: "13px",
       },
     },
@@ -34,22 +34,22 @@ const Data3DrivingForcesClean = () => {
       ],
       labels: {
         style: {
-          colors: "white",
+          colors: "494949a1",
         },
       },
     },
     yaxis: {
       labels: {
         style: {
-          colors: "white",
+          colors: "494949a1",
         },
       },
     },
     grid: {
-      borderColor: "#3735352c",
+      borderColor: "#3333333e",
     },
     tooltip: {
-      theme: "dark",
+      theme: "light",
     },
     fill: {
       colors: [
@@ -61,7 +61,7 @@ const Data3DrivingForcesClean = () => {
     },
     legend: {
       labels: {
-        colors: "white",
+        colors: "494949a1",
       },
     },
   };
@@ -74,18 +74,18 @@ const Data3DrivingForcesClean = () => {
   ];
 
   return (
-    <div className=" border border-[#373535] rounded-lg shadow-md p-5 mt-10">
-      <h1 className="font-bold text-white  text-lg lg:text-xl mt-4">1. Clean</h1>
-      <p className="text-white/35 text-[14px] mt-1">
+    <div className=" border border-date/20 rounded-lg p-5 mt-10">
+      <h1 className="font-bold text-black1/90  text-lg lg:text-xl mt-4">1. Clean</h1>
+      <p className="text-lightgray text-[14px] mt-1">
         Nuclear energy produces the least CO2 equivalent emissions versus other
         energy forms, helping solidify its place in global decarbonization
         goals.
       </p>
-      <p className="mt-1 font-light text-white/70 text-sm">
+      <p className="mt-1 font-normal text-date text-sm">
         source:{" "}
         <a
           target="_blank"
-          className="text-white/50 hover:text-lime2 transition-all duration-200"
+          className="text-date hover:text-green transition-all duration-200"
           href="https://ourworldindata.org/nuclear-energy"
         >
           ourworldindata.org/nuclear-energy

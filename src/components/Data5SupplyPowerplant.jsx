@@ -25,7 +25,7 @@ const Data5SupplyPowerplant = () => {
       },
     },
     tooltip: {
-      theme: "dark",
+      theme: "theme",
       x: {
         formatter: (value, { seriesIndex, dataPointIndex }) => {
           // Display the year corresponding to the data point index
@@ -37,38 +37,38 @@ const Data5SupplyPowerplant = () => {
       align: "center",
       style: {
         fontSize: "16px",
-        color: "#9ca3afa2",
+        color: "#494949a1",
       },
     },
     xaxis: {
       categories: years, // Keep all years for X-axis
       labels: {
         style: {
-          colors: "#9ca3afa2",
+          colors: "#494949a1",
           fontSize: 12,
         },
         rotate: 0, // Set the rotation to 0 for horizontal labels
       },
       axisBorder: {
         show: true,
-        color: "#9ca3afa2",
+        color: "#494949a1",
       },
       axisTicks: {
         show: true,
-        color: "#9ca3afa2",
+        color: "#494949a1",
       },
       tickAmount: 6, // Adjust this for more ticks if necessary
     },
     yaxis: {
       title: {
         style: {
-          color: "#9ca3afa2",
+          color: "#494949a1",
           fontSize: 11,
         },
       },
       labels: {
         style: {
-          colors: "#9ca3afa2",
+          colors: "#494949a1",
         },
       },
     },
@@ -79,14 +79,14 @@ const Data5SupplyPowerplant = () => {
     colors: [
       "#087d5a", // color for region 1
       "#4DEBC0", // color for region 2
-      "#A6F1E2",
+      "#0ec09c",
     ],
     legend: {
       show: false,
       position: "top",
     },
     grid: {
-      borderColor: "#2727274b",
+      borderColor: "#3333333e",
     },
   };
 
@@ -107,16 +107,16 @@ const Data5SupplyPowerplant = () => {
 
   return (
     <div className="px-6 md:px-20 pb-10 my-14">
-      <div className="bg-zinc-800/4 p-4 px-7 border border-[#373535] rounded-lg shadow-md ">
+      <div className="bg-zinc-800/4 p-4 px-7 border border-date/20 rounded-lg ">
         <div>
-          <h1 className="font-medium text-white text-lg lg:text-xl mt-2">
+          <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-2">
             Sources of uranium for U.S. nuclear power plants, 1950-2022
           </h1>
-          <p className="mt-2 font-light text-white/70 text-sm">
+          <p className="mt-2 font-normal text-date text-sm">
             source:{" "}
             <a
               target="_blank"
-              className="text-white/50 hover:text-lime2 transition-all duration-200"
+              className="text-date hover:text-green transition-all duration-200"
               href="https://www.eia.gov/energyexplained/nuclear/where-our-uranium-comes-from.php"
             >
               eia.gov

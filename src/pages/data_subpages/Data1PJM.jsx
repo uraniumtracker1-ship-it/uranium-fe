@@ -31,11 +31,11 @@ const Data1PJM = () => {
 
         {/* Detail */}
         <div className="mt-10 space-y-6">
-          <h1 className="text-2xl font-bold text-lime2 mb-5">
+          <h1 className="text-2xl font-bold text-green mb-5">
             PJM resource clearing price versus U3O8*
           </h1>
 
-          <p className="text-white/60 font-light text-base md:text-lg">
+          <p className="text-lightgray font-normal">
             Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nisi
             aspernatur, et, est magnam nemo animi debitis voluptatum consequatur
             exercitationem, atque provident accusantium saepe cum? Adipisci
@@ -50,7 +50,7 @@ const Data1PJM = () => {
             amet.
           </p>
 
-          <p className="text-white/60 font-light text-base md:text-lg">
+          <p className="text-lightgray font-normal">
             Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nisi
             aspernatur, et, est magnam nemo animi debitis voluptatum consequatur
             exercitationem, atque provident accusantium saepe cum? Adipisci

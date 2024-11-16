@@ -33,12 +33,15 @@ const DataMiscelaneous = () => {
     return (
       <div
         id="miscelaneous"
-        className="border- border-white/10 pb- pt-8 rounded-md"
+        className="border- border-date/20 pb- pt-8 rounded-md"
       >
-        <h2 className="flex px-1 md:px-20 items-center text-[1rem] md:text-[1.6rem] frank mb-2 lg:mb-3 font-semibold text-white capitalize">
-          <i className="ri-menu-4-fill text-lime1 mr-[7px]"></i>
-          Miscelaneous
-        </h2>
+        <div className="flex md:flex-row flex-col items-center md:space-x-4 px-6 md:px-20">
+          <h2 className="text-xl text-center md:text-start md:text-2xl w-auto md:w-[280px] font-bold text-black1/90 frank">
+            Miscelaneous
+          </h2>
+          <div className="w-full h-[4px] rounded-lg bg-green/70 mt-1 md:mt-0"></div>{" "}
+          {/* Green Border Line with 50% width */}
+        </div>
         <p className="text-white/90 px-1 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-16">
           Data not available.
         </p>
@@ -51,11 +54,14 @@ const DataMiscelaneous = () => {
       id="miscelaneous"
       className="border- border-white/10 pb-24 pt-8 rounded-md"
     >
-      <h2 className="flex px-6 md:px-20 items-center text-[1rem] md:text-[1.6rem] frank mb-2 lg:mb-3 font-semibold text-white capitalize">
-        <i className="ri-menu-4-fill text-lime1 mr-[7px]"></i>
-        Miscelaneous
-      </h2>
-      <p className="text-white/90 px-6 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-16">
+      <div className="flex md:flex-row flex-col items-center md:space-x-4 px-6 md:px-20">
+        <h2 className="text-xl text-center md:text-start md:text-2xl w-auto md:w-[180px] font-bold text-black1/90 frank">
+          Miscelaneous
+        </h2>
+        <div className="w-full h-[4px] rounded-lg bg-green/70 mt-1 md:mt-0"></div>{" "}
+        {/* Green Border Line with 50% width */}
+      </div>
+      <p className="text-lghtgray px-6 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-normal mb-3 md:mb-16">
         Uranium is crucial for sustainable energy, offering low CO2 emissions
         essential for global decarbonization. With many countries committing to
         net-zero emissions, nuclear power's importance grows. It boasts the

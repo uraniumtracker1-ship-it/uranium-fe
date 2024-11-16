@@ -2,11 +2,11 @@ import React from "react";
 
 const Data3DrivingForcesNuclearUses = () => {
   return (
-    <div className=" border border-[#373535] rounded-lg shadow-md p-5 mt-10">
-      <h1 className="font-bold text-white  text-lg lg:text-xl mt-4">
+    <div className=" border border-date/20 rounded-lg p-5 mt-10">
+      <h1 className="font-bold text-black1/90  text-lg lg:text-xl mt-4">
         4. Nuclear Uses Less Land
       </h1>
-      <ul className="text-white/35 text-[14px] mt-1 list-disc pl-4">
+      <ul className="text-lightgray text-[14px] mt-1 list-disc pl-4">
         <li>
           Nuclear energy uses the least land relative to the amount of energy
           generated
@@ -16,11 +16,11 @@ const Data3DrivingForcesNuclearUses = () => {
           the size of Texas
         </li>
       </ul>
-      <p className="mt-1 font-light text-white/70 text-sm">
+      <p className="mt-1 font-normal text-date text-sm">
         source:{" "}
         <a
           target="_blank"
-          className="text-white/50 hover:text-lime2 transition-all duration-200"
+          className="text-date hover:text-green transition-all duration-200"
           href="https://www.washingtonpost.com/climate-environment/interactive/2023/renewable-energy-land-use-wind-solar/"
         >
           washingtonpost.com
@@ -28,11 +28,11 @@ const Data3DrivingForcesNuclearUses = () => {
       </p>
 
       {/* Horizontal Bar Chart */}
-      <div className="flex flex-col items-start justify-center p-7 mt-6 bg-black1  w-fit ">
-        <h2 className="text-white text-[16px] capitalize">
+      <div className="flex flex-col items-start justify-center p-7 mt-6  border border-date/10 rounded-md  w-fit ">
+        <h2 className="text-black1/90 text-[16px] capitalize">
           Nuclear has the lowest land footprint
         </h2>
-        <h2 className="text-white/35 text-[14px] mt-1 mb-6">
+        <h2 className="text-lightgray text-[14px] mt-1 mb-6">
           Square Miles to Power 2022 U.S. Electricity Consumption, 4.05 Trillion
           KWh
         </h2>
