@@ -11,17 +11,17 @@ const AccordionItemLeft = ({ title, content }) => {
   };
 
   return (
-    <div className="w-full bg-transparent border-b border-white/10 transition-all duration-200 px-1 pb-[25px] py-2 mt-4">
+    <div className="w-full bg-transparent border-b border-date/20 transition-all duration-200 px-1 pb-[25px] py-2 mt-4">
       {/* Accordion Header */}
       <div
-        className="accordion cursor-pointer flex justify-between items-center text-white hover:text-lime2 transition-all duration-200"
+        className="accordion cursor-pointer flex justify-between items-center text-black1/90 hover:text-green2 transition-all duration-200"
         onClick={toggleAccordion}
       >
         <h2 className="text-[18px] inter font-medium">{title}</h2>
         {/* SVG icon (rotates based on isOpen state) */}
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          className={`h-5 w-6 transform transition-transform duration-200 text-white/50 hover:text-white/90 ${
+          className={`h-5 w-6 transform transition-transform duration-200 text-lightgray hover:text-green2 ${
             isOpen ? "rotate-180" : ""
           }`}
           fill="none"
@@ -39,7 +39,7 @@ const AccordionItemLeft = ({ title, content }) => {
 
       {/* Accordion Content (hidden/shown based on isOpen state) */}
       <div
-        className={`content mt-4 text-white/40 text-[16px] font-light ${
+        className={`content mt-4 text-lightgray text-[16px]  ${
           isOpen ? "" : "hidden"
         }`}
       >
