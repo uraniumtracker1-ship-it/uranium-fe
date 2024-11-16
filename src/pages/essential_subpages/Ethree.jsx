@@ -1,6 +1,7 @@
 import Breadcrumb from "../../components/essential_components/Breadcrumb";
 import EssentialSubHero from "../../components/essential_components/EssentialSubHero";
 import Footer from "../../components/Footer";
+import { FaShieldAlt, FaChartBar, FaGlobe, FaLeaf } from "react-icons/fa";
 
 const Ethree = () => {
   const heading = "Global Distribution Of Uranium Resources";
@@ -759,8 +760,8 @@ const Ethree = () => {
 
       {/* <!-- sec 2  --> */}
       <div className="px-6 md:px-20 py-10 md:py-20 mt-10">
-        <h2 className="ml-0 flex items-center text-[1rem] md:text-[1.4rem] frank mb-4 md:mb-9 font-semibold text-white capitalize">
-          <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i>
+        <h2 className="ml-0 flex items-center text-[1rem] md:text-[1.4rem] frank mb-4 md:mb-9 font-semibold text-black1/90 capitalize">
+          {/* <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i> */}
           major uranium producing countries
         </h2>
 
@@ -1071,9 +1072,11 @@ const Ethree = () => {
 
           <div className=" mx-auto mt-12">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
-              <div className="bg-green/10 shadow-sm rounded-sm p-6 ">
+              {/* Supply Security and Strategic Reserves Section */}
+              <div className="bg-green/10 border border-date/20 rounded-sm p-6">
                 <div className="flex items-center space-x-3 mb-3">
-                  {/* <i className="fas fa-shield-alt text-green2 text-[17px]"></i> */}
+                  <FaShieldAlt className="text-green2 text-[17px]" />{" "}
+                  {/* Shield icon */}
                   <h2 className="text-black1/90 frank text-xl font-semibold ml-2">
                     Supply Security and Strategic Reserves
                   </h2>
@@ -1087,14 +1090,16 @@ const Ethree = () => {
                 </p>
               </div>
 
-              <div className="bg-green/10 shadow-sm rounded-sm p-6">
+              {/* Market Dynamics and Pricing Section */}
+              <div className="bg-green/10 border border-date/20 rounded-sm p-6">
                 <div className="flex items-center space-x-3 mb-3">
-                  <i class="fas fa-chart-bar"></i>
-                  <h2 className="text-white frank text-xl font-semibold ml-2">
+                  <FaChartBar className="text-green2 text-[17px]" />{" "}
+                  {/* Chart icon */}
+                  <h2 className="text-black1/90 frank text-xl font-semibold ml-2">
                     Market Dynamics and Pricing
                   </h2>
                 </div>
-                <p className="text-white/60 leading-relaxed text-[16px] font-light ml-7">
+                <p className="text-lightgray leading-relaxed text-[16px] ml-7">
                   The concentration of Uranium production in a few countries,
                   like Kazakhstan, Canada, and Australia, enables them to
                   influence global prices through production levels and export
@@ -1103,14 +1108,15 @@ const Ethree = () => {
                 </p>
               </div>
 
-              <div className="bg-zinc-800/30 shadow-sm rounded-sm p-6">
+              <div className="bg-green/10 border border-date/20 rounded-sm p-6">
                 <div className="flex items-center space-x-3 mb-3">
-                  <i className="fas fa-globe text-lime2 text-[17px]"></i>
-                  <h2 className="text-white frank text-xl font-semibold ml-2">
+                  <FaGlobe className="text-green2 text-[17px]" />{" "}
+                  {/* Replace Font Awesome globe icon with React Icons */}
+                  <h2 className="text-black1/90 frank text-xl font-semibold ml-2">
                     Geopolitical Tensions and Resource Competition
                   </h2>
                 </div>
-                <p className="text-white/60 leading-relaxed text-[16px] font-light ml-7">
+                <p className="text-lightgray leading-relaxed text-[16px] ml-7">
                   Competition for Uranium resources can heighten geopolitical
                   tensions, especially in unstable regions. Strategic alliances,
                   investments, and diplomacy are used to secure access, making
@@ -1118,14 +1124,15 @@ const Ethree = () => {
                 </p>
               </div>
 
-              <div className="bg-zinc-800/30 shadow-sm rounded-sm p-6">
+              <div className="bg-green/10 border border-date/20 rounded-sm p-6">
                 <div className="flex items-center space-x-3 mb-3">
-                  <i className="fas fa-leaf text-lime2 text-[17px]"></i>
-                  <h2 className="text-white frank text-xl font-semibold ml-2">
+                  <FaLeaf className="text-green2 text-[17px]" />{" "}
+                  {/* Replace Font Awesome with React Icons */}
+                  <h2 className="text-black1/90 frank text-xl font-semibold ml-2">
                     Environmental and Regulatory Considerations
                   </h2>
                 </div>
-                <p className="text-white/60 leading-relaxed text-[16px] font-light ml-7">
+                <p className="text-lightgray leading-relaxed text-[16px] ml-7">
                   The environmental impact of Uranium mining and waste
                   management is a major concern. Countries like Canada and
                   Australia use advanced practices to minimize their footprint,
