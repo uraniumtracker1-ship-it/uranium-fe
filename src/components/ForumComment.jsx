@@ -73,18 +73,18 @@ const ForumComment = ({ comment, postId, setPostComments, setPostsState }) => {
   return (
     <div className="flex flex-col mb-4 p-4 rounded-sm bg-black1">
       <div className="flex justify-between items-center mb-2">
-        <span className="text-white font-semibold">
+        <span className="text-lightgray font-semibold">
           {comment.created_by_name || "Anonymous"}
         </span>
         <div className="flex items-center">
-          <span className="text-xs text-gray-400 mr-2">
+          <span className="text-xs text-lightgray mr-2">
             {getRelativeTime(comment.created_at)}
           </span>
           {auth.user && auth.user.name === comment.created_by_name && (
             <button
               onClick={handleDeleteComment}
               disabled={isDeleting}
-              className="text-red-500 hover:text-red-400 text-sm"
+              className="text-red-600 hover:text-red-600 text-sm"
             >
               {isDeleting ? (
                 "Deleting..."

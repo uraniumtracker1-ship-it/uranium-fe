@@ -852,13 +852,13 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
             <textarea
               rows="2"
               placeholder="Write a comment..."
-              className="w-full p-2 rounded-sm bg-black1 text-white/80 focus:outline-none placeholder:text-white/40"
+              className="w-full p-2 rounded-sm bg-green/5 text-lightgray focus:outline-none placeholder:text-lightgray"
               value={commentText}
               onChange={(e) => handleCommentChange(e.target.value)}
             />
             <button
               onClick={handleAddComment}
-              className="bg-lime1 hover:bg-lime2 text-black1 font-normal rounded-md py-1 px-3 mt-2"
+              className="bg-green hover:bg-green2 text-black1 font-normal rounded-md py-1 px-3 mt-2"
               disabled={isLoading}
             >
               {isLoading ? "Adding..." : "Add Comment"}
