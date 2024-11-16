@@ -65,42 +65,42 @@ const HomeLight = () => {
           <HomeLAdvertis />
           {/* <div className="w-full h-[3px] bg-green rounded-md -mb-3"></div> */}
           <HomeLUraniumSubstacks />
-          <HomeLAdUraniumTracker />
+          {/* <HomeLAdUraniumTracker /> */}
         </div>
       </div>
 
-      {/* 3 tables sec  */}
-      <div className="w-full px-3 md:px-12 mt-24">
-        <div className="w-full flex justify-between bg-gradient-to-b from-green/10 to-green/5 p-8">
-          {/* table 1  */}
+      {/* 3 tables sec */}
+      <div className="w-full px- md:px-12 mt-24">
+        <div className="w-full flex flex-wrap gap-4 justify-between bg-gradient-to-b from-green/10 to-green/5 p-3 md:p-8">
+          {/* table 1 */}
           <div className="w-full md:w-[32%] py-8 p-5 rounded-lg bg-white">
             <div className="pb-2 mb-4">
               <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
                 Most Popular Uranium Stocks Intraday %
               </h2>
-              <p className="my-2 w-10 rounded-md h-1 bg-green/90"> </p>
+              <p className="my-2 w-10 rounded-md h-1 bg-green/90"></p>
             </div>
             <HomeLMostPopularIntradayReturn />
           </div>
 
-          {/* table 2  */}
+          {/* table 2 */}
           <div className="w-full md:w-[32%] py-8 p-5 rounded-lg bg-white">
             <div className="pb-2 mb-4">
               <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
                 North American Uranium Stocks Intraday %
               </h2>
-              <p className="my-2 w-10 rounded-md h-1 bg-green/90"> </p>
+              <p className="my-2 w-10 rounded-md h-1 bg-green/90"></p>
             </div>
             <HomeLNorthAmericanIntradayReturn />
           </div>
 
-          {/* table 3  */}
+          {/* table 3 */}
           <div className="w-full md:w-[32%] py-8 p-5 rounded-lg bg-white">
             <div className="pb-2 mb-4">
               <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
                 ASX Uranium Stocks Intraday %
               </h2>
-              <p className="my-2 w-10 rounded-md h-1 bg-green/90"> </p>
+              <p className="my-2 w-10 rounded-md h-1 bg-green/90"></p>
             </div>
             <HomeLASXIntradayReturn />
           </div>
