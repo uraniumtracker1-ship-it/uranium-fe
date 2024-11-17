@@ -852,7 +852,7 @@ const ForumPost = ({ post, isLastPost, setPostsState }) => {
             <textarea
               rows="2"
               placeholder="Write a comment..."
-              className="w-full p-2 rounded-sm bg-green/5 text-lightgray focus:outline-none placeholder:text-lightgray"
+              className="w-full p-2 rounded-sm bg-green/10 text-lightgray focus:outline-none placeholder:text-lightgray"
               value={commentText}
               onChange={(e) => handleCommentChange(e.target.value)}
             />
