@@ -1,17 +1,17 @@
 import baseload from "../assets/UTrackerIntraReturn_Img/Baselode.png";
 import bhp from "../assets/UTrackerIntraReturn_Img/BHP.png";
-import bossenergy from "../assets/UTrackerIntraReturn_Img/Boss-Energy.png";
-import cameco from "../assets/UTrackerIntraReturn_Img/Cameco2.png";
+import bossenergy from "../assets/UTrackerIntraReturn_Img/black-boss-energy.png";
+import cameco from "../assets/UTrackerIntraReturn_Img/black-cameco.png";
 import deepyellow from "../assets/UTrackerIntraReturn_Img/Deep-Yellow.png";
 import denisonmines from "../assets/UTrackerIntraReturn_Img/Denison-Mines.png";
 import efenergy from "../assets/UTrackerIntraReturn_Img/EFEnergy2.png";
-import encorelogo from "../assets/UTrackerIntraReturn_Img/encore-logo-white.png";
+import encorelogo from "../assets/UTrackerIntraReturn_Img/black-encore-energy.png";
 import fissionuranium from "../assets/UTrackerIntraReturn_Img/Fission-Uranium.png";
 import globalxuranium from "../assets/UTrackerIntraReturn_Img/Global-X-Uranium.png";
 import globalatomic from "../assets/UTrackerIntraReturn_Img/GlobalAtomic.png";
 import kazatomprom from "../assets/UTrackerIntraReturn_Img/Kazatomprom2.png";
 import nexge from "../assets/UTrackerIntraReturn_Img/NexGe.png";
-import paladin from "../assets/UTrackerIntraReturn_Img/Paladin.png";
+import paladin from "../assets/UTrackerIntraReturn_Img/black-paladin.png";
 import sprottJUMETF from "../assets/UTrackerIntraReturn_Img/Sprott-JUM-ETF.png";
 import sprottPUT from "../assets/UTrackerIntraReturn_Img/Sprott-PUT.png";
 import sprottUMETF from "../assets/UTrackerIntraReturn_Img/Sprott-UM-ETF.png";
@@ -198,7 +198,8 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
                     stock.current_price >= 0 ? "text-green" : "text-red-500"
                   }`}
                 >
-                  ${stock.current_price.toFixed(2)}
+                  $
+                  {stock.current_price ? stock.current_price.toFixed(2) : "N/A"}
                 </span>
                 <span
                   className={`inline-flex ${
@@ -207,7 +208,10 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
                       : "text-red-500"
                   }`}
                 >
-                  {stock.intraday_percentage.toFixed(2)}%
+                  {stock.intraday_percentage
+                    ? stock.intraday_percentage.toFixed(2)
+                    : "N/A"}
+                  %
                 </span>
               </div>
             </div>
