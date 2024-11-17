@@ -55,7 +55,7 @@ const SputTracker = () => {
     );
   }
   return (
-    <div id="sput" className="px-6 md:px-20 mt-10">
+    <div id="sput" className="">
       {/* breadcrumb */}
       {/* <div>
         <div className="bg-black1 shadow-lg px-6 md:px-20 py-5 fixed top-0 left-0 w-full z-50">
@@ -78,7 +78,7 @@ const SputTracker = () => {
       </div> */}
 
       {/* table  */}
-      <div className="py-5">
+      <div className="">
         <PerformanceTableSPUT performanceTableData={performanceTableData} />
       </div>
     </div>
