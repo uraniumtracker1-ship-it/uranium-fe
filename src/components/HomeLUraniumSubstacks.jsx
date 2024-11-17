@@ -122,7 +122,7 @@ const HomeLUraniumSubstacks = () => {
         </div>
       ) : (
         <div className="space-y-6">
-          {uraniumPosts.slice(0, 5).map((post) => (
+          {uraniumPosts.slice(0, 6).map((post) => (
             <Link
               key={post.id}
               to={`/substacks/${post.id}`}
