@@ -62,13 +62,13 @@ const SubstackPage = () => {
             </div>
             <hr className="border-gray-300" />
             <div className="py-4">
-              {/* <div className="flex justify-start items-start">
+              <div className="flex justify-start items-start">
                 <img
                   className="w-fit h-[450px] object-contain"
-                  src={substackItem.image_url}
+                  src={substackItem.image_srcset}
                   alt="Substack"
                 />
-              </div> */}
+              </div>
               <div
                 className="text-[17.5px] text-lightgray font-normal  mt-7 space-y-4 "
                 dangerouslySetInnerHTML={{
