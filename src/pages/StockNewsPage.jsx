@@ -113,7 +113,7 @@ import Loader from "../components/Loader";
 import { Calendar, User } from "lucide-react";
 import NewsStockRelatedArticles from "../components/NewsStocksRelatedArticles";
 
-const StockNewsPage = () => {
+const StockNewsPage = ({ onIdAvailable }) => {
   const { id } = useParams();
   const [newsItem, setNewsItem] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -160,6 +160,9 @@ const StockNewsPage = () => {
   };
 
   useEffect(() => {
+    if (id) {
+      onIdAvailable?.(id); // Pass the news ID to the parent component
+    }
     const fetchNewsItems = async () => {
       try {
         const response = await fetch(
@@ -175,7 +178,7 @@ const StockNewsPage = () => {
       }
     };
     fetchNewsItems();
-  }, [id]);
+  }, [id, onIdAvailable]);
 
   if (loading) return <Loader />;
   if (!newsItem) return <div>No news found :</div>;
@@ -199,8 +202,8 @@ const StockNewsPage = () => {
   return (
     <div>
       <Navbar />
-      <div className="bg-white min-h-screen mt-[86px] sec-1 w-full md:w-[82%] mx-auto">
-        <div className="flex flex-col md:flex-row px-6 md:px-20 mt-6 space-y-6 md:space-y-0 md:space-x-14">
+      <div className="bg-white min-h-screen sec-1">
+        <div className="flex flex-col md:flex-row space-y-6 md:space-y-0 md:space-x-14">
           <div className="flex-1 space-y-4 md:mb-24 mt-5">
             <div className="pb-4 flex-1 space-y-4">
               {/* Ticker Symbol Handling */}
@@ -257,10 +260,10 @@ const StockNewsPage = () => {
             </div>
           </div>
         </div>
-        {/* Related Articles Section */}
-        <NewsStockRelatedArticles newsId={id} />
+        {/* Related Articles Section
+        <NewsStockRelatedArticles newsId={id} /> */}
       </div>
-      <Footer />
+      {/* <Footer /> */}
     </div>
   );
 };

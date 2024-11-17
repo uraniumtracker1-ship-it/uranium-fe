@@ -66,6 +66,8 @@ import ThankYou from "./pages/ThankYou";
 import EmailSent from "./pages/EmailSent";
 import SubstackPage from "./pages/SubstackDetailPage";
 import NewsPageWithAds from "./pages/NewspageWithAds";
+import StockNewsDetailPageWithAds from "./pages/StockNewsDetailPageWithAds";
+import PressReleaseDetailPageWithAds from "./pages/PressReleaseDetailPageWithAds";
 
 const App = () => {
   useEffect(() => {
@@ -147,16 +149,19 @@ const App = () => {
 
           <Route
             path="/news/press-release/:id"
-            element={<PressReleasePage />}
+            element={<PressReleaseDetailPageWithAds />}
           />
           <Route
             path="/news/press-release-related-news/:id"
-            element={<PressReleasePage />}
+            element={<PressReleaseDetailPageWithAds />}
           />
-          <Route path="/news/stocknews/:id" element={<StockNewsPage />} />
+          <Route
+            path="/news/stocknews/:id"
+            element={<StockNewsDetailPageWithAds />}
+          />
           <Route
             path="/news/stocks-related-news/:id"
-            element={<StockNewsPage />}
+            element={<StockNewsDetailPageWithAds />}
           />
 
           <Route path="/substacks/:id" element={<SubstackPage />} />

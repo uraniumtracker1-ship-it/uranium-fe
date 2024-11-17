@@ -356,13 +356,13 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
+// import Footer from "../components/Footer";
 import Loader from "../components/Loader";
 import { FaArrowUp } from "react-icons/fa6";
 import { FaArrowDown } from "react-icons/fa";
-import NewsPressRRelatedArticles from "../components/NewsPressRRelatedArticles";
+// import NewsPressRRelatedArticles from "../components/NewsPressRRelatedArticles";
 
-const PressReleasePage = () => {
+const PressReleasePage = ({ onIdAvailable }) => {
   const { id } = useParams();
   const [newsItem, setNewsItem] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -423,7 +423,7 @@ const PressReleasePage = () => {
     };
 
     fetchNewsItems();
-  }, [id]);
+  }, [id, onIdAvailable]);
 
   if (loading) {
     return <Loader />;
@@ -458,8 +458,8 @@ const PressReleasePage = () => {
   return (
     <div>
       <Navbar />
-      <div className="bg-white min-h-screen mt-[86px] sec-1 w-full md:w-[82%] mx-auto">
-        <div className="flex flex-col md:flex-row px-6 md:px-20 mt-6 space-y-6 md:space-y-0 md:space-x-14">
+      <div className="bg-white min-h-screen  sec-1 ">
+        <div className="flex flex-col md:flex-row  space-y-6 md:space-y-0 md:space-x-14">
           <div className="flex-1 space-y-4 md:mb-24 mt-5">
             <div className="pb-4 flex-1 space-y-2">
               {/* Ticker boxes container */}
@@ -636,9 +636,9 @@ const PressReleasePage = () => {
           </div>
         </div>
         {/* Related Articles Section */}
-        <NewsPressRRelatedArticles newsId={id} />
+        {/* <NewsPressRRelatedArticles newsId={id} /> */}
       </div>
-      <Footer />
+      {/* <Footer /> */}
     </div>
   );
 };
