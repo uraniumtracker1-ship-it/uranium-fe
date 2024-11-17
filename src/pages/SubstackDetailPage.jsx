@@ -53,24 +53,24 @@ const SubstackPage = () => {
           <div className="flex-1 space-y-4 md:mb-24 mt-5">
             {/* Header Info */}
             <div className="pb-4 flex-1 space-y-4">
-              <p className="px-3 py-1 bg-lime-200 w-fit text-black1 font-semibold uppercase text-[13px]">
+              {/* <p className="px-3 py-1 bg-lime-200 w-fit text-black1 font-semibold uppercase text-[13px]">
                 {substackItem.category}
-              </p>
+              </p> */}
               <h1 className="text-[25px] sm:text-[30px] font-bold leading-[34px] sm:leading-[40px] text-black1">
                 {substackItem.title}
               </h1>
             </div>
             <hr className="border-gray-300" />
             <div className="py-4">
-              <div className="flex justify-start items-start">
+              {/* <div className="flex justify-start items-start">
                 <img
                   className="w-fit h-[450px] object-contain"
                   src={substackItem.image_url}
                   alt="Substack"
                 />
-              </div>
+              </div> */}
               <div
-                className="text-[17.5px] text-black1/70  mt-7 space-y-4 frank"
+                className="text-[17.5px] text-lightgray font-normal  mt-7 space-y-4 "
                 dangerouslySetInnerHTML={{
                   __html: substackItem.content.replace(/\n/g, "<br />"),
                 }}
