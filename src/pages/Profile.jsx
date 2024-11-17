@@ -44,23 +44,23 @@ const Profile = () => {
       <Navbar className="fixed top-0 left-0 right-0 z-50" />
 
       {/* Main Content - Add top padding equal to the height of the Navbar */}
-      <div className="pt-24 sm:pt-24 flex flex-col items-center justify-start min-h-screen w-full bg-black1">
+      <div className="pt-24 sm:pt-24 flex flex-col items-center justify-start min-h-screen w-full bg-white">
         {/* Back Button */}
         {/* <button
           onClick={() => navigate(-1)}
-          className="absolute z-[10000] top-28 left-4 text-white bg-black1 p-2 rounded-full hover:bg-zinc-800 sm:top-32"
+          className="absolute z-[10000] top-28 left-4 text-white bg-white p-2 rounded-full hover:bg-zinc-800 sm:top-32"
         >
           <IoMdArrowRoundBack />
         </button> */}
 
         {/* Background Image */}
         <div
-          className="relative w-full h-52 sm:h-60 md:h-64 lg:h-[22rem] bg-cover bg-center"
+          className="relative w-full h-44 sm:h-[12rem] md:h-[13rem] lg:h-[15rem] bg-cover bg-center -mt-4"
           style={{ backgroundImage: `url(${bgImage})` }}
         >
           {/* Avatar Section */}
-          <div className="absolute top-[45%] sm:top-[40%] lg:top-[50%] z-[1000] left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
-            <div className="relative w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-36 lg:h-36 rounded-full overflow-hidden border-4 border-white">
+          <div className="absolute top-[35%] sm:top-[33%] lg:top-[36%] z-[1000] left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+            <div className="relative w-[5rem] h-[5rem] sm:w-[6rem] sm:h-[6rem]  lg:w-[6.5rem] lg:h-[6.5rem] rounded-full overflow-hidden border-4 border-white">
               <img
                 src={dummyAvatarImage}
                 alt="User"
@@ -71,11 +71,11 @@ const Profile = () => {
         </div>
 
         {/* Profile Info Card */}
-        <div className="relative -mt-28 sm:-mt-32 md:-mt-40 w-11/12 sm:w-4/5 lg:w-2/3 bg-zinc-800 text-white rounded-lg p-6 sm:p-8 py-10 sm:py-12 flex flex-col items-center">
-          <h2 className="text-2xl sm:text-3xl mt-5 font-semibold">
+        <div className="relative -mt-28 sm:-mt-32 md:-mt-40 w-11/12 sm:w-4/5 lg:w-2/3 bg-[#D3EDE1] border border-date/20 text-black1/90 rounded-lg p-0 sm:p-2  md:pt-10 flex flex-col items-center">
+          <h2 className="text-2xl sm:text-3xl mt-14 md:mt-8 font-semibold">
             {auth.user?.name || "User Name"}
           </h2>
-          <p className="flex gap-x-2 items-center text-white/80 mt-4">
+          <p className="flex gap-x-2 items-center text-lightgray mt-4">
             <MdEmail /> {auth.user?.email || "user@example.com"}
           </p>
 
@@ -83,7 +83,7 @@ const Profile = () => {
           <Link
             to="/"
             onClick={handleLogout}
-            className="mt-6 text-black1 bg-lime1 text-[15px] font-semibold px-3 py-1 rounded-sm hover:bg-red-600 hover:text-white transition-all duration-300 flex items-center shadow-inner"
+            className="mt-6 text-white bg-green text-[15px] font-semibold px-3 py-1 rounded-sm hover:bg-red-600 hover:bg-green2 transition-all duration-300 flex items-center shadow-inner"
             // style={{ boxShadow: "inset 0 10px 12px rgba(0, 0, 0, 0.2)" }}
           >
             <LogOut className="mr-2" size={20} />

@@ -4,12 +4,12 @@ const ThankYou = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-black1">
+    <div className="flex justify-center items-center min-h-screen bg-white">
       <div className="bg-black2 p-8 rounded-lg w-full max-w-md text-center">
         <div className="mb-6">
-          <div className="mx-auto w-16 h-16 bg-lime1 rounded-full flex items-center justify-center">
+          <div className="mx-auto w-16 h-16 bg-green rounded-full flex items-center justify-center">
             <svg
-              className="w-8 h-8 text-black"
+              className="w-8 h-8 text-white"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -24,16 +24,16 @@ const ThankYou = () => {
             </svg>
           </div>
         </div>
-        <h1 className="text-[28px] font-bold text-white/90 mb-6 frank">
+        <h1 className="text-[28px] font-bold text-black1/90 mb-6 frank">
           Email Verified Successfully!
         </h1>
-        <p className="text-white/90 mb-8">
+        <p className="text-lightgray mb-8">
           Your email has been verified successfully. You can now access all
           features of your account.
         </p>
         <button
           onClick={() => navigate("/login")}
-          className="bg-lime1 text-black font-semibold px-6 py-3 rounded-sm hover:bg-white transition-all duration-300 w-full"
+          className="bg-green text-white font-semibold px-6 py-3 rounded-sm hover:bg-green2 transition-all duration-300 w-full"
         >
           Continue to Login
         </button>
