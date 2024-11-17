@@ -71,7 +71,7 @@ const ForumComment = ({ comment, postId, setPostComments, setPostsState }) => {
   };
 
   return (
-    <div className="flex flex-col mb-4 p-4 rounded-sm bg-black1">
+    <div className="flex flex-col mb-4 p-4 rounded-sm bg-green/10">
       <div className="flex justify-between items-center mb-2">
         <span className="text-lightgray font-semibold">
           {comment.created_by_name || "Anonymous"}
@@ -95,7 +95,7 @@ const ForumComment = ({ comment, postId, setPostComments, setPostsState }) => {
           )}
         </div>
       </div>
-      <p className="text-gray-300">{comment.content}</p>
+      <p className="text-lightgray">{comment.content}</p>
     </div>
   );
 };
