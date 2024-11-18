@@ -12,8 +12,9 @@ function TradingViewWidget() {
     script.async = true;
     script.innerHTML = `
         {
-          "autosize": true,
-          "symbol": "NASDAQ:AAPL",
+          "width": "100%",
+          "height": "650",
+          "symbol": "COMEX:UX1!",
           "interval": "D",
           "timezone": "Etc/UTC",
           "theme": "light",
@@ -27,15 +28,8 @@ function TradingViewWidget() {
   }, []);
 
   return (
-    <div
-      className="tradingview-widget-container"
-      ref={container}
-      style={{ height: "100%", width: "100%" }}
-    >
-      <div
-        className="tradingview-widget-container__widget"
-        style={{ height: "100%", width: "100%" }}
-      ></div>
+    <div className="tradingview-widget-container" ref={container}>
+      <div className="tradingview-widget-container__widget"></div>
       <div className="tradingview-widget-copyright">
         <a
           href="https://www.tradingview.com/"
