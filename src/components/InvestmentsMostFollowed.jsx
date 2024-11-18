@@ -21,7 +21,8 @@ import yellowcake from "../assets/UTrackerIntraReturn_Img/Yellow-Cake.png";
 import peninsulaEnergyLimited from "../assets/UTrackerIntraReturn_Img/peninsula-energy-limited.png";
 import urEnergy from "../assets/UTrackerIntraReturn_Img/UREnergy.png";
 import alligatorEnergy from "../assets/UTrackerIntraReturn_Img/AlligatorEnergy.png";
-import goviex from "../assets/UTrackerIntraReturn_Img/goviex.png";
+import goviex from "../assets/UTrackerIntraReturn_Img/goviex-black.png";
+import atomicMineralsCorp from "../assets/UTrackerIntraReturn_Img/atomic_minerals_logo.png";
 
 const logos = [
   {
@@ -120,6 +121,10 @@ const logos = [
     name: "GoviEx Uranium Inc",
     image: goviex,
   },
+  {
+    name: "Atomic Minerals Corp.",
+    image: atomicMineralsCorp,
+  },
 ];
 
 const InvestmentsTopPerformers = ({ stocksData }) => {
@@ -137,7 +142,7 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
       {/* Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-6 gap-2 md:gap-3 mt-4">
         {stocksData?.length > 0 ? (
-          stocksData.slice(0, 20).map((stock, index) => (
+          stocksData.map((stock, index) => (
             <div
               className="bg-white p-4 rounded-sm border border-date/10 flex flex-col items-center"
               key={index}

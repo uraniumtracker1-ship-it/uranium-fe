@@ -1,0 +1,85 @@
+import React, { useState, useEffect } from "react";
+import Profile from "./Profile";
+import DashboardStocksScreenerTable from "../components/DashboardStocksScreenerTable";
+import WishlistTable from "../components/WishlistTable";
+import useAxiosPrivate from "../hooks/useAxiosPrivate";
+
+const UserDashboard = () => {
+  const axiosPrivate = useAxiosPrivate();
+  const [displayedData, setDisplayedData] = useState([]);
+  const [followedStocks, setFollowedStocks] = useState([]);
+  const [wishlistLoading, setWishlistLoading] = useState(true);
+
+  const followApiUrl =
+    "https://web-production-d96b.up.railway.app/api/followed-stocks/";
+
+  // Fetch followed stocks
+  const fetchFollowedStocks = async () => {
+    try {
+      const response = await axiosPrivate.get(followApiUrl);
+      setFollowedStocks(response.data);
+      setWishlistLoading(false);
+    } catch (err) {
+      console.error("Error fetching followed stocks:", err);
+      setWishlistLoading(false);
+    }
+  };
+
+  console.log(followedStocks);
+
+  // Handle follow/unfollow
+  const handleFollowToggle = async (stockTicker) => {
+    try {
+      if (followedStocks.some((stock) => stock.stock_ticker === stockTicker)) {
+        // Unfollow
+        const stockToUnfollow = followedStocks.find(
+          (stock) => stock.stock_ticker === stockTicker
+        );
+        await axiosPrivate.delete(`${followApiUrl}${stockToUnfollow.id}/`);
+        setFollowedStocks((prev) =>
+          prev.filter((stock) => stock.stock_ticker !== stockTicker)
+        );
+      } else {
+        // Follow
+        const response = await axiosPrivate.post(followApiUrl, {
+          stock_ticker: stockTicker,
+        });
+        setFollowedStocks((prev) => [...prev, response.data]);
+      }
+    } catch (err) {
+      console.error("Error toggling follow status:", err);
+    }
+  };
+
+  useEffect(() => {
+    fetchFollowedStocks();
+  }, []);
+
+  return (
+    <div className="">
+      <Profile />
+
+      <div className="px-3 md:px-20 pt-10 pb-20 bg-green/10 space-y-12">
+        <div>
+          <h2 className="text-2xl font-bold mb-6">Stock Screener</h2>
+          <DashboardStocksScreenerTable
+            followedStocks={followedStocks}
+            handleFollowToggle={handleFollowToggle}
+            onDataLoad={setDisplayedData}
+          />
+        </div>
+
+        <div className="bg-white rounded-lg shadow p-6">
+          <WishlistTable
+            followedStocks={followedStocks}
+            displayedData={displayedData}
+            wishlistLoading={wishlistLoading}
+            handleFollowToggle={handleFollowToggle}
+          />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default UserDashboard;

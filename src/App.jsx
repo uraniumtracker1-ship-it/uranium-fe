@@ -54,7 +54,8 @@ import Data2ODFGlobalP from "./pages/data_subpages/Data2ODFGlobalP";
 import Data2ODFAiData from "./pages/data_subpages/Data2ODFAiData";
 import Data2AgeOfR from "./pages/data_subpages/Data2AgeOfR";
 import Data1EC from "./pages/data_subpages/Data1EC";
-import Profile from "./pages/Profile";
+// import Profile from "./pages/Profile";
+import UserDashboard from "./pages/UserDashboard";
 import StockNewsPage from "./pages/StockNewsPage";
 import UraniumCompanyNewsPage from "./pages/news_subpage/UraniumCompanyNewsPage";
 import UraniumStockNewsPage from "./pages/news_subpage/UraniumStockNewsPage";
@@ -354,7 +355,8 @@ const App = () => {
             path="/verify-email/:uidb64/:token"
             element={<VerifyEmail />}
           />
-          <Route path="/profile" element={<Profile />} />
+          {/* <Route path="/profile" element={<Profile />} /> */}
+          <Route path="/profile" element={<UserDashboard />} />
           <Route
             path="/videos"
             element={

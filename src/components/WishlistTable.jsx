@@ -1,0 +1,118 @@
+import React from "react";
+
+const WishlistTable = ({
+  followedStocks,
+  displayedData,
+  wishlistLoading,
+  handleFollowToggle,
+}) => {
+  const formatMarketCap = (value) => {
+    const numericValue = parseFloat(value);
+    if (!isNaN(numericValue)) {
+      if (numericValue >= 1e9) return `${(numericValue / 1e9).toFixed(2)}B`;
+      if (numericValue >= 1e6) return `${(numericValue / 1e6).toFixed(2)}M`;
+      if (numericValue >= 5e5) return `${(numericValue / 1e6).toFixed(1)}M`;
+      return numericValue.toLocaleString(undefined, {
+        maximumFractionDigits: 0,
+      });
+    }
+    return "N/A";
+  };
+
+  return (
+    <div className="overflow-x-auto">
+      <h2 className="text-xl font-semibold mb-4">My Wishlist</h2>
+      <table className="w-full min-w-[600px] bg-white border rounded-md">
+        <thead className="text-date/50 font-bold border-b border-date/10">
+          <tr>
+            <th className="bg-green/0 px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider">
+              SYMBOL
+            </th>
+            <th className="bg-green/0 px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider">
+              NAME
+            </th>
+            <th className="bg-green/0 px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider">
+              CURRENT PRICE
+            </th>
+            <th className="bg-green/0 px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider">
+              LAST PRICE
+            </th>
+            <th className="bg-green/0 px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider">
+              VOLUME
+            </th>
+            <th className="bg-green/0 px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider">
+              MARKET CAP
+            </th>
+            <th className="bg-green/0 px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider">
+              COUNTRY
+            </th>
+            <th className="bg-green/0 px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider">
+              ACTIONS
+            </th>
+          </tr>
+        </thead>
+        <tbody className="bg-bg text-lightgray">
+          {wishlistLoading ? (
+            <tr>
+              <td colSpan="8" className="text-center py-4">
+                Loading wishlist...
+              </td>
+            </tr>
+          ) : followedStocks.length > 0 ? (
+            followedStocks.map((stock, index) => {
+              const stockData =
+                displayedData.find((s) => s.symbols === stock.stock_ticker) ||
+                {};
+              return (
+                <tr
+                  key={index}
+                  className="hover:bg-green/10 border-b border-date/10 text-[13px]"
+                >
+                  <td className="px-4 py-[18px] font-semibold">
+                    {stock.stock_ticker}
+                  </td>
+                  <td className="px-4 py-[18px]">{stockData.name || "N/A"}</td>
+                  <td className="px-4 py-[18px]">
+                    {stockData.current_price || "N/A"}
+                  </td>
+                  <td className="px-4 py-[18px]">
+                    {stockData.last_price || "N/A"}
+                  </td>
+                  <td className="px-4 py-[18px]">
+                    {stockData.volume
+                      ? parseFloat(stockData.volume).toLocaleString()
+                      : "N/A"}
+                  </td>
+                  <td className="px-4 py-[18px]">
+                    {stockData.marketcap
+                      ? formatMarketCap(stockData.marketcap)
+                      : "N/A"}
+                  </td>
+                  <td className="px-4 py-[18px]">
+                    {stockData.country_name || "N/A"}
+                  </td>
+                  <td className="px-4 py-[18px]">
+                    <button
+                      onClick={() => handleFollowToggle(stock.stock_ticker)}
+                      className="px-3 py-1 rounded-md text-sm font-medium bg-red-500 text-white hover:bg-red-600"
+                    >
+                      Remove
+                    </button>
+                  </td>
+                </tr>
+              );
+            })
+          ) : (
+            <tr>
+              <td colSpan="8" className="text-center py-4">
+                No stocks in your wishlist
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
+};
+
+export default WishlistTable;
