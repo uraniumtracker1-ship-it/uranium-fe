@@ -34,12 +34,12 @@ const StockMarquee = ({ homeData }) => {
   }
 
   return (
-    <div className="bg-yellow-500 text-black1/90 my-0 py-2 lato w-full font-semibold overflow-hidden mt-[5rem]">
+    <div className="bg-white text-black1/90 my-0 py-3 lato w-full font-semibold overflow-hidden mt-[5rem]">
       <Marquee
         pauseOnHover={true}
-        speed={90}
+        speed={70}
         gradient={true}
-        gradientColor={"#0000000"}
+        gradientColor={"#ffffff"}
         gradientWidth={gradientWidth} // Responsive gradient width
       >
         {homeData.map((stock, index) => {
