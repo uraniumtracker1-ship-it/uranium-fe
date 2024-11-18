@@ -44,7 +44,7 @@ const Profile = () => {
       <Navbar className="fixed top-0 left-0 right-0 z-50" />
 
       {/* Main Content - Add top padding equal to the height of the Navbar */}
-      <div className="pt-24 sm:pt-24 flex flex-col items-center justify-start min-h-screen w-full bg-white">
+      <div className="pt-24 sm:pt-24 flex flex-col items-center mb-20 justify-start w-full bg-white">
         {/* Back Button */}
         {/* <button
           onClick={() => navigate(-1)}
@@ -83,7 +83,7 @@ const Profile = () => {
           <Link
             to="/"
             onClick={handleLogout}
-            className="mt-6 text-white bg-green text-[15px] font-semibold px-3 py-1 rounded-sm hover:bg-red-600 hover:bg-green2 transition-all duration-300 flex items-center shadow-inner"
+            className="mt-6 text-white bg-green text-[15px] font-semibold px-3 py-1 rounded-sm hover:bg-red-600  transition-all duration-300 flex items-center shadow-inner"
             // style={{ boxShadow: "inset 0 10px 12px rgba(0, 0, 0, 0.2)" }}
           >
             <LogOut className="mr-2" size={20} />
