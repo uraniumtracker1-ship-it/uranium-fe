@@ -67,23 +67,23 @@ import axios from "axios";
 const HomeLMostPopularIntradayReturn = () => {
   const [stockData, setStockData] = useState([]);
 
-  // Fetch data from the new API
+  // Fetch data from the API
   useEffect(() => {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          "https://web-production-d96b.up.railway.app/api/home-intraday/"
+          "https://web-production-d96b.up.railway.app/api/most-followed-stocks/",
+          {
+            params: { stock_type: "most_popular" }, // Send stock_type parameter
+          }
         );
-        // Accessing the "Popular Uranium Stocks" from the API response
-        setStockData(response.data["Popular Uranium Stocks"]);
+        setStockData(response.data);
       } catch (error) {
         console.error("Error fetching data:", error);
       }
     };
     fetchData();
   }, []);
-
-  console.log(stockData);
 
   return (
     <div className="">
@@ -98,11 +98,12 @@ const HomeLMostPopularIntradayReturn = () => {
         </thead>
         <tbody>
           {stockData.slice(0, 10).map((stock) => (
-            <tr key={stock.symbol} className="border-b border-gray-200">
+            <tr key={stock.ticker} className="border-b border-gray-200">
               <td className="py-2">
                 <div>
-                  <strong className="text-green">{stock.symbol}</strong>
+                  <strong className="text-green">{stock.ticker}</strong>
                 </div>
+                <div className="text-black1/70">{stock.name || "N/A"}</div>
               </td>
               <td className="py-2 text-right">
                 <div>
