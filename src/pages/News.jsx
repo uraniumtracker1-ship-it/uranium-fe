@@ -50,12 +50,11 @@ const News = () => {
 
         {/* right sec  */}
         <div className="w-full md:w-[28%] flex flex-col gap-y-[3.8rem]">
-          <HomeLAdvertis />
+          <HomeLAdUraniumTracker />
 
           <HomeLUraniumSubstacks />
           <HomeLAdBSD2 />
-
-          <HomeLAdUraniumTracker />
+          <HomeLAdvertis />
         </div>
       </div>
 
