@@ -33,12 +33,16 @@ const HomeLHero = ({ homeData }) => {
         { opacity: 0, y: 30, duration: 1, ease: "power2.out" },
         "-=0.8"
       )
-      .from(flexRef.current, {
-        opacity: 0,
-        y: 40,
-        duration: 1,
-        ease: "power2.out",
-      }, "")
+      .from(
+        flexRef.current,
+        {
+          opacity: 0,
+          y: 40,
+          duration: 1,
+          ease: "power2.out",
+        },
+        ""
+      )
       .from(
         buttonWrapperRef.current, // Animate the button wrapper div
         {
@@ -70,7 +74,7 @@ const HomeLHero = ({ homeData }) => {
   return (
     <div
       ref={heroRef}
-      className="relative overflow-hidden px-5 sm:px-8 md:px-20 lg:px-32 xl:px-40 w-full h-fit py-20 md:h-[55vh] flex items-center justify-start bg-black1 mb-14 "
+      className="relative overflow-hidden px-5 sm:px-8 md:px-20 lg:px-32 xl:px-40 w-full h-fit py-20 md:h-[65vh] flex items-center justify-start bg-black1 mb-14 "
     >
       {/* Background video and gradient overlay */}
       <div className="absolute inset-0">
@@ -95,7 +99,7 @@ const HomeLHero = ({ homeData }) => {
           className="text-[30px] sm:text-[37px] md:text-[48px] lg:text-[56px] frank font-extrabold capitalize tracking-[-1px] leading-[36px] sm:leading-[46px] md:leading-[58px]  drop-shadow-md"
         >
           Stay ahead with real-time{" "}
-          <span className="bg-gradient-to-b from-lime2 to-lime1/50 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-b from-lime2 to-lime2/90 bg-clip-text text-transparent">
             uranium news, price And analysis
           </span>
         </h1>
