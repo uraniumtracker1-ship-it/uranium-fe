@@ -68,6 +68,7 @@ import SubstackPage from "./pages/SubstackDetailPage";
 import NewsPageWithAds from "./pages/NewspageWithAds";
 import StockNewsDetailPageWithAds from "./pages/StockNewsDetailPageWithAds";
 import PressReleaseDetailPageWithAds from "./pages/PressReleaseDetailPageWithAds";
+import StockDetail from "./pages/StockDetail";
 
 const App = () => {
   useEffect(() => {
@@ -347,6 +348,8 @@ const App = () => {
           <Route path="/thankyou" element={<ThankYou />} />
           <Route path="/login" element={<LogIn />} />
           <Route path="/forgetpassword" element={<ForgotPassword />} />
+
+          <Route path="/stock-detail" element={<StockDetail />} />
           <Route
             path="/verify-email/:uidb64/:token"
             element={<VerifyEmail />}
