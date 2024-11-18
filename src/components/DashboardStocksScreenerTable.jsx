@@ -1,0 +1,207 @@
+import React, { useState, useEffect } from "react";
+import DashboardStocksScreenerTableFilters from "./DashboardStocksScreenerTableFilters";
+import Pagination from "./InvestmentsStockListPagination";
+
+const DashboardStocksScreenerTable = ({
+  followedStocks,
+  handleFollowToggle,
+  onDataLoad,
+}) => {
+  const [displayedData, setDisplayedData] = useState([]);
+  const [filteredData, setFilteredData] = useState([]);
+  const [selectedMarketCap, setSelectedMarketCap] = useState("");
+  const [selectedCountry, setSelectedCountry] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage] = useState(10);
+
+  const apiUrl =
+    "https://web-production-d96b.up.railway.app/api/uranium-stocks/latest/";
+
+  const marketCapOptions = [
+    { label: "All", value: "" },
+    { label: "Below 1M", value: "below1M" },
+    { label: "1M to 10M", value: "1to10M" },
+    { label: "Above 10M", value: "above10M" },
+  ];
+
+  const countryOptions = [
+    { label: "All", value: "" },
+    { label: "Canada", value: "Canada" },
+    { label: "Australia", value: "Australia" },
+  ];
+
+  const formatMarketCap = (value) => {
+    const numericValue = parseFloat(value);
+    if (!isNaN(numericValue)) {
+      if (numericValue >= 1e9) return `${(numericValue / 1e9).toFixed(2)}B`;
+      if (numericValue >= 1e6) return `${(numericValue / 1e6).toFixed(2)}M`;
+      if (numericValue >= 5e5) return `${(numericValue / 1e6).toFixed(1)}M`;
+      return numericValue.toLocaleString(undefined, {
+        maximumFractionDigits: 0,
+      });
+    }
+    return "N/A";
+  };
+
+  // Fetch main stock data
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(apiUrl);
+        if (!response.ok) throw new Error("Failed to fetch data");
+        const data = await response.json();
+        setDisplayedData(data);
+        setFilteredData(data);
+        onDataLoad(data);
+        setLoading(false);
+      } catch (err) {
+        setError(err.message);
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, [onDataLoad]);
+
+  useEffect(() => {
+    let filtered = [...displayedData];
+
+    if (selectedMarketCap) {
+      filtered = filtered.filter((stock) => {
+        const numericCap = parseFloat(stock.marketcap || 0);
+        switch (selectedMarketCap) {
+          case "below1M":
+            return numericCap < 1e6;
+          case "1to10M":
+            return numericCap >= 1e6 && numericCap <= 10e6;
+          case "above10M":
+            return numericCap > 10e6;
+          default:
+            return true;
+        }
+      });
+    }
+
+    if (selectedCountry) {
+      filtered = filtered.filter(
+        (stock) =>
+          stock.country_name?.toLowerCase() === selectedCountry.toLowerCase()
+      );
+    }
+
+    setFilteredData(filtered);
+  }, [selectedMarketCap, selectedCountry, displayedData]);
+
+  if (loading) return <div className="text-center py-4">Loading...</div>;
+  if (error)
+    return <div className="text-center text-red-500 py-4">{error}</div>;
+
+  const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const pageData = filteredData.slice(startIndex, endIndex);
+
+  return (
+    <div className="overflow-x-auto ">
+      <table className="w-full min-w-[600px] bg-white border rounded-md">
+        <thead className="text-date/50 font-bold border-b border-date/10">
+          <tr>
+            <th className=" px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider">
+              SYMBOL
+            </th>
+            <th className=" px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider">
+              NAME
+            </th>
+            <th className=" px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider relative">
+              <DashboardStocksScreenerTableFilters
+                label="Country"
+                options={countryOptions}
+                selectedValue={selectedCountry}
+                onChange={setSelectedCountry}
+              />
+            </th>
+            <th className=" px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider">
+              CURRENT PRICE
+            </th>
+            <th className=" px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider">
+              LAST PRICE
+            </th>
+            <th className=" px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider">
+              VOLUME
+            </th>
+            <th className=" px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider relative">
+              <DashboardStocksScreenerTableFilters
+                label="Market Cap"
+                options={marketCapOptions} // Array of {label, value}
+                selectedValue={selectedMarketCap}
+                onChange={setSelectedMarketCap}
+              />
+            </th>
+            <th className=" px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider">
+              ACTION
+            </th>
+          </tr>
+        </thead>
+        <tbody className="bg-bg text-lightgray">
+          {pageData.map((stock, index) => (
+            <tr
+              key={index}
+              className="hover:bg-green/10 border-b border-date/10 text-[13px]"
+            >
+              <td className="px-4 py-[18px] font-semibold">
+                {stock.symbols || "N/A"}
+              </td>
+              <td className="px-4 py-[18px]">{stock.name || "N/A"}</td>
+              <td className="px-4 py-[18px]">{stock.country_name || "N/A"}</td>
+              <td className="px-4 py-[18px]">{stock.current_price || "N/A"}</td>
+              <td className="px-4 py-[18px]">{stock.last_price || "N/A"}</td>
+              <td className="px-4 py-[18px]">
+                {stock.volume
+                  ? parseFloat(stock.volume).toLocaleString()
+                  : "N/A"}
+              </td>
+              <td className="px-4 py-[18px]">
+                {formatMarketCap(stock.marketcap)}
+              </td>
+              <td className="px-4 py-[18px]">
+                <button
+                  onClick={() => handleFollowToggle(stock.symbols)}
+                  className={`px-3 py-1 rounded-md text-sm font-medium ${
+                    followedStocks.some((s) => s.stock_ticker === stock.symbols)
+                      ? "bg-green hover:bg-green2"
+                      : "bg-gray-200 hover:bg-gray-300"
+                  }`}
+                >
+                  <span
+                    className={
+                      followedStocks.some(
+                        (s) => s.stock_ticker === stock.symbols
+                      )
+                        ? "text-white"
+                        : "text-gray-700"
+                    }
+                  >
+                    {followedStocks.some(
+                      (s) => s.stock_ticker === stock.symbols
+                    )
+                      ? "Following"
+                      : "Follow"}
+                  </span>
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={setCurrentPage}
+      />
+    </div>
+  );
+};
+
+export default DashboardStocksScreenerTable;
