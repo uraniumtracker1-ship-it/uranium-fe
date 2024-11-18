@@ -2,17 +2,20 @@ import Navbar from "../components/Navbar";
 // import NewsHero from "../components/NewsHero";
 import NewsTrending from "../components/NewsTrending";
 import NewsFissionFresh from "../components/NewsFissionFresh";
-import NewsChainReaction from "../components/NewsChainReaction";
 import Footer from "../components/Footer";
 import { NewsContext } from "../context/NewsContext";
 import Loader from "../components/Loader";
 import { useContext } from "react";
-import NewsPressRelease from "../components/NewsPressRelease";
-import NewsStockNews from "../components/NewsStockNews";
-import NewsHero2 from "../components/NewsHero2";
 import NewsSecStockNews from "../components/NewsSecStockNews";
 import NewsSecPressRelease from "../components/NewsSecPressRelease";
-import NewsHeroArticle from "../components/NewsHeroArticle";
+import HomeLLatestUraniumNews from "../components/HomeLLatestUraniumNews";
+import HomeLPressRelease from "../components/HomeLPressRelease";
+import HomeLAdBSD2 from "../components/HomeLAdBSD2";
+import HomeLAdvertis from "../components/HomeLAdvertis";
+import HomeLUraniumSubstacks from "../components/HomeLUraniumSubstacks";
+import HomeLStockNews from "../components/HomeLStockNews";
+import HomeLAdUraniumTracker from "../components/HomeLAdUraniumTracker";
+import NewsMoreNews from "../components/NewsMoreNews";
 
 const News = () => {
   const { latestNewsData, newsHero2Data, loading, error } =
@@ -35,10 +38,31 @@ const News = () => {
         {/* <NewsHeroArticle /> */}
       </div>
 
-      {/* sec 1  */}
-      <div className="flex bg-green/5 py-32 flex-col md:flex-row flex-wrap justify-between px-6 md:px-20">
-        {/* Trending News Section */}
-        <div className="w-full md:w-[28%] mb-10 md:mb-0">
+      {/* sec 1 new  */}
+
+      <div className="flex flex-col md:flex-row justify-between px-3 md:px-12 my-28">
+        {/* left sec */}
+        <div className="w-full md:w-[65%] flex flex-col gap-y-24">
+          <HomeLLatestUraniumNews />
+          <HomeLPressRelease />
+          <HomeLStockNews />
+        </div>
+
+        {/* right sec  */}
+        <div className="w-full md:w-[28%] flex flex-col gap-y-[3.8rem]">
+          <HomeLAdvertis />
+
+          <HomeLUraniumSubstacks />
+          <HomeLAdBSD2 />
+
+          <HomeLAdUraniumTracker />
+        </div>
+      </div>
+
+      {/* sec 1 : 3 cols  */}
+      {/* <div className="flex bg-green/5 py-32 flex-col md:flex-row flex-wrap justify-between px-6 md:px-20"> */}
+      {/* Trending News Section */}
+      {/* <div className="w-full md:w-[28%] mb-10 md:mb-0">
           <NewsTrending newsData={latestNewsData} />
           <a
             href="/news/uranium-latest-news"
@@ -46,10 +70,10 @@ const News = () => {
           >
             view more
           </a>
-        </div>
+        </div> */}
 
-        {/* press release news  */}
-        <div className="w-full md:w-[29%] mb-10 md:mb-0">
+      {/* press release news  */}
+      {/* <div className="w-full md:w-[29%] mb-10 md:mb-0">
           <NewsSecPressRelease />
           <a
             href="/news/uranium-companies-press-release"
@@ -57,10 +81,10 @@ const News = () => {
           >
             view more
           </a>
-        </div>
+        </div> */}
 
-        {/* Stock news  */}
-        <div className="w-full md:w-[28%] mb-10 md:mb-0">
+      {/* Stock news  */}
+      {/* <div className="w-full md:w-[28%] mb-10 md:mb-0">
           <NewsSecStockNews />
           <a
             href="/news/uranium-stock-news"
@@ -68,14 +92,19 @@ const News = () => {
           >
             view more
           </a>
-        </div>
+        </div> */}
+      {/* </div> */}
+
+      {/* sec 2 new  */}
+      <div className="flex bg-green/5">
+        <NewsMoreNews />
       </div>
 
       {/* <NewsStockNews /> */}
-      <NewsFissionFresh
+      {/* <NewsFissionFresh
         newsData={latestNewsData}
         northernMinerData={latestNewsData} //sending isNewsDataValid as northernMinerData
-      />
+      /> */}
 
       {/* <NewsChainReaction newsData={latestNewsData} /> */}
       <div className="mt-0">
