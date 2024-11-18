@@ -1,6 +1,6 @@
 import React from "react";
 import { useState, useEffect } from "react";
-import TableInsiderTransactions from "./TableInsiderTransactions";
+import TableInsiderTransactions2 from "./TableInsiderTransactions2";
 
 const HomeLTableInsiderTransaction = () => {
   const [insiderTransactionsData, setInsiderTransactionsData] = useState([]);
@@ -59,7 +59,7 @@ const HomeLTableInsiderTransaction = () => {
         <div className="text-red-500">{error}</div>
       ) : isDataAvailable ? (
         <>
-          <TableInsiderTransactions
+          <TableInsiderTransactions2
             homeData={insiderTransactionsData}
             rows={10}
           />

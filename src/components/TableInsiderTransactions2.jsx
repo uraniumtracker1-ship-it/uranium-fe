@@ -1,5 +1,3 @@
-
-
 import React, { useState } from "react";
 import { flags } from "../flagsData";
 import Pagination from "./InvestmentsStockListPagination"; // Adjust the path if needed
@@ -69,7 +67,7 @@ const TableInsiderTransactions2 = ({ homeData, rows }) => {
             <tr>
               {[
                 "Country",
-                "Symbol",
+                "Company Name",
                 "Insider Name",
                 "Title",
                 "Trade Type",
@@ -100,7 +98,7 @@ const TableInsiderTransactions2 = ({ homeData, rows }) => {
                   }}
                 />
                 <td className="px-5 py-[10px] font-semibold">
-                  {data.ticker || "N/A"}
+                  {data.company_name || "N/A"}
                 </td>
                 <td className="px-4 py-[10px]">{data.insider_name || "N/A"}</td>
                 <td className="px-5 py-[10px] text-[14px]">
