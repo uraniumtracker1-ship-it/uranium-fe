@@ -43,13 +43,26 @@ const HomeLNorthAmericanIntradayReturn = () => {
                 {/* <div className="text-black1/70">{stock.name || "N/A"}</div> */}
               </td>
               <td className="py-2 text-right">
-                <div>${stock.current_price.toFixed(2)}</div>
+                <div>
+                  $
+                  {typeof stock.current_price === "number" &&
+                  !isNaN(stock.current_price)
+                    ? stock.current_price.toFixed(2)
+                    : "N/A"}
+                </div>
                 <div
                   className={`${
-                    stock.intraday_change < 0 ? "text-red-600" : "text-green"
+                    typeof stock.intraday_change === "number" &&
+                    stock.intraday_change < 0
+                      ? "text-red-600"
+                      : "text-green"
                   }`}
                 >
-                  {stock.intraday_change.toFixed(2)}%
+                  {typeof stock.intraday_change === "number" &&
+                  !isNaN(stock.intraday_change)
+                    ? stock.intraday_change.toFixed(2)
+                    : "N/A"}
+                  %
                 </div>
               </td>
             </tr>
