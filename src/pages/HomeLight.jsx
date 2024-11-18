@@ -28,6 +28,7 @@ import HomeLUraniumSubstacks from "../components/HomeLUraniumSubstacks";
 import HomeLAdUraniumTracker from "../components/HomeLAdUraniumTracker";
 import HomeLAdBSD2 from "../components/HomeLAdBSD2";
 import HomeLUraniumChart from "../components/HomeLUraniumChart";
+import HomeLiveUraniumPrice from "../components/HomeLiveUraniumPrice";
 
 const HomeLight = () => {
   const { pricesData, uraniumStocksLatestData, loading, error } =
@@ -65,6 +66,7 @@ const HomeLight = () => {
 
         {/* right sec  */}
         <div className="w-full md:w-[28%] flex flex-col gap-y-[3.8rem]">
+          <HomeLiveUraniumPrice/>
           <HomeLMostPopularIntradayReturn />
           <HomeLPopularTools />
           <HomeLAdBSD1 />
