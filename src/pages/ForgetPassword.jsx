@@ -25,9 +25,9 @@ const ForgotPassword = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center ">
-      <div className="bg-zinc-800/20 rounded-lg shadow-lg p-8 flex">
+      <div className="bg-green/20 border border-date/20 rounded-lg p-8 flex">
         {/* Left Side */}
-        <div className="hidden md:flex flex-col justify-center w-1/2 bg-green-400 rounded-l-lg p-8 text-white">
+        <div className="hidden md:flex flex-col justify-center w-1/2 bg-green-400 rounded-l-lg p-8 text-black1/90">
           <h2 className="text-2xl font-bold">Forgot Password?</h2>
           <p className="mt-2">
             Enter your email to reset your password and we'll send you the
@@ -44,14 +44,14 @@ const ForgotPassword = () => {
           <form onSubmit={handleSubmit}>
             {/* Email Field */}
             <div className="mb-4">
-              <label className="text-zinc-300 flex items-center mb-2 text-[15px]">
+              <label className="text-lightgray flex items-center mb-1 text-[15px]">
                 <FaEnvelope className="mr-2" /> Email
               </label>
               <input
-                type="email"
-                className={`w-full text-white px-4 py-2 bg-zinc-800/50 placeholder ${
-                  error ? "border-red-500" : "border-gray-300"
-                } rounded focus:outline-none focus:ring-1 focus:ring-green-500 `}
+                type="text"
+                className={`w-full px-4 py-2 bg-white text-lightgray bg-green/10 border border-date/5 placeholder ${
+                  error.email ? "border-red-500" : "border-gray-300"
+                } rounded focus:outline-none focus:ring-1 focus:ring-green`}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
@@ -62,7 +62,7 @@ const ForgotPassword = () => {
             {/* Submit Button */}
             <button
               type="submit"
-              className="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600 focus:outline-none"
+              className="w-full bg-green-500 text-white font-medium  py-2 rounded bg-green hover:bg-green2 focus:outline-none"
             >
               Send Reset Link
             </button>
