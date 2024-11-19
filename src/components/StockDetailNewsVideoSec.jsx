@@ -1,6 +1,6 @@
 import React from "react";
 
-const StockDetailNewsSec = ({ data }) => {
+const StockDetailNewsVideoSec = ({ data }) => {
   // Function to format the date
   const formatDate = (dateString) => {
     const date = new Date(dateString);
@@ -10,6 +10,11 @@ const StockDetailNewsSec = ({ data }) => {
       day: "numeric",
     });
   };
+
+  // Check if the data is available
+  if (!data?.stock_videos || data?.stock_videos.length === 0) {
+    return <p> &nbsp; No videos available</p>;
+  }
 
   return (
     <div className="news-section">
@@ -29,7 +34,7 @@ const StockDetailNewsSec = ({ data }) => {
               rel="noopener noreferrer"
               className="block"
             >
-              <div className="video-thumbnail h-48 w-full bg-gray-200 flex items-center justify-center rounded-md mb-4">
+              <div className="video-thumbnail h-64 w-full bg-gray-200 flex items-center justify-center rounded-md mb-4">
                 {/* Placeholder for video thumbnail */}
                 <span className="text-sm text-gray-500">Video Thumbnail</span>
               </div>
@@ -51,4 +56,4 @@ const StockDetailNewsSec = ({ data }) => {
   );
 };
 
-export default StockDetailNewsSec;
+export default StockDetailNewsVideoSec;
