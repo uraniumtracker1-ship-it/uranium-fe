@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 const WishlistTable = ({
   followedStocks,
@@ -6,6 +7,8 @@ const WishlistTable = ({
   wishlistLoading,
   handleFollowToggle,
 }) => {
+  const navigate = useNavigate();
+
   const formatMarketCap = (value) => {
     const numericValue = parseFloat(value);
     if (!isNaN(numericValue)) {
@@ -17,6 +20,9 @@ const WishlistTable = ({
       });
     }
     return "N/A";
+  };
+  const handleRowClick = (stockTicker) => {
+    navigate(`/stock-details/${stockTicker}`); // Redirect to the stock details page
   };
 
   return (
@@ -66,7 +72,8 @@ const WishlistTable = ({
               return (
                 <tr
                   key={index}
-                  className="hover:bg-green/10 border-b border-date/10 text-[13px]"
+                  onClick={() => handleRowClick(stock.stock_ticker)}
+                  className="hover:bg-green/10 border-b border-date/10 text-[13px] cursor-pointer"
                 >
                   <td className="px-4 py-[18px] font-semibold">
                     {stock.stock_ticker}
@@ -93,8 +100,11 @@ const WishlistTable = ({
                   </td>
                   <td className="px-4 py-[18px]">
                     <button
-                      onClick={() => handleFollowToggle(stock.stock_ticker)}
-                      className="px-3 py-1 rounded-md text-sm font-medium bg-red-500 text-white hover:bg-red-600"
+                      onClick={(e) => {
+                        e.stopPropagation(); // Prevent row click event
+                        handleFollowToggle(stock.stock_ticker);
+                      }}
+                      className="px-3 py-1 rounded-md text-sm font-medium bg-red-500 text-white hover:bg-red-600 cursor-pointer"
                     >
                       Remove
                     </button>
