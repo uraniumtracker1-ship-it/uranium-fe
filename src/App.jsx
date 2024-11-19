@@ -70,7 +70,6 @@ import NewsPageWithAds from "./pages/NewspageWithAds";
 import StockNewsDetailPageWithAds from "./pages/StockNewsDetailPageWithAds";
 import PressReleaseDetailPageWithAds from "./pages/PressReleaseDetailPageWithAds";
 import StockDetail from "./pages/StockDetail";
-import StockDummyDetailPage from "./pages/StockDummyDetailPage";
 
 const App = () => {
   useEffect(() => {
@@ -346,10 +345,7 @@ const App = () => {
             }
           />
 
-          <Route
-            path="/stock-details/:stockTicker"
-            element={<StockDetail />}
-          />
+          <Route path="/stock-details/:stockTicker" element={<StockDetail />} />
 
           <Route path="/signup" element={<SignUp />} />
           <Route path="/emailsent" element={<EmailSent />} />
@@ -357,7 +353,8 @@ const App = () => {
           <Route path="/login" element={<LogIn />} />
           <Route path="/forgetpassword" element={<ForgotPassword />} />
 
-          <Route path="/stock-detail" element={<StockDetail />} />
+          {/* <Route path="/stock-detail" element={<StockDetail />} /> */}
+
           <Route
             path="/verify-email/:uidb64/:token"
             element={<VerifyEmail />}
