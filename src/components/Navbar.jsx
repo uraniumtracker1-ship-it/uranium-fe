@@ -90,7 +90,8 @@ const Navbar = () => {
   useEffect(() => {
     const handleResize = () => {
       const menu = menuRef.current;
-      if (window.innerWidth >= 768) {
+      if (window.innerWidth >= 1024) {
+        // Changed from 768px to 1024px
         menu.classList.remove("hidden");
         setIsMenuOpen(false);
       } else if (!isMenuOpen) {
@@ -137,7 +138,7 @@ const Navbar = () => {
 
       <button
         ref={menuToggleRef}
-        className="md:hidden text-black1 text-2xl"
+        className="lg:hidden text-black1 text-2xl"
         onClick={toggleMenu}
       >
         <i className={isMenuOpen ? "ri-close-line" : "ri-menu-3-line"}></i>
@@ -147,7 +148,7 @@ const Navbar = () => {
         ref={menuRef}
         className={`${
           isMenuOpen ? "" : "hidden"
-        } md:flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-7 absolute md:relative top-full left-0 right-0 bg-white md:bg-transparent pb-4 md:pb-0 shadow-md md:shadow-none w-full md:w-auto`}
+        } lg:flex flex-col lg:flex-row items-center space-y-4 lg:space-y-0 lg:space-x-7 absolute lg:relative top-full left-0 right-0 bg-white lg:bg-transparent pb-4 lg:pb-0 shadow-md lg:shadow-none w-full lg:w-auto`}
       >
         <ul className="lato text-black1/90 tracking-wide capitalize text-[16px] pl-10 md:pl-0 mb-4 md:mb-0 font-normal flex flex-col md:flex-row gap-y-2 md:gap-y-0 md:gap-x-5 w-full md:w-auto">
           <NavLink
