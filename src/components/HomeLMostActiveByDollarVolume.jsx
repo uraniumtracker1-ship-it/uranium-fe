@@ -68,12 +68,12 @@
 // };
 
 // export default HomeLMostActiveByDollarVolume;
-
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
 const HomeLMostActiveByDollarVolume = () => {
   const [stocks, setStocks] = useState([]);
+  const [error, setError] = useState(null); // To handle errors gracefully
 
   useEffect(() => {
     const fetchStocks = async () => {
@@ -81,21 +81,32 @@ const HomeLMostActiveByDollarVolume = () => {
         const response = await axios.get(
           "https://web-production-d96b.up.railway.app/api/most-followed-stocks/"
         );
-        // Extracting and limiting to the first 10 stocks
+
         const stockData = response.data.slice(0, 10).map((item) => ({
           symbol: item.ticker,
-          change: `${
-            item.intraday_change >= 0 ? "+" : ""
-          }${item.intraday_change.toFixed(2)}%`,
+          change:
+            item.intraday_change != null
+              ? `${
+                  item.intraday_change >= 0 ? "+" : ""
+                }${item.intraday_change.toFixed(2)}%`
+              : "N/A", // Handle null or undefined values
         }));
+
         setStocks(stockData);
-      } catch (error) {
-        console.error("Error fetching stock data:", error);
+      } catch (err) {
+        console.error("Error fetching stock data:", err);
+        setError("Failed to fetch stock data. Please try again later.");
       }
     };
 
     fetchStocks();
   }, []);
+
+  if (error) {
+    return (
+      <div className="mt-3 bg-white text-center text-red-500">{error}</div>
+    );
+  }
 
   return (
     <div className="mt-3 bg-white">
