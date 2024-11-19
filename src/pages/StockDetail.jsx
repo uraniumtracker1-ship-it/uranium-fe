@@ -4,6 +4,9 @@ import StockDetailNewsSec from "../components/StockDetailNewsSec";
 import StockdetailNewsVideoSec from "../components/StockDetailNewsVideoSec";
 import Footer from "../components/Footer";
 import StockDetailChart from "../components/StockDetailChart";
+import MostFollowed from "../components/StockDetailMostFollowed";
+import TopGainers from "../components/StockDetailTopGainers";
+import TopLosers from "../components/StockDetailTopLosers";
 
 const formatNumber = (value) => {
   if (value >= 1e9) {
@@ -160,16 +163,23 @@ const StockDetail = () => {
 
         {/* Right Section */}
         <div className="w-full md:w-[19%] flex flex-col gap-y-[2rem]">
-          <div className="bg-green/10 p-2 border border-date/20">
-            <h2 className="text-[0.9rem] font-bold text-black1/80 border-b pb-2 mb-6">
-              Recent Stocks
-            </h2>
-          </div>
-
           <div className="p-2 border border-date/20">
             <h2 className="text-[0.9rem] font-bold text-black1/80 border-b pb-2 mb-6">
               Most Followed Stocks
             </h2>
+            <MostFollowed />
+          </div>
+          <div className="p-2 border border-date/20">
+            <h2 className="text-[0.9rem] font-bold text-black1/80 border-b pb-2 mb-6">
+              Top Gainers
+            </h2>
+            <TopGainers />
+          </div>
+          <div className="p-2 border border-date/20">
+            <h2 className="text-[0.9rem] font-bold text-black1/80 border-b pb-2 mb-6">
+              Top Losers
+            </h2>
+            <TopLosers />
           </div>
         </div>
       </div>
