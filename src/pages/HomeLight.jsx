@@ -47,14 +47,14 @@ const HomeLight = () => {
       <Navbar />
       <Marquee homeData={uraniumStocksLatestData} />
       <HomeLHero homeData={pricesData} />
-      <div className="px-2 md:px-12 h-full grid grid-cols-1 md:grid-cols-2 gap-x-12">
+      <div className="px-3 lg:px-12 h-full grid grid-cols-1 lg:grid-cols-2 gap-x-12">
         <div>
           <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
             Uranium Price Chart
           </h2>
           <HomeLUraniumPriceChart />
         </div>
-        
+
         <div>
           <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
             UXC Uranium U308 Futures
@@ -64,9 +64,9 @@ const HomeLight = () => {
       </div>
 
       {/* 2 divs  */}
-      <div className="flex flex-col md:flex-row justify-between px-3 md:px-12 mt-24">
+      <div className="flex flex-col lg:flex-row justify-between px-3 lg:px-12 mt-24">
         {/* left sec */}
-        <div className="w-full md:w-[65%] flex flex-col gap-y-24">
+        <div className="w-full lg:w-[65%] flex flex-col gap-y-24">
           <HomeLLatestUraniumNews />
           <HomeLPressRelease />
           <HomeLTableInsiderTransaction />
@@ -75,7 +75,7 @@ const HomeLight = () => {
         </div>
 
         {/* right sec  */}
-        <div className="w-full md:w-[28%] flex flex-col gap-y-[3.8rem]">
+        <div className="w-full lg:w-[28%] flex flex-col gap-y-[3.8rem]">
           <HomeLiveUraniumPrice />
           <HomeLMostPopularIntradayReturn />
           <HomeLPopularTools />
@@ -89,10 +89,10 @@ const HomeLight = () => {
       </div>
 
       {/* 3 tables sec */}
-      <div className="w-full px- md:px-12 mt-24">
+      <div className="w-full px-3 lg:px-12 mt-24">
         <div className="w-full flex flex-wrap gap-4 justify-between bg-gradient-to-b from-green/10 to-green/5 p-3 md:p-8">
           {/* table 1 */}
-          <div className="w-full md:w-[32%] py-8 p-5 rounded-lg bg-white">
+          <div className="w-full lg:w-[32%] py-8 p-5 rounded-lg bg-white">
             <div className="pb-2 mb-4">
               <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
                 Most Popular Uranium Stocks Intraday %
@@ -103,7 +103,7 @@ const HomeLight = () => {
           </div>
 
           {/* table 2 */}
-          <div className="w-full md:w-[32%] py-8 p-5 rounded-lg bg-white">
+          <div className="w-full lg:w-[32%] py-8 p-5 rounded-lg bg-white">
             <div className="pb-2 mb-4">
               <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
                 North American Uranium Stocks Intraday %
@@ -114,7 +114,7 @@ const HomeLight = () => {
           </div>
 
           {/* table 3 */}
-          <div className="w-full md:w-[32%] py-8 p-5 rounded-lg bg-white">
+          <div className="w-full lg:w-[32%] py-8 p-5 rounded-lg bg-white">
             <div className="pb-2 mb-4">
               <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
                 ASX Uranium Stocks Intraday %
@@ -126,9 +126,9 @@ const HomeLight = () => {
         </div>
       </div>
 
-      <div className="flex flex-col md:flex-row justify-between px-3 md:px-12 mt-24">
+      <div className="flex flex-col lg:flex-row justify-between px-3 md:px-12 mt-24">
         {/* news sec */}
-        <div className="w-full md:w-[63%] flex flex-col">
+        <div className="w-full lg:w-[63%] flex flex-col">
           <div className="flex items-center space-x-4">
             <h2 className="text-xl md:text-2xl w-[610px] font-bold text-black1/90 frank">
               Uranium Tracker Recommends
@@ -139,7 +139,7 @@ const HomeLight = () => {
           <HomeLUraniumTrackerRecommends />
         </div>
 
-        <div className="w-full md:w-[28%] flex flex-col gap-y-10">
+        <div className="w-full lg:w-[28%] flex flex-col gap-y-10">
           <HomeLAdBSD2 />
           <HomeLMostActiveByDollarVolume />
         </div>
