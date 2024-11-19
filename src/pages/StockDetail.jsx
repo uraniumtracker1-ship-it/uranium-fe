@@ -8,8 +8,9 @@ import MostFollowed from "../components/StockDetailMostFollowed";
 // import TopGainers from "../components/StockDetailTopGainers";
 // import TopLosers from "../components/StockDetailTopLosers";
 import StockDetailSidebarVideo from "../components/StockDetailSidebarVideo";
-import Navbar from "../components/Navbar"
-import Loader  from "../components/Loader";
+import Navbar from "../components/Navbar";
+import Loader from "../components/Loader";
+import HomeLAdvertis from "../components/HomeLAdvertis";
 
 const formatNumber = (value) => {
   if (value >= 1e9) {
@@ -50,9 +51,11 @@ const StockDetail = () => {
   }, [stockTicker]); // Add stockTicker as a dependency
 
   if (loading) {
-    return <div>
-      <Loader/>
-    </div>;
+    return (
+      <div>
+        <Loader />
+      </div>
+    );
   }
 
   if (!data) {
@@ -61,10 +64,10 @@ const StockDetail = () => {
 
   return (
     <div>
-      <Navbar/>
+      <Navbar />
       <div className="flex flex-col md:flex-row justify-between px-2 md:px-12 my-10 pb-20 mt-[6.5rem]">
         {/* Left Section */}
-        <div className="w-full md:w-[77%] flex flex-col gap-y-8 border border-gray-200 rounded-md p-6">
+        <div className="w-full md:w-[75%] flex flex-col gap-y-8 border border-gray-200 rounded-md p-6">
           {/* Header with stock info */}
           <div className="flex flex-col gap-y-2">
             <p className="text-[12.5px] text-date">
@@ -168,10 +171,12 @@ const StockDetail = () => {
         </div>
 
         {/* Right Section */}
-        <div className="w-full md:w-[19%] flex flex-col gap-y-[2rem]">
-          <div className="">
-            <StockDetailSidebarVideo data={data} />
+        <div className="w-full md:w-[23%] flex flex-col gap-y-[2rem]">
+          <div className="-mt-4">
+          <HomeLAdvertis />
           </div>
+          <StockDetailSidebarVideo data={data} />
+
           <div className="p-2 border border-date/20">
             <h2 className="text-[0.9rem] font-bold text-black1/80 border-b pb-2 mb-6">
               Most Followed Stocks

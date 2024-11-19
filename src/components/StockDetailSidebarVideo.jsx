@@ -13,7 +13,7 @@ const StockDetailSidebarVideo = ({ data }) => {
 
   // Check if the data is available
   if (!data?.stock_videos || data?.stock_videos.length === 0) {
-    return <p> &nbsp; No videos available</p>;
+    return <p> &nbsp; </p>;
   }
 
   return (
