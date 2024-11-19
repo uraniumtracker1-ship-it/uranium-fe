@@ -19,7 +19,7 @@ function TradingViewWidget() {
           ],
           "chartOnly": false,
           "width": "100%",
-          "height": "650",
+          "height": "500",
           "locale": "en",
           "colorTheme": "light",
           "autosize": false,
