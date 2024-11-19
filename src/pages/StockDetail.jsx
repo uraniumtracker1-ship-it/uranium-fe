@@ -87,8 +87,8 @@ const StockDetail = () => {
                 {data.stock_chart.stock_data.current_trading_info.current_price}
               </span>
               <div className="flex flex-col items-center gap-x-2 text-green-600 font-light text-green">
-                <span>0.0</span>
-                <span>+0.0%</span>
+                {/* <span>0.0</span>
+                <span>+0.0%</span> */}
               </div>
             </div>
 

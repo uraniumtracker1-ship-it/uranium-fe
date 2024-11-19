@@ -22,8 +22,8 @@ const StockDetailNewsVideoSec = ({ data }) => {
         Stock Videos
       </h2>
 
-      <ul className="gap-y-6 grid grid-cols-1 gap-x-12">
-        {data?.stock_videos?.map((video) => (
+      <ul className="gap-y-6 grid grid-cols-1 gap-3">
+        {data?.stock_videos?.slice(0,1).map((video) => (
           <li
             key={video.id}
             className="video-card rounded-lg hover:opacity-90 transition-shadow duration-300"
