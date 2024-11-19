@@ -1,12 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom"; // Import useParams hook
 import StockDetailNewsSec from "../components/StockDetailNewsSec";
-import StockdetailNewsVideoSec from "../components/StockDetailNewsVideoSec";
+import StockDetailNewsVideoSec from "../components/StockDetailNewsVideoSec";
 import Footer from "../components/Footer";
 import StockDetailChart from "../components/StockDetailChart";
 import MostFollowed from "../components/StockDetailMostFollowed";
-import TopGainers from "../components/StockDetailTopGainers";
-import TopLosers from "../components/StockDetailTopLosers";
+// import TopGainers from "../components/StockDetailTopGainers";
+// import TopLosers from "../components/StockDetailTopLosers";
+import StockDetailSidebarVideo from "../components/StockDetailSidebarVideo";
+import Navbar from "../components/Navbar";
+import Loader from "../components/Loader";
+import HomeLAdvertis from "../components/HomeLAdvertis";
 
 const formatNumber = (value) => {
   if (value >= 1e9) {
@@ -47,7 +51,11 @@ const StockDetail = () => {
   }, [stockTicker]); // Add stockTicker as a dependency
 
   if (loading) {
-    return <div>Loading...</div>;
+    return (
+      <div>
+        <Loader />
+      </div>
+    );
   }
 
   if (!data) {
@@ -56,9 +64,10 @@ const StockDetail = () => {
 
   return (
     <div>
-      <div className="flex flex-col md:flex-row justify-between px-2 md:px-12 my-10 pb-20">
+      <Navbar />
+      <div className="flex flex-col md:flex-row justify-between px-2 md:px-12 my-10 pb-20 mt-[6.5rem]">
         {/* Left Section */}
-        <div className="w-full md:w-[77%] flex flex-col gap-y-8 border border-gray-200 rounded-md p-6">
+        <div className="w-full md:w-[75%] flex flex-col gap-y-8 border border-gray-200 rounded-md p-6">
           {/* Header with stock info */}
           <div className="flex flex-col gap-y-2">
             <p className="text-[12.5px] text-date">
@@ -90,8 +99,8 @@ const StockDetail = () => {
                 {data.stock_chart.stock_data.current_trading_info.current_price}
               </span>
               <div className="flex flex-col items-center gap-x-2 text-green-600 font-light text-green">
-                <span>0.0</span>
-                <span>+0.0%</span>
+                {/* <span>0.0</span>
+                <span>+0.0%</span> */}
               </div>
             </div>
 
@@ -157,30 +166,35 @@ const StockDetail = () => {
 
           {/* Video News Section */}
           <div className="my-10">
-            <StockdetailNewsVideoSec data={data} />
+            <StockDetailNewsVideoSec data={data} />
           </div>
         </div>
 
         {/* Right Section */}
-        <div className="w-full md:w-[19%] flex flex-col gap-y-[2rem]">
+        <div className="w-full md:w-[23%] flex flex-col gap-y-[2rem]">
+          <div className="-mt-4">
+            <HomeLAdvertis />
+          </div>
+          <StockDetailSidebarVideo data={data} />
+
           <div className="p-2 border border-date/20">
             <h2 className="text-[0.9rem] font-bold text-black1/80 border-b pb-2 mb-6">
               Most Followed Stocks
             </h2>
             <MostFollowed />
           </div>
-          <div className="p-2 border border-date/20">
+          {/* <div className="p-2 border border-date/20">
             <h2 className="text-[0.9rem] font-bold text-black1/80 border-b pb-2 mb-6">
               Top Gainers
             </h2>
             <TopGainers />
-          </div>
-          <div className="p-2 border border-date/20">
+          </div> */}
+          {/* <div className="p-2 border border-date/20">
             <h2 className="text-[0.9rem] font-bold text-black1/80 border-b pb-2 mb-6">
               Top Losers
             </h2>
             <TopLosers />
-          </div>
+          </div> */}
         </div>
       </div>
 
