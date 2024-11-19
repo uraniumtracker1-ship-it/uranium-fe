@@ -143,7 +143,7 @@ const StockDetail = () => {
           </div>
 
           {/* Chart */}
-          <div className="mt-10">
+          <div className="my-10">
             <StockDetailChart data={data} />
           </div>
 
