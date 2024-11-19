@@ -1,5 +1,6 @@
 import React from "react";
 import StockDetailNewsSec from "../components/StockDetailNewsSec";
+import Footer from "../components/Footer";
 
 const StockDetail = () => {
   return (
@@ -130,6 +131,11 @@ const StockDetail = () => {
             </h2>
           </div>
         </div>
+      </div>
+
+      {/* footer  */}
+      <div>
+        <Footer />
       </div>
     </div>
   );

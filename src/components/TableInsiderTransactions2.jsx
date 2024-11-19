@@ -16,7 +16,7 @@ const TableInsiderTransactions2 = ({ homeData, rows }) => {
     const num = parseFloat(value);
     if (isNaN(num)) return "";
     // If trade type is "S - Sale" and quantity is negative, return red color
-    return tradeType === "S - Sale" || num < 0 ? "text-red-500" : "text-green";
+    return tradeType === "Sale" || num < 0 ? "text-red-500" : "text-green";
   };
 
   // Helper function to format large numbers with suffixes and make price/qty negative for sales
@@ -109,9 +109,7 @@ const TableInsiderTransactions2 = ({ homeData, rows }) => {
                 </td>
                 <td
                   className={`px-4 py-[10px] ${
-                    data.trade_type === "S - Sale"
-                      ? "text-red-500"
-                      : "text-green"
+                    data.trade_type === "Sale" ? "text-red-500" : "text-green"
                   }`}
                 >
                   {formatLargeNumber(data.price || "0", data.trade_type)}
