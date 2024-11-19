@@ -1,35 +1,89 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom"; // Import useParams hook
 import StockDetailNewsSec from "../components/StockDetailNewsSec";
 import Footer from "../components/Footer";
 
+const formatNumber = (value) => {
+  if (value >= 1e9) {
+    // Billion
+    return (value / 1e9).toFixed(2) + "B";
+  } else if (value >= 1e6) {
+    // Million
+    return (value / 1e6).toFixed(2) + "M";
+  } else if (value >= 1e3) {
+    // Thousand
+    return (value / 1e3).toFixed(2) + "K";
+  }
+  // Less than thousand
+  return value.toString();
+};
+
 const StockDetail = () => {
+  const { stockTicker } = useParams(); // Get the stockTicker parameter from the route
+  const [data, setData] = useState(null); // State to store API data
+  const [loading, setLoading] = useState(true); // State to manage loading status
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          `https://web-production-d96b.up.railway.app/api/stock-details/${stockTicker}/` // Use stockTicker dynamically
+        );
+        const result = await response.json();
+        setData(result);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [stockTicker]); // Add stockTicker as a dependency
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  if (!data) {
+    return <div>Error loading data or no data available</div>;
+  }
+
   return (
     <div>
       <div className="flex flex-col md:flex-row justify-between px-2 md:px-12 my-10 pb-20">
-        {/* left sec */}
+        {/* Left Section */}
         <div className="w-full md:w-[77%] flex flex-col gap-y-8 border border-gray-200 rounded-md p-6">
           {/* Header with stock info */}
-          <div className="flex flex-col gap-y-2 ">
+          <div className="flex flex-col gap-y-2">
+            <p className="text-[12.5px] text-date">
+              {data.stock_detail.stock_exchange} ·{" "}
+              {data.stock_detail.stock_country}
+            </p>
             <div className="flex items-center gap-x-4 border-b border-black1/10 pb-2">
               <h1 className="text-2xl font-semibold text-black1/90">
-                FREEPORT-MCMORAN STOCK QUOTE (NYSE:FCX)
+                {data.stock_chart.stock_data.company_info.name} (
+                {data.stock_chart.stock_data.symbol})
               </h1>
               <span className="bg-green text-white px-2 py-1 rounded font-semibold text-[11px] mt-1">
                 FOLLOWING
               </span>
             </div>
             <a
-              href="www.fcx.com"
-              className="text-blue-600 hover:underline border-b border-black1/20 pb-2 "
+              href={data.stock_chart.stock_data.company_info.website}
+              className="text-blue-600 hover:underline border-b border-black1/20 pb-2"
             >
-              www.fcx.com
+              {data.stock_chart.stock_data.company_info.website}
             </a>
           </div>
 
           {/* Price section */}
-          <div className=" flex justify-between items-center border-date/20 pb-7 border-b ">
+          <div className="flex justify-between items-center border-date/20 pb-7 border-b">
             <div className="flex items-center gap-x-4">
-              <span className="text-6xl font-extrabold text-green">$43.27</span>
+              <span className="text-6xl font-extrabold text-green">
+                $
+                {data.stock_chart.stock_data.current_trading_info.current_price}
+              </span>
               <div className="flex flex-col items-center gap-x-2 text-green-600 font-light text-green">
                 <span>0.15</span>
                 <span>+0.35%</span>
@@ -37,6 +91,7 @@ const StockDetail = () => {
             </div>
 
             <div className="flex gap-x-14">
+              {/* Left Section */}
               <div className="flex gap-x-12">
                 <ul className="flex flex-col text-start text-[13px] text-date">
                   <li>Volume</li>
@@ -46,13 +101,20 @@ const StockDetail = () => {
                 </ul>
 
                 <ul className="flex flex-col text-end text-[13px] text-lightgray">
-                  <li>11,448,534</li>
-                  <li>$43.04</li>
-                  <li>$36.04</li>
-                  <li>1.44B</li>
+                  <li>
+                    {formatNumber(
+                      data.stock_chart.stock_data.current_trading_info.volume
+                    )}
+                  </li>
+                  <li>
+                    ${data.stock_chart.stock_data.daily_trading_data[0].open}
+                  </li>
+                  <li>${0}</li>
+                  <li> {formatNumber(0)}</li>
                 </ul>
               </div>
 
+              {/* Right Section */}
               <div className="flex gap-x-12">
                 <ul className="flex flex-col text-start text-[13px] text-date">
                   <li>Day High</li>
@@ -62,81 +124,51 @@ const StockDetail = () => {
                 </ul>
 
                 <ul className="flex flex-col text-end text-[13px] text-lightgray">
-                  <li>$63.04</li>
-                  <li>$43.04</li>
-                  <li>$36.04</li>
-                  <li>$62.04B</li>
+                  <li>
+                    ${data.stock_chart.stock_data.daily_trading_data[0].high}
+                  </li>
+                  <li>
+                    ${data.stock_chart.stock_data.daily_trading_data[0].low}
+                  </li>
+                  <li>${0}</li>
+                  <li>
+                    {formatNumber(
+                      data.stock_chart.stock_data.current_trading_info
+                        .market_cap
+                    )}
+                  </li>
                 </ul>
               </div>
             </div>
           </div>
 
-          {/* Time period buttons */}
-          <div className="flex gap-x-2">
-            {[
-              "1 Mo",
-              "3 Mo",
-              "6 Mo",
-              "1 Yr",
-              "2 Yr",
-              "5 Yr",
-              "All",
-              "Custom",
-            ].map((period, index) => (
-              <button
-                key={period}
-                className={`px-4 py-2 rounded ${
-                  period === "1 Yr"
-                    ? "bg-blue-900 text-white"
-                    : "bg-gray-100 hover:bg-gray-200"
-                }`}
-              >
-                {period}
-              </button>
-            ))}
-          </div>
-
           {/* Chart */}
           <div className="h-[60vh] bg-green/40">chart</div>
 
-          {/* news sec  */}
+          {/* News Section */}
           <div className="my-10">
             <StockDetailNewsSec />
           </div>
         </div>
 
-        {/* right sec */}
+        {/* Right Section */}
         <div className="w-full md:w-[19%] flex flex-col gap-y-[2rem]">
           <div className="bg-green/10 p-2 border border-date/20">
-            <h2 className="flex frank items-center text-[0.9rem] md:text-[0.9rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
+            <h2 className="text-[0.9rem] font-bold text-black1/80 border-b pb-2 mb-6">
               Recent Stocks
             </h2>
           </div>
 
           <div className="p-2 border border-date/20">
-            <h2 className="flex frank items-center text-[0.9rem] md:text-[0.9rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
+            <h2 className="text-[0.9rem] font-bold text-black1/80 border-b pb-2 mb-6">
               Most Followed Stocks
-            </h2>
-          </div>
-
-          <div className="p-2 border border-date/20">
-            <h2 className="flex frank items-center text-[0.9rem] md:text-[0.9rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
-              Top Gainers
-            </h2>
-          </div>
-
-          <div className="p-2 border border-date/20">
-            <h2 className="flex frank items-center text-[0.9rem] md:text-[0.9rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
-              Top Losers
             </h2>
           </div>
         </div>
       </div>
 
-      {/* footer  */}
-      <div>
-        <Footer />
-      </div>
+      {/* Footer */}
+      <Footer />
     </div>
   );
 };
