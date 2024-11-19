@@ -5,9 +5,11 @@ import StockdetailNewsVideoSec from "../components/StockDetailNewsVideoSec";
 import Footer from "../components/Footer";
 import StockDetailChart from "../components/StockDetailChart";
 import MostFollowed from "../components/StockDetailMostFollowed";
-import TopGainers from "../components/StockDetailTopGainers";
-import TopLosers from "../components/StockDetailTopLosers";
+// import TopGainers from "../components/StockDetailTopGainers";
+// import TopLosers from "../components/StockDetailTopLosers";
 import StockDetailSidebarVideo from "../components/StockDetailSidebarVideo";
+import Navbar from "../components/Navbar"
+import Loader  from "../components/Loader";
 
 const formatNumber = (value) => {
   if (value >= 1e9) {
@@ -48,7 +50,9 @@ const StockDetail = () => {
   }, [stockTicker]); // Add stockTicker as a dependency
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <div>
+      <Loader/>
+    </div>;
   }
 
   if (!data) {
@@ -57,7 +61,8 @@ const StockDetail = () => {
 
   return (
     <div>
-      <div className="flex flex-col md:flex-row justify-between px-2 md:px-12 my-10 pb-20">
+      <Navbar/>
+      <div className="flex flex-col md:flex-row justify-between px-2 md:px-12 my-10 pb-20 mt-[6.5rem]">
         {/* Left Section */}
         <div className="w-full md:w-[77%] flex flex-col gap-y-8 border border-gray-200 rounded-md p-6">
           {/* Header with stock info */}
