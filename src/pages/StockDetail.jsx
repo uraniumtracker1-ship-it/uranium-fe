@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom"; // Import useParams hook
 import StockDetailNewsSec from "../components/StockDetailNewsSec";
-import StockdetailNewsVideoSec from "../components/StockDetailNewsVideoSec";
+import StockDetailNewsVideoSec from "../components/StockDetailNewsVideoSec";
 import Footer from "../components/Footer";
 import StockDetailChart from "../components/StockDetailChart";
 import MostFollowed from "../components/StockDetailMostFollowed";
@@ -166,14 +166,14 @@ const StockDetail = () => {
 
           {/* Video News Section */}
           <div className="my-10">
-            <StockdetailNewsVideoSec data={data} />
+            <StockDetailNewsVideoSec data={data} />
           </div>
         </div>
 
         {/* Right Section */}
         <div className="w-full md:w-[23%] flex flex-col gap-y-[2rem]">
           <div className="-mt-4">
-          <HomeLAdvertis />
+            <HomeLAdvertis />
           </div>
           <StockDetailSidebarVideo data={data} />
 

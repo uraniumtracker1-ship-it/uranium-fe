@@ -11,9 +11,16 @@ const StockDetailNewsVideoSec = ({ data }) => {
     });
   };
 
+  // Function to extract video ID from YouTube URL
+  const getYouTubeThumbnail = (videoLink) => {
+    const url = new URL(videoLink);
+    const videoId = url.searchParams.get("v");
+    return `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+  };
+
   // Check if the data is available
   if (!data?.stock_videos || data?.stock_videos.length <= 1) {
-    return <p> &nbsp; No videos available</p>;
+    return <p>&nbsp; No videos available</p>;
   }
 
   return (
@@ -22,7 +29,7 @@ const StockDetailNewsVideoSec = ({ data }) => {
         Stock Videos
       </h2>
 
-      <ul className="gap-y-6 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4  gap-3">
+      <ul className="gap-y-6 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-3">
         {data?.stock_videos?.slice(1).map((video) => (
           <li
             key={video.id}
@@ -34,19 +41,21 @@ const StockDetailNewsVideoSec = ({ data }) => {
               rel="noopener noreferrer"
               className="block"
             >
-              <div className="video-thumbnail h-48 w-full bg-gray-200 flex items-center justify-center rounded-md mb-4">
-                {/* Placeholder for video thumbnail */}
-                <span className="text-sm text-gray-500">Video Thumbnail</span>
+              <div className="video-thumbnail h-36 w-full rounded-md mb-2 overflow-hidden bg-transparent">
+                <img
+                  src={getYouTubeThumbnail(video.video_link)}
+                  alt={`Thumbnail of ${video.title}`}
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <h3 className="text-lg font-semibold text-black1/90 mb-2 leading-6">
+              <h3 className="text-[17px] font-semibold text-black1/90 mb-1 leading-5">
                 {video.title}
               </h3>
             </a>
-            <p className="text-[13px] text-date mb-1">
+            <p className="text-[13.2px] text-date mb-">
               <span className="font-medium">{video.channel_name}</span>
             </p>
             <p className="text-[13px] text-date">
-              {" "}
               <span className="font-medium">{formatDate(video.date)}</span>
             </p>
           </li>
