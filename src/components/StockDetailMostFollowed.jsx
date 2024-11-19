@@ -30,7 +30,7 @@ const MostFollowed = () => {
   return (
     <div>
       {/* Slice the stocks array to only show the first 8 items */}
-      {stocks.slice(0, 8).map((stock) => (
+      {stocks.slice(0, 11).map((stock) => (
         <div
           key={stock.id} // Using unique stock ID as key
           className="flex items-center justify-between border-b py-1"
