@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom"; // Import useParams hook
 import StockDetailNewsSec from "../components/StockDetailNewsSec";
+import StockdetailNewsVideoSec from "../components/StockDetailNewsVideoSec"
 import Footer from "../components/Footer";
+import StockDetailChart from "../components/StockDetailChart";
 
 const formatNumber = (value) => {
   if (value >= 1e9) {
@@ -143,11 +145,18 @@ const StockDetail = () => {
           </div>
 
           {/* Chart */}
-          <div className="h-[60vh] bg-green/40">chart</div>
+          <div className="mt-10">
+          <StockDetailChart data={data}/>
+          </div>
 
           {/* News Section */}
-          <div className="my-10">
-            <StockDetailNewsSec />
+          <div className="mt-10">
+            <StockDetailNewsSec data={data} />
+          </div>
+
+           {/* Video News Section */}
+           <div className="my-10">
+            <StockdetailNewsVideoSec data={data} />
           </div>
         </div>
 
