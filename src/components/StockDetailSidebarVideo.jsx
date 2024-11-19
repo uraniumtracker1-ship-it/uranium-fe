@@ -37,7 +37,7 @@ const StockDetailSidebarVideo = ({ data }) => {
               rel="noopener noreferrer"
               className="block"
             >
-              <div className="video-thumbnail h-56 w-full rounded-md mb-3 overflow-hidden">
+              <div className="video-thumbnail h-[11.8rem] border border-date/10 w-full rounded-md mb-3 overflow-hidden">
                 <img
                   src={getYouTubeThumbnail(video.video_link)}
                   alt={`Thumbnail of ${video.title}`}
