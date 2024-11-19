@@ -70,6 +70,7 @@ import NewsPageWithAds from "./pages/NewspageWithAds";
 import StockNewsDetailPageWithAds from "./pages/StockNewsDetailPageWithAds";
 import PressReleaseDetailPageWithAds from "./pages/PressReleaseDetailPageWithAds";
 import StockDetail from "./pages/StockDetail";
+import StockDummyDetailPage from "./pages/StockDummyDetailPage";
 
 const App = () => {
   useEffect(() => {
@@ -344,6 +345,12 @@ const App = () => {
               </CalendarProvider>
             }
           />
+
+          <Route
+            path="/stock-details/:stockTicker"
+            element={<StockDummyDetailPage />}
+          />
+
           <Route path="/signup" element={<SignUp />} />
           <Route path="/emailsent" element={<EmailSent />} />
           <Route path="/thankyou" element={<ThankYou />} />
