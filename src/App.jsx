@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 import Home from "./pages/Home"; // Home is excluded from lazy loading
 import Loader from "./components/Loader";
+import { AuthProvider } from "./context/AuthContext"; // Ensure this is imported
 
 // Lazy loading all other components
 const Main = lazy(() => import("./pages/Main"));
@@ -29,6 +30,7 @@ const NewsVideo = lazy(() => import("./pages/NewsVideo"));
 const PressReleasePage = lazy(() => import("./pages/PressReleasePage"));
 const PersistLogin = lazy(() => import("./components/PersistLogin"));
 const RequireAuth = lazy(() => import("./components/RequireAuth"));
+const UserDashboard = lazy(() => import("./pages/UserDashboard"));
 
 // Context Providers
 import { HomeProvider } from "./context/HomeContext";
@@ -54,9 +56,7 @@ import Data2ODFGlobalP from "./pages/data_subpages/Data2ODFGlobalP";
 import Data2ODFAiData from "./pages/data_subpages/Data2ODFAiData";
 import Data2AgeOfR from "./pages/data_subpages/Data2AgeOfR";
 import Data1EC from "./pages/data_subpages/Data1EC";
-// import Profile from "./pages/Profile";
-import UserDashboard from "./pages/UserDashboard";
-import StockNewsPage from "./pages/StockNewsPage";
+// import StockNewsPage from "./pages/StockNewsPage";
 import UraniumCompanyNewsPage from "./pages/news_subpage/UraniumCompanyNewsPage";
 import UraniumStockNewsPage from "./pages/news_subpage/UraniumStockNewsPage";
 import UraniumPressReleaseNewsPage from "./pages/news_subpage/UraniumPressReleaseNewsPage";
@@ -106,282 +106,287 @@ const App = () => {
   }, []);
 
   return (
-    <Suspense fallback={<Loader />}>
-      <Routes>
-        <Route path="/" element={<Main />}>
-          <Route
-            index
-            element={
-              <HomeProvider>
-                <HomeLight />
-              </HomeProvider>
-            }
-          />
-          <Route
-            path="/news"
-            element={
-              <NewsProvider>
-                <News />
-              </NewsProvider>
-            }
-          />
-          <Route
-            path="/news/uranium-latest-news"
-            element={<UraniumCompanyNewsPage />}
-          />
-          <Route
-            path="/news/uranium-stock-news"
-            element={<UraniumStockNewsPage />}
-          />
-          <Route
-            path="/news/uranium-companies-press-release"
-            element={<UraniumPressReleaseNewsPage />}
-          />
+    <AuthProvider>
+      <Suspense fallback={<Loader />}>
+        <Routes>
+          <Route path="/" element={<Main />}>
+            <Route
+              index
+              element={
+                <HomeProvider>
+                  <HomeLight />
+                </HomeProvider>
+              }
+            />
+            <Route
+              path="/news"
+              element={
+                <NewsProvider>
+                  <News />
+                </NewsProvider>
+              }
+            />
+            <Route
+              path="/news/uranium-latest-news"
+              element={<UraniumCompanyNewsPage />}
+            />
+            <Route
+              path="/news/uranium-stock-news"
+              element={<UraniumStockNewsPage />}
+            />
+            <Route
+              path="/news/uranium-companies-press-release"
+              element={<UraniumPressReleaseNewsPage />}
+            />
 
-          {/* <Route path="/news/:siteName/:id" element={<NewsPage />} /> */}
-          <Route path="/news/:siteName/:id" element={<NewsPageWithAds />} />
-          {/* <Route
+            {/* <Route path="/news/:siteName/:id" element={<NewsPage />} /> */}
+            <Route path="/news/:siteName/:id" element={<NewsPageWithAds />} />
+            {/* <Route
             path="/news/related-news/:siteName/:id"
             element={<NewsPage />}
           /> */}
-          <Route
-            path="/news/related-news/:siteName/:id"
-            element={<NewsPageWithAds />}
-          />
+            <Route
+              path="/news/related-news/:siteName/:id"
+              element={<NewsPageWithAds />}
+            />
 
-          <Route
-            path="/news/press-release/:id"
-            element={<PressReleaseDetailPageWithAds />}
-          />
-          <Route
-            path="/news/press-release-related-news/:id"
-            element={<PressReleaseDetailPageWithAds />}
-          />
-          <Route
-            path="/news/stocknews/:id"
-            element={<StockNewsDetailPageWithAds />}
-          />
-          <Route
-            path="/news/stocks-related-news/:id"
-            element={<StockNewsDetailPageWithAds />}
-          />
+            <Route
+              path="/news/press-release/:id"
+              element={<PressReleaseDetailPageWithAds />}
+            />
+            <Route
+              path="/news/press-release-related-news/:id"
+              element={<PressReleaseDetailPageWithAds />}
+            />
+            <Route
+              path="/news/stocknews/:id"
+              element={<StockNewsDetailPageWithAds />}
+            />
+            <Route
+              path="/news/stocks-related-news/:id"
+              element={<StockNewsDetailPageWithAds />}
+            />
 
-          <Route path="/substacks/:id" element={<SubstackPage />} />
-          {/* <Route
+            <Route path="/substacks/:id" element={<SubstackPage />} />
+            {/* <Route
             path="/investments"
             element={
               <InvestmentProvider>
                 <Investments />
               </InvestmentProvider>
             } */}
-          <Route
-            path="/investments"
-            element={
-              <DataProvider>
-                <InvestmentProvider>
-                  <Investments />
-                </InvestmentProvider>
-              </DataProvider>
-            }
-          />
-          <Route path="/investments/sput-tracker" element={<SputTracker />} />
-          <Route path="/essentials" element={<Essentials />} />
-          <Route path="/essentials/e1" element={<Eone />} />
-          <Route path="/essentials/e2" element={<Etwo />} />
-          <Route path="/essentials/e3" element={<Ethree />} />
-          <Route path="/essentials/e4" element={<Efour />} />
-          <Route path="/essentials/e5" element={<Efive />} />
-          <Route path="/essentials/e6" element={<Esix />} />
-          <Route path="/essentials/e7" element={<Eseven />} />
-          <Route
-            path="/essentials/e8"
-            element={
-              <GlossaryProvider>
-                <Eeight />
-              </GlossaryProvider>
-            }
-          />
-          <Route
-            path="/data"
-            element={
-              <DataProvider>
-                <InvestmentProvider>
-                  <Data />
-                </InvestmentProvider>
-              </DataProvider>
-            }
-          />
-          <Route
-            path="/uranium-spot-price"
-            element={
-              <DataProvider>
-                <Data1USP />
-              </DataProvider>
-            }
-          />
-          <Route
-            path="/bull-market"
-            element={
-              <DataProvider>
-                <Data1BM />
-              </DataProvider>
-            }
-          />
-          <Route
-            path="/pjm"
-            element={
-              <DataProvider>
-                <Data1PJM />
-              </DataProvider>
-            }
-          />
-          <Route path="/forward-uranium" element={<Data1ForwardUrnm />} />
-          <Route
-            path="/swu"
-            element={
-              <DataProvider>
-                <Data1SWU />
-              </DataProvider>
-            }
-          />
-          <Route
-            path="/enrichment-conversion"
-            element={
-              <DataProvider>
-                <Data1EC />
-              </DataProvider>
-            }
-          />
+            <Route
+              path="/investments"
+              element={
+                <DataProvider>
+                  <InvestmentProvider>
+                    <Investments />
+                  </InvestmentProvider>
+                </DataProvider>
+              }
+            />
+            <Route path="/investments/sput-tracker" element={<SputTracker />} />
+            <Route path="/essentials" element={<Essentials />} />
+            <Route path="/essentials/e1" element={<Eone />} />
+            <Route path="/essentials/e2" element={<Etwo />} />
+            <Route path="/essentials/e3" element={<Ethree />} />
+            <Route path="/essentials/e4" element={<Efour />} />
+            <Route path="/essentials/e5" element={<Efive />} />
+            <Route path="/essentials/e6" element={<Esix />} />
+            <Route path="/essentials/e7" element={<Eseven />} />
+            <Route
+              path="/essentials/e8"
+              element={
+                <GlossaryProvider>
+                  <Eeight />
+                </GlossaryProvider>
+              }
+            />
+            <Route
+              path="/data"
+              element={
+                <DataProvider>
+                  <InvestmentProvider>
+                    <Data />
+                  </InvestmentProvider>
+                </DataProvider>
+              }
+            />
+            <Route
+              path="/uranium-spot-price"
+              element={
+                <DataProvider>
+                  <Data1USP />
+                </DataProvider>
+              }
+            />
+            <Route
+              path="/bull-market"
+              element={
+                <DataProvider>
+                  <Data1BM />
+                </DataProvider>
+              }
+            />
+            <Route
+              path="/pjm"
+              element={
+                <DataProvider>
+                  <Data1PJM />
+                </DataProvider>
+              }
+            />
+            <Route path="/forward-uranium" element={<Data1ForwardUrnm />} />
+            <Route
+              path="/swu"
+              element={
+                <DataProvider>
+                  <Data1SWU />
+                </DataProvider>
+              }
+            />
+            <Route
+              path="/enrichment-conversion"
+              element={
+                <DataProvider>
+                  <Data1EC />
+                </DataProvider>
+              }
+            />
 
-          {/* Demand database graphs  */}
-          <Route
-            path="/demand-nuclear-electricity"
-            element={
-              <DataProvider>
-                <Data2NElectricity />
-              </DataProvider>
-            }
-          />
-          <Route
-            path="/demand-nuclear-reactor"
-            element={
-              <DataProvider>
-                <Data2NReactor />
-              </DataProvider>
-            }
-          />
-          <Route
-            path="/reactor-grid-connections"
-            element={
-              <DataProvider>
-                <Data2GridConnections />
-              </DataProvider>
-            }
-          />
-          <Route
-            path="/reactor-country-voltage"
-            element={
-              <DataProvider>
-                <Data2CountryVoltage />
-              </DataProvider>
-            }
-          />
-          <Route
-            path="/reactor-top-generation"
-            element={
-              <DataProvider>
-                <Data2TopGeneration />
-              </DataProvider>
-            }
-          />
-          <Route
-            path="/upcoming-reactor"
-            element={
-              <DataProvider>
-                <Data2UpcomingR />
-              </DataProvider>
-            }
-          />
-          <Route
-            path="/projected-electricity-demand"
-            element={
-              <DataProvider>
-                <Data2ODFProjectedElectricity />
-              </DataProvider>
-            }
-          />
-          <Route
-            path="/global-policy-initiatives"
-            element={
-              <DataProvider>
-                <Data2ODFGlobalP />
-              </DataProvider>
-            }
-          />
-          <Route
-            path="/ai-data-center"
-            element={
-              <DataProvider>
-                <Data2ODFAiData />
-              </DataProvider>
-            }
-          />
-          <Route
-            path="/age-of-reactors"
-            element={
-              <DataProvider>
-                <Data2AgeOfR />
-              </DataProvider>
-            }
-          />
+            {/* Demand database graphs  */}
+            <Route
+              path="/demand-nuclear-electricity"
+              element={
+                <DataProvider>
+                  <Data2NElectricity />
+                </DataProvider>
+              }
+            />
+            <Route
+              path="/demand-nuclear-reactor"
+              element={
+                <DataProvider>
+                  <Data2NReactor />
+                </DataProvider>
+              }
+            />
+            <Route
+              path="/reactor-grid-connections"
+              element={
+                <DataProvider>
+                  <Data2GridConnections />
+                </DataProvider>
+              }
+            />
+            <Route
+              path="/reactor-country-voltage"
+              element={
+                <DataProvider>
+                  <Data2CountryVoltage />
+                </DataProvider>
+              }
+            />
+            <Route
+              path="/reactor-top-generation"
+              element={
+                <DataProvider>
+                  <Data2TopGeneration />
+                </DataProvider>
+              }
+            />
+            <Route
+              path="/upcoming-reactor"
+              element={
+                <DataProvider>
+                  <Data2UpcomingR />
+                </DataProvider>
+              }
+            />
+            <Route
+              path="/projected-electricity-demand"
+              element={
+                <DataProvider>
+                  <Data2ODFProjectedElectricity />
+                </DataProvider>
+              }
+            />
+            <Route
+              path="/global-policy-initiatives"
+              element={
+                <DataProvider>
+                  <Data2ODFGlobalP />
+                </DataProvider>
+              }
+            />
+            <Route
+              path="/ai-data-center"
+              element={
+                <DataProvider>
+                  <Data2ODFAiData />
+                </DataProvider>
+              }
+            />
+            <Route
+              path="/age-of-reactors"
+              element={
+                <DataProvider>
+                  <Data2AgeOfR />
+                </DataProvider>
+              }
+            />
 
-          {/* calendar  */}
-          <Route
-            path="/calendar"
-            element={
-              <CalendarProvider>
-                <Calendar />
-              </CalendarProvider>
-            }
-          />
+            {/* calendar  */}
+            <Route
+              path="/calendar"
+              element={
+                <CalendarProvider>
+                  <Calendar />
+                </CalendarProvider>
+              }
+            />
 
-          <Route path="/stock-details/:stockTicker" element={<StockDetail />} />
+            <Route
+              path="/stock-details/:stockTicker"
+              element={<StockDetail />}
+            />
 
-          <Route path="/signup" element={<SignUp />} />
-          <Route path="/emailsent" element={<EmailSent />} />
-          <Route path="/thankyou" element={<ThankYou />} />
-          <Route path="/login" element={<LogIn />} />
-          <Route path="/forgetpassword" element={<ForgotPassword />} />
+            <Route path="/signup" element={<SignUp />} />
+            <Route path="/emailsent" element={<EmailSent />} />
+            <Route path="/thankyou" element={<ThankYou />} />
+            <Route path="/login" element={<LogIn />} />
+            <Route path="/forgetpassword" element={<ForgotPassword />} />
 
-          {/* <Route path="/stock-detail" element={<StockDetail />} /> */}
+            {/* <Route path="/stock-detail" element={<StockDetail />} /> */}
 
-          <Route
-            path="/verify-email/:uidb64/:token"
-            element={<VerifyEmail />}
-          />
-          {/* <Route path="/profile" element={<Profile />} /> */}
-          <Route path="/profile" element={<UserDashboard />} />
-          <Route
-            path="/videos"
-            element={
-              <NewsVideoProvider>
-                <NewsVideo />
-              </NewsVideoProvider>
-            }
-          />
-          <Route path="/forum" element={<Forum />} />
-          <Route path="/forum/category/:id" element={<ForumCategory />} />
-        </Route>
-
-        {/* to persist login when user hard refreshes */}
-        <Route element={<PersistLogin />}>
-          {/* to protect routes that need authentication */}
-          <Route element={<RequireAuth />}>
-            {/* Protected routes go here */}
+            <Route
+              path="/verify-email/:uidb64/:token"
+              element={<VerifyEmail />}
+            />
+            {/* <Route path="/profile" element={<Profile />} /> */}
+            {/* <Route path="/profile" element={<UserDashboard />} /> */}
+            <Route
+              path="/videos"
+              element={
+                <NewsVideoProvider>
+                  <NewsVideo />
+                </NewsVideoProvider>
+              }
+            />
+            <Route path="/forum" element={<Forum />} />
+            <Route path="/forum/category/:id" element={<ForumCategory />} />
           </Route>
-        </Route>
-      </Routes>
-    </Suspense>
+
+          {/* to persist login when user hard refreshes */}
+          <Route element={<PersistLogin />}>
+            {/* Protected Routes */}
+            <Route element={<RequireAuth />}>
+              <Route path="/profile" element={<UserDashboard />} />
+            </Route>
+          </Route>
+        </Routes>
+      </Suspense>
+    </AuthProvider>
   );
 };
 
