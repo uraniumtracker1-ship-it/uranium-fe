@@ -349,7 +349,7 @@ const App = () => {
 
           <Route
             path="/stock-details/:stockTicker"
-            element={<StockDummyDetailPage />}
+            element={<StockDetail />}
           />
 
           <Route path="/signup" element={<SignUp />} />
