@@ -109,9 +109,7 @@ const TableInsiderTransactions2 = ({ homeData, rows }) => {
                 </td>
                 <td
                   className={`px-4 py-[10px] ${
-                    data.trade_type === "S - Sale"
-                      ? "text-red-500"
-                      : "text-green"
+                    data.trade_type === "Sale" ? "text-red-500" : "text-green"
                   }`}
                 >
                   {formatLargeNumber(data.price || "0", data.trade_type)}
