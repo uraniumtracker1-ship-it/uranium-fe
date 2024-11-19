@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom"; // Import useParams hook
 import StockDetailNewsSec from "../components/StockDetailNewsSec";
-import StockdetailNewsVideoSec from "../components/StockDetailNewsVideoSec"
+import StockdetailNewsVideoSec from "../components/StockDetailNewsVideoSec";
 import Footer from "../components/Footer";
 import StockDetailChart from "../components/StockDetailChart";
 
@@ -87,8 +87,8 @@ const StockDetail = () => {
                 {data.stock_chart.stock_data.current_trading_info.current_price}
               </span>
               <div className="flex flex-col items-center gap-x-2 text-green-600 font-light text-green">
-                <span>0.15</span>
-                <span>+0.35%</span>
+                <span>0.0</span>
+                <span>+0.0%</span>
               </div>
             </div>
 
@@ -98,8 +98,7 @@ const StockDetail = () => {
                 <ul className="flex flex-col text-start text-[13px] text-date">
                   <li>Volume</li>
                   <li>Open</li>
-                  <li>52 Week Low</li>
-                  <li>Shares Out</li>
+                  <li>PE Ratio</li>
                 </ul>
 
                 <ul className="flex flex-col text-end text-[13px] text-lightgray">
@@ -111,8 +110,9 @@ const StockDetail = () => {
                   <li>
                     ${data.stock_chart.stock_data.daily_trading_data[0].open}
                   </li>
-                  <li>${0}</li>
-                  <li> {formatNumber(0)}</li>
+                  <li>
+                    {data.stock_chart.stock_data.current_trading_info.volume}
+                  </li>
                 </ul>
               </div>
 
@@ -121,7 +121,6 @@ const StockDetail = () => {
                 <ul className="flex flex-col text-start text-[13px] text-date">
                   <li>Day High</li>
                   <li>Day Low</li>
-                  <li>52 Week High</li>
                   <li>Market Cap</li>
                 </ul>
 
@@ -132,7 +131,6 @@ const StockDetail = () => {
                   <li>
                     ${data.stock_chart.stock_data.daily_trading_data[0].low}
                   </li>
-                  <li>${0}</li>
                   <li>
                     {formatNumber(
                       data.stock_chart.stock_data.current_trading_info
@@ -146,7 +144,7 @@ const StockDetail = () => {
 
           {/* Chart */}
           <div className="mt-10">
-          <StockDetailChart data={data}/>
+            <StockDetailChart data={data} />
           </div>
 
           {/* News Section */}
@@ -154,8 +152,8 @@ const StockDetail = () => {
             <StockDetailNewsSec data={data} />
           </div>
 
-           {/* Video News Section */}
-           <div className="my-10">
+          {/* Video News Section */}
+          <div className="my-10">
             <StockdetailNewsVideoSec data={data} />
           </div>
         </div>
