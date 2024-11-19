@@ -70,6 +70,7 @@ import NewsPageWithAds from "./pages/NewspageWithAds";
 import StockNewsDetailPageWithAds from "./pages/StockNewsDetailPageWithAds";
 import PressReleaseDetailPageWithAds from "./pages/PressReleaseDetailPageWithAds";
 import StockDetail from "./pages/StockDetail";
+import StockDetail2 from "./pages/StockDetail2";
 import StockDummyDetailPage from "./pages/StockDummyDetailPage";
 
 const App = () => {
@@ -358,6 +359,7 @@ const App = () => {
           <Route path="/forgetpassword" element={<ForgotPassword />} />
 
           <Route path="/stock-detail" element={<StockDetail />} />
+          <Route path="/stock-detail-2" element={<StockDetail2 />} />
           <Route
             path="/verify-email/:uidb64/:token"
             element={<VerifyEmail />}
