@@ -16,7 +16,7 @@ const TableInsiderTransactions2 = ({ homeData, rows }) => {
     const num = parseFloat(value);
     if (isNaN(num)) return "";
     // If trade type is "S - Sale" and quantity is negative, return red color
-    return tradeType === "S - Sale" || num < 0 ? "text-red-500" : "text-green";
+    return tradeType === "Sale" || num < 0 ? "text-red-500" : "text-green";
   };
 
   // Helper function to format large numbers with suffixes and make price/qty negative for sales
