@@ -30,6 +30,8 @@ import HomeLAdBSD2 from "../components/HomeLAdBSD2";
 import HomeLUraniumChart from "../components/HomeLUraniumChart";
 import HomeLiveUraniumPrice from "../components/HomeLiveUraniumPrice";
 import HomeLUraniumPriceChart from "../components/HomeLUraniumPriceChart";
+import Data1UraniumSpotPrice from "../components/Data1UraniumSpotPrice"
+import HomeLUraniumSpotPrice from "../components/HomeLUraniumSpotPrice";
 
 const HomeLight = () => {
   const { pricesData, uraniumStocksLatestData, loading, error } =
@@ -52,7 +54,8 @@ const HomeLight = () => {
           <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
             Uranium Price Chart
           </h2>
-          <HomeLUraniumPriceChart />
+          {/* <HomeLUraniumPriceChart /> */}
+          <HomeLUraniumSpotPrice/>
         </div>
 
         <div>
