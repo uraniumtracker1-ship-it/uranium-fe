@@ -80,6 +80,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import noimg from "../assets/no-image.png";
 
 const HomeLUraniumSubstacks = () => {
   const [uraniumPosts, setUraniumPosts] = useState([]);
@@ -152,7 +153,7 @@ const HomeLUraniumSubstacks = () => {
                 )}
                 <div className="w-[80px] h-[75px] overflow-hidden rounded-md">
                   <img
-                    src={post.image}
+                    src={post.image || noimg}
                     alt={post.title ? post.title.substring(0, 10) + "..." : ""}
                     className="object-cover w-full h-full"
                   />
