@@ -24,7 +24,7 @@ const NewsVideoMainSec = ({ filters, newsVideoData }) => {
       {filters === "all" && (
         <>
           <NewsVideoFeatured videos={featuredVideos} />
-          <NewsVideoCompanyNews videos={companyVideos} />
+          <NewsVideoCompanyNews />
           <NewsVideoPodcasts videos={podcastVideos} />
           <NewsVideoEducation videos={educationVideos} />
         </>
@@ -32,7 +32,7 @@ const NewsVideoMainSec = ({ filters, newsVideoData }) => {
 
       {/* Conditionally render the category-specific videos based on the selected tab */}
       {filters === "featured" && <NewsVideoFeatured videos={featuredVideos} />}
-      {filters === "company" && <NewsVideoCompanyNews videos={companyVideos} />}
+      {filters === "company" && <NewsVideoCompanyNews />}
       {filters === "podcasts" && <NewsVideoPodcasts videos={podcastVideos} />}
       {filters === "education" && (
         <NewsVideoEducation videos={educationVideos} />
