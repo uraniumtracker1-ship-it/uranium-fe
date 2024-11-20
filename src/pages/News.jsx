@@ -16,6 +16,7 @@ import HomeLUraniumSubstacks from "../components/HomeLUraniumSubstacks";
 import HomeLStockNews from "../components/HomeLStockNews";
 import HomeLAdUraniumTracker from "../components/HomeLAdUraniumTracker";
 import NewsMoreNews from "../components/NewsMoreNews";
+import NewsFeaturedVideos from "../components/NewsFeaturedVideos";
 
 const News = () => {
   const { latestNewsData, newsHero2Data, loading, error } =
@@ -46,6 +47,7 @@ const News = () => {
           <HomeLLatestUraniumNews />
           <HomeLPressRelease />
           <HomeLStockNews />
+          <NewsFeaturedVideos />
         </div>
 
         {/* right sec  */}
