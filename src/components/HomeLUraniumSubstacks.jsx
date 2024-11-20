@@ -111,7 +111,7 @@ const HomeLUraniumSubstacks = () => {
   }, []);
 
   return (
-    <div className="px-3 lg:px-12">
+    <div className="">
       <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-gray-800 capitalize border-b border-gray-300 pb-2 mb-4">
         Uranium Substacks
       </h2>
