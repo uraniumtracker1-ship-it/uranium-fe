@@ -10,7 +10,8 @@ const HomeLUraniumSpotPrice = () => {
     const allSpotData = uranium_price.spotPrices.flatMap((yearData) => {
       return yearData.prices.map((monthData) => ({
         year: yearData.year,
-        date: new Date(`${yearData.year}-${monthData.month}`),
+        // Use ISO string format for better cross-browser compatibility
+        date: `${yearData.year}-${String(monthData.month).padStart(2, "0")}-01`,
         price: monthData.price,
       }));
     });
@@ -18,27 +19,33 @@ const HomeLUraniumSpotPrice = () => {
     const allLongTermData = uranium_price.longTermPrices.flatMap((yearData) => {
       return yearData.prices.map((monthData) => ({
         year: yearData.year,
-        date: new Date(`${yearData.year}-${monthData.month}`),
+        // Use ISO string format for better cross-browser compatibility
+        date: `${yearData.year}-${String(monthData.month).padStart(2, "0")}-01`,
         price: monthData.price,
       }));
     });
 
     // Find the latest date in the dataset
     const latestDate = new Date(
-      Math.max(...allSpotData.map((data) => data.date))
+      Math.max(...allSpotData.map((data) => new Date(data.date)))
     );
 
     const rangeFilters = {
       "1y": (date) =>
-        date >= new Date(latestDate.getFullYear() - 1, latestDate.getMonth()),
+        new Date(date) >=
+        new Date(latestDate.getFullYear() - 1, latestDate.getMonth()),
       "2y": (date) =>
-        date >= new Date(latestDate.getFullYear() - 2, latestDate.getMonth()),
+        new Date(date) >=
+        new Date(latestDate.getFullYear() - 2, latestDate.getMonth()),
       "3y": (date) =>
-        date >= new Date(latestDate.getFullYear() - 3, latestDate.getMonth()),
+        new Date(date) >=
+        new Date(latestDate.getFullYear() - 3, latestDate.getMonth()),
       "4y": (date) =>
-        date >= new Date(latestDate.getFullYear() - 4, latestDate.getMonth()),
+        new Date(date) >=
+        new Date(latestDate.getFullYear() - 4, latestDate.getMonth()),
       "5y": (date) =>
-        date >= new Date(latestDate.getFullYear() - 5, latestDate.getMonth()),
+        new Date(date) >=
+        new Date(latestDate.getFullYear() - 5, latestDate.getMonth()),
       all: () => true,
     };
 
@@ -55,12 +62,12 @@ const HomeLUraniumSpotPrice = () => {
 
   // Prepare chart data (dates and prices)
   const spotChartData = filteredData.filteredSpotData.map((data) => ({
-    x: data.date.getTime(), // Using timestamp for datetime format
+    x: new Date(data.date).getTime(), // Ensure timestamp is created from a valid date
     y: data.price,
   }));
 
   const longTermChartData = filteredData.filteredLongTermData.map((data) => ({
-    x: data.date.getTime(), // Using timestamp for datetime format
+    x: new Date(data.date).getTime(), // Ensure timestamp is created from a valid date
     y: data.price,
   }));
 
@@ -80,7 +87,7 @@ const HomeLUraniumSpotPrice = () => {
       style: { fontSize: "18px" },
     },
     xaxis: {
-      type: "datetime", // Using datetime for proper date scaling
+      type: "datetime",
       labels: {
         style: { colors: "#494949a1", fontSize: 11.5 },
         format: selectedRange === "all" ? "yyyy" : "MMM yyyy",
@@ -99,11 +106,19 @@ const HomeLUraniumSpotPrice = () => {
     stroke: { curve: "smooth", width: 2 },
     tooltip: {
       theme: "light",
-      x: { format: "MMMM yyyy" }, // Show full date in tooltip
+      x: {
+        format: "MMMM yyyy",
+        // Ensure consistent date formatting
+        formatter: (timestamp) =>
+          new Date(timestamp).toLocaleString("default", {
+            month: "long",
+            year: "numeric",
+          }),
+      },
       y: { formatter: (value) => `$${value}` },
     },
     markers: { size: 0 },
-    colors: ["#04a676", "#046647"], // Different colors for the two lines
+    colors: ["#04a676", "#046647"],
   };
 
   const series = [
@@ -113,24 +128,6 @@ const HomeLUraniumSpotPrice = () => {
 
   return (
     <div className="w-full p-1 py-4 md:p-2 border border-date/20 rounded-sm">
-      <a href="/uranium-spot-price">
-        {/* <h1 className="font-medium text-black1/90 text-lg lg:text-xl px-4">
-          Uranium Spot Prices
-        </h1> */}
-        {/* <p className="text-lightgray text-sm mt-2 px-4">
-          A long-term time series of the uranium price.
-        </p> */}
-        {/* <p className="mt-2 font-medium text-date text-sm px-4">
-          source:{" "}
-          <a
-            target="_blank"
-            className="text-date hover:text-lime2 transition-all duration-200"
-            href="https://www.cameco.com/invest/markets/uranium-price"
-          >
-            cameco.com
-          </a>
-        </p> */}
-      </a>
       <div className="mt-2 mb-4 text-white flex gap-2 ml-0 md:ml-4">
         {/* Filter buttons for time ranges */}
         {[
@@ -160,3 +157,201 @@ const HomeLUraniumSpotPrice = () => {
 };
 
 export default HomeLUraniumSpotPrice;
+
+// ===============================================================================================================================================================================================
+
+// import React, { useState, useMemo } from "react";
+// import { Line } from "react-chartjs-2";
+// import {
+//   Chart as ChartJS,
+//   LineElement,
+//   CategoryScale,
+//   LinearScale,
+//   PointElement,
+//   Tooltip,
+//   Legend,
+// } from "chart.js";
+// import { uranium_price } from "../uranium_price2";
+
+// // Register Chart.js components
+// ChartJS.register(
+//   LineElement,
+//   CategoryScale,
+//   LinearScale,
+//   PointElement,
+//   Tooltip,
+//   Legend
+// );
+
+// const HomeLUraniumSpotPrice = () => {
+//   const [selectedRange, setSelectedRange] = useState("all");
+
+//   const filteredData = useMemo(() => {
+//     try {
+//       const allSpotData = uranium_price.spotPrices.flatMap((yearData) =>
+//         yearData.prices.map((monthData) => ({
+//           date: `${yearData.year}-${String(monthData.month).padStart(
+//             2,
+//             "0"
+//           )}-01`,
+//           price: monthData.price,
+//         }))
+//       );
+
+//       const allLongTermData = uranium_price.longTermPrices.flatMap((yearData) =>
+//         yearData.prices.map((monthData) => ({
+//           date: `${yearData.year}-${String(monthData.month).padStart(
+//             2,
+//             "0"
+//           )}-01`,
+//           price: monthData.price,
+//         }))
+//       );
+
+//       const latestDate = new Date(
+//         Math.max(...allSpotData.map((data) => new Date(data.date)))
+//       );
+
+//       const rangeFilters = {
+//         "1y": (date) => {
+//           const oneYearAgo = new Date(latestDate);
+//           oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
+//           return new Date(date) >= oneYearAgo;
+//         },
+//         "2y": (date) => {
+//           const twoYearsAgo = new Date(latestDate);
+//           twoYearsAgo.setFullYear(twoYearsAgo.getFullYear() - 2);
+//           return new Date(date) >= twoYearsAgo;
+//         },
+//         "3y": (date) => {
+//           const threeYearsAgo = new Date(latestDate);
+//           threeYearsAgo.setFullYear(threeYearsAgo.getFullYear() - 3);
+//           return new Date(date) >= threeYearsAgo;
+//         },
+//         "4y": (date) => {
+//           const fourYearsAgo = new Date(latestDate);
+//           fourYearsAgo.setFullYear(fourYearsAgo.getFullYear() - 4);
+//           return new Date(date) >= fourYearsAgo;
+//         },
+//         "5y": (date) => {
+//           const fiveYearsAgo = new Date(latestDate);
+//           fiveYearsAgo.setFullYear(fiveYearsAgo.getFullYear() - 5);
+//           return new Date(date) >= fiveYearsAgo;
+//         },
+//         all: () => true,
+//       };
+
+//       return {
+//         filteredSpotData: allSpotData.filter((data) =>
+//           rangeFilters[selectedRange](data.date)
+//         ),
+//         filteredLongTermData: allLongTermData.filter((data) =>
+//           rangeFilters[selectedRange](data.date)
+//         ),
+//       };
+//     } catch (error) {
+//       console.error("Data filtering error:", error);
+//       return { filteredSpotData: [], filteredLongTermData: [] };
+//     }
+//   }, [selectedRange]);
+
+//   if (
+//     !filteredData.filteredSpotData.length ||
+//     !filteredData.filteredLongTermData.length
+//   ) {
+//     return <div>No data available</div>;
+//   }
+
+//   const chartData = {
+//     labels: filteredData.filteredSpotData.map((data) =>
+//       new Date(data.date).toLocaleString("default", {
+//         month: "short",
+//         year: "numeric",
+//       })
+//     ),
+//     datasets: [
+//       {
+//         label: "Spot Prices",
+//         data: filteredData.filteredSpotData.map((data) => data.price),
+//         borderColor: "#04a676",
+//         backgroundColor: "rgba(4, 166, 118, 0.2)",
+//         tension: 0.4,
+//       },
+//       {
+//         label: "Long-Term Prices",
+//         data: filteredData.filteredLongTermData.map((data) => data.price),
+//         borderColor: "#046647",
+//         backgroundColor: "rgba(4, 102, 71, 0.2)",
+//         tension: 0.4,
+//       },
+//     ],
+//   };
+
+//   const chartOptions = {
+//     responsive: true,
+//     scales: {
+//       x: {
+//         ticks: {
+//           color: "#494949a1",
+//         },
+//       },
+//       y: {
+//         ticks: {
+//           color: "#494949a1",
+//         },
+//       },
+//     },
+//   };
+
+//   return (
+//     <div>
+//       {/* Filter Buttons */}
+//       <div style={styles.filterContainer}>
+//         {["All", "1Y", "2Y", "3Y", "4Y", "5Y"].map((range) => (
+//           <button
+//             key={range}
+//             onClick={() =>
+//               setSelectedRange(range.toLowerCase().replace("y", "y"))
+//             }
+//             style={{
+//               ...styles.filterButton,
+//               ...(selectedRange === range.toLowerCase().replace("y", "y")
+//                 ? styles.activeButton
+//                 : {}),
+//             }}
+//           >
+//             {range}
+//           </button>
+//         ))}
+//       </div>
+
+//       {/* Chart */}
+//       <Line data={chartData} options={chartOptions} />
+//     </div>
+//   );
+// };
+
+// // Styles for the filters
+// const styles = {
+//   filterContainer: {
+//     display: "flex",
+//     justifyContent: "center",
+//     marginBottom: "20px",
+//   },
+//   filterButton: {
+//     padding: "10px 20px",
+//     margin: "0 5px",
+//     backgroundColor: "#e0e0e0",
+//     border: "none",
+//     borderRadius: "5px",
+//     cursor: "pointer",
+//     fontSize: "14px",
+//     color: "#333",
+//   },
+//   activeButton: {
+//     backgroundColor: "#04a676",
+//     color: "#fff",
+//   },
+// };
+
+// export default HomeLUraniumSpotPrice;
