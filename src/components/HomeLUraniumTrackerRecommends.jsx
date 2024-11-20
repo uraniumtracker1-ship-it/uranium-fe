@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Loader from "./Loader";
+import noimg from "../assets/no-image.png";
 
 const HomeLUraniumTrackerRecommends = () => {
   const [recommendedArticles, setRecommendedArticles] = useState([]);
@@ -75,7 +76,7 @@ const HomeLUraniumTrackerRecommends = () => {
             {/* Image Section */}
             <div className="w-full">
               <img
-                src={article.image_url || "/placeholder.jpg"}
+                src={article.image_url || noimg}
                 alt={article.title}
                 className="w-full h-40 object-cover rounded-md" // Applied rounded-md here
               />

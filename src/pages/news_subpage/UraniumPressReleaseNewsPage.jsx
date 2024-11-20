@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Footer from "../../components/Footer";
 import NewsChainReaction from "../../components/NewsChainReaction";
+import noimg from "../../assets/no-image.png";
 
 const UraniumPressReleaseNewsPage = () => {
   const [newsData, setNewsData] = useState([]);
@@ -187,8 +188,7 @@ const UraniumPressReleaseNewsPage = () => {
                 >
                   <img
                     src={
-                      item.thumbnail ||
-                      "https://artsmidnorthcoast.com/wp-content/uploads/2014/05/no-image-available-icon-6-300x188.png"
+                      item.thumbnail || noimg
                     }
                     alt={"News Image"}
                     className="border border-date/10 w-52 h-32 md:h-[180px] object-cover group-hover:opacity-80 transition-all duration-200 rounded-lg"

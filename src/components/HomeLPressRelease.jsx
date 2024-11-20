@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Loader from "./Loader";
+import noimg from "../assets/no-image.png";
 
 const HomeLPressRelease = () => {
   const [pressReleases, setPressReleases] = useState([]);
@@ -79,7 +80,7 @@ const HomeLPressRelease = () => {
             <div className="overflow-hidden hover:underline">
               <Link to={`news/press-release/${pressReleases[0].id}`}>
                 <img
-                  src={pressReleases[0].thumbnail || "/placeholder.jpg"}
+                  src={pressReleases[0].thumbnail || noimg}
                   alt={pressReleases[0].title}
                   className="w-full h-[300px] object-cover rounded-md"
                 />

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
+import noimg from "../assets/no-image.png";
 
 const NewsMoreNews = () => {
   const [newsData, setNewsData] = useState([]);
@@ -96,10 +97,7 @@ const NewsMoreNews = () => {
                     </p>
                   </div>
                   <img
-                    src={
-                      item.image_url ||
-                      "https://artsmidnorthcoast.com/wp-content/uploads/2014/05/no-image-available-icon-6-300x188.png"
-                    }
+                    src={item.image_url || noimg}
                     alt={item.title || "News Image"}
                     className="w-[9rem] h-[6rem] md:h-[130px] object-cover group-hover:opacity-80 transition-all duration-200 border border-date/10 rounded-md"
                     style={{ minWidth: "10rem" }}

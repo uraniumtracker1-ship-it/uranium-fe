@@ -5,23 +5,23 @@ const ForumLeft = ({ categories }) => {
     <div className="col-span-2 mt-6 mb-5 lg:mb-28">
       <div className="overflow-hidden shadow-sm rounded-md bg-green/10 overflow-x-auto sm:overflow-auto">
         <table className="min-w-full divide-y divide-green/10 table container">
-          <thead className="bg-green text-black1">
+          <thead className="bg-green text-white">
             <tr>
               <th
                 scope="col"
-                className="px-6 py-5 frank text-left text-xs font-bold text-black1 uppercase tracking-wider"
+                className="px-6 py-5 frank text-left text-xs font-bold text-white uppercase tracking-wider"
               >
                 Forum
               </th>
               <th
                 scope="col"
-                className="w-[12%] px-6 py-5 frank text-left text-xs font-bold text-black1 uppercase tracking-wider"
+                className="w-[12%] px-6 py-5 frank text-left text-xs font-bold text-white uppercase tracking-wider"
               >
                 Last Post
               </th>
               <th
                 scope="col"
-                className="px-6 py-5 frank text-left text-xs font-bold text-black1 uppercase tracking-wider"
+                className="px-6 py-5 frank text-left text-xs font-bold text-white uppercase tracking-wider"
               >
                 Posts
               </th>
