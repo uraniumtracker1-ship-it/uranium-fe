@@ -104,16 +104,16 @@ const HomeLHero = ({ homeData }) => {
           </span>
         </h1>
 
-        {/* <p
+        <p
           ref={paragraphRef}
-          className="w-full md:w-[93%] mt-1 font-normal text-white/70 text-[16px] mb-5"
+          className="w-full md:w-[93%] mt-4 font-normal text-white/70 text-[16px] mb-7"
         >
           Our expert analyses and real-time insights will empower you to
           navigate market fluctuations, identify emerging trends, and capitalize
           on new opportunities.
-        </p> */}
+        </p>
 
-        <div
+        {/* <div
           ref={flexRef}
           className="flex flex-col sm:flex-row gap-y-2 sm:gap-x-3 items-start sm:items-center mb-6 justify-start ml-1 mt-4"
         >
@@ -123,7 +123,7 @@ const HomeLHero = ({ homeData }) => {
           <h2 className="text-[13px] mt-[-7px] sm:mt-0 sm:text-[14px] md:text-[16px] lg:text-[17.5px] text-white/90 font-medium lato">
             {homeData?.spot_price || "Loading..."}
           </h2>
-        </div>
+        </div> */}
 
         {/* Button Wrapper for Animation */}
         <div ref={buttonWrapperRef}>
