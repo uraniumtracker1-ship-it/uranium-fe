@@ -402,6 +402,28 @@ const PressReleasePage = ({ onIdAvailable }) => {
     return colorMap[ticker] || "bg-slate-700 hover:bg-slate-600";
   };
 
+  // useEffect(() => {
+  //   const fetchNewsItems = async () => {
+  //     try {
+  //       const response = await fetch(
+  //         `https://web-production-d96b.up.railway.app/api/press-release/`
+  //       );
+  //       const data = await response.json();
+  //       const foundItem = data.find((item) => item.id === id);
+  //       if (foundItem) {
+  //         setNewsItem(foundItem);
+  //       } else {
+  //         setNewsItem(null);
+  //       }
+  //       setLoading(false);
+  //     } catch (error) {
+  //       console.error("Error fetching news items:", error);
+  //       setLoading(false);
+  //     }
+  //   };
+
+  //   fetchNewsItems();
+  // }, [id, onIdAvailable]);
   useEffect(() => {
     const fetchNewsItems = async () => {
       try {
@@ -412,6 +434,9 @@ const PressReleasePage = ({ onIdAvailable }) => {
         const foundItem = data.find((item) => item.id === id);
         if (foundItem) {
           setNewsItem(foundItem);
+          if (onIdAvailable) {
+            onIdAvailable(foundItem.id); // Pass the ID to parent component
+          }
         } else {
           setNewsItem(null);
         }
@@ -462,63 +487,6 @@ const PressReleasePage = ({ onIdAvailable }) => {
         <div className="flex flex-col md:flex-row  space-y-6 md:space-y-0 md:space-x-14">
           <div className="flex-1 space-y-4 md:mb-24 mt-5">
             <div className="pb-4 flex-1 space-y-2">
-              {/* Ticker boxes container */}
-              {/* <div className="flex flex-wrap gap-4">
-                {newsItem.tickers?.map((tickerData, index) => {
-                  // Check if ticker_data exists and has required properties
-                  if (!tickerData?.ticker_data) return null;
-
-                  const intradayChange =
-                    tickerData.ticker_data.intraday_change ?? 0;
-                  const currentPrice =
-                    tickerData.ticker_data.current_price ?? 0;
-                  const companyName =
-                    tickerData.ticker_data.company_name || "N/A";
-
-                  const backgroundColor =
-                    intradayChange >= 0 ? "bg-green-100/90" : "bg-red-100";
-                  const textColor =
-                    intradayChange >= 0 ? "text-green-700" : "text-red-600";
-
-                  return (
-                    <div
-                      key={index}
-                      className="bg-zinc-800/20 p-2 w-[150px] rounded-sm shadow-lg"
-                    >
-                      <p
-                        className={`w-fit py-[2px] px-2 rounded-sm text-[12px] font-semibold ${getTickerColor(
-                          tickerData.ticker
-                        )}`}
-                      >
-                        {tickerData.ticker}
-                      </p>
-                      <p className="text-sm mt-3 leading-4">{companyName}</p>
-                      <p className="text-sm mt-5 font-semibold">
-                        $
-                        {typeof currentPrice === "number"
-                          ? currentPrice.toFixed(2)
-                          : "0.00"}
-                      </p>
-                      <p
-                        className={`mt-1 flex gap-x-1 items-center ${backgroundColor} py-[2px] px-2 ${textColor} rounded-[3px] w-fit font-bold`}
-                      >
-                        <span className="text-[12px]">
-                          {intradayChange >= 0 ? (
-                            <FaArrowUp />
-                          ) : (
-                            <FaArrowDown />
-                          )}
-                        </span>
-                        <span className="font-bold text-[13.5px]">
-                          {typeof intradayChange === "number"
-                            ? intradayChange.toFixed(2)
-                            : "0.00"}
-                        </span>
-                      </p>
-                    </div>
-                  );
-                })}
-              </div> */}
               <div className="flex flex-wrap gap-4 mb-8">
                 {newsItem.tickers?.map((tickerData, index) => {
                   // Check if ticker_data exists and has required properties
@@ -579,22 +547,6 @@ const PressReleasePage = ({ onIdAvailable }) => {
                 })}
               </div>
 
-              {/* Ticker Symbol tags */}
-              {/* <div className="flex flex-wrap gap-2">
-                {parseTickerSymbols(newsItem.ticker_symbol).map(
-                  (ticker, index) => (
-                    <span
-                      key={index}
-                      className={`${getTickerColor(
-                        ticker
-                      )} text-white font-semibold text-xs px-2 py-1 uppercase rounded transition-colors duration-200`}
-                    >
-                      {ticker}
-                    </span>
-                  )
-                )}
-              </div> */}
-
               <p className="py-1 w-fit text-green font-semibold tracking-wide uppercase text-[13px]">
                 FISSION URANIUM HAS RELEASED AN UPDATE
               </p>
@@ -635,10 +587,7 @@ const PressReleasePage = ({ onIdAvailable }) => {
             </div>
           </div>
         </div>
-        {/* Related Articles Section */}
-        {/* <NewsPressRRelatedArticles newsId={id} /> */}
       </div>
-      {/* <Footer /> */}
     </div>
   );
 };

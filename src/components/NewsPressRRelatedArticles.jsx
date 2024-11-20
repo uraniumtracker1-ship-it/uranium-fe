@@ -86,7 +86,7 @@ const RelatedArticles = ({ newsId }) => {
                   rel="noopener noreferrer"
                 >
                   <h3 className="text-base md:text-lg font-medium text-black1/90 mt-2 tracking-[0.4px] hover:underline transition-all duration-200">
-                  {article.title.substring(0,80)+"..." || "Untitled"}
+                    {article.title.substring(0, 80) + "..." || "Untitled"}
                   </h3>
                 </a>
               </div>

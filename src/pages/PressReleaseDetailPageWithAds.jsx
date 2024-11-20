@@ -5,7 +5,7 @@ import Footer from "../components/Footer";
 import NewsPressRRelatedArticles from "../components/NewsPressRRelatedArticles";
 import PressReleasePage from "./PressReleasePage";
 
-const StockNewsDetailPageWithAds = () => {
+const PressReleaseDetailPageWithAds = () => {
   const [currentNewsId, setCurrentNewsId] = useState(null);
 
   const handleIdAvailable = (id) => {
@@ -39,4 +39,4 @@ const StockNewsDetailPageWithAds = () => {
   );
 };
 
-export default StockNewsDetailPageWithAds;
+export default PressReleaseDetailPageWithAds;
