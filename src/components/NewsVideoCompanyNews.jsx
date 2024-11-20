@@ -136,8 +136,6 @@
 
 // export default NewsVideoCompanyNews;
 
-
-
 // new API : /uranium-stocks-videos/ ===============================================================================================================================================================================================================================================================
 
 import { useState, useRef, useEffect } from "react";
@@ -145,6 +143,8 @@ import { FaPlay } from "react-icons/fa";
 
 const NewsVideoCompanyNews = () => {
   const [videos, setVideos] = useState([]);
+  const [filteredVideos, setFilteredVideos] = useState([]);
+  const [searchQuery, setSearchQuery] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentVideoUrl, setCurrentVideoUrl] = useState(null);
@@ -184,11 +184,24 @@ const NewsVideoCompanyNews = () => {
       ); // Replace with your API endpoint
       const data = await response.json();
       setVideos(data);
+      setFilteredVideos(data); // Initialize filteredVideos with the full data
     } catch (error) {
       console.error("Error fetching videos:", error);
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleSearch = (e) => {
+    const query = e.target.value.toLowerCase();
+    setSearchQuery(query);
+    setFilteredVideos(
+      videos.filter(
+        (video) =>
+          video.title?.toLowerCase().includes(query) ||
+          video.channel_name?.toLowerCase().includes(query)
+      )
+    );
   };
 
   useEffect(() => {
@@ -213,12 +226,21 @@ const NewsVideoCompanyNews = () => {
         Uranium Company News
       </h2>
 
+      {/* Search Bar */}
+      <input
+        type="text"
+        placeholder="Search videos..."
+        value={searchQuery}
+        onChange={handleSearch}
+        className="w-full p-2 mb-4 border border-date/10 rounded-md focus:outline-green/50"
+      />
+
       {isLoading ? (
         <p className="text-black1/90">Loading...</p>
       ) : (
         <div className="mt-7 flex flex-wrap gap-x-6 gap-y-6">
-          {videos && videos.length > 0 ? (
-            videos.map((item) => (
+          {filteredVideos && filteredVideos.length > 0 ? (
+            filteredVideos.map((item) => (
               <div
                 key={item.id}
                 className="w-[241px] cursor-pointer relative"
@@ -259,7 +281,7 @@ const NewsVideoCompanyNews = () => {
               </div>
             ))
           ) : (
-            <p className="text-black1/90">No Company News Videos Available</p>
+            <p className="text-black1/90">No Videos Available</p>
           )}
         </div>
       )}
