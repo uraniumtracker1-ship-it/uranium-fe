@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Loader from "./Loader";
+import noimg from "../assets/no-image.png";
 
 const NewsStockNews = () => {
   const [newsData, setNewsData] = useState([]);
@@ -79,7 +80,7 @@ const NewsStockNews = () => {
             <div className="overflow-hidden hover:underline">
               <Link to={`/news/stocknews/${newsData[0].id}`}>
                 <img
-                  src={newsData[0].image_url || "/placeholder.jpg"}
+                  src={newsData[0].image_url || noimg}
                   alt={newsData[0].title}
                   className="w-full h-[300px] object-cover rounded-md"
                 />

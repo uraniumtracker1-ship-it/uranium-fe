@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import Footer from "../../components/Footer";
+import noimg from "../../assets/no-image.png";
 
 const UraniumCompanyNewsPage = () => {
   const [newsData, setNewsData] = useState([]);
@@ -129,10 +130,7 @@ const UraniumCompanyNewsPage = () => {
                     className="flex group flex-col sm:flex-row py-7 border-b border-date/10 news-card"
                   >
                     <img
-                      src={
-                        item.image_url ||
-                        "https://artsmidnorthcoast.com/wp-content/uploads/2014/05/no-image-available-icon-6-300x188.png"
-                      }
+                      src={item.image_url || noimg}
                       alt={item.title || "News Image"}
                       className="w-52 h-32 md:h-[180px] object-cover group-hover:opacity-80 transition-all duration-200 border border-date/10 rounded-lg"
                       style={{ minWidth: "20rem" }}

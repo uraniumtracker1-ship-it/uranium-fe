@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Loader from "./Loader"; // Import your loader component
 import { Link } from "react-router-dom";
+import noimg from "../assets/no-image.png";
 
 // Function to format the date from API
 const formatDate = (dateString) => {
@@ -76,8 +77,7 @@ const NewsChainReaction = () => {
                 <img
                   className="w-full h-full object-cover group-hover:opacity-80 transition-all duration-300 rounded-md"
                   src={
-                    newsItem.image_url ||
-                    "https://artsmidnorthcoast.com/wp-content/uploads/2014/05/no-image-available-icon-6-300x188.png"
+                    newsItem.image_url || noimg
                   }
                   alt={newsItem.title}
                 />
