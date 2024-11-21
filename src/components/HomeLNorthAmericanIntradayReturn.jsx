@@ -1,29 +1,38 @@
 // import React, { useEffect, useState } from "react";
 // import axios from "axios";
+// import { useNavigate } from "react-router-dom";
 
 // const HomeLNorthAmericanIntradayReturn = () => {
-//   const [stockData, setStockData] = useState([]);
+//   const [stockData, setStockData] = useState([]); // State to store stock data
+//   const navigate = useNavigate(); // React Router's navigation hook
 
-//   // Fetch data from the new API
+//   // Fetch data from the API
 //   useEffect(() => {
 //     const fetchData = async () => {
 //       try {
 //         const response = await axios.get(
-//           "https://web-production-d96b.up.railway.app/api/home-intraday/"
+//           "https://web-production-d96b.up.railway.app/api/most-followed-stocks/",
+//           {
+//             params: { stock_type: "north_american" }, // API parameter for stock type
+//           }
 //         );
-//         // Accessing the "North American Uranium Stocks" from the API response
-//         setStockData(response.data["North American Uranium Stocks"]);
+//         setStockData(response.data); // Set state with fetched data
 //       } catch (error) {
 //         console.error("Error fetching data:", error);
 //       }
 //     };
+
 //     fetchData();
 //   }, []);
 
-//   console.log(stockData);
+//   // Handle row click to navigate to stock details
+//   const handleRowClick = (stockTicker) => {
+//     console.log(`Navigating to /stock-details/${stockTicker}`);
+//     navigate(`/stock-details/${stockTicker}`); // Navigate to the stock details page
+//   };
 
 //   return (
-//     <div className="">
+//     <div className="w-full">
 //       <table className="w-full text-left text-sm font-sans">
 //         <thead>
 //           <tr>
@@ -35,12 +44,16 @@
 //         </thead>
 //         <tbody>
 //           {stockData.slice(0, 10).map((stock) => (
-//             <tr key={stock.symbol} className="border-b border-gray-200">
+//             <tr
+//               key={stock.ticker}
+//               onClick={() => handleRowClick(stock.ticker)}
+//               className="border-b border-gray-200 cursor-pointer hover:bg-gray-100"
+//             >
 //               <td className="py-2">
 //                 <div>
-//                   <strong className="text-green">{stock.symbol}</strong>
+//                   <strong className="text-green">{stock.ticker}</strong>
 //                 </div>
-//                 {/* <div className="text-black1/70">{stock.name || "N/A"}</div> */}
+//                 <div className="text-black1/70">{stock.name || "N/A"}</div>
 //               </td>
 //               <td className="py-2 text-right">
 //                 <div>
@@ -75,11 +88,19 @@
 
 // export default HomeLNorthAmericanIntradayReturn;
 
+// ============ error handled for unavailable stocks ============================================
+
+
+
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const HomeLNorthAmericanIntradayReturn = () => {
-  const [stockData, setStockData] = useState([]);
+  const [stockData, setStockData] = useState([]); // State to store stock data
+  const [errorMessage, setErrorMessage] = useState(""); // State to store error message
+  const [isModalOpen, setIsModalOpen] = useState(false); // State to control modal visibility
+  const navigate = useNavigate(); // React Router's navigation hook
 
   // Fetch data from the API
   useEffect(() => {
@@ -88,19 +109,74 @@ const HomeLNorthAmericanIntradayReturn = () => {
         const response = await axios.get(
           "https://web-production-d96b.up.railway.app/api/most-followed-stocks/",
           {
-            params: { stock_type: "north_american" }, // Send stock_type parameter
+            params: { stock_type: "north_american" }, // API parameter for stock type
           }
         );
-        setStockData(response.data);
+        setStockData(response.data); // Set state with fetched data
       } catch (error) {
         console.error("Error fetching data:", error);
       }
     };
+
     fetchData();
   }, []);
 
+  // Check if the stock subpage exists
+  const checkSubpageExists = async (stockTicker) => {
+    try {
+      const response = await axios.get(
+        `https://web-production-d96b.up.railway.app/api/stock-details/${stockTicker}`
+      );
+      return response.data.exists ?? true; // Default to true if `exists` field is absent
+    } catch (error) {
+      console.error("Error checking subpage existence:", error);
+      return false;
+    }
+  };
+
+  // Handle row click to navigate to stock details
+  const handleRowClick = async (stockTicker) => {
+    setErrorMessage(""); // Clear any previous error message
+    console.log(`Checking existence for /stock-details/${stockTicker}`);
+    const exists = await checkSubpageExists(stockTicker);
+
+    if (exists) {
+      navigate(`/stock-details/${stockTicker}`); // Navigate to the stock details page
+    } else {
+      setErrorMessage(`No details found for stock: ${stockTicker}`); // Set error message
+      setIsModalOpen(true); // Open modal
+    }
+  };
+
+  // Close the modal
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setErrorMessage("");
+  };
+
   return (
-    <div className="">
+    <div className="w-full">
+      {isModalOpen && (
+        <div
+          className="fixed inset-0 flex items-center justify-center bg-black1/50 z-50 transition-colors"
+          onClick={closeModal} // Close modal on clicking outside
+        >
+          <div
+            className="bg-white p-4 rounded shadow-md w-96"
+            onClick={(e) => e.stopPropagation()} // Prevent closing modal on content click
+          >
+            <h2 className="text-lg font-bold mb-2">Oops!</h2>
+            <p className="text-sm mb-4">{errorMessage}</p>
+            <button
+              className="px-3 py-1 text-sm bg-red-500 text-white rounded hover:bg-red-600"
+              onClick={closeModal}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+
       <table className="w-full text-left text-sm font-sans">
         <thead>
           <tr>
@@ -112,7 +188,11 @@ const HomeLNorthAmericanIntradayReturn = () => {
         </thead>
         <tbody>
           {stockData.slice(0, 10).map((stock) => (
-            <tr key={stock.ticker} className="border-b border-gray-200">
+            <tr
+              key={stock.ticker}
+              onClick={() => handleRowClick(stock.ticker)}
+              className="border-b border-gray-200 cursor-pointer hover:bg-gray-100"
+            >
               <td className="py-2">
                 <div>
                   <strong className="text-green">{stock.ticker}</strong>

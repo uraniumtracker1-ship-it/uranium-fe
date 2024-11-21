@@ -1,85 +1,12 @@
-// import React, { useEffect, useState } from "react";
-// import axios from "axios";
-
-// const HomeLASXIntradayReturn = () => {
-//   const [stockData, setStockData] = useState([]);
-
-//   // Fetch data from the new API
-//   useEffect(() => {
-//     const fetchData = async () => {
-//       try {
-//         const response = await axios.get(
-//           "https://web-production-d96b.up.railway.app/api/home-intraday/"
-//         );
-//         // Accessing the "ASX Uranium Stocks" from the API response
-//         setStockData(response.data["ASX Uranium Stocks"]);
-//       } catch (error) {
-//         console.error("Error fetching data:", error);
-//       }
-//     };
-//     fetchData();
-//   }, []);
-
-//   console.log(stockData);
-
-//   return (
-//     <div className="">
-//       <table className="w-full text-left text-sm font-sans">
-//         <thead>
-//           <tr>
-//             <th className="pb-2 text-xs font-medium text-black1/60">COMPANY</th>
-//             <th className="pb-2 text-xs font-medium text-black1/60 text-right">
-//               PRICE
-//             </th>
-//           </tr>
-//         </thead>
-//         <tbody>
-//           {stockData.slice(0, 10).map((stock) => (
-//             <tr key={stock.symbol} className="border-b border-gray-200">
-//               <td className="py-2">
-//                 <div>
-//                   <strong className="text-green">{stock.symbol}</strong>
-//                 </div>
-//                 {/* <div className="text-black1/70">{stock.name || "N/A"}</div> */}
-//               </td>
-//               <td className="py-2 text-right">
-//                 <div>
-//                   $
-//                   {typeof stock.current_price === "number" &&
-//                   !isNaN(stock.current_price)
-//                     ? stock.current_price.toFixed(2)
-//                     : "N/A"}
-//                 </div>
-//                 <div
-//                   className={`${
-//                     typeof stock.intraday_change === "number" &&
-//                     stock.intraday_change < 0
-//                       ? "text-red-600"
-//                       : "text-green"
-//                   }`}
-//                 >
-//                   {typeof stock.intraday_change === "number" &&
-//                   !isNaN(stock.intraday_change)
-//                     ? stock.intraday_change.toFixed(2)
-//                     : "N/A"}
-//                   %
-//                 </div>
-//               </td>
-//             </tr>
-//           ))}
-//         </tbody>
-//       </table>
-//     </div>
-//   );
-// };
-
-// export default HomeLASXIntradayReturn;
-
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const HomeLASXIntradayReturn = () => {
-  const [stockData, setStockData] = useState([]);
+  const [stockData, setStockData] = useState([]); // State to store stock data
+  const [errorMessage, setErrorMessage] = useState(""); // State to store error message
+  const [isModalOpen, setIsModalOpen] = useState(false); // State to control modal visibility
+  const navigate = useNavigate(); // React Router's navigation hook
 
   // Fetch data from the API
   useEffect(() => {
@@ -91,7 +18,7 @@ const HomeLASXIntradayReturn = () => {
             params: { stock_type: "asx_stocks" }, // Send stock_type parameter
           }
         );
-        setStockData(response.data);
+        setStockData(response.data); // Update state with API response
       } catch (error) {
         console.error("Error fetching data:", error);
       }
@@ -99,8 +26,62 @@ const HomeLASXIntradayReturn = () => {
     fetchData();
   }, []);
 
+  // Check if the stock subpage exists
+  const checkSubpageExists = async (stockTicker) => {
+    try {
+      const response = await axios.get(
+        `https://web-production-d96b.up.railway.app/api/stock-details/${stockTicker}`
+      );
+      return response.data.exists ?? true; // Default to true if `exists` field is absent
+    } catch (error) {
+      console.error("Error checking subpage existence:", error);
+      return false;
+    }
+  };
+
+  // Handle row click to navigate to stock details
+  const handleRowClick = async (stockTicker) => {
+    setErrorMessage(""); // Clear any previous error message
+    console.log(`Checking existence for /stock-details/${stockTicker}`);
+    const exists = await checkSubpageExists(stockTicker);
+
+    if (exists) {
+      navigate(`/stock-details/${stockTicker}`); // Navigate to the stock details page
+    } else {
+      setErrorMessage(`No details found for stock: ${stockTicker}`); // Set error message
+      setIsModalOpen(true); // Open modal
+    }
+  };
+
+  // Close the modal
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setErrorMessage("");
+  };
+
   return (
     <div className="">
+      {isModalOpen && (
+        <div
+          className="fixed inset-0 flex items-center justify-center bg-black1/50 z-50 transition-colors"
+          onClick={closeModal} // Close modal on clicking outside
+        >
+          <div
+            className="bg-white p-4 rounded shadow-md w-96"
+            onClick={(e) => e.stopPropagation()} // Prevent closing modal on content click
+          >
+            <h2 className="text-lg font-bold mb-2">Oops!</h2>
+            <p className="text-sm mb-4">{errorMessage}</p>
+            <button
+              className="px-3 py-1 text-sm bg-red-500 text-white rounded hover:bg-red-600"
+              onClick={closeModal}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+
       <table className="w-full text-left text-sm font-sans">
         <thead>
           <tr>
@@ -112,7 +93,11 @@ const HomeLASXIntradayReturn = () => {
         </thead>
         <tbody>
           {stockData.slice(0, 10).map((stock) => (
-            <tr key={stock.ticker} className="border-b border-gray-200">
+            <tr
+              key={stock.ticker}
+              onClick={() => handleRowClick(stock.ticker)}
+              className="border-b border-gray-200 cursor-pointer hover:bg-gray-100"
+            >
               <td className="py-2">
                 <div>
                   <strong className="text-green">{stock.ticker}</strong>
