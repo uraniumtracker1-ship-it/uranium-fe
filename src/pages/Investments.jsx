@@ -1,5 +1,3 @@
-
-
 import React, { useContext, useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
@@ -77,7 +75,7 @@ const Investments = () => {
         <div className="w-full overflow-y-auto mt-6">
           {activeTab === "performers" && (
             <div className="mb-28">
-              <InvestmentsMostFollowed stocksData={mostFollowedSrocksdata} />
+              <InvestmentsMostFollowed />
             </div>
           )}
 
