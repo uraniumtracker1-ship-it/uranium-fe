@@ -53,9 +53,9 @@ const HomeLUraniumTrackerDashboard = () => {
               Tracker's full suite of research tools
             </p>
           </div>
-          <button className="bg-yellow-400 hover:bg-yellow-500 font-bold py-3 px-6 rounded w-full text-sm">
+          <a href="/signup" className="bg-yellow-400 hover:bg-yellow-500 text-center  font-bold py-3 px-6 rounded w-full text-sm">
             SUBSCRIBE TODAY
-          </button>
+          </a>
         </div>
 
         {/* Right Section - Feature Cards */}
