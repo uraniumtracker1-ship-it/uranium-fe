@@ -77,7 +77,7 @@ const HomeLPressRelease = () => {
         {/* Featured Release on the left, spanning 4 columns */}
         <div className="col-span-4">
           {pressReleases[0] && (
-            <div className="overflow-hidden hover:underline">
+            <div className="overflow-hidden group">
               <Link to={`news/press-release/${pressReleases[0].id}`}>
                 <img
                   src={pressReleases[0].thumbnail || noimg}
@@ -85,7 +85,18 @@ const HomeLPressRelease = () => {
                   className="w-full h-[300px] object-cover rounded-md"
                 />
                 <div className="pt-4">
-                  <h3 className="text-[18px] font-medium leading-tight mb-2 frank hover:underline">
+                  <div className="mb-2">
+                    <div className="flex flex-wrap gap-x-3 ">
+                      {pressReleases[0].tickers.slice(0).map((ticker) => (
+                        <div key={ticker}>
+                          <span className="bg-green text-[11px] rounded-sm text-white px-2 py-1 ">
+                            {ticker.ticker}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <h3 className="text-[18px] font-medium leading-tight mb-2 frank group-hover:underline">
                     {pressReleases[0].title}
                   </h3>
                   <div className="text-[14px] text-black1/60 space-x-2 frank">
@@ -100,15 +111,26 @@ const HomeLPressRelease = () => {
         </div>
 
         {/* Vertical List of Smaller Press Releases on the right, spanning 4 columns */}
-        <div className="col-span-4 space-y-6">
+        <div className="col-span-4 space-y-3">
           {pressReleases.slice(1, 5).map((release) => (
             <div
               key={release.id}
-              className="flex items-center overflow-hidden hover:underline"
+              className="flex items-center overflow-hidden group"
             >
               <Link to={`news/press-release/${release.id}`} className="flex">
                 <div className="">
-                  <h3 className="text-[15px] leading-tight mb-1 frank font-medium">
+                  <div className="mb-2">
+                    <div className="flex flex-wrap gap-x-3 ">
+                      {release.tickers.slice(0, 5).map((ticker) => (
+                        <div key={ticker}>
+                          <span className="bg-green text-[11px] rounded-sm text-white px-2 py-1 ">
+                            {ticker.ticker}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <h3 className="text-[15px] leading-tight mb-1 frank font-medium group-hover:underline">
                     {release.title.length > 90
                       ? `${release.title.slice(0, 90)}...`
                       : release.title}
