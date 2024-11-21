@@ -1,3 +1,238 @@
+// import baseload from "../assets/UTrackerIntraReturn_Img/Baselode.png";
+// import bhp from "../assets/UTrackerIntraReturn_Img/BHP.png";
+// import bossenergy from "../assets/UTrackerIntraReturn_Img/black-boss-energy.png";
+// import cameco from "../assets/UTrackerIntraReturn_Img/black-cameco.png";
+// import deepyellow from "../assets/UTrackerIntraReturn_Img/Deep-Yellow.png";
+// import denisonmines from "../assets/UTrackerIntraReturn_Img/Denison-Mines.png";
+// import efenergy from "../assets/UTrackerIntraReturn_Img/EFEnergy2.png";
+// import encorelogo from "../assets/UTrackerIntraReturn_Img/black-encore-energy.png";
+// import fissionuranium from "../assets/UTrackerIntraReturn_Img/Fission-Uranium.png";
+// import globalxuranium from "../assets/UTrackerIntraReturn_Img/Global-X-Uranium.png";
+// import globalatomic from "../assets/UTrackerIntraReturn_Img/GlobalAtomic.png";
+// import kazatomprom from "../assets/UTrackerIntraReturn_Img/Kazatomprom2.png";
+// import nexge from "../assets/UTrackerIntraReturn_Img/NexGe.png";
+// import paladin from "../assets/UTrackerIntraReturn_Img/black-paladin.png";
+// import sprottJUMETF from "../assets/UTrackerIntraReturn_Img/Sprott-JUM-ETF.png";
+// import sprottPUT from "../assets/UTrackerIntraReturn_Img/Sprott-PUT.png";
+// import sprottUMETF from "../assets/UTrackerIntraReturn_Img/Sprott-UM-ETF.png";
+// import uec from "../assets/UTrackerIntraReturn_Img/UEC.png";
+// import uraniumroyaltycorp from "../assets/UTrackerIntraReturn_Img/Uranium-Royalty-Corp2.png";
+// import yellowcake from "../assets/UTrackerIntraReturn_Img/Yellow-Cake.png";
+// import peninsulaEnergyLimited from "../assets/UTrackerIntraReturn_Img/peninsula-energy-limited.png";
+// import urEnergy from "../assets/UTrackerIntraReturn_Img/UREnergy.png";
+// import alligatorEnergy from "../assets/UTrackerIntraReturn_Img/AlligatorEnergy.png";
+// import goviex from "../assets/UTrackerIntraReturn_Img/goviex-black.png";
+// import atomicMineralsCorp from "../assets/UTrackerIntraReturn_Img/atomic_minerals_logo.png";
+
+// const logos = [
+//   {
+//     name: "Baselode Energy Corp.",
+//     image: baseload,
+//   },
+//   {
+//     name: "BHP",
+//     image: bhp,
+//   },
+//   {
+//     name: "Boss Energy Limited",
+//     image: bossenergy,
+//   },
+//   {
+//     name: "Cameco Corporation",
+//     image: cameco,
+//   },
+//   {
+//     name: "Deep Yellow Ltd",
+//     image: deepyellow,
+//   },
+//   {
+//     name: "Denison Mines Corporation",
+//     image: denisonmines,
+//   },
+//   {
+//     name: "Energy Fuels Incorporated",
+//     image: efenergy,
+//   },
+//   {
+//     name: "enCore Energy Corporation",
+//     image: encorelogo,
+//   },
+//   {
+//     name: "Fission Uranium Corporation",
+//     image: fissionuranium,
+//   },
+//   {
+//     name: "Global X Uranium Index",
+//     image: globalxuranium,
+//   },
+//   {
+//     name: "Global Atomic Corporation",
+//     image: globalatomic,
+//   },
+//   {
+//     name: "Kazatomprom",
+//     image: kazatomprom,
+//   },
+//   {
+//     name: "NexGen Energy Limited",
+//     image: nexge,
+//   },
+//   {
+//     name: "Paladin Energy Limited",
+//     image: paladin,
+//   },
+//   {
+//     name: "Sprott Junior Uranium Miners ETF",
+//     image: sprottJUMETF,
+//   },
+//   {
+//     name: "Sprott Physical Uranium Trust (SPUT)",
+//     image: sprottPUT,
+//   },
+//   {
+//     name: "Sprott Uranium Miners ETF",
+//     image: sprottUMETF,
+//   },
+//   {
+//     name: "Uranium Energy Corporation",
+//     image: uec,
+//   },
+//   {
+//     name: "Uranium Royalty Corp.",
+//     image: uraniumroyaltycorp,
+//   },
+//   {
+//     name: "Yellow Cake plc",
+//     image: yellowcake,
+//   },
+//   {
+//     name: "Peninsula Energy Limited",
+//     image: peninsulaEnergyLimited,
+//   },
+//   {
+//     name: "Ur-Energy Incorporated",
+//     image: urEnergy,
+//   },
+//   {
+//     name: "Alligator Energy Limited",
+//     image: alligatorEnergy,
+//   },
+//   {
+//     name: "GoviEx Uranium Inc",
+//     image: goviex,
+//   },
+//   {
+//     name: "Atomic Minerals Corp.",
+//     image: atomicMineralsCorp,
+//   },
+// ];
+
+// const InvestmentsTopPerformers = ({ stocksData }) => {
+//   console.log(stocksData); // Ensure to check the data in the console.
+
+//   return (
+//     <div
+//       id="performers"
+//       className="bg-green/10 border border-date/20 p-2 py-4 md:p-8 rounded-lg mb-7"
+//     >
+//       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-semibold text-black1/90 capitalize">
+//         Most Followed Stocks
+//       </h2>
+
+//       {/* Cards */}
+//       <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-6 gap-2 md:gap-3 mt-4">
+//         {stocksData?.length > 0 ? (
+//           stocksData.map((stock, index) => (
+//             <div
+//               className="bg-white p-4 rounded-sm border border-date/10 flex flex-col items-center"
+//               key={index}
+//             >
+//               {logos.map((logo, i) => {
+//                 if (logo.name === stock.name) {
+//                   return (
+//                     <img
+//                       key={i}
+//                       src={logo.image}
+//                       alt={logo.name}
+//                       className={`${
+//                         stock.name === "Cameco Corporation"
+//                           ? "h-9 scale-110"
+//                           : "h-8"
+//                       } ${
+//                         stock.name === "enCore Energy Corporation"
+//                           ? "h-8"
+//                           : "h-7"
+//                       } ${
+//                         stock.name === "Boss Energy Limited"
+//                           ? "h-7 scale-95"
+//                           : "h-8"
+//                       } ${
+//                         stock.name === "Sprott Uranium Miners ETF"
+//                           ? "h-8 scale-125"
+//                           : "h-8"
+//                       } ${
+//                         stock.name === "Sprott Junior Uranium Miners ETF"
+//                           ? "h-8 scale-110"
+//                           : "h-8"
+//                       } ${
+//                         stock.name === "Sprott Physical Uranium Trust (SPUT)"
+//                           ? "h-8 scale-110"
+//                           : "h-8"
+//                       } ${
+//                         stock.name === "Global X Uranium Index"
+//                           ? "h-9 scale-105"
+//                           : "h-8"
+//                       } ${
+//                         stock.name === "Alligator Energy Limited"
+//                           ? "h-8 scale-95"
+//                           : "h-8"
+//                       } ${
+//                         stock.name === "Global Atomic Corporation"
+//                           ? "h-8 scale-95"
+//                           : "h-8"
+//                       } mb-2`}
+//                     />
+//                   );
+//                 }
+//                 return null;
+//               })}
+
+//               <div className="flex space-x-4 font-semibold text-[13px] md:text-[13.8px] mt-2 text-black1/90">
+//                 <span
+//                   className={`inline-flex ${
+//                     stock.current_price >= 0 ? "text-green" : "text-red-500"
+//                   }`}
+//                 >
+//                   $
+//                   {stock.current_price ? stock.current_price.toFixed(2) : "N/A"}
+//                 </span>
+//                 <span
+//                   className={`inline-flex ${
+//                     stock.intraday_percentage >= 0
+//                       ? "text-green"
+//                       : "text-red-500"
+//                   }`}
+//                 >
+//                   {stock.intraday_percentage
+//                     ? stock.intraday_percentage.toFixed(2)
+//                     : "N/A"}
+//                   %
+//                 </span>
+//               </div>
+//             </div>
+//           ))
+//         ) : (
+//           <p className="text-white/50">No most-followed stocks available.</p>
+//         )}
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default InvestmentsTopPerformers;
+
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 import baseload from "../assets/UTrackerIntraReturn_Img/Baselode.png";
 import bhp from "../assets/UTrackerIntraReturn_Img/BHP.png";
 import bossenergy from "../assets/UTrackerIntraReturn_Img/black-boss-energy.png";
@@ -25,110 +260,57 @@ import goviex from "../assets/UTrackerIntraReturn_Img/goviex-black.png";
 import atomicMineralsCorp from "../assets/UTrackerIntraReturn_Img/atomic_minerals_logo.png";
 
 const logos = [
-  {
-    name: "Baselode Energy Corp.",
-    image: baseload,
-  },
-  {
-    name: "BHP",
-    image: bhp,
-  },
-  {
-    name: "Boss Energy Limited",
-    image: bossenergy,
-  },
-  {
-    name: "Cameco Corporation",
-    image: cameco,
-  },
-  {
-    name: "Deep Yellow Ltd",
-    image: deepyellow,
-  },
-  {
-    name: "Denison Mines Corporation",
-    image: denisonmines,
-  },
-  {
-    name: "Energy Fuels Incorporated",
-    image: efenergy,
-  },
-  {
-    name: "enCore Energy Corporation",
-    image: encorelogo,
-  },
-  {
-    name: "Fission Uranium Corporation",
-    image: fissionuranium,
-  },
-  {
-    name: "Global X Uranium Index",
-    image: globalxuranium,
-  },
-  {
-    name: "Global Atomic Corporation",
-    image: globalatomic,
-  },
-  {
-    name: "Kazatomprom",
-    image: kazatomprom,
-  },
-  {
-    name: "NexGen Energy Limited",
-    image: nexge,
-  },
-  {
-    name: "Paladin Energy Limited",
-    image: paladin,
-  },
-  {
-    name: "Sprott Junior Uranium Miners ETF",
-    image: sprottJUMETF,
-  },
-  {
-    name: "Sprott Physical Uranium Trust (SPUT)",
-    image: sprottPUT,
-  },
-  {
-    name: "Sprott Uranium Miners ETF",
-    image: sprottUMETF,
-  },
-  {
-    name: "Uranium Energy Corporation",
-    image: uec,
-  },
-  {
-    name: "Uranium Royalty Corp.",
-    image: uraniumroyaltycorp,
-  },
-  {
-    name: "Yellow Cake plc",
-    image: yellowcake,
-  },
-  {
-    name: "Peninsula Energy Limited",
-    image: peninsulaEnergyLimited,
-  },
-  {
-    name: "Ur-Energy Incorporated",
-    image: urEnergy,
-  },
-  {
-    name: "Alligator Energy Limited",
-    image: alligatorEnergy,
-  },
-  {
-    name: "GoviEx Uranium Inc",
-    image: goviex,
-  },
-  {
-    name: "Atomic Minerals Corp.",
-    image: atomicMineralsCorp,
-  },
+  { name: "Baselode Energy Corp.", image: baseload },
+  { name: "BHP", image: bhp },
+  { name: "Boss Energy Limited", image: bossenergy },
+  { name: "Cameco Corporation", image: cameco },
+  { name: "Deep Yellow Ltd", image: deepyellow },
+  { name: "Denison Mines Corporation", image: denisonmines },
+  { name: "Energy Fuels Incorporated", image: efenergy },
+  { name: "enCore Energy Corporation", image: encorelogo },
+  { name: "Fission Uranium Corporation", image: fissionuranium },
+  { name: "Global X Uranium Index", image: globalxuranium },
+  { name: "Global Atomic Corporation", image: globalatomic },
+  { name: "Kazatomprom", image: kazatomprom },
+  { name: "NexGen Energy Limited", image: nexge },
+  { name: "Paladin Energy Limited", image: paladin },
+  { name: "Sprott Junior Uranium Miners ETF", image: sprottJUMETF },
+  { name: "Sprott Physical Uranium Trust (SPUT)", image: sprottPUT },
+  { name: "Sprott Uranium Miners ETF", image: sprottUMETF },
+  { name: "Uranium Energy Corporation", image: uec },
+  { name: "Uranium Royalty Corp.", image: uraniumroyaltycorp },
+  { name: "Yellow Cake plc", image: yellowcake },
+  { name: "Peninsula Energy Limited", image: peninsulaEnergyLimited },
+  { name: "Ur-Energy Incorporated", image: urEnergy },
+  { name: "Alligator Energy Limited", image: alligatorEnergy },
+  { name: "GoviEx Uranium Inc", image: goviex },
+  { name: "Atomic Minerals Corp.", image: atomicMineralsCorp },
 ];
 
-const InvestmentsTopPerformers = ({ stocksData }) => {
-  console.log(stocksData); // Ensure to check the data in the console.
+const InvestmentsTopPerformers = () => {
+  const [stocksData, setStocksData] = useState([]);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchStocks = async () => {
+      try {
+        const response = await axios.get(
+          "https://web-production-d96b.up.railway.app/api/most-followed-stocks/"
+        );
+
+        const filteredStocks = response.data.filter(
+          (item) => item.stock_type === "most_followed"
+        );
+
+        setStocksData(filteredStocks);
+      } catch (err) {
+        console.error("Error fetching stock data:", err);
+        setError("Failed to fetch data. Please try again later.");
+      }
+    };
+
+    fetchStocks();
+  }, []);
 
   return (
     <div
@@ -139,92 +321,97 @@ const InvestmentsTopPerformers = ({ stocksData }) => {
         Most Followed Stocks
       </h2>
 
-      {/* Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-6 gap-2 md:gap-3 mt-4">
-        {stocksData?.length > 0 ? (
-          stocksData.map((stock, index) => (
-            <div
-              className="bg-white p-4 rounded-sm border border-date/10 flex flex-col items-center"
-              key={index}
-            >
-              {logos.map((logo, i) => {
-                if (logo.name === stock.name) {
-                  return (
-                    <img
-                      key={i}
-                      src={logo.image}
-                      alt={logo.name}
-                      className={`${
-                        stock.name === "Cameco Corporation"
-                          ? "h-9 scale-110"
-                          : "h-8"
-                      } ${
-                        stock.name === "enCore Energy Corporation"
-                          ? "h-8"
-                          : "h-7"
-                      } ${
-                        stock.name === "Boss Energy Limited"
-                          ? "h-7 scale-95"
-                          : "h-8"
-                      } ${
-                        stock.name === "Sprott Uranium Miners ETF"
-                          ? "h-8 scale-125"
-                          : "h-8"
-                      } ${
-                        stock.name === "Sprott Junior Uranium Miners ETF"
-                          ? "h-8 scale-110"
-                          : "h-8"
-                      } ${
-                        stock.name === "Sprott Physical Uranium Trust (SPUT)"
-                          ? "h-8 scale-110"
-                          : "h-8"
-                      } ${
-                        stock.name === "Global X Uranium Index"
-                          ? "h-9 scale-105"
-                          : "h-8"
-                      } ${
-                        stock.name === "Alligator Energy Limited"
-                          ? "h-8 scale-95"
-                          : "h-8"
-                      } ${
-                        stock.name === "Global Atomic Corporation"
-                          ? "h-8 scale-95"
-                          : "h-8"
-                      } mb-2`}
-                    />
-                  );
-                }
-                return null;
-              })}
+      {error ? (
+        <p className="text-red-500">{error}</p>
+      ) : (
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-6 gap-2 md:gap-3 mt-4">
+          {stocksData.length > 0 ? (
+            stocksData.map((stock, index) => (
+              <div
+                className="bg-white p-4 rounded-sm border border-date/10 flex flex-col items-center"
+                key={index}
+              >
+                {logos.map((logo, i) => {
+                  if (logo.name === stock.name) {
+                    return (
+                      <img
+                        key={i}
+                        src={logo.image}
+                        alt={logo.name}
+                        className={`${
+                          stock.name === "Cameco Corporation"
+                            ? "h-9 scale-110"
+                            : "h-8"
+                        } ${
+                          stock.name === "enCore Energy Corporation"
+                            ? "h-8"
+                            : "h-7"
+                        } ${
+                          stock.name === "Boss Energy Limited"
+                            ? "h-7 scale-95"
+                            : "h-8"
+                        } ${
+                          stock.name === "Sprott Uranium Miners ETF"
+                            ? "h-8 scale-125"
+                            : "h-8"
+                        } ${
+                          stock.name === "Sprott Junior Uranium Miners ETF"
+                            ? "h-8 scale-110"
+                            : "h-8"
+                        } ${
+                          stock.name === "Sprott Physical Uranium Trust (SPUT)"
+                            ? "h-8 scale-110"
+                            : "h-8"
+                        } ${
+                          stock.name === "Global X Uranium Index"
+                            ? "h-9 scale-105"
+                            : "h-8"
+                        } ${
+                          stock.name === "Alligator Energy Limited"
+                            ? "h-8 scale-95"
+                            : "h-8"
+                        } ${
+                          stock.name === "Global Atomic Corporation"
+                            ? "h-8 scale-95"
+                            : "h-8"
+                        } mb-2`}
+                      />
+                    );
+                  }
+                  return null;
+                })}
 
-              <div className="flex space-x-4 font-semibold text-[13px] md:text-[13.8px] mt-2 text-black1/90">
-                <span
-                  className={`inline-flex ${
-                    stock.current_price >= 0 ? "text-green" : "text-red-500"
-                  }`}
-                >
-                  $
-                  {stock.current_price ? stock.current_price.toFixed(2) : "N/A"}
-                </span>
-                <span
-                  className={`inline-flex ${
-                    stock.intraday_percentage >= 0
-                      ? "text-green"
-                      : "text-red-500"
-                  }`}
-                >
-                  {stock.intraday_percentage
-                    ? stock.intraday_percentage.toFixed(2)
-                    : "N/A"}
-                  %
-                </span>
+                <div className="flex space-x-4 font-semibold text-[13px] md:text-[13.8px] mt-2 text-black1/90">
+                  <span
+                    className={`inline-flex ${
+                      stock.current_price >= 0 ? "text-green" : "text-red-500"
+                    }`}
+                  >
+                    $
+                    {stock.current_price
+                      ? stock.current_price.toFixed(2)
+                      : "N/A"}
+                  </span>
+                  <span
+                    className={`inline-flex ${
+                      stock.intraday_percentage >= 0
+                        ? "text-green"
+                        : "text-red-500"
+                    }`}
+                  >
+                    {stock.intraday_percentage
+                      ? stock.intraday_percentage.toFixed(2)
+                      : "N/A"}
+                    %
+                  </span>
+                </div>
               </div>
-            </div>
-          ))
-        ) : (
-          <p className="text-white/50">No most-followed stocks available.</p>
-        )}
-      </div>
+            ))
+          ) : (
+            <p className="text-white/50">No most-followed stocks available.</p>
+          )}
+        </div>
+      )}
     </div>
   );
 };
