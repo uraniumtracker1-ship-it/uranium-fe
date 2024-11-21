@@ -71,6 +71,7 @@ import StockNewsDetailPageWithAds from "./pages/StockNewsDetailPageWithAds";
 import PressReleaseDetailPageWithAds from "./pages/PressReleaseDetailPageWithAds";
 import StockDetail from "./pages/StockDetail";
 import StockDetailNewsPage from "./pages/StockDetailNewsPage";
+import NotFound from "./pages/NotFound";
 
 const App = () => {
   useEffect(() => {
@@ -389,6 +390,7 @@ const App = () => {
               <Route path="/profile" element={<UserDashboard />} />
             </Route>
           </Route>
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
     </AuthProvider>

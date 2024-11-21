@@ -12,10 +12,12 @@ export default {
         green: "#25a66a",
         green2: "#1c7d50",
         lightgray: "#292929",
-        date: "#282828b9"
+        date: "#282828b9",
+      },
+      animation: {
+        "spin-slow": "spin 8s linear infinite",
       },
     },
   },
   plugins: [],
 };
-
