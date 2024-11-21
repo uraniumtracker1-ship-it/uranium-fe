@@ -43,7 +43,7 @@ const StockMarquee = ({ homeData }) => {
         gradientWidth={gradientWidth} // Responsive gradient width
       >
         {homeData.map((stock, index) => {
-          const { symbols, current_price, chnage_1d } = stock;
+          const { symbols, current_price, chnage_1d, country_name } = stock;
 
           // Ensure current_price is a number; if not, default to 0 or handle accordingly
           const cprice =
@@ -56,6 +56,7 @@ const StockMarquee = ({ homeData }) => {
 
           return (
             <span key={index} className="ml-12 font-semibold text-[13px]">
+             {/* <span>{country_name}</span> */}
               {symbols} ${cprice.toFixed(2)}
               <span className={`${changeColor} font-semibold text-[13px]`}>
                 {chnage_1d >= 0

@@ -129,7 +129,7 @@ export const HomeProvider = ({ children }) => {
 
         await Promise.all([
           fetchAPI("uranium-prices/", setPricesData),
-          fetchAPI("uranium-stocks/latest/", setUraniumStocksLatestData),
+          fetchAPI("uranium-stocks/line/", setUraniumStocksLatestData),
         ]);
 
         setLoading(false);
