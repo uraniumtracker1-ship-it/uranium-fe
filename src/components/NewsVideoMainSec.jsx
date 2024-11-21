@@ -9,7 +9,7 @@ const NewsVideoMainSec = ({ filters, newsVideoData }) => {
     (video) => video.video_category === "Featured"
   );
   const companyVideos = newsVideoData.filter(
-    (video) => video.video_category === "Uranium Company videos"
+    (video) => video.video_category === "Company videos"
   );
   const podcastVideos = newsVideoData.filter(
     (video) => video.video_category === "Podcasts"
@@ -24,7 +24,7 @@ const NewsVideoMainSec = ({ filters, newsVideoData }) => {
       {filters === "all" && (
         <>
           <NewsVideoFeatured videos={featuredVideos} />
-          <NewsVideoCompanyNews />
+          <NewsVideoCompanyNews videos={companyVideos} />
           <NewsVideoPodcasts videos={podcastVideos} />
           <NewsVideoEducation videos={educationVideos} />
         </>
@@ -32,7 +32,7 @@ const NewsVideoMainSec = ({ filters, newsVideoData }) => {
 
       {/* Conditionally render the category-specific videos based on the selected tab */}
       {filters === "featured" && <NewsVideoFeatured videos={featuredVideos} />}
-      {filters === "company" && <NewsVideoCompanyNews />}
+      {filters === "company" && <NewsVideoCompanyNews videos={companyVideos} />}
       {filters === "podcasts" && <NewsVideoPodcasts videos={podcastVideos} />}
       {filters === "education" && (
         <NewsVideoEducation videos={educationVideos} />
