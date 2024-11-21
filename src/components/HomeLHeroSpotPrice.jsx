@@ -1,0 +1,98 @@
+import React, { useState, useEffect } from "react";
+import logo from "../assets/logodark.png";
+
+const HomeLHeroSpotPrice = () => {
+  const [uraniumPrice, setUraniumPrice] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchUraniumPrice = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch(
+          "https://web-production-d96b.up.railway.app/api/live-uranium-prices/"
+        );
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+        const data = await response.json();
+        console.log("Fetched data:", data); // Log the fetched data to verify the response structure
+
+        // Validate the data
+        if (!data || !Array.isArray(data) || data.length === 0) {
+          setError("No data available.");
+          return;
+        }
+        setUraniumPrice(data);
+      } catch (err) {
+        console.error("Error fetching uranium price:", err);
+        setError("Unable to load uranium price.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUraniumPrice();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="text-start my-3 text-xs ">
+        <p>Loading live uranium price...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="text-center text-red-500">
+        <p>{error}</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="text-center my-7 mb-8">
+      <div className=" py-1 w-full md:w-[65%] ">
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
+          <h3 className="text-sm md:text-lg font-bold text-white">
+            Uranium Spot Price :
+          </h3>
+          <ul className="flex flex-wrap items-center gap-2 text-xs md:text-sm font-semibold text-lime1">
+            <li className="w-fit">
+              {uraniumPrice && uraniumPrice.length > 0 ? (
+                <div className="flex gap-x-2 items-center bg-white text-black1 p-1 px-3 text-[13px] rounded-xl w-fit">
+                  <span>Last: </span> <p>${uraniumPrice[0].last_price}</p>
+                </div>
+              ) : (
+                <p>No Data</p>
+              )}
+            </li>
+            <li className="w-fit">
+              {uraniumPrice && uraniumPrice.length > 0 ? (
+                <div className="flex gap-x-2 items-center bg-white text-black1 p-1 px-3 text-[13px] rounded-xl w-fit">
+                  <span>Change: </span> <p>{uraniumPrice[0].price_change}</p>
+                </div>
+              ) : (
+                <p>No Data</p>
+              )}
+            </li>
+            <li className="w-fit">
+              {uraniumPrice && uraniumPrice.length > 0 ? (
+                <div className="flex gap-x-2 items-center bg-white text-black1 p-1 px-3 text-[13px] rounded-xl w-fit">
+                  <span>%Change: </span>{" "}
+                  <p>{uraniumPrice[0].percentage_change}</p>
+                </div>
+              ) : (
+                <p>No Data</p>
+              )}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default HomeLHeroSpotPrice;

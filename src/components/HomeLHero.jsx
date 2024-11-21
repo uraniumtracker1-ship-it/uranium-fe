@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import herovdo from "../assets/heroo.mp4";
 import Button from "./Button";
+import HomeLHeroSpotPrice from "./HomeLHeroSpotPrice";
 
 const HomeLHero = ({ homeData }) => {
   // Create separate refs for each element
@@ -104,14 +105,17 @@ const HomeLHero = ({ homeData }) => {
           </span>
         </h1>
 
-        <p
+        {/* <p
           ref={paragraphRef}
           className="w-full md:w-[93%] mt-4 font-normal text-white/70 text-[16px] mb-7"
         >
           Our expert analyses and real-time insights will empower you to
           navigate market fluctuations, identify emerging trends, and capitalize
           on new opportunities.
-        </p>
+        </p> */}
+        <div className="" ref={paragraphRef}>
+          <HomeLHeroSpotPrice />
+        </div>
 
         {/* <div
           ref={flexRef}
