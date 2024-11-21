@@ -70,6 +70,7 @@ import NewsPageWithAds from "./pages/NewspageWithAds";
 import StockNewsDetailPageWithAds from "./pages/StockNewsDetailPageWithAds";
 import PressReleaseDetailPageWithAds from "./pages/PressReleaseDetailPageWithAds";
 import StockDetail from "./pages/StockDetail";
+import StockDetailNewsPage from "./pages/StockDetailNewsPage";
 
 const App = () => {
   useEffect(() => {
@@ -375,6 +376,10 @@ const App = () => {
             />
             <Route path="/forum" element={<Forum />} />
             <Route path="/forum/category/:id" element={<ForumCategory />} />
+            <Route
+              path="/stock-details-news/:id"
+              element={<StockDetailNewsPage />}
+            />
           </Route>
 
           {/* to persist login when user hard refreshes */}
