@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import NotFoundIcon from "../components/NotFoundIcon";
 
 const NotFound = () => {
@@ -22,12 +22,12 @@ const NotFound = () => {
       </p>
 
       {/* Call to Action */}
-      <Link
-        to="/"
+      <button
+        onClick={() => navigate(-1)}
         className="mt-6 px-4 py-2 sm:px-6 sm:py-2 bg-green text-white font-semibold hover:bg-green2 text-sm sm:text-lg rounded-lg shadow-lg transition duration-300"
       >
-        Go Home
-      </Link>
+        Go Back
+      </button>
     </div>
   );
 };
