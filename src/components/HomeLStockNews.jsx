@@ -77,7 +77,7 @@ const NewsStockNews = () => {
         {/* Featured News on the left, spanning 4 columns */}
         <div className="col-span-4">
           {newsData[0] && (
-            <div className="overflow-hidden hover:underline">
+            <div className="overflow-hidden group">
               <Link to={`/news/stocknews/${newsData[0].id}`}>
                 <img
                   src={newsData[0].image_url || noimg}
@@ -85,7 +85,11 @@ const NewsStockNews = () => {
                   className="w-full h-[300px] object-cover rounded-md"
                 />
                 <div className="pt-4">
-                  <h3 className="text-[18px] font-medium leading-tight mb-2 frank hover:underline">
+                  <p className="w-fit bg-green text-[11px] rounded-sm text-white px-2 py-1 mb-2">
+                    {newsData[0].ticker}
+                  </p>
+
+                  <h3 className="text-[18px] font-medium leading-tight mb-2 frank group-hover:underline">
                     {newsData[0].title}
                   </h3>
                   <div className="text-[14px] text-black1/60 space-x-2 frank">
@@ -100,15 +104,18 @@ const NewsStockNews = () => {
         </div>
 
         {/* Vertical List of Smaller News on the right, spanning 4 columns */}
-        <div className="col-span-4 space-y-6">
+        <div className="col-span-4 space-y-3">
           {newsData.slice(1, 5).map((newsItem) => (
             <div
               key={newsItem.id}
-              className="flex items-center overflow-hidden hover:underline"
+              className="flex items-center overflow-hidden group "
             >
               <Link to={`/news/stocknews/${newsItem.id}`} className="flex">
                 <div>
-                  <h3 className="text-[15px] leading-tight mb-1 frank font-medium">
+                  <p className="w-fit bg-green text-[11px] rounded-sm text-white px-2 py-1 mb-2">
+                    {newsItem.ticker}
+                  </p>
+                  <h3 className="text-[15px] leading-tight mb-1 frank font-medium group-hover:underline">
                     {newsItem.title.length > 90
                       ? `${newsItem.title.slice(0, 90)}...`
                       : newsItem.title}
