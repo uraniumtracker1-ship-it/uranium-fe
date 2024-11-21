@@ -17,7 +17,8 @@ const Footer2 = () => {
 
         {/* Contact Email */}
         <div className="flex flex-wrap justify-center items-center space-x-2 text-sm md:text-base">
-          <MdEmail className="text-lg md:text-xl" /> {/* Icon size adjusts with screen */}
+          <MdEmail className="text-lg md:text-xl" />{" "}
+          {/* Icon size adjusts with screen */}
           <span>info@Uraniumtracker.com</span>
         </div>
 
