@@ -394,13 +394,11 @@ const InvestmentsTopPerformers = () => {
                   </span>
                   <span
                     className={`inline-flex ${
-                      stock.intraday_percentage >= 0
-                        ? "text-green"
-                        : "text-red-500"
+                      stock.intraday_change >= 0 ? "text-green" : "text-red-500"
                     }`}
                   >
-                    {stock.intraday_percentage
-                      ? stock.intraday_percentage.toFixed(2)
+                    {stock.intraday_change
+                      ? stock.intraday_change.toFixed(2)
                       : "N/A"}
                     %
                   </span>
@@ -408,7 +406,7 @@ const InvestmentsTopPerformers = () => {
               </div>
             ))
           ) : (
-            <p className="text-white/50">No most-followed stocks available.</p>
+            <p className="text-lightgray">No most-followed stocks available.</p>
           )}
         </div>
       )}
