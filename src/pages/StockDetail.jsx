@@ -451,6 +451,251 @@
 
 // export default StockDetail;
 
+// import React, { useEffect, useState } from "react";
+// import { useParams, useNavigate } from "react-router-dom";
+// import useAxiosPrivate from "../hooks/useAxiosPrivate";
+// import StockDetailNewsSec from "../components/StockDetailNewsSec";
+// import StockDetailNewsVideoSec from "../components/StockDetailNewsVideoSec";
+// import Footer from "../components/Footer";
+// import StockDetailChart from "../components/StockDetailChart";
+// import MostFollowed from "../components/StockDetailMostFollowed";
+// import StockDetailSidebarVideo from "../components/StockDetailSidebarVideo";
+// import Navbar from "../components/Navbar";
+// import Loader from "../components/Loader";
+// import HomeLAdvertis from "../components/HomeLAdvertis";
+
+// const formatNumber = (value) => {
+//   if (value >= 1e9) {
+//     return (value / 1e9).toFixed(2) + "B";
+//   } else if (value >= 1e6) {
+//     return (value / 1e6).toFixed(2) + "M";
+//   } else if (value >= 1e3) {
+//     return (value / 1e3).toFixed(2) + "K";
+//   }
+//   return value.toString();
+// };
+
+// const StockDetail = () => {
+//   const { stockTicker } = useParams();
+//   const navigate = useNavigate();
+//   const axiosPrivate = useAxiosPrivate();
+//   const [data, setData] = useState(null);
+//   const [loading, setLoading] = useState(true);
+//   const [isFollowed, setIsFollowed] = useState(false);
+//   const [followedStockId, setFollowedStockId] = useState(null);
+
+//   const followApiUrl =
+//     "https://web-production-d96b.up.railway.app/api/followed-stocks/";
+
+//   useEffect(() => {
+//     const fetchData = async () => {
+//       try {
+//         const response = await fetch(
+//           `https://web-production-d96b.up.railway.app/api/stock-details/${stockTicker}/`
+//         );
+//         const result = await response.json();
+//         setData(result);
+//       } catch (error) {
+//         console.error("Error fetching data:", error);
+//       } finally {
+//         setLoading(false);
+//       }
+//     };
+
+//     fetchData();
+//   }, [stockTicker]);
+
+//   useEffect(() => {
+//     const checkFollowStatus = async () => {
+//       try {
+//         const response = await axiosPrivate.get(followApiUrl);
+//         const followedStock = response.data.find(
+//           (stock) => stock.stock_ticker === stockTicker
+//         );
+//         setIsFollowed(!!followedStock);
+//         if (followedStock) {
+//           setFollowedStockId(followedStock.id);
+//         }
+//       } catch (error) {
+//         if (error?.response?.status === 401) {
+//           setIsFollowed(false);
+//           setFollowedStockId(null);
+//         } else {
+//           console.error("Error checking follow status:", error);
+//         }
+//       }
+//     };
+
+//     checkFollowStatus();
+//   }, [stockTicker, axiosPrivate]);
+
+//   const handleFollowToggle = async () => {
+//     try {
+//       const response = await axiosPrivate.get(followApiUrl);
+
+//       if (!response.data) {
+//         navigate("/login");
+//         return;
+//       }
+
+//       if (isFollowed) {
+//         await axiosPrivate.delete(`${followApiUrl}${followedStockId}/`);
+//         setIsFollowed(false);
+//         setFollowedStockId(null);
+//       } else {
+//         const response = await axiosPrivate.post(followApiUrl, {
+//           stock_ticker: stockTicker,
+//         });
+//         setIsFollowed(true);
+//         setFollowedStockId(response.data.id);
+//       }
+//     } catch (error) {
+//       if (error?.response?.status === 401) {
+//         navigate("/login");
+//       } else {
+//         console.error("Error toggling follow status:", error);
+//       }
+//     }
+//   };
+
+//   if (loading) {
+//     return (
+//       <div>
+//         <Loader />
+//       </div>
+//     );
+//   }
+
+//   if (!data) {
+//     return <div>Error loading data or no data available</div>;
+//   }
+
+//   return (
+//     <div>
+//       <Navbar />
+//       <div className="flex flex-col md:flex-row justify-between px-2 md:px-12 my-10 pb-20 mt-[6.5rem]">
+//         <div className="w-full md:w-[75%] flex flex-col gap-y-8 border border-gray-200 rounded-md p-6">
+//           <div className="flex flex-col gap-y-2">
+//             <p className="text-[12.5px] text-date">
+//               {data.stock_detail.stock_exchange} ·{" "}
+//               {data.stock_detail.stock_country}
+//             </p>
+//             <div className="flex items-center gap-x-4 border-b border-black1/10 pb-2">
+//               <h1 className="text-2xl font-semibold text-black1/90">
+//                 {data.stock_chart.stock_data.company_info.name} (
+//                 {data.stock_chart.stock_data.symbol})
+//               </h1>
+//               <button
+//                 onClick={handleFollowToggle}
+//                 className={`px-3 py-1 rounded-md text-sm font-medium ${
+//                   isFollowed
+//                     ? "bg-green hover:bg-green2 text-white"
+//                     : "bg-gray-200 hover:bg-gray-300 text-gray-700"
+//                 }`}
+//               >
+//                 {isFollowed ? "Following" : "Follow"}
+//               </button>
+//             </div>
+//             <a
+//               href={data.stock_chart.stock_data.company_info.website}
+//               className="text-blue-600 hover:underline border-b border-black1/20 pb-2"
+//             >
+//               {data.stock_chart.stock_data.company_info.website}
+//             </a>
+//           </div>
+
+//           <div className="flex justify-between items-center border-date/20 pb-7 border-b">
+//             <div className="flex items-center gap-x-4">
+//               <span className="text-6xl font-extrabold text-green">
+//                 $
+//                 {data.stock_chart.stock_data.current_trading_info.current_price}
+//               </span>
+//               <div className="flex flex-col items-center gap-x-2 text-green-600 font-light text-green"></div>
+//             </div>
+
+//             <div className="flex gap-x-14">
+//               <div className="flex gap-x-12">
+//                 <ul className="flex flex-col text-start text-[13px] text-date">
+//                   <li>Volume</li>
+//                   <li>Open</li>
+//                   <li>PE Ratio</li>
+//                 </ul>
+
+//                 <ul className="flex flex-col text-end text-[13px] text-lightgray">
+//                   <li>
+//                     {formatNumber(
+//                       data.stock_chart.stock_data.current_trading_info.volume
+//                     )}
+//                   </li>
+//                   <li>
+//                     ${data.stock_chart.stock_data.daily_trading_data[0].open}
+//                   </li>
+//                   <li>
+//                     {data.stock_chart.stock_data.current_trading_info.volume}
+//                   </li>
+//                 </ul>
+//               </div>
+
+//               <div className="flex gap-x-12">
+//                 <ul className="flex flex-col text-start text-[13px] text-date">
+//                   <li>Day High</li>
+//                   <li>Day Low</li>
+//                   <li>Market Cap</li>
+//                 </ul>
+
+//                 <ul className="flex flex-col text-end text-[13px] text-lightgray">
+//                   <li>
+//                     ${data.stock_chart.stock_data.daily_trading_data[0].high}
+//                   </li>
+//                   <li>
+//                     ${data.stock_chart.stock_data.daily_trading_data[0].low}
+//                   </li>
+//                   <li>
+//                     {formatNumber(
+//                       data.stock_chart.stock_data.current_trading_info
+//                         .market_cap
+//                     )}
+//                   </li>
+//                 </ul>
+//               </div>
+//             </div>
+//           </div>
+
+//           <div className="my-10">
+//             <StockDetailChart data={data} />
+//           </div>
+
+//           <div className="mt-10">
+//             <StockDetailNewsSec data={data} />
+//           </div>
+
+//           <div className="my-10">
+//             <StockDetailNewsVideoSec data={data} />
+//           </div>
+//         </div>
+
+//         <div className="w-full md:w-[23%] flex flex-col gap-y-[2rem]">
+//           <div className="-mt-4">
+//             <HomeLAdvertis />
+//           </div>
+//           <StockDetailSidebarVideo data={data} />
+
+//           <div className="p-2 border border-date/20">
+//             <h2 className="text-[0.9rem] font-bold text-black1/80 border-b pb-2 mb-6">
+//               Most Followed Stocks
+//             </h2>
+//             <MostFollowed />
+//           </div>
+//         </div>
+//       </div>
+
+//       <Footer />
+//     </div>
+//   );
+// };
+
+// export default StockDetail;
+
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
@@ -481,6 +726,7 @@ const StockDetail = () => {
   const axiosPrivate = useAxiosPrivate();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const [isFollowed, setIsFollowed] = useState(false);
   const [followedStockId, setFollowedStockId] = useState(null);
 
@@ -493,10 +739,15 @@ const StockDetail = () => {
         const response = await fetch(
           `https://web-production-d96b.up.railway.app/api/stock-details/${stockTicker}/`
         );
+        if (!response.ok) {
+          throw new Error("Stock data not found");
+        }
         const result = await response.json();
         setData(result);
+        setError(false);
       } catch (error) {
         console.error("Error fetching data:", error);
+        setError(true);
       } finally {
         setLoading(false);
       }
@@ -560,14 +811,35 @@ const StockDetail = () => {
 
   if (loading) {
     return (
-      <div>
+      <div className="min-h-screen flex items-center justify-center">
         <Loader />
       </div>
     );
   }
 
-  if (!data) {
-    return <div>Error loading data or no data available</div>;
+  if (error || !data) {
+    return (
+      <div>
+        <Navbar />
+        <div className="min-h-screen flex flex-col items-center justify-center gap-4 px-4">
+          <div className="text-center">
+            <h2 className="text-2xl font-semibold text-gray-800 mb-2">
+              Stock Not Found
+            </h2>
+            <p className="text-gray-600">
+              We couldn't find any data for the stock ticker "{stockTicker}"
+            </p>
+          </div>
+          <button
+            onClick={() => navigate(-1)}
+            className="px-4 py-2 bg-green text-white rounded-md hover:bg-green2 transition-colors"
+          >
+            Go Back
+          </button>
+        </div>
+        <Footer />
+      </div>
+    );
   }
 
   return (
@@ -688,7 +960,6 @@ const StockDetail = () => {
           </div>
         </div>
       </div>
-
       <Footer />
     </div>
   );

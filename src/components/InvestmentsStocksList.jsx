@@ -4,13 +4,19 @@ import Pagination from "./InvestmentsStockListPagination";
 import StockFilters from "./InvestmentsStocksTableFilters";
 import InvestmentsStocksTable from "./InvestmentsStocksTable";
 import useStockFilterHandlers from "./StockFilterHandlers";
-
+import useAxiosPrivate from "../hooks/useAxiosPrivate"; // Import useAxiosPrivate
 const PAGE_SIZE = 15;
 
+const followApiUrl =
+  "https://web-production-d96b.up.railway.app/api/followed-stocks/";
+
 const InvestmentsStocksList = () => {
+  const axiosPrivate = useAxiosPrivate();
   const [stocksInvestmentsTable, setStocksInvestmentsTable] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [followedStocks, setFollowedStocks] = useState([]);
+  const [wishlistLoading, setWishlistLoading] = useState(true);
 
   const {
     filteredByAllCriteria,
@@ -65,8 +71,45 @@ const InvestmentsStocksList = () => {
     }
   };
 
+  // Fetch followed stocks
+  const fetchFollowedStocks = async () => {
+    try {
+      const response = await axiosPrivate.get(followApiUrl);
+      setFollowedStocks(response.data);
+      setWishlistLoading(false);
+    } catch (err) {
+      console.error("Error fetching followed stocks:", err);
+      setWishlistLoading(false);
+    }
+  };
+
+  // Handle follow/unfollow
+  const handleFollowToggle = async (stockTicker) => {
+    try {
+      if (followedStocks.some((stock) => stock.stock_ticker === stockTicker)) {
+        // Unfollow
+        const stockToUnfollow = followedStocks.find(
+          (stock) => stock.stock_ticker === stockTicker
+        );
+        await axiosPrivate.delete(`${followApiUrl}${stockToUnfollow.id}/`);
+        setFollowedStocks((prev) =>
+          prev.filter((stock) => stock.stock_ticker !== stockTicker)
+        );
+      } else {
+        // Follow
+        const response = await axiosPrivate.post(followApiUrl, {
+          stock_ticker: stockTicker,
+        });
+        setFollowedStocks((prev) => [...prev, response.data]);
+      }
+    } catch (err) {
+      console.error("Error toggling follow status:", err);
+    }
+  };
+
   useEffect(() => {
     fetchStocksData();
+    fetchFollowedStocks();
   }, []);
 
   if (loading) {
@@ -74,7 +117,9 @@ const InvestmentsStocksList = () => {
   }
 
   if (error) {
-    return <div className="text-black1">Error fetching data: {error.message}</div>;
+    return (
+      <div className="text-black1">Error fetching data: {error.message}</div>
+    );
   }
 
   return (
@@ -116,6 +161,8 @@ const InvestmentsStocksList = () => {
           <InvestmentsStocksTable
             displayedData={displayedData}
             getColorClass={getColorClass}
+            followedStocks={followedStocks}
+            handleFollowToggle={handleFollowToggle}
           />
 
           <Pagination
