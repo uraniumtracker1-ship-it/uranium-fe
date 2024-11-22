@@ -383,13 +383,14 @@ const App = () => {
             />
           </Route>
 
-          {/* to persist login when user hard refreshes */}
+          {/* Protected Routes Wrapper */}
           <Route element={<PersistLogin />}>
-            {/* Protected Routes */}
             <Route element={<RequireAuth />}>
               <Route path="/profile" element={<UserDashboard />} />
+              {/* Add any other protected routes here */}
             </Route>
           </Route>
+
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
