@@ -30,8 +30,9 @@ import HomeLAdBSD2 from "../components/HomeLAdBSD2";
 import HomeLUraniumChart from "../components/HomeLUraniumChart";
 import HomeLiveUraniumPrice from "../components/HomeLiveUraniumPrice";
 import HomeLUraniumPriceChart from "../components/HomeLUraniumPriceChart";
-import Data1UraniumSpotPrice from "../components/Data1UraniumSpotPrice"
+import Data1UraniumSpotPrice from "../components/Data1UraniumSpotPrice";
 import HomeLUraniumSpotPrice from "../components/HomeLUraniumSpotPrice";
+import HomeLArticleCarousel from "../components/HomeLArticleCarousel";
 
 const HomeLight = () => {
   const { pricesData, uraniumStocksLatestData, loading, error } =
@@ -55,7 +56,7 @@ const HomeLight = () => {
             Uranium Price Chart
           </h2>
           {/* <HomeLUraniumPriceChart /> */}
-          <HomeLUraniumSpotPrice/>
+          <HomeLUraniumSpotPrice />
         </div>
 
         <div>
@@ -160,10 +161,14 @@ const HomeLight = () => {
           <HomeLNewsCardCarousel />
         </div>
         <HomeLUraniumTrackerDashboard />
+        {/* carousel  */}
+        <div className="mt-24">
+          <HomeLArticleCarousel />
+        </div>
       </div>
 
       {/* footer  */}
-      <div className="mt-28">
+      <div className="mt-24">
         <Footer />
       </div>
     </div>
