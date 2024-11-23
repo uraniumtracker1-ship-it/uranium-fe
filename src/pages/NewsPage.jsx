@@ -294,6 +294,9 @@ const NewsPage = ({ onIdAvailable }) => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    if (id) {
+      onIdAvailable?.(id); // Pass the news ID to the parent component
+    }
     const fetchNewsItems = async () => {
       try {
         const response = await fetch(
