@@ -69,23 +69,23 @@ const Navbar = () => {
     });
   };
 
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (
-        menuRef.current &&
-        !menuRef.current.contains(event.target) &&
-        !menuToggleRef.current.contains(event.target)
-      ) {
-        setIsMenuOpen(false);
-        menuRef.current.classList.add("hidden");
-      }
-    };
+  // useEffect(() => {
+  //   const handleClickOutside = (event) => {
+  //     if (
+  //       menuRef.current &&
+  //       !menuRef.current.contains(event.target) &&
+  //       !menuToggleRef.current.contains(event.target)
+  //     ) {
+  //       setIsMenuOpen(false);
+  //       menuRef.current.classList.add("hidden");
+  //     }
+  //   };
 
-    document.addEventListener("click", handleClickOutside);
-    return () => {
-      document.removeEventListener("click", handleClickOutside);
-    };
-  }, []);
+  //   document.addEventListener("click", handleClickOutside);
+  //   return () => {
+  //     document.removeEventListener("click", handleClickOutside);
+  //   };
+  // }, []);
 
   // useEffect(() => {
   //   const handleResize = () => {
