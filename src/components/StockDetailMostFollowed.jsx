@@ -47,7 +47,7 @@ const MostFollowed = () => {
               $
               {stock.current_price !== null
                 ? stock.current_price.toFixed(2)
-                : "N/A"}
+                : "0.0"}
             </span>
             <span
               className={`block text-xs ${
@@ -56,7 +56,7 @@ const MostFollowed = () => {
             >
               {stock.intraday_change !== null
                 ? `${stock.intraday_change.toFixed(2)}%`
-                : "N/A"}
+                : "0.00%"}
             </span>
           </div>
         </div>
