@@ -26,6 +26,8 @@ const HomeLAdBSD1 = () => {
           {/* Button Section */}
           <a
             href="https://www.buysidedigest.com/bsd/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-4 bg- border border-white transition-all duration-200 hover:bg-white hover:text-[#0D3E6F] text-white px-4 py-[6px] font-normal text-sm rounded"
           >
             Learn More
