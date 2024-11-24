@@ -78,7 +78,7 @@ const HomeLPressRelease = () => {
         <div className="col-span-4">
           {pressReleases[0] && (
             <div className="overflow-hidden group">
-              <Link to={`news/press-release/${pressReleases[0].id}`}>
+              <Link to={`/news/press-release/${pressReleases[0].id}`}>
                 <img
                   src={pressReleases[0].thumbnail || noimg}
                   alt={pressReleases[0].title}
@@ -117,7 +117,7 @@ const HomeLPressRelease = () => {
               key={release.id}
               className="flex items-center overflow-hidden group"
             >
-              <Link to={`news/press-release/${release.id}`} className="flex">
+              <Link to={`/news/press-release/${release.id}`} className="flex">
                 <div className="">
                   <div className="mb-2">
                     <div className="flex flex-wrap gap-x-3 ">
