@@ -125,92 +125,98 @@ const HomeLArticleCarousel = () => {
   };
 
   return (
-    <div className="w-full max-w-[57rem] px-6 sm:px-8 lg:px-10 mx-auto bg-gradient-to-b md:bg-gradient-to-r from-green/20 via-slate-100/40 to-white p-6 lg:p-8 pb-16 mt-6 sm:mt-12">
-      {/* Main container */}
-      <div className="relative min-h-[200px]">
-        {/* Slides */}
-        <div className="relative overflow-hidden">
-          {carouselData.map((slide, index) => (
-            <div
-              key={index}
-              className={`transition-all duration-500 ease-in-out ${
-                index === currentSlide ? "opacity-100" : "opacity-0"
-              } ${
-                index === currentSlide ? "relative" : "absolute top-0 left-0"
-              }`}
-            >
-              <Link
-                to={slide.link}
-                target="_blank"
-                className="flex flex-col sm:flex-row gap-4 sm:gap-8 items-start pt-3"
+    <div className=" mt-6 sm:mt-12">
+      <h1 className="text-[1.4rem] md:text-[1.7rem] font-bold frank text-center">
+        A Worldwide Shift to Nuclear
+      </h1>
+      <div className="w-[30%] md:w-[16%] h-[3px] bg-green mt-[6px] rounded-lg mx-auto"></div>
+      <div className="w-full max-w-[57rem] px-6 sm:px-8 lg:px-10 mx-auto bg-gradient-to-b md:bg-gradient-to-r from-green/20 via-slate-100/40 to-white p-6 lg:p-8 pb-16 mt-7">
+        {/* Main container */}
+        <div className="relative min-h-[200px]">
+          {/* Slides */}
+          <div className="relative overflow-hidden">
+            {carouselData.map((slide, index) => (
+              <div
+                key={index}
+                className={`transition-all duration-500 ease-in-out ${
+                  index === currentSlide ? "opacity-100" : "opacity-0"
+                } ${
+                  index === currentSlide ? "relative" : "absolute top-0 left-0"
+                }`}
               >
-                {/* Text content */}
-                <div className="flex-1">
-                  {slide.link ? (
-                    <a
-                      href={slide.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xl sm:text-3xl pr-4 font-bold frank text-black1/90 mb-2 sm:mb-4"
-                    >
-                      {slide.title}
-                    </a>
-                  ) : (
-                    <p className="text-xl sm:text-3xl pr-4 font-bold frank text-black1/90 mb-2 sm:mb-4">
-                      {slide.title}
-                    </p>
-                  )}
-                  {/* Optional description */}
-                  {slide.date && (
-                    <p className="text-sm sm:text-date text-gray-600 mt-1 sm:mt-2">
-                      {slide.date}
-                    </p>
-                  )}
-                  {/* Counter */}
-                  <div className="text-xs sm:text-sm text-gray-600 mt-4">
-                    {currentSlide + 1} / {carouselData.length}
-                  </div>
-                </div>
-
-                {/* Image */}
-                <div
-                  className={` w-40 h-24 sm:w-60 sm:h-36 lg:w-80 lg:h-48 flex-shrink-0 ${
-                    slide.image === china
-                      ? "scale-x-125 scale-[1.3]"
-                      : "scale-110"
-                  } ${slide.image === sweden ? "scale-[1.1]" : "scale-110"} ${
-                    slide.image === swiss ? "scale-[0.9]" : "scale-110"
-                  } ${slide.image === italy ? "scale-[1.1]" : "scale-110"} ${
-                    slide.image === taiwan ? "scale-[0.9]" : "scale-110"
-                  }`}
+                <Link
+                  to={slide.link}
+                  target="_blank"
+                  className="flex flex-col sm:flex-row gap-4 sm:gap-8 items-start pt-3"
                 >
-                  <img
-                    src={slide.image}
-                    alt={slide.title}
-                    className="w-full h-full object-cover rounded"
-                  />
-                </div>
-              </Link>
-            </div>
-          ))}
-        </div>
+                  {/* Text content */}
+                  <div className="flex-1">
+                    {slide.link ? (
+                      <a
+                        href={slide.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xl sm:text-[1.7rem] pr-4 font-bold frank text-black1/90 mb-2 sm:mb-4"
+                      >
+                        {slide.title}
+                      </a>
+                    ) : (
+                      <p className="text-xl sm:text-[1.7rem] pr-4 font-bold frank text-black1/90 mb-2 sm:mb-4">
+                        {slide.title}
+                      </p>
+                    )}
+                    {/* Optional description */}
+                    {slide.date && (
+                      <p className="text-sm sm:text-date text-gray-600 mt-1 sm:mt-2">
+                        {slide.date}
+                      </p>
+                    )}
+                    {/* Counter */}
+                    <div className="text-xs sm:text-sm text-gray-600 mt-4">
+                      {currentSlide + 1} / {carouselData.length}
+                    </div>
+                  </div>
 
-        {/* Navigation arrows */}
-        <div className="absolute -bottom-8 sm:-bottom-12 right-0 flex gap-2">
-          <button
-            onClick={handlePrevSlide}
-            className="p-2 hover:bg-gray-100 bg-green/20 rounded-full transition-colors"
-            aria-label="Previous slide"
-          >
-            <MdArrowBack className="w-4 h-4 text-gray-600" />
-          </button>
-          <button
-            onClick={handleNextSlide}
-            className="p-2 hover:bg-gray-100 bg-green/20 rounded-full transition-colors"
-            aria-label="Next slide"
-          >
-            <MdArrowForward className="w-4 h-4 text-gray-600" />
-          </button>
+                  {/* Image */}
+                  <div
+                    className={` w-40 h-24 sm:w-60 sm:h-36 lg:w-80 lg:h-48 flex-shrink-0 ${
+                      slide.image === china
+                        ? "scale-x-125 scale-[1.3]"
+                        : "scale-110"
+                    } ${slide.image === sweden ? "scale-[1.1]" : "scale-110"} ${
+                      slide.image === swiss ? "scale-[0.9]" : "scale-110"
+                    } ${slide.image === italy ? "scale-[1.1]" : "scale-110"} ${
+                      slide.image === taiwan ? "scale-[0.9]" : "scale-110"
+                    }`}
+                  >
+                    <img
+                      src={slide.image}
+                      alt={slide.title}
+                      className="w-full h-full object-cover rounded"
+                    />
+                  </div>
+                </Link>
+              </div>
+            ))}
+          </div>
+
+          {/* Navigation arrows */}
+          <div className="absolute -bottom-8 sm:-bottom-12 right-0 flex gap-2">
+            <button
+              onClick={handlePrevSlide}
+              className="p-2 hover:bg-gray-100 bg-green/20 rounded-full transition-colors"
+              aria-label="Previous slide"
+            >
+              <MdArrowBack className="w-4 h-4 text-gray-600" />
+            </button>
+            <button
+              onClick={handleNextSlide}
+              className="p-2 hover:bg-gray-100 bg-green/20 rounded-full transition-colors"
+              aria-label="Next slide"
+            >
+              <MdArrowForward className="w-4 h-4 text-gray-600" />
+            </button>
+          </div>
         </div>
       </div>
     </div>
