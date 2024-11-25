@@ -358,12 +358,13 @@
 
 // ==================================================================================================================================================New chart from scratch ===============================================================================================================
 
+
 import React, { useState, useMemo } from "react";
 import Chart from "react-apexcharts";
 import { uranium_price } from "../uranium_price2";
 
 const HomeLUraniumSpotPrice = () => {
-  const [selectedRange, setSelectedRange] = useState("all");
+  const [selectedRange, setSelectedRange] = useState("1y"); // Default to 1Y
 
   // Prepare chart data with explicit date parsing
   const chartData = useMemo(() => {
@@ -388,14 +389,20 @@ const HomeLUraniumSpotPrice = () => {
 
   // Filter data based on selected range
   const filteredData = useMemo(() => {
-    const latestYear = Math.max(...uranium_price.spotPrices.map((y) => y.year));
+    const latestDate = new Date();
+    const getFilterDate = (years) =>
+      new Date(
+        latestDate.getFullYear() - years,
+        latestDate.getMonth(),
+        1
+      ).getTime();
 
     const filterMap = {
-      "1y": (x) => x >= new Date(latestYear - 1, 0, 1).getTime(),
-      "2y": (x) => x >= new Date(latestYear - 2, 0, 1).getTime(),
-      "3y": (x) => x >= new Date(latestYear - 3, 0, 1).getTime(),
-      "4y": (x) => x >= new Date(latestYear - 4, 0, 1).getTime(),
-      "5y": (x) => x >= new Date(latestYear - 5, 0, 1).getTime(),
+      "1y": (x) => x >= getFilterDate(1),
+      "2y": (x) => x >= getFilterDate(2),
+      "3y": (x) => x >= getFilterDate(3),
+      "4y": (x) => x >= getFilterDate(4),
+      "5y": (x) => x >= getFilterDate(5),
       all: () => true,
     };
 
@@ -430,19 +437,17 @@ const HomeLUraniumSpotPrice = () => {
       lineCap: "round",
     },
     title: {
-      // text: "Uranium Price Trends",
       align: "left",
     },
     xaxis: {
       type: "datetime",
       labels: {
         format: "MMM yyyy",
-        datetimeUTC: false, // Important for Safari compatibility
+        datetimeUTC: false,
       },
       style: { colors: "#494949a1", fontSize: 11.5 },
     },
     yaxis: {
-      // title: { text: "Price (USD)" },
       labels: {
         formatter: (val) => `$${val.toFixed(2)}`,
       },
@@ -466,7 +471,7 @@ const HomeLUraniumSpotPrice = () => {
 
   return (
     <>
-      <div className="w-full p-1 py-3  border border-date/20 rounded-sm">
+      <div className="w-full p-1 py-3 border border-date/20 rounded-sm">
         <div className="mt-2 mb-4 text-white flex gap-2 ml-0 md:ml-4">
           {["all", "1y", "2y", "3y", "4y", "5y"].map((range) => (
             <button
@@ -484,14 +489,16 @@ const HomeLUraniumSpotPrice = () => {
         </div>
         <Chart options={options} series={series} type="line" height={376} />
       </div>
-      <p className="mt-2 font-medium text-date text-sm text-center">
-        source:{" "}
+      <p className="mt-1 font-medium text-date text-sm text-center">
+        {/* source:{" "} */}
         <a
           target="_blank"
-          className="text-date hover:text-lime2 transition-all duration-200"
-          href="https://www.cameco.com/invest/markets/uranium-price"
+          className="text-green text-[13px] hover:text-green2 transition-all duration-200"
+          // href="https://www.cameco.com/invest/markets/uranium-price"
+          href="https://www.tradingview.com/?utm_source=localhost&utm_medium=widget_new&utm_campaign=advanced-chart"
         >
-          cameco.com
+          {/* cameco.com */}
+          Track all markets on TradingView
         </a>
       </p>
     </>

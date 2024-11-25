@@ -164,12 +164,14 @@
 
 // =============================================== new works in safari =====================
 
+// --------------------------
+
 import React, { useState, useMemo } from "react";
 import Chart from "react-apexcharts";
 import { uranium_price } from "../uranium_price2";
 
-const UraniumPriceChart = () => {
-  const [selectedRange, setSelectedRange] = useState("all");
+const HomeLUraniumSpotPrice = () => {
+  const [selectedRange, setSelectedRange] = useState("1y"); // Default to 1Y
 
   // Prepare chart data with explicit date parsing
   const chartData = useMemo(() => {
@@ -194,14 +196,20 @@ const UraniumPriceChart = () => {
 
   // Filter data based on selected range
   const filteredData = useMemo(() => {
-    const latestYear = Math.max(...uranium_price.spotPrices.map((y) => y.year));
+    const latestDate = new Date();
+    const getFilterDate = (years) =>
+      new Date(
+        latestDate.getFullYear() - years,
+        latestDate.getMonth(),
+        1
+      ).getTime();
 
     const filterMap = {
-      "1y": (x) => x >= new Date(latestYear - 1, 0, 1).getTime(),
-      "2y": (x) => x >= new Date(latestYear - 2, 0, 1).getTime(),
-      "3y": (x) => x >= new Date(latestYear - 3, 0, 1).getTime(),
-      "4y": (x) => x >= new Date(latestYear - 4, 0, 1).getTime(),
-      "5y": (x) => x >= new Date(latestYear - 5, 0, 1).getTime(),
+      "1y": (x) => x >= getFilterDate(1),
+      "2y": (x) => x >= getFilterDate(2),
+      "3y": (x) => x >= getFilterDate(3),
+      "4y": (x) => x >= getFilterDate(4),
+      "5y": (x) => x >= getFilterDate(5),
       all: () => true,
     };
 
@@ -219,7 +227,7 @@ const UraniumPriceChart = () => {
   const options = {
     chart: {
       type: "line",
-      height: 385,
+      height: 370,
       toolbar: { show: false },
       zoom: { enabled: false },
     },
@@ -236,19 +244,17 @@ const UraniumPriceChart = () => {
       lineCap: "round",
     },
     title: {
-      // text: "Uranium Price Trends",
       align: "left",
     },
     xaxis: {
       type: "datetime",
       labels: {
         format: "MMM yyyy",
-        datetimeUTC: false, // Important for Safari compatibility
+        datetimeUTC: false,
       },
       style: { colors: "#494949a1", fontSize: 11.5 },
     },
     yaxis: {
-      // title: { text: "Price (USD)" },
       labels: {
         formatter: (val) => `$${val.toFixed(2)}`,
       },
@@ -284,7 +290,7 @@ const UraniumPriceChart = () => {
             source:{" "}
             <a
               target="_blank"
-              className="text-date hover:text-lime2 transition-all duration-200"
+              className="text-date hover:text-green transition-all duration-200"
               href="https://www.cameco.com/invest/markets/uranium-price"
             >
               cameco.com
@@ -292,7 +298,7 @@ const UraniumPriceChart = () => {
           </p>
         </a>
 
-        <div className="mb-4 text-white flex gap-2 ml-0 md:ml-4 mt-6">
+        <div className="mt-5 mb-4 text-white flex gap-2 ml-0 md:ml-4">
           {["all", "1y", "2y", "3y", "4y", "5y"].map((range) => (
             <button
               key={range}
@@ -307,10 +313,10 @@ const UraniumPriceChart = () => {
             </button>
           ))}
         </div>
-        <Chart options={options} series={series} type="line" height={375} />
+        <Chart options={options} series={series} type="line" height={376} />
       </div>
     </>
   );
 };
 
-export default UraniumPriceChart;
+export default HomeLUraniumSpotPrice;
