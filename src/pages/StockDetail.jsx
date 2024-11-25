@@ -870,6 +870,7 @@ const StockDetail = () => {
             </div>
             <a
               href={data.stock_chart.stock_data.company_info.website}
+              target="_blank"
               className="text-blue-600 hover:underline border-b border-black1/20 pb-2"
             >
               {data.stock_chart.stock_data.company_info.website}
