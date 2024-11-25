@@ -62,7 +62,7 @@ const HomeLHeroSpotPrice = () => {
           <ul className="flex flex-wrap items-center gap-2 text-xs md:text-sm font-semibold text-lime1">
             <li className="w-fit">
               {uraniumPrice && uraniumPrice.length > 0 ? (
-                <div className="flex gap-x-2 items-center bg-white text-black1 p-1 px-3 text-[13px] rounded-full w-fit">
+                <div className="flex gap-x-2 items-center text-white p-1 px-2 text-[15px] rounded-full w-fit">
                   <span>Last: </span> <p>${uraniumPrice[0].last_price}</p>
                 </div>
               ) : (
@@ -71,7 +71,7 @@ const HomeLHeroSpotPrice = () => {
             </li>
             <li className="w-fit">
               {uraniumPrice && uraniumPrice.length > 0 ? (
-                <div className="flex gap-x-2 items-center bg-white text-black1 p-1 px-3 text-[13px] rounded-full w-fit">
+                <div className="flex gap-x-2 items-center text-white p-1 px-2 text-[15px] rounded-full w-fit">
                   <span>Change: </span> <p>{uraniumPrice[0].price_change}</p>
                 </div>
               ) : (
@@ -80,8 +80,10 @@ const HomeLHeroSpotPrice = () => {
             </li>
             <li className="w-fit">
               {uraniumPrice && uraniumPrice.length > 0 ? (
-                <div className="flex gap-x-2 items-center bg-white text-black1 p-1 px-3 text-[13px] rounded-full w-fit">
-                  <span>%Change: </span>{" "}
+                <div className="flex gap-x-2 items-center text-white p-1 px-2 text-[15px] rounded-full w-fit">
+                  <span>
+                    <span className="mr-1">%</span> Change:{" "}
+                  </span>{" "}
                   <p>{uraniumPrice[0].percentage_change}</p>
                 </div>
               ) : (
