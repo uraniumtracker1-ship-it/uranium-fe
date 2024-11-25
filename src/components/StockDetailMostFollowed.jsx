@@ -51,11 +51,11 @@ const MostFollowed = () => {
             </span>
             <span
               className={`block text-xs ${
-                stock.intraday_change >= 0 ? "text-green" : "text-red-500"
+                stock.intraday_percentage >= 0 ? "text-green" : "text-red-500"
               }`}
             >
-              {stock.intraday_change !== null
-                ? `${stock.intraday_change.toFixed(2)}%`
+              {stock.intraday_percentage !== null
+                ? `${stock.intraday_percentage.toFixed(2)}%`
                 : "0.00%"}
             </span>
           </div>
