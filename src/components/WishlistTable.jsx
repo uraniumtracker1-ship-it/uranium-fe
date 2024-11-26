@@ -21,6 +21,19 @@ const WishlistTable = ({
     }
     return "N/A";
   };
+
+  // Utility function to format volume
+  const formatVolume = (volume) => {
+    if (volume >= 1_000_000_000) {
+      return `${(volume / 1_000_000_000).toFixed(1)}B`;
+    } else if (volume >= 1_000_000) {
+      return `${(volume / 1_000_000).toFixed(1)}M`;
+    } else if (volume >= 1_000) {
+      return `${(volume / 1_000).toFixed(1)}K`;
+    }
+    return volume.toString();
+  };
+
   const handleRowClick = (stockTicker) => {
     navigate(`/stock-details/${stockTicker}`); // Redirect to the stock details page
   };
@@ -86,10 +99,9 @@ const WishlistTable = ({
                     {stockData.last_price || "N/A"}
                   </td>
                   <td className="px-4 py-[18px]">
-                    {stockData.volume
-                      ? parseFloat(stockData.volume).toLocaleString()
-                      : "N/A"}
+                    {stockData.volume ? formatVolume(stockData.volume) : "N/A"}
                   </td>
+
                   <td className="px-4 py-[18px]">
                     {stockData.marketcap
                       ? formatMarketCap(stockData.marketcap)
