@@ -392,6 +392,17 @@ const InvestmentsStocksTable = ({
     }
     return "N/A";
   };
+  // Utility function to format volume
+  const formatVolume = (volume) => {
+    if (volume >= 1_000_000_000) {
+      return `${(volume / 1_000_000_000).toFixed(1)}B`;
+    } else if (volume >= 1_000_000) {
+      return `${(volume / 1_000_000).toFixed(1)}M`;
+    } else if (volume >= 1_000) {
+      return `${(volume / 1_000).toFixed(1)}K`;
+    }
+    return volume.toString();
+  };
 
   const formatField = (value) => {
     if (value === "X") return "Y";
@@ -517,8 +528,9 @@ const InvestmentsStocksTable = ({
                     : "N/A"}
                 </td>
                 <td className="px-4 py-[18px]">
-                  {stock.volume ? stock.volume.toLocaleString() : "N/A"}
+                  {stock.volume ? formatVolume(stock.volume) : "N/A"}
                 </td>
+
                 <td className={`px-4 py-[18px] ${getColorClass(stock.ytd)}`}>
                   {stock.ytd ? `${stock.ytd.toFixed(2)}%` : "N/A"}
                 </td>
