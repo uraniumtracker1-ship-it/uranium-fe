@@ -69,61 +69,61 @@ const Navbar = () => {
     });
   };
 
-  // useEffect(() => {
-  //   const handleClickOutside = (event) => {
-  //     if (
-  //       menuRef.current &&
-  //       !menuRef.current.contains(event.target) &&
-  //       !menuToggleRef.current.contains(event.target)
-  //     ) {
-  //       setIsMenuOpen(false);
-  //       menuRef.current.classList.add("hidden");
-  //     }
-  //   };
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(event.target) &&
+        !menuToggleRef.current.contains(event.target)
+      ) {
+        setIsMenuOpen(false);
+        menuRef.current.classList.add("hidden");
+      }
+    };
 
-  //   document.addEventListener("click", handleClickOutside);
-  //   return () => {
-  //     document.removeEventListener("click", handleClickOutside);
-  //   };
-  // }, []);
+    document.addEventListener("click", handleClickOutside);
+    return () => {
+      document.removeEventListener("click", handleClickOutside);
+    };
+  }, []);
 
-  // useEffect(() => {
-  //   const handleResize = () => {
-  //     const menu = menuRef.current;
-  //     if (window.innerWidth >= 1024) {
-  //       // Changed from 768px to 1024px
-  //       menu.classList.remove("hidden");
-  //       setIsMenuOpen(false);
-  //     } else if (!isMenuOpen) {
-  //       menu.classList.add("hidden");
-  //     }
-  //   };
-
-  //   window.addEventListener("resize", handleResize);
-  //   return () => {
-  //     window.removeEventListener("resize", handleResize);
-  //   };
-  // }, [isMenuOpen]);
   useEffect(() => {
     const handleResize = () => {
       const menu = menuRef.current;
       if (window.innerWidth >= 1024) {
-        // If screen is large, show the menu
+        // Changed from 768px to 1024px
         menu.classList.remove("hidden");
+        setIsMenuOpen(false);
       } else if (!isMenuOpen) {
-        // Otherwise, hide the menu if it's not open
         menu.classList.add("hidden");
       }
     };
-
-    // Call handleResize once on component mount to set initial state
-    handleResize();
 
     window.addEventListener("resize", handleResize);
     return () => {
       window.removeEventListener("resize", handleResize);
     };
   }, [isMenuOpen]);
+  // useEffect(() => {
+  //   const handleResize = () => {
+  //     const menu = menuRef.current;
+  //     if (window.innerWidth >= 1024) {
+  //       // If screen is large, show the menu
+  //       menu.classList.remove("hidden");
+  //     } else if (!isMenuOpen) {
+  //       // Otherwise, hide the menu if it's not open
+  //       menu.classList.add("hidden");
+  //     }
+  //   };
+
+  //   // Call handleResize once on component mount to set initial state
+  //   handleResize();
+
+  //   window.addEventListener("resize", handleResize);
+  //   return () => {
+  //     window.removeEventListener("resize", handleResize);
+  //   };
+  // }, [isMenuOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
