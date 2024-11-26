@@ -657,6 +657,17 @@ const DashboardStocksScreenerTable = ({
     }
     return "N/A";
   };
+  // Utility function to format volume
+  const formatVolume = (volume) => {
+    if (volume >= 1_000_000_000) {
+      return `${(volume / 1_000_000_000).toFixed(1)}B`;
+    } else if (volume >= 1_000_000) {
+      return `${(volume / 1_000_000).toFixed(1)}M`;
+    } else if (volume >= 1_000) {
+      return `${(volume / 1_000).toFixed(1)}K`;
+    }
+    return volume.toString();
+  };
 
   // Fetch main stock data
   useEffect(() => {
@@ -809,10 +820,9 @@ const DashboardStocksScreenerTable = ({
                     {stock.last_price || "N/A"}
                   </td>
                   <td className="px-4 py-[18px]">
-                    {stock.volume
-                      ? parseFloat(stock.volume).toLocaleString()
-                      : "N/A"}
+                    {stock.volume ? formatVolume(stock.volume) : "N/A"}
                   </td>
+
                   <td className="px-4 py-[18px]">
                     {formatMarketCap(stock.marketcap)}
                   </td>
