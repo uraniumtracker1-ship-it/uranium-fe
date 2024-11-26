@@ -27,7 +27,7 @@ const WishlistTable = ({
 
   return (
     <div className="overflow-x-auto">
-      <h2 className="text-xl font-semibold mb-4">My Wishlist</h2>
+      <h2 className="text-xl font-semibold mb-4">Watchlist</h2>
       <table className="w-full min-w-[600px] bg-white border rounded-md">
         <thead className="text-date/50 font-bold border-b border-date/10">
           <tr>
