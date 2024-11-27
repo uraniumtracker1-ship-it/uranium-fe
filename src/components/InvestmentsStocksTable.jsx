@@ -377,6 +377,11 @@ const InvestmentsStocksTable = ({
   }, [initialFollowedStocks]);
 
   const formatMarketCap = (value) => {
+    // Check if value is null, undefined, or an empty string, and if so, return '0.00'
+    if (value == null || value === "") {
+      return "0.00";
+    }
+
     const numericValue = parseFloat(value);
     if (!isNaN(numericValue)) {
       if (numericValue >= 1e9) {
@@ -387,11 +392,12 @@ const InvestmentsStocksTable = ({
         return `${(numericValue / 1e6).toFixed(1)}M`;
       }
       return numericValue.toLocaleString(undefined, {
-        maximumFractionDigits: 0,
+        maximumFractionDigits: 2, // Optional: can format with 2 decimal places
       });
     }
-    return "N/A";
+    return "0.00"; // Return '0.00' if the value is invalid
   };
+
   // Utility function to format volume
   const formatVolume = (volume) => {
     if (volume >= 1_000_000_000) {
@@ -404,11 +410,11 @@ const InvestmentsStocksTable = ({
     return volume.toString();
   };
 
-  const formatField = (value) => {
-    if (value === "X") return "Y";
-    if (value === "") return "N";
-    return value;
-  };
+  // const formatField = (value) => {
+  //   if (value === "X") return "Y";
+  //   if (value === "") return "N";
+  //   return value;
+  // };
 
   const handleFollowClick = async (e, ticker) => {
     e.stopPropagation();
@@ -473,20 +479,18 @@ const InvestmentsStocksTable = ({
           <tr>
             {[
               "STOCK TYPE",
+              "COMPANY NAME",
               "TICKER",
               "Exchange",
               "Domiciled",
               "Mine Location",
               "Market Cap",
+              "LAST RPICE",
               "INTRADAY %",
               "VOLUME",
               "YTD %",
               "WEEK 52 LOW",
               "WEEK 52 HIGH",
-              "URNM",
-              "URNJ",
-              "URA",
-              "GEIGER",
               "ACTION",
             ].map((header) => (
               <th
@@ -511,6 +515,7 @@ const InvestmentsStocksTable = ({
                     ? "Jr Explo"
                     : stock.stock_type}
                 </td>
+                <td className="px-4 py-[18px] ">{stock.company_name}</td>
                 <td className="px-4 py-[18px] font-semibold">{stock.ticker}</td>
                 <td className="px-4 py-[18px]">{stock.stock_exchange}</td>
                 <td className="px-4 py-[18px]">{stock.domiciled}</td>
@@ -518,28 +523,46 @@ const InvestmentsStocksTable = ({
                 <td className="px-4 py-[18px]">
                   {formatMarketCap(stock.marketcap)}
                 </td>
+                <td className="px-4 py-[18px]">
+                  {stock.stock_close == null || stock.stock_close === ""
+                    ? "0.00"
+                    : stock.stock_close.toFixed(2)}
+                </td>
+
                 <td
                   className={`px-4 py-[18px] ${getColorClass(
                     stock.intraday_percentage
                   )}`}
                 >
-                  {stock.intraday_percentage
+                  {stock.intraday_percentage != null &&
+                  stock.intraday_percentage !== ""
                     ? `${stock.intraday_percentage.toFixed(2)}%`
-                    : "N/A"}
+                    : "0.00%"}
                 </td>
+
                 <td className="px-4 py-[18px]">
-                  {stock.volume ? formatVolume(stock.volume) : "N/A"}
+                  {stock.volume != null && stock.volume !== ""
+                    ? formatVolume(stock.volume)
+                    : "0.00"}
                 </td>
 
                 <td className={`px-4 py-[18px] ${getColorClass(stock.ytd)}`}>
-                  {stock.ytd ? `${stock.ytd.toFixed(2)}%` : "N/A"}
+                  {stock.ytd != null && stock.ytd !== ""
+                    ? `${stock.ytd.toFixed(2)}%`
+                    : "0.00%"}
                 </td>
-                <td className="px-4 py-[18px]">{stock.week_52_low}</td>
-                <td className="px-4 py-[18px]">{stock.week_52_high}</td>
-                <td className="px-4 py-[18px]">{formatField(stock.urnm)}</td>
-                <td className="px-4 py-[18px]">{formatField(stock.urnj)}</td>
-                <td className="px-4 py-[18px]">{formatField(stock.ura)}</td>
-                <td className="px-4 py-[18px]">{formatField(stock.geiger)}</td>
+
+                <td className="px-4 py-[18px]">
+                  {stock.week_52_low != null && stock.week_52_low !== ""
+                    ? stock.week_52_low.toFixed(2)
+                    : "0.00"}
+                </td>
+
+                <td className="px-4 py-[18px]">
+                  {stock.week_52_high != null && stock.week_52_high !== ""
+                    ? stock.week_52_high.toFixed(2)
+                    : "0.00"}
+                </td>
                 <td className="px-4 py-[18px]">
                   <button
                     onClick={(e) => handleFollowClick(e, stock.ticker)}
