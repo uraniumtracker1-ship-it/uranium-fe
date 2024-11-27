@@ -131,6 +131,16 @@ const HomeLASXIntradayReturn = () => {
           ))}
         </tbody>
       </table>
+      {/* View More Link */}
+      <div className="mt-4 text-left">
+        <a
+          href="/investments"
+          className="inline-flex items-center text-sm font-bold text-green hover:underline"
+        >
+          View More
+          <span className="ml-1">&gt;</span>
+        </a>
+      </div>
     </div>
   );
 };
