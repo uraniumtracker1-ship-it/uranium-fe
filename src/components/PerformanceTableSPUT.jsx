@@ -68,7 +68,7 @@ const PerformanceTableSPUT = ({ performanceTableData }) => {
   return (
     <div className="overflow-x-auto bg-zinc-800/2 border-date/20 border  p-2 py-4 md:p-8 rounded-lg w-full">
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-medium text-green capitalize">
-        Yellow Cake PLC Trust
+        Sprott Physical Uranium Trust
       </h2>
 
       <table className="min-w-full table-auto mt-9">
