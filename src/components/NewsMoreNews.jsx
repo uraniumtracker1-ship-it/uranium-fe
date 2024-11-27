@@ -74,15 +74,13 @@ const NewsMoreNews = () => {
                   key={item.id}
                   className="flex group flex-col sm:flex-row py-4 border-b border-date/10 news-card"
                 >
-                  <div className=" mt-4 sm:-mt-1 sm:mr-2 flex flex-col justify-between">
+                  {/* Content Container */}
+                  <div className="flex-1 mt-4 sm:-mt-1 sm:mr-2 flex flex-col justify-between">
                     <div>
-                      {/* <span className="bg-green text-white font-semibold text-xs px-2 py-1 uppercase">
-                        {item.ticker || "General"}
-                      </span> */}
                       <h2 className="text-lg md:text-[1.25rem] font-semibold text-black1/90 mt-2 tracking-[0.5px] group-hover:underline transition-all duration-200">
                         {item.title || "Untitled"}
                       </h2>
-                      <p className="text-sm text-lightgray mt-2">
+                      <p className="text-sm text-lightgray mt-2 line-clamp-3">
                         {item.inner_content_paragraphs[0]?.substring(0, 100) ||
                           "No content available."}
                         ...
@@ -96,12 +94,16 @@ const NewsMoreNews = () => {
                       <span>{item.publisher || "Unknown"}</span>
                     </p>
                   </div>
-                  <img
-                    src={item.image_url || noimg}
-                    alt={item.title || "News Image"}
-                    className="w-[9rem] h-[6rem] md:h-[130px] object-cover group-hover:opacity-80 transition-all duration-200 border border-date/10 rounded-md"
-                    style={{ minWidth: "10rem" }}
-                  />
+
+                  {/* Image */}
+                  <div className="flex-shrink-0">
+                    <img
+                      src={item.image_url || noimg}
+                      alt={item.title || "News Image"}
+                      className="w-[9rem] h-[6rem] md:h-[130px] object-cover group-hover:opacity-80 transition-all duration-200 border border-date/10 rounded-md"
+                      style={{ minWidth: "10rem" }}
+                    />
+                  </div>
                 </Link>
               ))}
             </div>
