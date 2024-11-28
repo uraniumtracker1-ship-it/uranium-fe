@@ -114,15 +114,15 @@ const HomeLASXIntradayReturn = () => {
                 </div>
                 <div
                   className={`${
-                    typeof stock.intraday_change === "number" &&
-                    stock.intraday_change < 0
+                    typeof stock.intraday_percentage === "number" &&
+                    stock.intraday_percentage < 0
                       ? "text-red-600"
                       : "text-green"
                   }`}
                 >
-                  {typeof stock.intraday_change === "number" &&
-                  !isNaN(stock.intraday_change)
-                    ? stock.intraday_change.toFixed(2)
+                  {typeof stock.intraday_percentage === "number" &&
+                  !isNaN(stock.intraday_percentage)
+                    ? stock.intraday_percentage.toFixed(2)
                     : "0.00"}
                   %
                 </div>
