@@ -74,7 +74,7 @@ const DataCountryCards = () => {
             </p>
             <h2 className="text-[1.4rem] font-normal frank text-black1/90 mb-6">{item.title}</h2>
             <p className="text-lightgray">{item.text}</p>
-            <p className="text-blue-600 text-xs mt-3">Country: {countryName}</p>
+            {/* <p className="text-blue-600 text-xs mt-3">Country: {countryName}</p> */}
             {/* <a
               href={item.link}
               target="_blank"
