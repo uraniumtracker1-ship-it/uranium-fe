@@ -11,9 +11,9 @@ const Data2ReactorDatabase = () => {
       </h2>
 
       {/* Responsive grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-16">
+      <div className="flex flex-wrap gap-6 md:gap-24">
         {/* 1 */}
-        <div className="flex text-start flex-col py-9 bg-green/10 p-6 border border-date/20 rounded-md">
+        <div className="w-fit sm:w-[300px] flex text-start flex-col py-9 rounded-md">
           <h1 className="text-[50px] mt-[-1rem] md:mt-[-2rem] md:text-[70px] text-lightgray font-semibold">
             {data.summary_statistics.operating_reactors.total}
           </h1>
@@ -29,7 +29,7 @@ const Data2ReactorDatabase = () => {
         </div>
 
         {/* 2 */}
-        <div className="flex text-start flex-col py-9 bg-green/10 p-6 border border-date/20 rounded-md">
+        <div className="w-fit sm:w-[300px] flex text-start flex-col py-9 rounded-md">
           <h1 className="text-[50px] mt-[-1rem] md:mt-[-2rem] md:text-[70px] text-lightgray font-semibold">
             {data.summary_statistics.global_electricity_generation.share}
           </h1>
@@ -45,7 +45,7 @@ const Data2ReactorDatabase = () => {
         </div>
 
         {/* 3 */}
-        <div className="flex text-start flex-col py-9 bg-green/10 p-6 border border-date/20 rounded-md">
+        <div className="w-fit sm:w-[300px] flex text-start flex-col py-9 rounded-md">
           <h1 className="text-[50px] mt-[-1rem] md:mt-[-2rem] md:text-[70px] text-lightgray font-semibold">
             {data.summary_statistics.reactors_under_construction.total}
           </h1>
