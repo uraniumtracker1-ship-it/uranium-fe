@@ -650,7 +650,7 @@ const DashboardStocksScreenerTable = ({
     if (!isNaN(numericValue)) {
       if (numericValue >= 1e9) return `${(numericValue / 1e9).toFixed(2)}B`;
       if (numericValue >= 1e6) return `${(numericValue / 1e6).toFixed(2)}M`;
-      if (numericValue >= 5e5) return `${(numericValue / 1e6).toFixed(1)}M`;
+      if (numericValue >= 5e5) return `${(numericValue / 1e6).toFixed(2)}M`;
       return numericValue.toLocaleString(undefined, {
         maximumFractionDigits: 0,
       });
@@ -754,7 +754,7 @@ const DashboardStocksScreenerTable = ({
           placeholder="Search by Symbol, Name, or Country"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-96 px-3 py-2 border rounded-sm focus:outline-none focus:ring-1 focus:ring-green placeholder:text-date/50 placeholder:text-sm"
+          className="w-96 px-3 py-1 border rounded-sm focus:outline-none  placeholder:text-date/50 placeholder:text-sm"
         />
       </div>
 
