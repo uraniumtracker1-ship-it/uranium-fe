@@ -730,6 +730,13 @@ const StockDetail = () => {
   const [isFollowed, setIsFollowed] = useState(false);
   const [followedStockId, setFollowedStockId] = useState(null);
 
+  const dailyTradingData =
+    data?.stock_chart?.stock_data?.daily_trading_data || [];
+  const lastDailyReturn =
+    dailyTradingData.length > 0
+      ? dailyTradingData[dailyTradingData.length - 1]?.daily_return
+      : "N/A";
+
   const followApiUrl =
     "https://web-production-d96b.up.railway.app/api/followed-stocks/";
 
@@ -868,13 +875,13 @@ const StockDetail = () => {
                 {isFollowed ? "Following" : "Follow"}
               </button>
             </div>
-            <a
+            {/* <a
               href={data.stock_chart.stock_data.company_info.website}
               target="_blank"
               className="text-blue-600 hover:underline border-b border-black1/20 pb-2"
             >
               {data.stock_chart.stock_data.company_info.website}
-            </a>
+            </a> */}
           </div>
 
           <div className="flex justify-between items-center border-date/20 pb-7 border-b">
@@ -883,7 +890,17 @@ const StockDetail = () => {
                 $
                 {data.stock_chart.stock_data.current_trading_info.current_price}
               </span>
-              <div className="flex flex-col items-center gap-x-2 text-green-600 font-light text-green"></div>
+              <div className="flex flex-col items-center gap-x-2 text-green-600 font-normal text-green">
+                <span
+                  className={`${
+                    lastDailyReturn < 0 ? "text-red-500" : "text-green"
+                  }`}
+                >
+                  {lastDailyReturn !== "N/A"
+                    ? `${lastDailyReturn}%`
+                    : "Data not available"}
+                </span>
+              </div>
             </div>
 
             <div className="flex gap-x-14">
@@ -904,7 +921,7 @@ const StockDetail = () => {
                     ${data.stock_chart.stock_data.daily_trading_data[0].open}
                   </li>
                   <li>
-                    {data.stock_chart.stock_data.current_trading_info.volume}
+                    {data.stock_chart.stock_data.current_trading_info.pe_ratio}
                   </li>
                 </ul>
               </div>
