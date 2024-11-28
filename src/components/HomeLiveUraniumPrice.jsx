@@ -105,6 +105,17 @@ const HomeLiveUraniumPrice = () => {
           </ul>
         </div>
       </div>
+
+      <p className="mt-2 text-start font-medium text-date text-sm">
+        source:{" "}
+        <a
+          target="_blank"
+          className="text-date hover:text-green transition-all duration-200"
+          href="https://markets.businessinsider.com/commodities/realtime-chart/uranium-price"
+        >
+          markets.businessinsider.com
+        </a>
+      </p>
     </div>
   );
 };
