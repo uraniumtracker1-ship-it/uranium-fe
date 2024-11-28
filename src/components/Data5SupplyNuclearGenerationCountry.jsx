@@ -1,3 +1,66 @@
+// import { data } from "../nuclear_generation_by_country";
+
+// const Data5SupplyNuclearGenerationCountry = () => {
+//   return (
+//     <div className="overflow-x-auto py-10 w-full px-6 md:px-20">
+//       {/* Heading */}
+//       <h1 className="flex frank items-center text-[1rem] md:text-[1.3rem] font-bold text-black1/80 capitalize">
+//         Nuclear Generation By Country
+//       </h1>
+
+//       <div className="overflow-x-auto bg-zinc-800/2 border border-date/20 p-6 rounded-lg mt-7">
+//         <table className="min-w-full border-collapse text-start border-b border-date/10">
+//           <thead className=" border-b border-date/20">
+//             <tr>
+//               <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
+//                 Country
+//               </th>
+//               <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
+//                 2022 Share (%)
+//               </th>
+//               <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
+//                 2023 Share (%)
+//               </th>
+//               <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
+//                 2022 Production (B kWh)
+//               </th>
+//               <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
+//                 2023 Production (B kWh)
+//               </th>
+//             </tr>
+//           </thead>
+//           <tbody className="bg-bg text-date font-normal">
+//             {data.nuclear_data.map((countryData, index) => (
+//               <tr
+//                 key={index}
+//                 className={` border-b border-date/20 text-[13px] ${
+//                   index % 2 === 0 ? "bg-green/10" : "bg-white"
+//                 }`}
+//               >
+//                 <td className="px-4 py-[14px] whitespace-nowrap text-black1/90">{countryData.country}</td>
+//                 <td className="px-4 py-[14px] whitespace-nowrap">
+//                   {countryData.nuclear_share_percentage[2022] || "N/A"}
+//                 </td>
+//                 <td className="px-4 py-[14px] whitespace-nowrap">
+//                   {countryData.nuclear_share_percentage[2023] || "N/A"}
+//                 </td>
+//                 <td className="px-4 py-[14px] whitespace-nowrap">
+//                   {countryData.nuclear_production_billion_kwh[2022] || "N/A"}
+//                 </td>
+//                 <td className="px-4 py-[14px] whitespace-nowrap">
+//                   {countryData.nuclear_production_billion_kwh[2023] || "N/A"}
+//                 </td>
+//               </tr>
+//             ))}
+//           </tbody>
+//         </table>
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default Data5SupplyNuclearGenerationCountry;
+
 import { data } from "../nuclear_generation_by_country";
 
 const Data5SupplyNuclearGenerationCountry = () => {
@@ -10,45 +73,86 @@ const Data5SupplyNuclearGenerationCountry = () => {
 
       <div className="overflow-x-auto bg-zinc-800/2 border border-date/20 p-6 rounded-lg mt-7">
         <table className="min-w-full border-collapse text-start border-b border-date/10">
-          <thead className=" border-b border-date/20">
+          <thead>
+            {/* Main Headers */}
             <tr>
-              <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
+              <th
+                rowSpan={2}
+                className="border-b border-date/20 border-r px-4 py-[14px] text-left uppercase text-[13px]"
+              >
                 Country
               </th>
-              <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
-                2022 Share (%)
+              <th
+                colSpan={11}
+                className="border-b border-date/20 border-r  px-4 py-[14px] text-left uppercase text-[13px]"
+              >
+                Nuclear Share of Electricity (%)
               </th>
-              <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
-                2023 Share (%)
+              <th
+                colSpan={2}
+                className="border-b border-date/20 px-4 py-[14px] text-left uppercase text-[13px]"
+              >
+                Nuclear Electricity Production (Billion kWh)
               </th>
-              <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
-                2022 Production (B kWh)
+            </tr>
+            {/* Year Sub-Headers */}
+            <tr>
+              {Object.keys(data.nuclear_data[0].nuclear_share_percentage).map(
+                (year, index, array) => (
+                  <th
+                    key={year}
+                    className={`border-b border-date/20 px-4 py-[14px] text-center uppercase text-[13px] ${
+                      index === array.length - 1
+                        ? "border-r border-date/40"
+                        : ""
+                    }`}
+                  >
+                    {year}
+                  </th>
+                )
+              )}
+              <th className="border-b border-date/20 border-r  px-4 py-[14px] text-center uppercase text-[13px]">
+                2022
               </th>
-              <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
-                2023 Production (B kWh)
+              <th className="border-b border-date/20 px-4 py-[14px] text-center uppercase text-[13px]">
+                2023
               </th>
             </tr>
           </thead>
           <tbody className="bg-bg text-date font-normal">
+            {/* Table Rows */}
             {data.nuclear_data.map((countryData, index) => (
               <tr
                 key={index}
-                className={` border-b border-date/20 text-[13px] ${
+                className={`border-b border-date/20 text-[13px] ${
                   index % 2 === 0 ? "bg-green/10" : "bg-white"
                 }`}
               >
-                <td className="px-4 py-[14px] whitespace-nowrap text-black1/90">{countryData.country}</td>
-                <td className="px-4 py-[14px] whitespace-nowrap">
-                  {countryData.nuclear_share_percentage[2022] || "N/A"}
+                {/* Country Name */}
+                <td className="px-4 py-[14px] border-r border-date/40 whitespace-nowrap text-black1/90">
+                  {countryData.country}
                 </td>
-                <td className="px-4 py-[14px] whitespace-nowrap">
-                  {countryData.nuclear_share_percentage[2023] || "N/A"}
+                {/* Nuclear Share of Electricity Data */}
+                {Object.values(countryData.nuclear_share_percentage).map(
+                  (share, idx, array) => (
+                    <td
+                      key={idx}
+                      className={`px-4 py-[14px] whitespace-nowrap text-center ${
+                        idx === array.length - 1
+                          ? "border-r border-date/40"
+                          : ""
+                      }`}
+                    >
+                      {share || 0}
+                    </td>
+                  )
+                )}
+                {/* Nuclear Production Data */}
+                <td className="px-4 py-[14px] border-r border-date/40 whitespace-nowrap text-center">
+                  {countryData.nuclear_production_billion_kwh[2022] || 0}
                 </td>
-                <td className="px-4 py-[14px] whitespace-nowrap">
-                  {countryData.nuclear_production_billion_kwh[2022] || "N/A"}
-                </td>
-                <td className="px-4 py-[14px] whitespace-nowrap">
-                  {countryData.nuclear_production_billion_kwh[2023] || "N/A"}
+                <td className="px-4 py-[14px] whitespace-nowrap text-center">
+                  {countryData.nuclear_production_billion_kwh[2023] || 0}
                 </td>
               </tr>
             ))}
