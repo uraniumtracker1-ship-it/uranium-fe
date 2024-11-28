@@ -61,6 +61,8 @@ const UserDashboard = () => {
 
       <div className="px-3 md:px-20 pt-10 pb-20 bg-green/10 space-y-12">
         <div className="bg-white rounded-lg shadow p-6">
+          <h2 className="text-2xl font-bold mb-4">Watchlist</h2>
+
           <WishlistTable
             followedStocks={followedStocks}
             displayedData={displayedData}
@@ -69,12 +71,14 @@ const UserDashboard = () => {
           />
         </div>
         <div>
-          <h2 className="text-2xl font-bold mb-6">Stock Screener</h2>
-          <DashboardStocksScreenerTable
-            followedStocks={followedStocks}
-            handleFollowToggle={handleFollowToggle}
-            onDataLoad={setDisplayedData}
-          />
+          <div className="bg-white rounded-lg shadow p-6">
+            <h2 className="text-2xl font-bold mb-4">Stock Screener</h2>
+            <DashboardStocksScreenerTable
+              followedStocks={followedStocks}
+              handleFollowToggle={handleFollowToggle}
+              onDataLoad={setDisplayedData}
+            />
+          </div>
         </div>
       </div>
     </div>
