@@ -1,5 +1,3 @@
-
-
 import { useState, useEffect } from "react";
 import InsiderTransactionsFilters from "./InsiderTransactionsFilters";
 import Pagination from "./InvestmentsStockListPagination"; // Ensure to import your Pagination component
@@ -20,7 +18,7 @@ const InvestmentsInsiderTransaction2 = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
 
-  const refreshInterval = 60 * 60 * 1000; // 1 hour in milliseconds
+  const refreshInterval = 60 * 60 * 0; // 1 hour in milliseconds
 
   useEffect(() => {
     const fetchData = async () => {
