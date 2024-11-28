@@ -177,7 +177,33 @@ const TableInsiderTransactions2 = ({ homeData, rows }) => {
   };
 
   // Helper function to format large numbers with suffixes and make price/qty negative for sales
+  // const formatLargeNumber = (value, tradeType) => {
+  //   // Parse the numeric value from the input
+  //   const num = parseFloat(value.replace(/[^\d.-]/g, ""));
+  //   if (isNaN(num)) return value; // Return the original value if invalid
+
+  //   // Make the price negative if tradeType is "S - Sale"
+  //   const formattedValue = tradeType === "S - Sale" ? -Math.abs(num) : num;
+
+  //   // Get the absolute value for checking size
+  //   const absNum = Math.abs(formattedValue);
+
+  //   // Format with suffixes and two decimal points
+  //   if (absNum >= 1000000000) {
+  //     return (formattedValue / 1000000000).toFixed(2) + "B";
+  //   } else if (absNum >= 1000000) {
+  //     return (formattedValue / 1000000).toFixed(2) + "M";
+  //   } else if (absNum >= 1000) {
+  //     return (formattedValue / 1000).toFixed(2) + "K";
+  //   } else {
+  //     return formattedValue.toFixed(2); // Ensure two decimal points for small numbers
+  //   }
+  // };
+
   const formatLargeNumber = (value, tradeType) => {
+    // Check if the value contains a dollar sign
+    const hasDollarSign = value.includes("$");
+
     // Parse the numeric value from the input
     const num = parseFloat(value.replace(/[^\d.-]/g, ""));
     if (isNaN(num)) return value; // Return the original value if invalid
@@ -189,15 +215,19 @@ const TableInsiderTransactions2 = ({ homeData, rows }) => {
     const absNum = Math.abs(formattedValue);
 
     // Format with suffixes and two decimal points
+    let result;
     if (absNum >= 1000000000) {
-      return (formattedValue / 1000000000).toFixed(2) + "B";
+      result = (formattedValue / 1000000000).toFixed(2) + "B";
     } else if (absNum >= 1000000) {
-      return (formattedValue / 1000000).toFixed(2) + "M";
+      result = (formattedValue / 1000000).toFixed(2) + "M";
     } else if (absNum >= 1000) {
-      return (formattedValue / 1000).toFixed(2) + "K";
+      result = (formattedValue / 1000).toFixed(2) + "K";
     } else {
-      return formattedValue.toFixed(2); // Ensure two decimal points for small numbers
+      result = formattedValue.toFixed(2); // Ensure two decimal points for small numbers
     }
+
+    // Prepend the dollar sign if the original value had it
+    return hasDollarSign ? `$${result}` : result;
   };
 
   // Function to get the flag SVG based on country name
@@ -233,8 +263,8 @@ const TableInsiderTransactions2 = ({ homeData, rows }) => {
                 "Title",
                 "Trade Type",
                 "Price",
-                "Amount",
                 "Quantity",
+                "Amount",
                 "Owned",
                 "Transaction Date",
               ].map((heading) => (
@@ -276,12 +306,12 @@ const TableInsiderTransactions2 = ({ homeData, rows }) => {
                 >
                   {formatLargeNumber(data.price || "0.00", data.trade_type)}
                 </td>
-                <td className={`px-5 py-[10px]  ${getColorClass(data.value)}`}>
-                  {formatLargeNumber(data.value || "0.00")}
-                </td>
 
                 <td className={`px-4 py-[10px] ${getColorClass(data.qty)}`}>
                   {formatLargeNumber(data.qty || "0", data.trade_type)}
+                </td>
+                <td className={`px-5 py-[10px]  ${getColorClass(data.value)}`}>
+                  {formatLargeNumber(data.value || "0.00")}
                 </td>
                 <td className={`px-4 py-[10px]`}>
                   {formatLargeNumber(data.owned || "0")}
