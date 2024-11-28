@@ -200,7 +200,7 @@ const WishlistTable = ({
           placeholder="Search by Symbol, Name, or Country"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-96 px-3 py-1 border rounded-sm focus:outline-none  placeholder:text-date/50 placeholder:text-sm"
+          className="w-full sm:w-80 md:w-96 px-3 py-2 sm:py-1 border rounded-sm focus:outline-none placeholder:text-date/50 placeholder:text-sm"
         />
       </div>
 
