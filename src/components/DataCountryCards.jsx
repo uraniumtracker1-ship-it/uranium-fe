@@ -48,19 +48,23 @@ const DataCountryCards = () => {
       {data.map((item) => (
         <div
           key={item.id}
-          className="border p-4 rounded-lg shadow-lg hover:shadow-xl transition duration-200"
+          className="border p-4 rounded-md bg-green/10 transition duration-200"
         >
-          <p className="text-sm font-semibold text-gray-500">{item.pretitle}</p>
-          <h2 className="text-lg font-bold text-gray-800">{item.title}</h2>
-          <p className="text-gray-600">{item.text}</p>
-          <a
+          <p className="text-sm font-normal text-date/60 mb-2">
+            {item.pretitle}
+          </p>
+          <h2 className="text-2xl font-normal frank mb-5 text-black1/90">
+            {item.title}
+          </h2>
+          <p className="text-lightgray">{item.text}</p>
+          {/* <a
             href={item.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-blue-500 hover:underline mt-2 inline-block"
+            className="text-green text-sm hover:green2 mt-2 inline-block"
           >
             Read More
-          </a>
+          </a> */}
         </div>
       ))}
     </div>
