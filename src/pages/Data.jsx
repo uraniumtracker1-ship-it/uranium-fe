@@ -11,6 +11,7 @@ import DataETF from "../components/DataETF";
 import { DataContext } from "../context/DataContext";
 import DataSupply from "../components/DataSupply";
 import DataSMR from "../components/DataSMR";
+import DataCountry from "../components/DataCountry";
 
 const Data = () => {
   const [selectedCategory, setSelectedCategory] = useState("pricepremium");
@@ -75,6 +76,7 @@ const Data = () => {
         ) : null}
 
         {selectedCategory === "supply" ? <DataSupply /> : null}
+        {selectedCategory === "country" ? <DataCountry /> : null}
         {selectedCategory === "smr" ? <DataSMR /> : null}
 
         {selectedCategory === "etf" ? (

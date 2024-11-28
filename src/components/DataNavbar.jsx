@@ -16,6 +16,7 @@ const tabs = [
     category: "demanddatabase",
   },
   { id: "#supply", label: "Supply", category: "supply" },
+  { id: "#country", label: "Country Results", category: "country" },
   { id: "#smr", label: "SMR", category: "smr" },
   { id: "#miscelaneous", label: "Miscellaneous", category: "miscelaneous" },
 ];
