@@ -1,0 +1,62 @@
+import { data } from "../nuclear_generation_by_country";
+
+const Data5SupplyNuclearGenerationCountry = () => {
+  return (
+    <div className="overflow-x-auto py-10 w-full px-6 md:px-20">
+      {/* Heading */}
+      <h1 className="flex frank items-center text-[1rem] md:text-[1.3rem] font-bold text-black1/80 capitalize">
+        Nuclear Generation By Country
+      </h1>
+
+      <div className="overflow-x-auto bg-zinc-800/2 border border-date/20 p-6 rounded-lg mt-7">
+        <table className="min-w-full border-collapse text-start border-b border-date/10">
+          <thead className=" border-b border-date/20">
+            <tr>
+              <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
+                Country
+              </th>
+              <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
+                2022 Share (%)
+              </th>
+              <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
+                2023 Share (%)
+              </th>
+              <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
+                2022 Production (B kWh)
+              </th>
+              <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
+                2023 Production (B kWh)
+              </th>
+            </tr>
+          </thead>
+          <tbody className="bg-bg text-date font-normal">
+            {data.nuclear_data.map((countryData, index) => (
+              <tr
+                key={index}
+                className={` border-b border-date/20 text-[13px] ${
+                  index % 2 === 0 ? "bg-green/10" : "bg-white"
+                }`}
+              >
+                <td className="px-4 py-[14px] whitespace-nowrap text-black1/90">{countryData.country}</td>
+                <td className="px-4 py-[14px] whitespace-nowrap">
+                  {countryData.nuclear_share_percentage[2022] || "N/A"}
+                </td>
+                <td className="px-4 py-[14px] whitespace-nowrap">
+                  {countryData.nuclear_share_percentage[2023] || "N/A"}
+                </td>
+                <td className="px-4 py-[14px] whitespace-nowrap">
+                  {countryData.nuclear_production_billion_kwh[2022] || "N/A"}
+                </td>
+                <td className="px-4 py-[14px] whitespace-nowrap">
+                  {countryData.nuclear_production_billion_kwh[2023] || "N/A"}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};
+
+export default Data5SupplyNuclearGenerationCountry;

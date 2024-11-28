@@ -1,6 +1,7 @@
 import Data1CitiBaseTable from "./Data1CitiBaseTable";
 import Data5SupplyAvailabilityMap from "./Data5SupplyAvailabilityMap";
 import Data5SupplyAvailabilityOfUranium from "./Data5SupplyAvailabilityOfUranium";
+import Data5SupplyNuclearGenerationCountry from "./Data5SupplyNuclearGenerationCountry";
 import Data5SupplyPerformanceTable from "./Data5SupplyPerformanceTable";
 import Data5SupplyPowerplant from "./Data5SupplyPowerplant";
 import Data5SupplySecondQuarter from "./Data5SupplySecondQuarter";
@@ -37,6 +38,7 @@ const DataSupply = () => {
         <Data5SupplyUraniumProduction />
         <Data5SupplyUraniumProjects />
         <Data1CitiBaseTable />
+        <Data5SupplyNuclearGenerationCountry />
       </div>
     </div>
   );
