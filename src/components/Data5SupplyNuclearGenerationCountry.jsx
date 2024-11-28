@@ -103,7 +103,7 @@ const Data5SupplyNuclearGenerationCountry = () => {
                     key={year}
                     className={`border-b border-date/20 px-4 py-[14px] text-center uppercase text-[13px] ${
                       index === array.length - 1
-                        ? "border-r border-date/40"
+                        ? "border-r border-date/10"
                         : ""
                     }`}
                   >
@@ -129,7 +129,7 @@ const Data5SupplyNuclearGenerationCountry = () => {
                 }`}
               >
                 {/* Country Name */}
-                <td className="px-4 py-[14px] border-r border-date/40 whitespace-nowrap text-black1/90">
+                <td className="px-4 py-[14px] border-r border-date/10 whitespace-nowrap text-black1/90">
                   {countryData.country}
                 </td>
                 {/* Nuclear Share of Electricity Data */}
@@ -139,7 +139,7 @@ const Data5SupplyNuclearGenerationCountry = () => {
                       key={idx}
                       className={`px-4 py-[14px] whitespace-nowrap text-center ${
                         idx === array.length - 1
-                          ? "border-r border-date/40"
+                          ? "border-r border-date/10"
                           : ""
                       }`}
                     >
@@ -148,7 +148,7 @@ const Data5SupplyNuclearGenerationCountry = () => {
                   )
                 )}
                 {/* Nuclear Production Data */}
-                <td className="px-4 py-[14px] border-r border-date/40 whitespace-nowrap text-center">
+                <td className="px-4 py-[14px] border-r border-date/10 whitespace-nowrap text-center">
                   {countryData.nuclear_production_billion_kwh[2022] || 0}
                 </td>
                 <td className="px-4 py-[14px] whitespace-nowrap text-center">
