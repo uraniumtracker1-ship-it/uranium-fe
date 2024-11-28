@@ -111,9 +111,76 @@ const smrData = {
 
 // export default Data6SMRCards;
 
+// const BenefitCard = ({ benefit, isOpen, onClick }) => {
+//   return (
+//     <div className="bg-green/10 rounded-lg border border-date/10 p-4">
+//       <div
+//         className="flex justify-between items-center cursor-pointer"
+//         onClick={onClick}
+//       >
+//         <h2 className="text-[14px] md:text-[16px] font-semibold text-black1/90">
+//           {benefit.title}
+//         </h2>
+//         <button
+//           className={`text-lightgray hover:text-black1/90 font-semibold transition-transform duration-300 ${
+//             isOpen ? "rotate-30" : "rotate-0"
+//           }`}
+//         >
+//           {isOpen ? (
+//             <FaTimes className="opacity-100" />
+//           ) : (
+//             <FaPlus className=" opacity-100" />
+//           )}
+//         </button>
+//       </div>
+//       <div
+//         className={`overflow-hidden transition-all duration-300 ease-in-out ${
+//           isOpen ? "max-h-screen" : "max-h-0"
+//         }`}
+//       >
+//         <div className="mt-2">
+//           {benefit.details.map((detail, i) => (
+//             <p key={i} className="text-date font-normal leading-relaxed">
+//               {detail}
+//             </p>
+//           ))}
+//         </div>
+//       </div>
+//     </div>
+//   );
+// };
+
+// const Data6SMRCards = () => {
+//   const [openIndex, setOpenIndex] = useState(null);
+
+//   const handleToggle = (index) => {
+//     // Toggle the accordion; if it's already open, close it
+//     setOpenIndex(openIndex === index ? null : index);
+//   };
+
+//   return (
+//     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+//       {smrData.benefits.map((benefit, index) => (
+//         <BenefitCard
+//           key={index}
+//           benefit={benefit}
+//           isOpen={openIndex === index}
+//           onClick={() => handleToggle(index)}
+//         />
+//       ))}
+//     </div>
+//   );
+// };
+
+// export default Data6SMRCards;
+
 const BenefitCard = ({ benefit, isOpen, onClick }) => {
   return (
-    <div className="bg-green/10 rounded-lg border border-date/10 p-4">
+    <div
+      className={`bg-green/10 rounded-lg border border-date/10 p-4 transition-all duration-300 ease-in-out ${
+        isOpen ? "h-auto" : "h-[60px]"
+      }`}
+    >
       <div
         className="flex justify-between items-center cursor-pointer"
         onClick={onClick}
@@ -133,19 +200,15 @@ const BenefitCard = ({ benefit, isOpen, onClick }) => {
           )}
         </button>
       </div>
-      <div
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          isOpen ? "max-h-screen" : "max-h-0"
-        }`}
-      >
+      {isOpen && (
         <div className="mt-2">
           {benefit.details.map((detail, i) => (
-            <p key={i} className="text-date font-normal leading-relaxed">
+            <p key={i} className="text-lightgray font-normal leading-relaxed">
               {detail}
             </p>
           ))}
         </div>
-      </div>
+      )}
     </div>
   );
 };
