@@ -1,3 +1,5 @@
+import DataCountryCards from "./DataCountryCards";
+
 const DataCountry = () => {
   return (
     <div
@@ -17,6 +19,10 @@ const DataCountry = () => {
         operation, and updates on those new entrant countries with their first
         nuclear reactors under construction.
       </p>
+
+      <div className="my-10 mb-20">
+        <DataCountryCards/>
+      </div>
     </div>
   );
 };
