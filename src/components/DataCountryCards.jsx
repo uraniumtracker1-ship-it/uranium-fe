@@ -1,5 +1,6 @@
 import Loader from "./Loader";
 import { useEffect, useState } from "react";
+import { flags } from "../datacountryimages"; // Adjusted import to match your provided export
 
 const DataCountryCards = () => {
   const [data, setData] = useState([]); // State to store API data
@@ -28,8 +29,6 @@ const DataCountryCards = () => {
     fetchData();
   }, []);
 
-  console.log(data);
-
   // Conditional rendering for loading and error states
   if (loading) {
     return (
@@ -44,29 +43,49 @@ const DataCountryCards = () => {
   }
 
   return (
-    <div className="px-6 md:px-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {data.map((item) => (
-        <div
-          key={item.id}
-          className="border p-4 rounded-md bg-green/10 transition duration-200"
-        >
-          <p className="text-sm font-normal text-date/60 mb-2">
-            {item.pretitle}
-          </p>
-          <h2 className="text-2xl font-normal frank mb-5 text-black1/90">
-            {item.title}
-          </h2>
-          <p className="text-lightgray">{item.text}</p>
-          {/* <a
-            href={item.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-green text-sm hover:green2 mt-2 inline-block"
+    <div className="px-6 md:px-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {data.map((item) => {
+        // Extract the country name from the title
+        const countryName = item.title.split(" - ")[0];
+
+        // Find the corresponding flag from flagsData
+        const flagData = flags.countries.find(
+          (flag) => flag.name.toLowerCase() === countryName.toLowerCase()
+        );
+
+        return (
+          <div
+            key={item.id}
+            className="borde p-3 rounded-md bg-green/10 transition duration-200"
           >
-            Read More
-          </a> */}
-        </div>
-      ))}
+            <div className="w-full h-[240px]">
+              {flagData ? (
+                <img
+                  src={flagData.img}
+                  alt={countryName}
+                  className="w-full h-full object-cover rounded-md"
+                />
+              ) : (
+                <p className="flex items-center justify-center h-full bg-white rounded-md text-center text-date/60">No Image Available</p>
+              )}
+            </div>
+            <p className="text-sm font-normal text-date/70 mt-3 mb-1">
+              {item.pretitle}
+            </p>
+            <h2 className="text-[1.4rem] font-normal frank text-black1/90 mb-6">{item.title}</h2>
+            <p className="text-lightgray">{item.text}</p>
+            <p className="text-blue-600 text-xs mt-3">Country: {countryName}</p>
+            {/* <a
+              href={item.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-500 hover:underline mt-2 inline-block"
+            >
+              Read More
+            </a> */}
+          </div>
+        );
+      })}
     </div>
   );
 };
