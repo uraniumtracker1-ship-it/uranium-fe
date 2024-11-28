@@ -203,7 +203,7 @@ const HomeLMostPopularIntradayReturn = () => {
                   {typeof stock.current_price === "number" &&
                   !isNaN(stock.current_price)
                     ? stock.current_price.toFixed(2)
-                    : "N/A"}
+                    : "0.00"}
                 </div>
                 <div
                   className={`${
@@ -216,7 +216,7 @@ const HomeLMostPopularIntradayReturn = () => {
                   {typeof stock.intraday_change === "number" &&
                   !isNaN(stock.intraday_change)
                     ? stock.intraday_change.toFixed(2)
-                    : "N/A"}
+                    : "0.00"}
                   %
                 </div>
               </td>
