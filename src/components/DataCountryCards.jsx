@@ -1,6 +1,6 @@
 import Loader from "./Loader";
 import { useEffect, useState } from "react";
-import { flags } from "../datacountryimages"; // Adjusted import to match your provided export
+import { flags } from "../datacountryimages";
 
 const DataCountryCards = () => {
   const [data, setData] = useState([]); // State to store API data
@@ -42,9 +42,14 @@ const DataCountryCards = () => {
     return <p>Error: {error}</p>;
   }
 
+  // Filter out cards with the specific title
+  const filteredData = data.filter(
+    (item) => !item.title.startsWith("Introduction to country pages")
+  );
+
   return (
     <div className="px-4 sm:px-6 md:px-20 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-6">
-      {data.map((item) => {
+      {filteredData.map((item) => {
         // Extract the country name from the title
         const countryName = item.title.split(" - ")[0];
 
@@ -72,7 +77,7 @@ const DataCountryCards = () => {
               )}
             </div>
             <p className="text-sm font-normal text-date/70 mt-3 mb-1">
-              {item.pretitle}
+              {item.pretitle} 
             </p>
             <h2 className="text-[1.4rem] font-normal frank text-black1/90 mb-6">
               {item.title}
