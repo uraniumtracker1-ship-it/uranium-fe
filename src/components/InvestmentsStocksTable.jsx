@@ -485,7 +485,7 @@ const InvestmentsStocksTable = ({
               "Domiciled",
               "Mine Location",
               "Market Cap",
-              "LAST RPICE",
+              "LAST PRICE",
               "INTRADAY %",
               "VOLUME",
               "YTD %",
