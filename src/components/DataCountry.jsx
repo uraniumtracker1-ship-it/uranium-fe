@@ -20,7 +20,7 @@ const DataCountry = () => {
         nuclear reactors under construction.
       </p>
 
-      <div className="my-10 mb-20">
+      <div className="mt-16 mb-20">
         <DataCountryCards/>
       </div>
     </div>
