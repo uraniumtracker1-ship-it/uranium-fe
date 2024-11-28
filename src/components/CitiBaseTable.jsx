@@ -58,7 +58,7 @@ const CitiBaseTable = () => {
                   <tr
                     key={rowIndex}
                     className={`
-                      ${isTotalSupply ? "bg-zinc-800/60" : ""}
+                      ${isTotalSupply ? "bg-green/50" : ""}
                       ${
                         isTotalProductionOrDemand
                           ? "text-lightgray font-bold bg-green/50"
