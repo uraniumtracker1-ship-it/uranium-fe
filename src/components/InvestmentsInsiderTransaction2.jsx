@@ -17,7 +17,6 @@ const InvestmentsInsiderTransaction2 = () => {
 
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
-
   const refreshInterval = 60 * 60 * 0; // 1 hour in milliseconds
 
   useEffect(() => {

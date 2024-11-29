@@ -1,4 +1,4 @@
-import cycleImg from "../../assets/cycle.svg";
+import cycleImg from "../../assets/cycleImg.png";
 
 const E1NuclearFuelCycle = () => {
   return (
@@ -8,7 +8,7 @@ const E1NuclearFuelCycle = () => {
           Nuclear Fuel Cycle
         </h2>
         <div className="w-full h-fit md:h-[80vh] lg:h-[100vh] py-4 mt-2">
-          <img className="w-full h-full object-contain" src={cycleImg} alt="" />
+          <img className="w-full h-full object-contain scale-105" src={cycleImg} alt="" />
         </div>
       </div>
     </div>
