@@ -12,9 +12,9 @@ const InvestmentsHero = ({ homeData }) => {
     // GSAP timeline for background image scaling and opacity
     gsap.fromTo(
       bgRef.current,
-      { scale: 0.6, opacity: 0 }, // Smaller initial scale
+      { scale: 0.5, opacity: 0 }, // Smaller initial scale
       {
-        scale: 0.8, // Final scale to make it a bit smaller
+        scale: 0.7, // Final scale to make it a bit smaller
         opacity: 1,
         duration: 1.5,
         ease: "power3.out",
@@ -49,11 +49,11 @@ const InvestmentsHero = ({ homeData }) => {
   }, []);
 
   return (
-    <div className="bg-white relative h-[90vh] w-full overflow-hidden pb-20 -mt-5">
+    <div className="bg-white relative h-[75vh] w-full overflow-hidden pb-20 ">
       {/* Background Image Layer */}
       <div
         ref={bgRef}
-        className="absolute inset-0 bg-cover bg-center opacity-60 transform scale-[0.7] md:scale-[0.8] lg:scale-[0.85] pr-40 md:-mr-20"
+        className="absolute inset-0 bg-cover bg-center opacity-60 transform scale-[0.7] md:scale-[0.8] lg:scale-[0.8] pr-40 md:-mr-20 -mt-20"
         style={{
           backgroundImage: `url(${bg})`,
         }}

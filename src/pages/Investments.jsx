@@ -67,7 +67,7 @@ const Investments = () => {
   return (
     <div>
       <Navbar />
-      {/* <UraniumLiveSpotPrice /> */}
+      <UraniumLiveSpotPrice />
       <InvestmentsHero />
       <div className="w-full mx-auto px-2 md:px-20">
         <InvestmentTabs
