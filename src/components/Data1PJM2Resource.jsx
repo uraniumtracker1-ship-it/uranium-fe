@@ -57,7 +57,7 @@ const Data1PJM2Resource = () => {
           "2025",
         ],
         labels: {
-          style: { colors: "#494949a1", fontSize: "12.9px" },
+          style: { colors: "#494949a1", fontSize: "6px" },
           // rotate: 90,
           // trim: true,
           // offsetX: 0,

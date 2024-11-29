@@ -40,7 +40,7 @@ const Data1ForwardUranium = () => {
       labels: {
         style: {
           colors: "#494949a1",
-          fontSize: "10px",
+          fontSize: "0px",
         },
         offsetY: 10,
         rotate: -90, // Set labels to vertical
@@ -78,7 +78,7 @@ const Data1ForwardUranium = () => {
       x: {
         formatter: (val, { dataPointIndex }) => {
           // Format the tooltip to show date
-          return `Date: ${dates[dataPointIndex]}`;
+          return ` ${dates[dataPointIndex]}`;
         },
       },
       y: {
