@@ -12,6 +12,7 @@ import { DataContext } from "../context/DataContext";
 import DataSupply from "../components/DataSupply";
 import DataSMR from "../components/DataSMR";
 import DataCountry from "../components/DataCountry";
+import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 
 const Data = () => {
   const [selectedCategory, setSelectedCategory] = useState("pricepremium");
@@ -46,6 +47,7 @@ const Data = () => {
   return (
     <div>
       <Navbar />
+      <UraniumLiveSpotPrice />
       <DataHero />
       <DataNavbar onSelectCategory={setSelectedCategory} />
 
