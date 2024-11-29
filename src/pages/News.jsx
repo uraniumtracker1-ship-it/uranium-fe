@@ -18,6 +18,7 @@ import HomeLAdUraniumTracker from "../components/HomeLAdUraniumTracker";
 import NewsMoreNews from "../components/NewsMoreNews";
 import NewsFeaturedVideos from "../components/NewsFeaturedVideos";
 import MostFollowed from "../components/StockDetailMostFollowed";
+import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 
 const News = () => {
   const { latestNewsData, newsHero2Data, loading, error } =
@@ -34,6 +35,7 @@ const News = () => {
   return (
     <div>
       <Navbar />
+      <UraniumLiveSpotPrice />
       {/* <NewsHero newsData={latestNewsData} /> */}
       <div className="">
         {/* <NewsHero2 newsData={latestNewsData} /> */}
@@ -42,7 +44,7 @@ const News = () => {
 
       {/* sec 1 new  */}
 
-      <div className="flex flex-col md:flex-row justify-between px-3 md:px-12 my-28">
+      <div className="flex flex-col md:flex-row justify-between px-3 md:px-12 my-10">
         {/* left sec */}
         <div className="w-full md:w-[65%] flex flex-col gap-y-24">
           <HomeLLatestUraniumNews />
