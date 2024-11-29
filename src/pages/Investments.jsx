@@ -18,6 +18,7 @@ import InvestmentsHero from "../components/InvestmentsHero";
 import SputTracker from "./investments_subpage/SputTracker";
 import ETFEmbeddedChart from "../components/ETFEmbeddedChart";
 import InvestmentsAusInsiderTransactions from "../components/InvestmentsAusInsiderTransactions";
+import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 
 const Investments = () => {
   const { mostFollowedSrocksdata, loading, error } =
@@ -66,6 +67,7 @@ const Investments = () => {
   return (
     <div>
       <Navbar />
+      {/* <UraniumLiveSpotPrice /> */}
       <InvestmentsHero />
       <div className="w-full mx-auto px-2 md:px-20">
         <InvestmentTabs
