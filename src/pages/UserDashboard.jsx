@@ -3,6 +3,7 @@ import Profile from "./Profile";
 import DashboardStocksScreenerTable from "../components/DashboardStocksScreenerTable";
 import WishlistTable from "../components/WishlistTable";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
+import DashboardWatchListNews from "../components/DashboardWatchListNews";
 
 const UserDashboard = () => {
   const axiosPrivate = useAxiosPrivate();
@@ -61,7 +62,7 @@ const UserDashboard = () => {
 
       <div className="px-3 md:px-20 pt-10 pb-20 bg-green/10 space-y-12">
         <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-2xl font-bold mb-4">Watchlist</h2>
+          <h2 className="text-xl md:text-2xl font-bold mb-4">Watch List</h2>
 
           <WishlistTable
             followedStocks={followedStocks}
@@ -70,9 +71,19 @@ const UserDashboard = () => {
             handleFollowToggle={handleFollowToggle}
           />
         </div>
+        {/* New section for Followed Stocks News */}
+        <div className="bg-white rounded-lg shadow p-6">
+          <h2 className="text-xl md:text-2xl font-bold mb-4">
+            Watch List News
+          </h2>
+
+          <DashboardWatchListNews followedStocks={followedStocks} />
+        </div>
         <div>
           <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-2xl font-bold mb-4">Stock Screener</h2>
+            <h2 className="text-xl md:text-2xl font-bold mb-4">
+              Stocks Screener
+            </h2>
             <DashboardStocksScreenerTable
               followedStocks={followedStocks}
               handleFollowToggle={handleFollowToggle}
