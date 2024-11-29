@@ -58,7 +58,7 @@ const DataHero = () => {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-fit py-10 overflow-hidden mt-20"
+      className="relative w-full h-fit py-10 overflow-hidden mt-4"
     >
       {/* Background Image */}
       <div className="absolute inset-0">
