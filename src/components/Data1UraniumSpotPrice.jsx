@@ -278,7 +278,7 @@ const HomeLUraniumSpotPrice = () => {
 
   return (
     <>
-      <div className="w-full p-1 py-3 md:p-4 bg-green/10  border border-date/20 rounded-sm">
+      <div className="w-full p-1 py-3 md:p-4 bg-green/0  border border-date/20 rounded-lg">
         <a href="/uranium-spot-price">
           <h1 className="font-medium text-black1/90 text-lg lg:text-xl px-4">
             Uranium Spot Prices
@@ -313,7 +313,7 @@ const HomeLUraniumSpotPrice = () => {
             </button>
           ))}
         </div>
-        <Chart options={options} series={series} type="line" height={376} />
+        <Chart options={options} series={series} type="line" height={230} />
       </div>
     </>
   );
