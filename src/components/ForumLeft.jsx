@@ -41,7 +41,14 @@ const ForumLeft = ({ categories }) => {
                   />
                   <div className="max-w-6xl">
                     <div className="font-medium md:font-semibold text-lg mb-1 frank hover:text-green2 transition-all duration-200">
-                      <Link to={`/forum/category/${category.id}`}>
+                      {/* <Link to={`/forum/category/${category.id}`}>
+                        {category.title}
+                      </Link> */}
+
+                      <Link
+                        to={`/forum/category/${category.id}`}
+                        state={{ title: category.title }}
+                      >
                         {category.title}
                       </Link>
                     </div>
