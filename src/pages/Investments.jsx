@@ -17,6 +17,7 @@ import UtrackerIndexesChart from "../components/UtrackerIndexesChart";
 import InvestmentsHero from "../components/InvestmentsHero";
 import SputTracker from "./investments_subpage/SputTracker";
 import ETFEmbeddedChart from "../components/ETFEmbeddedChart";
+import InvestmentsAusInsiderTransactions from "../components/InvestmentsAusInsiderTransactions";
 
 const Investments = () => {
   const { mostFollowedSrocksdata, loading, error } =
@@ -96,8 +97,13 @@ const Investments = () => {
           )}
 
           {activeTab === "insiderTransactions" && (
-            <div className="mb-40">
-              <InvestmentsInsiderTransaction2 />
+            <div>
+              <div className="mb-16">
+                <InvestmentsInsiderTransaction2 />
+              </div>
+              <div className="mb-40">
+                <InvestmentsAusInsiderTransactions />
+              </div>
             </div>
           )}
 
