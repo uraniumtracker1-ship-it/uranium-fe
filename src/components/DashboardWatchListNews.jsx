@@ -86,9 +86,13 @@ const DashboardWatchListNews = ({ followedStocks }) => {
                   {newsItem.title}
                 </a>
               </h3>
-              <p className="text-sm text-date  mt-1">
-                {new Date(newsItem.publish_time).toLocaleDateString()} ·{" "}
-                {newsItem.publisher}
+              <p className="text-sm text-date mt-1">
+                {new Date(newsItem.publish_time).toLocaleDateString("en-US", {
+                  month: "long",
+                  day: "numeric",
+                  year: "numeric",
+                })}{" "}
+                · {newsItem.publisher}
               </p>
             </div>
           </div>
