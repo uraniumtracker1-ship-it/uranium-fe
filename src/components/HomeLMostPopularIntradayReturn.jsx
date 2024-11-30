@@ -90,27 +90,287 @@
 
 // ============ error handled for unavailable stocks ============================================
 
+// import React, { useEffect, useState } from "react";
+// import axios from "axios";
+// import { useNavigate } from "react-router-dom";
+
+// const HomeLMostPopularIntradayReturn = () => {
+//   const [stockData, setStockData] = useState([]); // State to store stock data
+//   const [errorMessage, setErrorMessage] = useState(""); // State to store error message
+//   const [isModalOpen, setIsModalOpen] = useState(false); // State to control modal visibility
+//   const navigate = useNavigate(); // React Router's navigation hook
+
+//   // Fetch data from the API
+//   useEffect(() => {
+//     const fetchData = async () => {
+//       try {
+//         const response = await axios.get(
+//           "https://web-production-d96b.up.railway.app/api/most-followed-stocks/",
+//           {
+//             params: { stock_type: "most_popular" }, // API parameter for stock type
+//           }
+//         );
+//         setStockData(response.data); // Set state with fetched data
+//       } catch (error) {
+//         console.error("Error fetching data:", error);
+//       }
+//     };
+
+//     fetchData();
+//   }, []);
+
+//   // Check if the stock subpage exists
+//   const checkSubpageExists = async (stockTicker) => {
+//     try {
+//       const response = await axios.get(
+//         `https://web-production-d96b.up.railway.app/api/stock-details/${stockTicker}`
+//       );
+//       return response.data.exists ?? true; // Default to true if `exists` field is absent
+//     } catch (error) {
+//       console.error("Error checking subpage existence:", error);
+//       return false;
+//     }
+//   };
+
+//   // Handle row click to navigate to stock details
+//   const handleRowClick = async (stockTicker) => {
+//     setErrorMessage(""); // Clear any previous error message
+//     console.log(`Checking existence for /stock-details/${stockTicker}`);
+//     const exists = await checkSubpageExists(stockTicker);
+
+//     if (exists) {
+//       navigate(`/stock-details/${stockTicker}`); // Navigate to the stock details page
+//     } else {
+//       setErrorMessage(`No details found for stock: ${stockTicker}`); // Set error message
+//       setIsModalOpen(true); // Open modal
+//     }
+//   };
+
+//   // Close the modal
+//   const closeModal = () => {
+//     setIsModalOpen(false);
+//     setErrorMessage("");
+//   };
+
+//   return (
+//     <div className="w-full">
+//       {isModalOpen && (
+//         <div
+//           className="fixed inset-0 flex items-center justify-center bg-black1/50 z-50 transition-colors"
+//           onClick={closeModal} // Close modal on clicking outside
+//         >
+//           <div
+//             className="bg-white p-4 rounded shadow-md w-96"
+//             onClick={(e) => e.stopPropagation()} // Prevent closing modal on content click
+//           >
+//             <h2 className="text-lg font-bold mb-2">Oops!</h2>
+//             <p className="text-sm mb-4">{errorMessage}</p>
+//             <button
+//               className="px-3 py-1 text-sm bg-red-500 text-white rounded hover:bg-red-600"
+//               onClick={closeModal}
+//             >
+//               Close
+//             </button>
+//           </div>
+//         </div>
+//       )}
+
+//       <table className="w-full text-left text-sm font-sans">
+//         <thead>
+//           <tr>
+//             <th className="pb-2 text-xs font-medium text-black1/60">COMPANY</th>
+//             <th className="pb-2 text-xs font-medium text-black1/60 text-right">
+//               PRICE
+//             </th>
+//           </tr>
+//         </thead>
+//         <tbody>
+//           {stockData.slice(0, 10).map((stock) => (
+//             <tr
+//               key={stock.ticker}
+//               onClick={() => handleRowClick(stock.ticker)}
+//               className="border-b border-gray-200 cursor-pointer hover:bg-gray-100"
+//             >
+//               <td className="py-2">
+//                 <div>
+//                   <strong className="text-green">{stock.ticker}</strong>
+//                 </div>
+//                 <div className="text-black1/70">{stock.name || "N/A"}</div>
+//               </td>
+//               <td className="py-2 text-right">
+//                 <div>
+//                   $
+//                   {typeof stock.current_price === "number" &&
+//                   !isNaN(stock.current_price)
+//                     ? stock.current_price.toFixed(2)
+//                     : "0.00"}
+//                 </div>
+//                 <div
+//                   className={`${
+//                     typeof stock.intraday_percentage === "number" &&
+//                     stock.intraday_percentage < 0
+//                       ? "text-red-600"
+//                       : "text-green"
+//                   }`}
+//                 >
+//                   {typeof stock.intraday_percentage === "number" &&
+//                   !isNaN(stock.intraday_percentage)
+//                     ? stock.intraday_percentage.toFixed(2)
+//                     : "0.00"}
+//                   %
+//                 </div>
+//               </td>
+//             </tr>
+//           ))}
+//         </tbody>
+//       </table>
+//       {/* View More Link */}
+//       <div className="mt-4 text-left">
+//         <a
+//           href="/investments"
+//           className="inline-flex items-center text-sm font-bold text-green hover:underline"
+//         >
+//           View More
+//           <span className="ml-1">&gt;</span>
+//         </a>
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default HomeLMostPopularIntradayReturn;
+// import React, { useEffect, useState } from "react";
+// import axios from "axios";
+// import LivePrice from "../components/LivePrice"
+
+// const HomeLMostPopularIntradayReturn = () => {
+//   const [stockData, setStockData] = useState([]); // State to store stock data
+//   const [selectedTicker, setSelectedTicker] = useState(null); // State to track the selected ticker
+
+//   // Fetch data from the API
+//   useEffect(() => {
+//     const fetchData = async () => {
+//       try {
+//         const response = await axios.get(
+//           "https://web-production-d96b.up.railway.app/api/most-followed-stocks/",
+//           { params: { stock_type: "most_popular" } }
+//         );
+//         setStockData(response.data); // Set state with fetched data
+//       } catch (error) {
+//         console.error("Error fetching data:", error);
+//       }
+//     };
+
+//     fetchData();
+//   }, []);
+
+//   return (
+//     <div className="w-full">
+//       <table className="w-full text-left text-sm font-sans">
+//         <thead>
+//           <tr>
+//             <th className="pb-2 text-xs font-medium text-black1/60">COMPANY</th>
+//             <th className="pb-2 text-xs font-medium text-black1/60 text-right">
+//               PRICE
+//             </th>
+//           </tr>
+//         </thead>
+//         <tbody>
+//           {stockData.slice(0, 10).map((stock) => (
+//             <tr
+//               key={stock.ticker}
+//               onClick={() => setSelectedTicker(stock.ticker)} // Set the selected ticker on row click
+//               className="border-b border-gray-200 cursor-pointer hover:bg-gray-100"
+//             >
+//               <td className="py-2">
+//                 <div>
+//                   <strong className="text-green">{stock.ticker}</strong>
+//                 </div>
+//                 <div className="text-black1/70">{stock.name || "N/A"}</div>
+//               </td>
+//               <td className="py-2 text-right">
+//                 <div>
+//                   $
+//                   {typeof stock.current_price === "number" &&
+//                   !isNaN(stock.current_price)
+//                     ? stock.current_price.toFixed(2)
+//                     : "0.00"}
+//                 </div>
+//                 <div
+//                   className={`${
+//                     typeof stock.intraday_percentage === "number" &&
+//                     stock.intraday_percentage < 0
+//                       ? "text-red-600"
+//                       : "text-green"
+//                   }`}
+//                 >
+//                   {typeof stock.intraday_percentage === "number" &&
+//                   !isNaN(stock.intraday_percentage)
+//                     ? stock.intraday_percentage.toFixed(2)
+//                     : "0.00"}
+//                   %
+//                 </div>
+//                 {/* Render TradingViewWidget dynamically below the price */}
+//                 {selectedTicker === stock.ticker && (
+//                   <div className="mt-2">
+//                     <TradingViewWidget symbol={stock.ticker} />
+//                   </div>
+//                 )}
+//               </td>
+//             </tr>
+//           ))}
+//         </tbody>
+//       </table>
+//     </div>
+//   );
+// };
+
+// export default HomeLMostPopularIntradayReturn;
+
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
-const HomeLMostPopularIntradayReturn = () => {
-  const [stockData, setStockData] = useState([]); // State to store stock data
-  const [errorMessage, setErrorMessage] = useState(""); // State to store error message
-  const [isModalOpen, setIsModalOpen] = useState(false); // State to control modal visibility
-  const navigate = useNavigate(); // React Router's navigation hook
+const TradingViewWidget = ({ ticker }) => {
+  useEffect(() => {
+    const container = document.getElementById(`widget-container-${ticker}`);
+    container.innerHTML = ""; // Clear previous widget content
 
-  // Fetch data from the API
+    const script = document.createElement("script");
+    script.src =
+      "https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js";
+    script.async = true;
+    script.innerHTML = JSON.stringify({
+      symbol: ticker, // Pass the individual ticker symbol
+      width: "100%",
+      // height: 100,
+      locale: "en",
+      colorTheme: "light",
+      isTransparent: true,
+    });
+
+    container.appendChild(script); // Append the script to the container
+  }, [ticker]);
+
+  return <div id={`widget-container-${ticker}`} />;
+};
+
+const HomeLMostPopularIntradayReturn = () => {
+  const [stockData, setStockData] = useState([]);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const navigate = useNavigate();
+
   useEffect(() => {
     const fetchData = async () => {
       try {
         const response = await axios.get(
           "https://web-production-d96b.up.railway.app/api/most-followed-stocks/",
           {
-            params: { stock_type: "most_popular" }, // API parameter for stock type
+            params: { stock_type: "most_popular" },
           }
         );
-        setStockData(response.data); // Set state with fetched data
+        setStockData(response.data);
       } catch (error) {
         console.error("Error fetching data:", error);
       }
@@ -119,34 +379,30 @@ const HomeLMostPopularIntradayReturn = () => {
     fetchData();
   }, []);
 
-  // Check if the stock subpage exists
   const checkSubpageExists = async (stockTicker) => {
     try {
       const response = await axios.get(
         `https://web-production-d96b.up.railway.app/api/stock-details/${stockTicker}`
       );
-      return response.data.exists ?? true; // Default to true if `exists` field is absent
+      return response.data.exists ?? true;
     } catch (error) {
       console.error("Error checking subpage existence:", error);
       return false;
     }
   };
 
-  // Handle row click to navigate to stock details
   const handleRowClick = async (stockTicker) => {
-    setErrorMessage(""); // Clear any previous error message
-    console.log(`Checking existence for /stock-details/${stockTicker}`);
+    setErrorMessage("");
     const exists = await checkSubpageExists(stockTicker);
 
     if (exists) {
-      navigate(`/stock-details/${stockTicker}`); // Navigate to the stock details page
+      navigate(`/stock-details/${stockTicker}`);
     } else {
-      setErrorMessage(`No details found for stock: ${stockTicker}`); // Set error message
-      setIsModalOpen(true); // Open modal
+      setErrorMessage(`No details found for stock: ${stockTicker}`);
+      setIsModalOpen(true);
     }
   };
 
-  // Close the modal
   const closeModal = () => {
     setIsModalOpen(false);
     setErrorMessage("");
@@ -157,11 +413,11 @@ const HomeLMostPopularIntradayReturn = () => {
       {isModalOpen && (
         <div
           className="fixed inset-0 flex items-center justify-center bg-black1/50 z-50 transition-colors"
-          onClick={closeModal} // Close modal on clicking outside
+          onClick={closeModal}
         >
           <div
             className="bg-white p-4 rounded shadow-md w-96"
-            onClick={(e) => e.stopPropagation()} // Prevent closing modal on content click
+            onClick={(e) => e.stopPropagation()}
           >
             <h2 className="text-lg font-bold mb-2">Oops!</h2>
             <p className="text-sm mb-4">{errorMessage}</p>
@@ -180,7 +436,7 @@ const HomeLMostPopularIntradayReturn = () => {
           <tr>
             <th className="pb-2 text-xs font-medium text-black1/60">COMPANY</th>
             <th className="pb-2 text-xs font-medium text-black1/60 text-right">
-              PRICE
+              WIDGET
             </th>
           </tr>
         </thead>
@@ -198,33 +454,12 @@ const HomeLMostPopularIntradayReturn = () => {
                 <div className="text-black1/70">{stock.name || "N/A"}</div>
               </td>
               <td className="py-2 text-right">
-                <div>
-                  $
-                  {typeof stock.current_price === "number" &&
-                  !isNaN(stock.current_price)
-                    ? stock.current_price.toFixed(2)
-                    : "0.00"}
-                </div>
-                <div
-                  className={`${
-                    typeof stock.intraday_percentage === "number" &&
-                    stock.intraday_percentage < 0
-                      ? "text-red-600"
-                      : "text-green"
-                  }`}
-                >
-                  {typeof stock.intraday_percentage === "number" &&
-                  !isNaN(stock.intraday_percentage)
-                    ? stock.intraday_percentage.toFixed(2)
-                    : "0.00"}
-                  %
-                </div>
+                <TradingViewWidget ticker={stock.ticker} />
               </td>
             </tr>
           ))}
         </tbody>
       </table>
-      {/* View More Link */}
       <div className="mt-4 text-left">
         <a
           href="/investments"
