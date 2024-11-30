@@ -343,7 +343,7 @@ const TradingViewWidget = ({ ticker }) => {
     script.innerHTML = JSON.stringify({
       symbol: ticker, // Pass the individual ticker symbol
       width: "100%",
-      // height: 100,
+      // height: 80,
       locale: "en",
       colorTheme: "light",
       isTransparent: true,
@@ -434,26 +434,26 @@ const HomeLMostPopularIntradayReturn = () => {
       <table className="w-full text-left text-sm font-sans">
         <thead>
           <tr>
-            <th className="pb-2 text-xs font-medium text-black1/60">COMPANY</th>
-            <th className="pb-2 text-xs font-medium text-black1/60 text-right">
+            {/* <th className="pb-2 text-xs font-medium text-black1/60">COMPANY</th> */}
+            {/* <th className="pb-2 text-xs font-medium text-black1/60 text-right">
               WIDGET
-            </th>
+            </th> */}
           </tr>
         </thead>
         <tbody>
-          {stockData.slice(0, 10).map((stock) => (
+          {stockData.slice(0, 5).map((stock) => (
             <tr
               key={stock.ticker}
               onClick={() => handleRowClick(stock.ticker)}
               className="border-b border-gray-200 cursor-pointer hover:bg-gray-100"
             >
-              <td className="py-2">
+              {/* <td className="py-2">
                 <div>
                   <strong className="text-green">{stock.ticker}</strong>
                 </div>
                 <div className="text-black1/70">{stock.name || "N/A"}</div>
-              </td>
-              <td className="py-2 text-right">
+              </td> */}
+              <td className="pt-7 text-right border">
                 <TradingViewWidget ticker={stock.ticker} />
               </td>
             </tr>
