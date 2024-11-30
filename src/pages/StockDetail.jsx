@@ -696,7 +696,7 @@
 
 // export default StockDetail;
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import StockDetailNewsSec from "../components/StockDetailNewsSec";
@@ -718,6 +718,51 @@ const formatNumber = (value) => {
     return (value / 1e3).toFixed(2) + "K";
   }
   return value.toString();
+};
+
+const TradingViewWidget = ({ ticker }) => {
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    let scriptElement = null;
+
+    const loadWidget = () => {
+      // Clear any existing content
+      if (containerRef.current) {
+        containerRef.current.innerHTML = "";
+
+        // Create script element
+        scriptElement = document.createElement("script");
+        scriptElement.src =
+          "https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js";
+        scriptElement.type = "text/javascript";
+        scriptElement.async = true;
+        scriptElement.innerHTML = JSON.stringify({
+          symbol: ticker,
+          width: "100%",
+          locale: "en",
+          colorTheme: "light",
+          isTransparent: true,
+        });
+
+        // Append script to container
+        containerRef.current.appendChild(scriptElement);
+      }
+    };
+
+    // Load widget after a short delay to ensure container is ready
+    const timeoutId = setTimeout(loadWidget, 100);
+
+    // Cleanup function
+    return () => {
+      clearTimeout(timeoutId);
+      if (scriptElement) {
+        scriptElement.remove();
+      }
+    };
+  }, [ticker]);
+
+  return <div ref={containerRef} />;
 };
 
 const StockDetail = () => {
@@ -885,7 +930,7 @@ const StockDetail = () => {
           </div>
 
           <div className="flex justify-between items-center border-date/20 pb-7 border-b">
-            <div className="flex items-center gap-x-4">
+            {/* <div className="flex items-center gap-x-4">
               <span className="text-6xl font-extrabold text-green">
                 $
                 {data.stock_chart.stock_data.current_trading_info.current_price}
@@ -901,7 +946,9 @@ const StockDetail = () => {
                     : "Data not available"}
                 </span>
               </div>
-            </div>
+            </div> */}
+
+            <TradingViewWidget ticker={data.stock_chart.stock_data.symbol} />
 
             <div className="flex gap-x-14">
               <div className="flex gap-x-12">
