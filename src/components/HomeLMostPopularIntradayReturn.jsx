@@ -327,34 +327,75 @@
 
 // export default HomeLMostPopularIntradayReturn;
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
 const TradingViewWidget = ({ ticker }) => {
+  const containerRef = useRef(null);
+
   useEffect(() => {
-    const container = document.getElementById(`widget-container-${ticker}`);
-    container.innerHTML = ""; // Clear previous widget content
+    let scriptElement = null;
 
-    const script = document.createElement("script");
-    script.src =
-      "https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js";
-    script.async = true;
-    script.innerHTML = JSON.stringify({
-      symbol: ticker, // Pass the individual ticker symbol
-      width: "100%",
-      // height: 80,
-      locale: "en",
-      colorTheme: "light",
-      isTransparent: true,
-    });
+    const loadWidget = () => {
+      // Clear any existing content
+      if (containerRef.current) {
+        containerRef.current.innerHTML = "";
 
-    container.appendChild(script); // Append the script to the container
+        // Create script element
+        scriptElement = document.createElement("script");
+        scriptElement.src =
+          "https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js";
+        scriptElement.type = "text/javascript";
+        scriptElement.async = true;
+        scriptElement.innerHTML = JSON.stringify({
+          symbol: ticker,
+          width: "100%",
+          locale: "en",
+          colorTheme: "light",
+          isTransparent: true,
+        });
+
+        // Append script to container
+        containerRef.current.appendChild(scriptElement);
+
+        // Add event listener to prevent default link behavior
+        const handleClick = (e) => {
+          const target = e.target.closest("a");
+          if (target) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        };
+
+        containerRef.current.addEventListener("click", handleClick);
+
+        // Store the event listener for cleanup
+        containerRef.current.clickHandler = handleClick;
+      }
+    };
+
+    // Load widget after a short delay to ensure container is ready
+    const timeoutId = setTimeout(loadWidget, 100);
+
+    // Cleanup function
+    return () => {
+      clearTimeout(timeoutId);
+      if (scriptElement) {
+        scriptElement.remove();
+      }
+      // Remove the event listener
+      if (containerRef.current && containerRef.current.clickHandler) {
+        containerRef.current.removeEventListener(
+          "click",
+          containerRef.current.clickHandler
+        );
+      }
+    };
   }, [ticker]);
 
-  return <div id={`widget-container-${ticker}`} />;
+  return <div ref={containerRef} style={{ pointerEvents: "none" }} />;
 };
-
 const HomeLMostPopularIntradayReturn = () => {
   const [stockData, setStockData] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
@@ -396,7 +437,9 @@ const HomeLMostPopularIntradayReturn = () => {
     const exists = await checkSubpageExists(stockTicker);
 
     if (exists) {
-      navigate(`/stock-details/${stockTicker}`);
+      // Open in new tab using React Router
+      const newWindow = window.open("", "_blank");
+      newWindow.location.href = `/stock-details/${stockTicker}`;
     } else {
       setErrorMessage(`No details found for stock: ${stockTicker}`);
       setIsModalOpen(true);
@@ -453,7 +496,13 @@ const HomeLMostPopularIntradayReturn = () => {
                 </div>
                 <div className="text-black1/70">{stock.name || "N/A"}</div>
               </td> */}
-              <td className="pt-7 text-right border">
+              {/* <td className="pt-7 text-right border">
+                <TradingViewWidget ticker={stock.ticker} />
+              </td> */}
+              <td
+                className="pt-7 text-right border cursor-pointer hover:bg-gray-100"
+                onClick={() => handleRowClick(stock.ticker)}
+              >
                 <TradingViewWidget ticker={stock.ticker} />
               </td>
             </tr>
