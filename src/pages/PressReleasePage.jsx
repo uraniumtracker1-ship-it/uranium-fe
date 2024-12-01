@@ -596,6 +596,7 @@
 
 import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
+import axios from "axios";
 import Navbar from "../components/Navbar";
 import Loader from "../components/Loader";
 import { FaArrowUp } from "react-icons/fa6";
@@ -609,6 +610,83 @@ const PressReleasePage = ({ onIdAvailable }) => {
   const [loading, setLoading] = useState(true);
   const [allNews, setAllNews] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(-1);
+  const [errorMessage, setErrorMessage] = useState(""); // State to store error message
+  const [isModalOpen, setIsModalOpen] = useState(false); // State to control modal visibility
+
+  // Predefined -800 color palette
+  const colorOptions = [
+    "bg-indigo-800 hover:bg-indigo-700",
+    "bg-emerald-800 hover:bg-emerald-700",
+    "bg-purple-800 hover:bg-purple-700",
+    "bg-rose-800 hover:bg-rose-700",
+    "bg-amber-800 hover:bg-amber-700",
+    "bg-cyan-800 hover:bg-cyan-700",
+    "bg-teal-800 hover:bg-teal-700",
+    "bg-blue-800 hover:bg-blue-700",
+    "bg-fuchsia-800 hover:bg-fuchsia-700",
+    "bg-green-800 hover:bg-green-700",
+    "bg-red-800 hover:bg-red-700",
+    "bg-orange-800 hover:bg-orange-700",
+    "bg-violet-800 hover:bg-violet-700",
+    "bg-pink-800 hover:bg-pink-700",
+    "bg-sky-800 hover:bg-sky-700",
+    "bg-lime-800 hover:bg-lime-700",
+    "bg-amber-900 hover:bg-amber-800",
+    "bg-purple-900 hover:bg-purple-800",
+    "bg-teal-900 hover:bg-teal-800",
+    "bg-indigo-900 hover:bg-indigo-800",
+    "bg-emerald-900 hover:bg-emerald-800",
+    "bg-cyan-900 hover:bg-cyan-800",
+    "bg-blue-900 hover:bg-blue-700",
+    "bg-rose-900 hover:bg-rose-800",
+    "bg-violet-900 hover:bg-violet-800",
+    "bg-fuchsia-900 hover:bg-fuchsia-800",
+    "bg-sky-900 hover:bg-sky-800",
+    "bg-lime-900 hover:bg-lime-800",
+  ];
+
+  // Check if the stock subpage exists
+  const checkSubpageExists = async (stockTicker) => {
+    try {
+      const response = await axios.get(
+        `https://web-production-d96b.up.railway.app/api/stock-details/${stockTicker}`
+      );
+      return response.data.exists ?? true; // Default to true if `exists` field is absent
+    } catch (error) {
+      console.error("Error checking subpage existence:", error);
+      return false;
+    }
+  };
+
+  // Handle row click to navigate to stock details
+  const handleTickerClick = async (stockTicker) => {
+    setErrorMessage(""); // Clear any previous error message
+    console.log(`Checking existence for /stock-details/${stockTicker}`);
+    const exists = await checkSubpageExists(stockTicker);
+
+    if (exists) {
+      navigate(`/stock-details/${stockTicker}`); // Navigate to the stock details page
+    } else {
+      setErrorMessage(`No details found for stock: ${stockTicker}`); // Set error message
+      setIsModalOpen(true); // Open modal
+    }
+  };
+
+  // Close the modal
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setErrorMessage("");
+  };
+
+  // Function to get a random color
+  const getRandomColor = () => {
+    return colorOptions[Math.floor(Math.random() * colorOptions.length)];
+  };
+
+  // // Function to handle navigation to stock details
+  // const handleStockDetailsNavigation = (ticker) => {
+  //   navigate(`/stock-details/${ticker}`);
+  // };
 
   useEffect(() => {
     const fetchNewsItems = async () => {
@@ -661,48 +739,12 @@ const PressReleasePage = ({ onIdAvailable }) => {
     }
   };
 
-  // You can also add this effect to handle scroll on route change
   useEffect(() => {
     window.scrollTo({
       top: 0,
       behavior: "smooth",
     });
   }, [id]);
-
-  const getTickerColor = (ticker) => {
-    const colorMap = {
-      CCO: "bg-indigo-800 hover:bg-indigo-700",
-      DNN: "bg-emerald-800 hover:bg-emerald-700",
-      UEC: "bg-purple-800 hover:bg-purple-700",
-      LEU: "bg-rose-800 hover:bg-rose-700",
-      NXE: "bg-amber-800 hover:bg-amber-700",
-      CCJ: "bg-cyan-800 hover:bg-cyan-700",
-      SMR: "bg-teal-800 hover:bg-teal-700",
-      "BHP.AX": "bg-blue-800 hover:bg-blue-700",
-      EU: "bg-fuchsia-800 hover:bg-fuchsia-700",
-      PALAF: "bg-green-800 hover:bg-green-700",
-      OKLO: "bg-red-800 hover:bg-red-700",
-      YCA: "bg-orange-800 hover:bg-orange-700",
-      URC: "bg-violet-800 hover:bg-violet-700",
-      LMRXF: "bg-pink-800 hover:bg-pink-700",
-      NFUNF: "bg-sky-800 hover:bg-sky-700",
-      APAAF: "bg-lime-800 hover:bg-lime-700",
-      PTUUF: "bg-amber-900 hover:bg-amber-800",
-      ISENF: "bg-purple-900 hover:bg-purple-800",
-      LAM: "bg-teal-900 hover:bg-teal-800",
-      ISO: "bg-indigo-900 hover:bg-indigo-800",
-      EFR: "bg-emerald-900 hover:bg-emerald-800",
-      UUUU: "bg-cyan-900 hover:bg-cyan-800",
-      URG: "bg-blue-900 hover:bg-blue-800",
-      FMST: "bg-rose-900 hover:bg-rose-800",
-      FMSTW: "bg-violet-900 hover:bg-violet-800",
-      "MEC.CN": "bg-fuchsia-900 hover:bg-fuchsia-800",
-      URCWF: "bg-sky-900 hover:bg-sky-800",
-      UROY: "bg-lime-900 hover:bg-lime-800",
-    };
-
-    return colorMap[ticker] || "bg-slate-700 hover:bg-slate-600";
-  };
 
   if (loading) {
     return <Loader />;
@@ -728,73 +770,101 @@ const PressReleasePage = ({ onIdAvailable }) => {
     }
   });
 
+  // Get only the first ticker
+  const firstTicker = newsItem.tickers?.[0];
+
+  // Generate a random color for the ticker
+  const tickerColor = getRandomColor();
+
   return (
     <div>
+      {isModalOpen && (
+        <div
+          className="fixed inset-0 flex items-center justify-center bg-black1/50 z-50 transition-colors"
+          onClick={closeModal} // Close modal on clicking outside
+        >
+          <div
+            className="bg-white p-4 rounded shadow-md w-96"
+            // onClick={(e) => e.stopPropagation()} // Prevent closing modal on content click
+          >
+            <h2 className="text-lg font-bold mb-2">Oops!</h2>
+            <p className="text-sm mb-4">{errorMessage}</p>
+            <button
+              className="px-3 py-1 text-sm bg-red-500 text-white rounded hover:bg-red-600"
+              onClick={closeModal}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+
       <Navbar />
       <div className="bg-white min-h-screen sec-1">
         <div className="flex flex-col md:flex-row space-y-6 md:space-y-0 md:space-x-14">
           <div className="flex-1 space-y-4 md:mb-24 mt-5">
             <div className="pb-4 flex-1 space-y-2">
-              <div className="flex flex-wrap gap-4 mb-8">
-                {newsItem.tickers?.map((tickerData, index) => {
-                  if (!tickerData?.ticker_data) return null;
-
-                  const intradayChange =
-                    tickerData.ticker_data.intraday_change ?? 0;
-                  const currentPrice =
-                    tickerData.ticker_data.current_price ?? 0;
-                  const companyName =
-                    tickerData.ticker_data.company_name || "N/A";
-
-                  const backgroundColor =
-                    intradayChange >= 0 ? "bg-green-100/90" : "bg-red-100";
-                  const textColor =
-                    intradayChange >= 0 ? "text-green-700" : "text-red-600";
-
-                  return (
-                    <div
-                      key={index}
-                      className="border border-date/30 bg-green/10 rounded-lg p-3 w-[150px]"
+              {firstTicker && firstTicker.ticker_data && (
+                <div
+                  className="flex flex-wrap gap-4 mb-8 cursor-pointer"
+                  onClick={() => handleTickerClick(firstTicker.ticker)}
+                >
+                  <div
+                    key={firstTicker.ticker}
+                    className="border border-date/30 bg-green/10 rounded-lg p-3 w-[150px]"
+                  >
+                    <p
+                      className={`w-fit py-[2px] text-white px-2 rounded-sm text-[12px] font-semibold ${tickerColor}`}
                     >
-                      <p
-                        className={`w-fit py-[2px] text-white px-2 rounded-sm text-[12px] font-semibold ${getTickerColor(
-                          tickerData.ticker
-                        )}`}
-                      >
-                        {tickerData.ticker}
+                      {firstTicker.ticker}
+                    </p>
+                    <p className="text-sm mt-3 leading-4">
+                      {firstTicker.ticker_data.company_name || "N/A"}
+                    </p>
+                    <div className="mt-5 flex items-center justify-around gap-x-2">
+                      <p className="text-sm font-semibold">
+                        $
+                        {typeof firstTicker.ticker_data.current_price ===
+                        "number"
+                          ? firstTicker.ticker_data.current_price.toFixed(2)
+                          : "0.00"}
                       </p>
-                      <p className="text-sm mt-3 leading-4">{companyName}</p>
-                      <div className="mt-5 flex items-center justify-around gap-x-2">
-                        <p className="text-sm font-semibold">
-                          $
-                          {typeof currentPrice === "number"
-                            ? currentPrice.toFixed(2)
+                      <p
+                        className={`flex gap-x-1 items-center ${
+                          firstTicker.ticker_data.intraday_change >= 0
+                            ? "bg-green-100/90"
+                            : "bg-red-100"
+                        } py-[2px] px-2 ${
+                          firstTicker.ticker_data.intraday_change >= 0
+                            ? "text-green-700"
+                            : "text-red-600"
+                        } rounded-[3px] w-fit font-bold`}
+                      >
+                        <span className="text-[12px]">
+                          {firstTicker.ticker_data.intraday_change >= 0 ? (
+                            <FaArrowUp />
+                          ) : (
+                            <FaArrowDown />
+                          )}
+                        </span>
+                        <span className="font-bold text-[13.5px]">
+                          {typeof firstTicker.ticker_data.intraday_change ===
+                          "number"
+                            ? firstTicker.ticker_data.intraday_change.toFixed(2)
                             : "0.00"}
-                        </p>
-                        <p
-                          className={`flex gap-x-1 items-center ${backgroundColor} py-[2px] px-2 ${textColor} rounded-[3px] w-fit font-bold`}
-                        >
-                          <span className="text-[12px]">
-                            {intradayChange >= 0 ? (
-                              <FaArrowUp />
-                            ) : (
-                              <FaArrowDown />
-                            )}
-                          </span>
-                          <span className="font-bold text-[13.5px]">
-                            {typeof intradayChange === "number"
-                              ? intradayChange.toFixed(2)
-                              : "0.00"}
-                          </span>
-                        </p>
-                      </div>
+                        </span>
+                      </p>
                     </div>
-                  );
-                })}
-              </div>
-
+                  </div>
+                </div>
+              )}
               <p className="py-1 w-fit text-green2 font-semibold tracking-wide uppercase text-[13px]">
-                FISSION URANIUM HAS RELEASED AN UPDATE
+                <span
+                  className={`mr-2 py-[2px] text-white px-2 rounded-sm text-[12px] font-semibold ${tickerColor}`}
+                >
+                  {firstTicker?.ticker || "TICKER"}
+                </span>
+                HAS RELEASED AN UPDATE
               </p>
 
               <h1 className="text-[25px] sm:text-[30px] font-extrabold leading-[34px] sm:leading-[40px] text-black1/90 mb-2">
