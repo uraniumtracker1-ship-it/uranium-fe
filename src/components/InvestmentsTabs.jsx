@@ -59,7 +59,7 @@ const InvestmentTabs = React.forwardRef(
           className={cx(
             "flex items-center justify-start whitespace-nowrap",
             "overflow-x-auto scrollbar-hide",
-            "mb-10 rounded-md mt-[120px]",
+            "mb-10 rounded-md ",
             className
           )}
         >
@@ -76,9 +76,9 @@ const InvestmentTabs = React.forwardRef(
                   "px-4 py-3 cursor-pointer",
                   "frank text-xs md:text-sm font-semibold", // Adjusted font size
                   activeTab === tab.id
-                      ? "text-green border-b-2 border-[#1c7d50b0]"
-                      : "text-lightgray",
-                    "hover:text-green"
+                    ? "text-green border-b-2 border-[#1c7d50b0]"
+                    : "text-lightgray",
+                  "hover:text-green"
                 )}
               >
                 {getSubtree(
