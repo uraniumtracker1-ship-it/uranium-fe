@@ -71,7 +71,7 @@ const YearCalendar = ({ calendarData, selectedYear, setSelectedYear }) => {
   };
 
   return (
-    <div className="mx-auto px-4 py-8 mt-24">
+    <div className="mx-auto px-4 py-8 ">
       <div className="flex items-center justify-center mb-12">
         <button
           onClick={handlePrevYear}

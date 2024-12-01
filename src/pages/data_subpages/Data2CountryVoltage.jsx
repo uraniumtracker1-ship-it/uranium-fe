@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import DataBreadcrumb from "../../components/DataBreadcrumb";
 import Loader from "../../components/Loader";
 import Data2ReactorCountryVoltageData from "../../components/Data2ReactorCountryVoltageData";
-
+import UraniumLiveSpotPrice from "../../components/UraniumLiveSpotPrice";
 const Data2CountryVoltage = () => {
   const [reactorOperableData, setReactorOperableData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -11,7 +11,9 @@ const Data2CountryVoltage = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://web-production-d96b.up.railway.app/reactor/operable/");
+        const response = await fetch(
+          "https://web-production-d96b.up.railway.app/reactor/operable/"
+        );
         if (!response.ok) {
           throw new Error("Failed to fetch data");
         }
@@ -42,9 +44,11 @@ const Data2CountryVoltage = () => {
         title={"Total Operable Reactor Net Capacity (Top 10)"}
       />
 
-      <div className="py-16 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
+      <UraniumLiveSpotPrice />
+
+      <div className="py-10 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
         {/* chart */}
-        <div className="mt-[3.9rem]">
+        <div className="">
           <Data2ReactorCountryVoltageData data={reactorOperableData} />
         </div>
 

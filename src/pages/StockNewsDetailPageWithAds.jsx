@@ -4,7 +4,7 @@ import HomeLAdUraniumTracker from "../components/HomeLAdUraniumTracker";
 import StocksNewsPage from "./StockNewsPage";
 import NewsStocksRelatedArticles from "../components/NewsStocksRelatedArticles";
 import Footer from "../components/Footer";
-
+import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 const StockNewsDetailPageWithAds = () => {
   const [currentNewsId, setCurrentNewsId] = useState(null);
 
@@ -16,8 +16,9 @@ const StockNewsDetailPageWithAds = () => {
 
   return (
     <div className="flex flex-col min-h-screen">
+      <UraniumLiveSpotPrice />
       {/* Main Section */}
-      <div className="flex flex-col md:flex-row justify-between px-3 md:px-12 mt-24 relative">
+      <div className="flex flex-col md:flex-row justify-between px-3 md:px-12 mt-8 relative">
         {/* Left Section */}
         <div className="w-full md:w-[65%] flex flex-col gap-y-12">
           <StocksNewsPage onIdAvailable={handleIdAvailable} />

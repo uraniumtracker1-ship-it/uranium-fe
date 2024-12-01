@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 import { NewsVideoContext } from "../context/NewsVideoContext";
 import Loader from "../components/Loader";
 import NewsVideoTabs from "../components/NewsVideoTabs"; // Import the new Tabs component
+import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 
 const NewsVideo = () => {
   const { data, loading, error } = useContext(NewsVideoContext);
@@ -29,6 +30,7 @@ const NewsVideo = () => {
   return (
     <div>
       <Navbar />
+      <UraniumLiveSpotPrice />
       <div className="w-full mx-auto px-6 md:px-20">
         {/* Tabs Navigation */}
         <NewsVideoTabs

@@ -20,14 +20,14 @@ function getSubtree(options, content) {
 const NewsVideoTabs = React.forwardRef(
   ({ activeTab, setActiveTab, tabs, className, heading, ...props }, ref) => {
     return (
-      <div className="w-full mt-24">
+      <div className="w-full mt-3">
         {/* Heading for the tabs section */}
         {heading && <h2 className="text-xl font-semibold mb-4">{heading}</h2>}
 
         {/* Container for tabs with horizontal scroll on small screens */}
         <NavigationMenuPrimitives.Root
           ref={ref}
-          className="relative w-full mt-32"
+          className="relative w-full"
           {...props}
         >
           <NavigationMenuPrimitives.List

@@ -3,7 +3,7 @@ import DataBreadcrumb from "../../components/DataBreadcrumb";
 import Loader from "../../components/Loader";
 import Data2ODFAiChart1 from "../../components/Data2ODFAiChart1";
 import Data2ODFAiDataArticleData from "./Data2ODFAiDataArticleData";
-
+import UraniumLiveSpotPrice from "../../components/UraniumLiveSpotPrice";
 const Data2ODFAiData = () => {
   const [aiDataCenterData, setAiDataCenterData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -44,10 +44,11 @@ const Data2ODFAiData = () => {
         link={"/ai-data-center"}
         title={"AI and Data Center Growth To Drive Power Demand"}
       />
+      <UraniumLiveSpotPrice />
 
-      <div className="py-16 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
+      <div className="py-10 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
         {/* chart */}
-        <div className="mt-[3.9rem]">
+        <div className="">
           <Data2ODFAiChart1 data={aiDataCenterData} />
         </div>
 

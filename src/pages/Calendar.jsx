@@ -4,6 +4,7 @@ import Loader from "../components/Loader";
 import YearCalendar from "../components/YearCalendar"; // Updated YearCalendar
 import { CalendarContext } from "../context/CalendarContext";
 import { useContext, useState } from "react";
+import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 
 const Calendar = () => {
   const { data, loading, error } = useContext(CalendarContext);
@@ -25,7 +26,8 @@ const Calendar = () => {
   return (
     <>
       <Navbar />
-      <div className="px-6 md:px-20 mt-6">
+      <UraniumLiveSpotPrice />
+      <div className="px-6 md:px-20 ">
         {/* Pass selectedYear and setSelectedYear to YearCalendar */}
         <YearCalendar
           calendarData={filteredEvents}

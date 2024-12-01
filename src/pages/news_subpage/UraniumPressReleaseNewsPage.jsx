@@ -165,7 +165,7 @@ const UraniumPressReleaseNewsPage = () => {
       <div className="pt-20 px-6 md:px-20 w-full md:w-[76%] mx-auto">
         <input
           type="text"
-          className="p-2 rounded-sm w-full max-w-lg bg-white border border-date/10 text-sm text-black1/90 placeholder:text-lightgray/30"
+          className="p-2 rounded-sm w-full max-w-lg bg-white border border-date/10 text-sm text-black1/90 placeholder:text-lightgray"
           placeholder="Search news by title, ticker, or publisher..."
           value={searchQuery}
           onChange={handleSearchChange}
@@ -187,9 +187,7 @@ const UraniumPressReleaseNewsPage = () => {
                   className="flex group flex-col sm:flex-row py-7 border-b border-date/10 news-card"
                 >
                   <img
-                    src={
-                      item.thumbnail || noimg
-                    }
+                    src={item.thumbnail || noimg}
                     alt={"News Image"}
                     className="border border-date/10 w-52 h-32 md:h-[180px] object-cover group-hover:opacity-80 transition-all duration-200 rounded-lg"
                     style={{ minWidth: "20rem" }}

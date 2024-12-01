@@ -4,6 +4,7 @@ import HomeLAdUraniumTracker from "../components/HomeLAdUraniumTracker";
 import Footer from "../components/Footer";
 import NewsPressRRelatedArticles from "../components/NewsPressRRelatedArticles";
 import PressReleasePage from "./PressReleasePage";
+import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 
 const PressReleaseDetailPageWithAds = () => {
   const [currentNewsId, setCurrentNewsId] = useState(null);
@@ -14,8 +15,9 @@ const PressReleaseDetailPageWithAds = () => {
 
   return (
     <div className="flex flex-col min-h-screen">
+      <UraniumLiveSpotPrice />
       {/* Main Section */}
-      <div className="flex flex-col md:flex-row justify-between px-3 md:px-12 mt-24 relative">
+      <div className="flex flex-col md:flex-row justify-between px-3 md:px-12 mt-8 relative">
         {/* Left Section */}
         <div className="w-full md:w-[65%] flex flex-col gap-y-12">
           <PressReleasePage onIdAvailable={handleIdAvailable} />

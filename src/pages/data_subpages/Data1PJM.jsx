@@ -4,6 +4,7 @@ import Loader from "../../components/Loader";
 import { DataContext } from "../../context/DataContext";
 import Data1BullMarket from "../../components/Data1BullMarket";
 import Data1PJM2Resource from "../../components/Data1PJM2Resource";
+import UraniumLiveSpotPrice from "../../components/UraniumLiveSpotPrice";
 
 const Data1PJM = () => {
   const { pjmData, loading, error } = useContext(DataContext); // Changed homeData to data
@@ -22,10 +23,10 @@ const Data1PJM = () => {
         link={"/pjm"}
         title={"PJM resource clearing price versus U3O8*"}
       />
-
-      <div className="py-16 px-4 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
+      <UraniumLiveSpotPrice />
+      <div className="py-10 px-4 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
         {/* Chart */}
-        <div className="mt-[3rem] md:mt-[3.9rem]">
+        <div className="">
           <Data1PJM2Resource data={pjmData} />
         </div>
 

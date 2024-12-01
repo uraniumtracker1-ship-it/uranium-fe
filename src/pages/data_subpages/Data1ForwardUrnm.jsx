@@ -1,5 +1,6 @@
 import DataBreadcrumb from "../../components/DataBreadcrumb";
 import Data1ForwardUranium from "../../components/Data1ForwardUranium";
+import UraniumLiveSpotPrice from "../../components/UraniumLiveSpotPrice";
 
 const Data1ForwardUrnm = () => {
   //   const { pjmData, loading, error } = useContext(DataContext); // Changed homeData to data
@@ -18,10 +19,11 @@ const Data1ForwardUrnm = () => {
         link={"/forward-uranium"}
         title={"Uranium Forward Curve (USD/POUND)"}
       />
+      <UraniumLiveSpotPrice />
 
-      <div className="py-16 px-4 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
+      <div className="py-10 px-4 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
         {/* Chart */}
-        <div className="mt-[3rem] md:mt-[3.9rem]">
+        <div className="">
           <Data1ForwardUranium />
         </div>
 

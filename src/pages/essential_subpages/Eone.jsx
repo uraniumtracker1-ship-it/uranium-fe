@@ -5,11 +5,13 @@ import E1PeriodicTable from "../../components/essential_components/E1PeriodicTab
 import E1UraniumProp from "../../components/essential_components/E1UraniumProp";
 import EssentialSubHero from "../../components/essential_components/EssentialSubHero";
 import Footer from "../../components/Footer";
+// import UraniumLiveSpotPrice from "../../components/UraniumLiveSpotPrice";
 
 const Eone = () => {
   return (
     <div>
       <Breadcrumb link={"/essentials/e1"} title={"What Is Uranium?"} />
+      {/* <UraniumLiveSpotPrice /> */}
       <EssentialSubHero
         heading={"What Is Uranium?"}
         subheading={

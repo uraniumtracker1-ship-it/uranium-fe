@@ -5,6 +5,7 @@ import { DataContext } from "../../context/DataContext";
 import Data1NuclearElectricity from "../../components/Data1NuclearElectricity";
 import Data2AgeOfReactors from "../../components/Data2AgeOfReactors";
 import Data2AgeOfReactorsChart from "../../components/Data2AgeOfReactorsChart";
+import UraniumLiveSpotPrice from "../../components/UraniumLiveSpotPrice";
 
 const Data2AgeOfR = () => {
   const { loading, error } = useContext(DataContext); // Changed homeData to data
@@ -19,10 +20,10 @@ const Data2AgeOfR = () => {
   return (
     <>
       <DataBreadcrumb link={"/age-of-reactors"} title={"Age Of Reactors"} />
-
-      <div className='"py-16 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8'>
+      <UraniumLiveSpotPrice />
+      <div className=" px-1 md:px-20 md:pb-28  grid gap-y-8">
         {/* chart  */}
-        <div className="mt-[3.5rem]">
+        <div className="">
           <Data2AgeOfReactorsChart />
         </div>
 

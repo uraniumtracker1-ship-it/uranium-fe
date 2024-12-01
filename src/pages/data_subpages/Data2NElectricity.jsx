@@ -3,6 +3,7 @@ import DataBreadcrumb from "../../components/DataBreadcrumb";
 import Loader from "../../components/Loader";
 import { DataContext } from "../../context/DataContext";
 import Data2NuclearElectricity from "../../components/Data2NuclearElectricity";
+import UraniumLiveSpotPrice from "../../components/UraniumLiveSpotPrice";
 
 const Data2NElectricity = () => {
   const { loading, error } = useContext(DataContext); // Changed homeData to data
@@ -20,10 +21,11 @@ const Data2NElectricity = () => {
         link={"/demand-nuclear-electricity"}
         title={"Nuclear Electricity"}
       />
+      <UraniumLiveSpotPrice />
 
-      <div className='"py-16 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8'>
+      <div className='"py-10 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8'>
         {/* chart  */}
-        <div className="mt-[3.9rem]">
+        <div className="">
           <Data2NuclearElectricity />
         </div>
 

@@ -708,6 +708,7 @@ import StockDetailSidebarVideo from "../components/StockDetailSidebarVideo";
 import Navbar from "../components/Navbar";
 import Loader from "../components/Loader";
 import HomeLAdvertis from "../components/HomeLAdvertis";
+import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 
 const formatNumber = (value) => {
   if (value >= 1e9) {
@@ -897,7 +898,8 @@ const StockDetail = () => {
   return (
     <div>
       <Navbar />
-      <div className="flex flex-col md:flex-row justify-between px-2 md:px-12 my-10 pb-20 mt-[6.5rem]">
+      <UraniumLiveSpotPrice />
+      <div className="flex flex-col md:flex-row justify-between px-2 md:px-12 my-10 pb-20 mt-[1.2rem]">
         <div className="w-full md:w-[75%] flex flex-col gap-y-8 border border-gray-200 rounded-md p-6">
           <div className="flex flex-col gap-y-2">
             <p className="text-[12.5px] text-date">
