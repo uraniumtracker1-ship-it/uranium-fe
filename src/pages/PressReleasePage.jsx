@@ -624,7 +624,7 @@ const PressReleasePage = ({ onIdAvailable }) => {
     "bg-teal-800 hover:bg-teal-700",
     "bg-blue-800 hover:bg-blue-700",
     "bg-fuchsia-800 hover:bg-fuchsia-700",
-    "bg-green-800 hover:bg-green-700",
+    "bg-slate-800 hover:bg-slate-700",
     "bg-red-800 hover:bg-red-700",
     "bg-orange-800 hover:bg-orange-700",
     "bg-violet-800 hover:bg-violet-700",
@@ -665,7 +665,8 @@ const PressReleasePage = ({ onIdAvailable }) => {
     const exists = await checkSubpageExists(stockTicker);
 
     if (exists) {
-      navigate(`/stock-details/${stockTicker}`); // Navigate to the stock details page
+      // Open the stock details page in a new tab
+      window.open(`/stock-details/${stockTicker}`, "_blank");
     } else {
       setErrorMessage(`No details found for stock: ${stockTicker}`); // Set error message
       setIsModalOpen(true); // Open modal
