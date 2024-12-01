@@ -49,11 +49,11 @@ const InvestmentsHero = ({ homeData }) => {
   }, []);
 
   return (
-    <div className="bg-white relative h-[75vh] w-full overflow-hidden pb-20 ">
+    <div className="bg-white relative h-[60vh] w-full overflow-hidden ">
       {/* Background Image Layer */}
       <div
         ref={bgRef}
-        className="absolute inset-0 bg-cover bg-center opacity-60 transform scale-[0.7] md:scale-[0.8] lg:scale-[0.8] pr-40 md:-mr-20 -mt-20"
+        className="absolute inset-0 bg-cover bg-center opacity-60 transform scale-[0.7] md:scale-[0.8] lg:scale-[0.8] pr-40 md:-mr-20 -mt-48"
         style={{
           backgroundImage: `url(${bg})`,
         }}
@@ -62,7 +62,7 @@ const InvestmentsHero = ({ homeData }) => {
       {/* Text Overlay */}
       <div
         ref={textRef}
-        className="relative z-10 flex flex-col justify-center items-start h-full px-6 md:px-16 text-white w-full lg:w-[60%]"
+        className="relative z-10 flex flex-col justify-center items-start h-full px-6 md:px-16 text-white w-full lg:w-[60%] pb-20 "
       >
         <h1 className="text-[24px] sm:text-[34px] md:text-[44px] lg:text-[53px] font-[700] capitalize tracking-[-0.5px] leading-[32px] sm:leading-[40px] md:leading-[50px] lg:leading-[60px] drop-shadow-md text-black1/90">
           Empower Your Portfolio with{" "}
