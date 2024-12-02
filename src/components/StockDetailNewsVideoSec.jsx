@@ -20,7 +20,7 @@ const StockDetailNewsVideoSec = ({ data }) => {
 
   // Check if the data is available
   if (!data?.stock_videos || data?.stock_videos.length <= 1) {
-    return <p>&nbsp; No videos available</p>;
+    return <p></p>;
   }
 
   return (

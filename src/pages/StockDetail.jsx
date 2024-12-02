@@ -1010,7 +1010,7 @@ const StockDetail = () => {
             <StockDetailInsiderTransaction data={data.insider_transactions} />
           </div>
 
-          <div className="mt-10">
+          <div className="mt-7">
             <StockDetailNewsSec stockTicker={stockTicker} data={data} />
           </div>
 
