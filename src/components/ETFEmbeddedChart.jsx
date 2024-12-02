@@ -18,25 +18,29 @@ function TradingViewWidget() {
           "interval": "D",
           "timezone": "Etc/UTC",
           "theme": "light",
-          "style": "1",
+          "style": "2",
           "locale": "en",
+          "backgroundColor": "rgba(255, 255, 255, 1)",
+          "gridColor": "rgba(238, 238, 238, 0.97)",
           "hide_top_toolbar": true,
-          "allow_symbol_change": true,
+          "allow_symbol_change": false,
+          "save_image": false,
           "compareSymbols": [
             {
               "symbol": "NASDAQ:URNJ",
               "position": "SameScale"
             },
             {
-              "symbol": "AMEX:URA",
+              "symbol": "NEO:HURA",
               "position": "SameScale"
             },
             {
-              "symbol": "NEO:HURA",
+              "symbol": "AMEX:URA",
               "position": "SameScale"
             }
           ],
           "calendar": false,
+          "hide_volume": true,
           "support_host": "https://www.tradingview.com"
         }`;
     container.current.appendChild(script);
