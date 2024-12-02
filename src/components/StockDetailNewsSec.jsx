@@ -133,6 +133,20 @@ const StockDetailNewsSec = ({ stockTicker, data }) => {
       : "untitled";
   };
 
+  // Check if data or news is empty, null, or undefined
+  if (!data || !data.stock_news || data.stock_news[0]?.news?.length === 0) {
+    return (
+      <div className="news-section">
+        <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/90 capitalize border-b border-black1/20 pb-2 mb-5">
+          Stock News
+        </h2>
+        <p className="text-start text-lightgray text-[14px] md:text-[16px]">
+          No news available
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="news-section">
       <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/90 capitalize border-b border-black1/20 pb-2 mb-5">
