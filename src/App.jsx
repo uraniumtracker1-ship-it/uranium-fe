@@ -378,9 +378,9 @@ const App = () => {
             <Route path="/forum" element={<Forum />} />
             <Route path="/forum/category/:id" element={<ForumCategory />} />
             <Route
-              path="/stock-details-news/:id"
-              element={<StockDetailNewsPage />}
-            />
+          path="/stock-details/:stockTicker/news/:slug"
+          element={<StockDetailNewsPage />}
+        />
           </Route>
 
           {/* Protected Routes Wrapper */}

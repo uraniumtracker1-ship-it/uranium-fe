@@ -1,28 +1,51 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import axios from "axios";
+import Navbar from "../components/Navbar";
+import Loader from "../components/Loader";
 
-const StockDetailNewsPage = ({ data }) => {
-  const { id } = useParams(); // Retrieve the dynamic ID from the URL
-  const article = data.stock_news[0].news[id]; // Access the specific article using the ID
+const StockDetailNewsPage = () => {
+  const { stockTicker, slug } = useParams(); // Extract stockTicker and slug from the URL
+  const [newsItem, setNewsItem] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  if (!article) {
-    return <div>Article not found.</div>;
+  useEffect(() => {
+    const fetchNewsItem = async () => {
+      try {
+        const response = await axios.get(
+          `https://web-production-d96b.up.railway.app/api/stock-details/${stockTicker}/`
+        );
+        setNewsItem(response.data);
+      } catch (error) {
+        console.error("Error fetching news item:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchNewsItem();
+  }, [stockTicker, slug]);
+
+  if (loading) {
+    return <Loader />;
   }
 
+  if (!newsItem) {
+    return <div className="p-4 text-center">No news details found.</div>;
+  }
+
+  console.log(newsItem.stock_news[0].news);
+
   return (
-    <div className="news-detail-page">
-      <h1 className="text-xl font-bold mb-4">{article.title || "Untitled"}</h1>
-      <p className="text-sm text-gray-600 mb-6">
-        Published on {new Date(article.publish_time).toLocaleDateString()} by{" "}
-        {article.publisher || "Unknown"}
-      </p>
-      <img
-        src={article.article_images[0]?.url || article.thumbnail}
-        alt={article.article_images[0]?.alt || "Article"}
-        className="w-full h-auto rounded-lg mb-6"
-      />
-      <div className="text-base text-gray-800">
-        {article.article_content || "No content available."}
+    <div>
+      <Navbar />
+      <div className="container mx-auto p-4">
+        <h1 className="text-2xl font-bold mb-4">{newsItem.title}</h1>
+        <p className="text-gray-600 mb-2">
+          Published by {newsItem.publisher || "Unknown"} on{" "}
+          {new Date(newsItem.publish_time).toLocaleDateString()}
+        </p>
+        <div className="text-gray-800">{newsItem.content}</div>
       </div>
     </div>
   );
