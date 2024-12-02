@@ -67,7 +67,15 @@ const StockDetailInsiderTransaction = ({ data }) => {
               <td className="px-5 py-[10px] text-[14px]">
                 {transaction.trade_type || "N/A"}
               </td>
-              <td className="px-5 py-[10px] text-[14px]">
+              <td
+                className={`px-5 py-[10px] text-[13.5px] font-semibold ${
+                  transaction.direction === "Up"
+                    ? "text-green"
+                    : transaction.direction === "Down"
+                    ? "text-red-600"
+                    : ""
+                }`}
+              >
                 {transaction.value || "N/A"}
               </td>
               <td className="px-5 py-[10px] text-[14px] flex items-center">
