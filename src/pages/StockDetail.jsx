@@ -950,8 +950,9 @@ const StockDetail = () => {
               </div>
             </div> */}
 
-            <TradingViewWidget ticker={data.stock_chart.stock_data.symbol} />
-
+            <TradingViewWidget
+              ticker={data.stock_chart.stock_data.symbol.split(".")[0]}
+            />
             <div className="flex gap-x-14">
               <div className="flex gap-x-12">
                 <ul className="flex flex-col text-start text-[13px] text-date">
