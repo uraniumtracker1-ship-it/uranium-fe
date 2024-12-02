@@ -70,7 +70,7 @@ import NewsPageWithAds from "./pages/NewspageWithAds";
 import StockNewsDetailPageWithAds from "./pages/StockNewsDetailPageWithAds";
 import PressReleaseDetailPageWithAds from "./pages/PressReleaseDetailPageWithAds";
 import StockDetail from "./pages/StockDetail";
-import StockDetailNewsPage from "./pages/StockDetailNewsPage";
+import StockDetailNewsPageWithAds from "./pages/StockDetailNewsPageWithAds";
 import NotFound from "./pages/NotFound";
 
 const App = () => {
@@ -378,9 +378,9 @@ const App = () => {
             <Route path="/forum" element={<Forum />} />
             <Route path="/forum/category/:id" element={<ForumCategory />} />
             <Route
-          path="/stock-details/:stockTicker/news/:slug"
-          element={<StockDetailNewsPage />}
-        />
+              path="/stock-details/:stockTicker/news/:slug/:newsIndex"
+              element={<StockDetailNewsPageWithAds />}
+            />
           </Route>
 
           {/* Protected Routes Wrapper */}
