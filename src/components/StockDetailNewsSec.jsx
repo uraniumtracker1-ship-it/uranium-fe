@@ -57,6 +57,60 @@
 
 // export default StockDetailNewsSec;
 
+// import React from "react";
+// import { Link } from "react-router-dom";
+
+// const StockDetailNewsSec = ({ stockTicker, data }) => {
+//   const formatDate = (dateString) => {
+//     const date = new Date(dateString);
+//     return date.toLocaleDateString("en-US", {
+//       year: "numeric",
+//       month: "short",
+//       day: "numeric",
+//     });
+//   };
+
+//   const createSlug = (title) => {
+//     return title
+//       ? title
+//           .toLowerCase()
+//           .replace(/[^a-z0-9\s]/g, "")
+//           .replace(/\s+/g, "-")
+//       : "untitled";
+//     lpokt;
+//   };
+
+//   return (
+//     <div className="news-section">
+//       <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/90 capitalize border-b border-black1/20 pb-2 mb-5">
+//         Stock News
+//       </h2>
+//       <ul className="gap-y-6 grid grid-cols-1 md:grid-cols-2 gap-x-12">
+//         {data.stock_news[0].news.map((newsItem) => (
+//           <li key={newsItem.id}>
+//             <Link
+//               to={`/stock-details/${stockTicker}/news/${createSlug(
+//                 newsItem.title
+//               )}`}
+//               className="trending-block group flex flex-col gap-x-4 items-start transition-all duration-300"
+//             >
+//               <h3 className="text-[14px] md:text-[16.5px] mt-[2px] leading-snug capitalize text-black1/90 font-medium hover:underline transition-colors duration-200">
+//                 {newsItem.title}
+//               </h3>
+//               <p className="text-sm text-gray-500">
+//                 {formatDate(newsItem.publish_time)} |{" "}
+//                 {newsItem.publisher || "Unknown"}
+//               </p>
+//             </Link>
+//           </li>
+//         ))}
+//       </ul>
+//     </div>
+//   );
+// };
+
+// export default StockDetailNewsSec;
+
 import React from "react";
 import { Link } from "react-router-dom";
 
@@ -77,7 +131,6 @@ const StockDetailNewsSec = ({ stockTicker, data }) => {
           .replace(/[^a-z0-9\s]/g, "")
           .replace(/\s+/g, "-")
       : "untitled";
-    lpokt;
   };
 
   return (
@@ -86,12 +139,12 @@ const StockDetailNewsSec = ({ stockTicker, data }) => {
         Stock News
       </h2>
       <ul className="gap-y-6 grid grid-cols-1 md:grid-cols-2 gap-x-12">
-        {data.stock_news[0].news.map((newsItem) => (
-          <li key={newsItem.id}>
+        {data.stock_news[0].news.map((newsItem, index) => (
+          <li key={index}>
             <Link
               to={`/stock-details/${stockTicker}/news/${createSlug(
                 newsItem.title
-              )}`}
+              )}/${index}`}
               className="trending-block group flex flex-col gap-x-4 items-start transition-all duration-300"
             >
               <h3 className="text-[14px] md:text-[16.5px] mt-[2px] leading-snug capitalize text-black1/90 font-medium hover:underline transition-colors duration-200">
