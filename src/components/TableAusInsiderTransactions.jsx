@@ -57,6 +57,7 @@ const AusInsiderTransactions = ({ homeData, rows }) => {
                 "Ticker",
                 "Company Name",
                 "Director",
+                "Trade Type",
                 "Amount",
                 "Transaction Date",
                 "Direction",
@@ -88,6 +89,9 @@ const AusInsiderTransactions = ({ homeData, rows }) => {
                 <td className="px-4 py-[10px]">{data.company_name || "N/A"}</td>
                 <td className="px-5 py-[10px] text-[14px]">
                   {data.director || "N/A"}
+                </td>
+                <td className="px-5 py-[10px] text-[14px]">
+                  {data.trade_type || "N/A"}
                 </td>
                 <td
                   className={`px-5 py-[10px] ${
