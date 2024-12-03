@@ -15,18 +15,18 @@ const CitiBaseTable = () => {
     <div className="w-full max-w-full">
       {/* Heading */}
       <h1 className="flex frank items-center text-[1rem] md:text-[1.3rem] font-bold text-black1/80 capitalize">
-        Citi Base Case Uranium Supply/Demand Model
+        ⁠Uranium Supply/ Demand Model by Citibank
       </h1>
       <p className="mt-2 font-normal text-date text-sm">
-          source:{" "}
-          <a
-            target="_blank"
-            className="text-date hover:text-lime2 transition-all duration-200"
-            // href="#"
-          >
-            Citi Research
-          </a>
-        </p>
+        source:{" "}
+        <a
+          target="_blank"
+          className="text-date hover:text-lime2 transition-all duration-200"
+          // href="#"
+        >
+          Citi Research
+        </a>
+      </p>
 
       {/* Table Container */}
       <div className="overflow-x-auto bg-white border border-date/20 p-2 md:p-6 rounded-lg w-full mt-6">

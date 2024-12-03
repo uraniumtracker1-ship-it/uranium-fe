@@ -5,7 +5,7 @@ const Data5SupplyAvailabilityMap = () => {
     <div className="w-full">
       <div className="pl-3">
         <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-">
-          Availability Of Uranium
+          ⁠Availability of Uranium Worldwide
         </h1>
         <p className="mt-2 font-normal text-date text-sm">
           source:{" "}

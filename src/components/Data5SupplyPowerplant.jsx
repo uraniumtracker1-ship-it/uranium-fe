@@ -60,9 +60,7 @@ const Data5SupplyPowerplant = () => {
       tickAmount: 6, // Adjust this for more ticks if necessary
     },
     yaxis: {
-      title: {
-       
-      },
+      title: {},
       labels: {
         style: {
           color: "#494949a1",
@@ -108,7 +106,7 @@ const Data5SupplyPowerplant = () => {
       <div className="bg-zinc-800/4  border-date/20 rounded-lg ">
         <div className="pl-3">
           <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-2">
-            Sources of Uranium for United States Nuclear Power Plants, from 1950 to 2022
+            ⁠Sources of Uranium for US Nuclear PP
           </h1>
           <p className="mt-2 font-normal text-date text-sm">
             source:{" "}

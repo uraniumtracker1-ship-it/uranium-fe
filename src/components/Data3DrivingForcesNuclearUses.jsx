@@ -4,7 +4,7 @@ const Data3DrivingForcesNuclearUses = () => {
   return (
     <div className=" border border-date/20 rounded-lg p-5 mt-10">
       <h1 className="font-bold text-black1/90  text-lg lg:text-xl mt-4">
-        4. Nuclear Uses Less Land
+        4. Land-Efficient
       </h1>
       <ul className="text-lightgray text-[14px] mt-1 list-disc pl-4">
         <li>
@@ -39,31 +39,31 @@ const Data3DrivingForcesNuclearUses = () => {
         <div className="flex flex-col space-y-4 justify-start">
           <div className="flex items-center">
             <div className="w-20 h-4 bg-[#1DA77C] rounded-full"></div>
-            <p className="ml-2 text-white/40 text-sm">
+            <p className="ml-2 text-lightgray text-sm">
               Nuclear: 469 Square Miles
             </p>
           </div>
           <div className="flex items-center">
             <div className="w-20 h-4 bg-[#20634e] rounded-full"></div>
-            <p className="ml-2 text-white/40 text-sm">
+            <p className="ml-2 text-lightgray text-sm">
               Natural Gas: 1,564 Square Miles
             </p>
           </div>
           <div className="flex items-center">
             <div className="w-20 h-4 bg-[#64cfad] rounded-full"></div>
-            <p className="ml-2 text-white/40 text-sm">
+            <p className="ml-2 text-lightgray text-sm">
               Coal: 23,456 Square Miles
             </p>
           </div>
           <div className="flex items-center">
             <div className="w-20 h-4 bg-[#104937] rounded-full"></div>
-            <p className="ml-2 text-white/40 text-sm">
+            <p className="ml-2 text-lightgray text-sm">
               Wind: 154,008 Square Miles
             </p>
           </div>
           <div className="flex items-center">
             <div className="w-20 h-4 bg-[#96c4b6] rounded-full"></div>
-            <p className="ml-2 text-white/40 text-sm">
+            <p className="ml-2 text-lightgray text-sm">
               Solar: 29,711 Square Miles
             </p>
           </div>

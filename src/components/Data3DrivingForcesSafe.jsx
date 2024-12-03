@@ -102,7 +102,7 @@ const Data3DrivingForcesSafe = () => {
   return (
     <div className=" border border-date/20 rounded-lg  p-5 mt-10">
       <h1 className="font-bold text-black1/90 text-lg lg:text-xl mt-4">
-        3. Safe
+        3. Safety
       </h1>
       <ul className="text-lightgray text-[14px] mt-1 list-disc pl-4">
         <li>

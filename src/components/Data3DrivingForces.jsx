@@ -9,9 +9,9 @@ const Data3DrivingForces = ({ nationsCommittingData }) => {
     <div className="bg-white  rounded-sm w-full">
       {" "}
       {/* Make div full width */}
-      <h1 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitaliz">
+      {/* <h1 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitaliz">
         Driving Forces Behind Uranium{" "}
-      </h1>
+      </h1> */}
       <div className="flex flex-col flex-wrap -mt-4">
         <Data3DrivingForcesClean />
         <div className="-mt-3">

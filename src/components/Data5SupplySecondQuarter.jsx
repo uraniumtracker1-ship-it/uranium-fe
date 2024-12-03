@@ -120,7 +120,7 @@ const Data5SupplySecondQuarter = () => {
       <div className="bg-zinc-800/4  border-date/20 rounded-lg">
         <div className="pl-3">
           <h1 className="font-medium text-black1/90 text-lg lg:text-xl">
-            {data.title} {/* Display the chart title */}
+            ⁠Production of Uranium in US
           </h1>
           {/* <p className="text-lightgray text-[15px] mt-2 font-light">
             This chart illustrates the production in each quarter.

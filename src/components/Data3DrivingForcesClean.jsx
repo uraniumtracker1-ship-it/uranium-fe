@@ -52,9 +52,7 @@ const Data3DrivingForcesClean = () => {
       theme: "light",
     },
     fill: {
-      colors: [
-        "#1DA77C",
-      ],
+      colors: ["#1DA77C"],
     },
     dataLabels: {
       enabled: false,
@@ -75,7 +73,9 @@ const Data3DrivingForcesClean = () => {
 
   return (
     <div className=" border border-date/20 rounded-lg p-5 mt-10">
-      <h1 className="font-bold text-black1/90  text-lg lg:text-xl mt-4">1. Clean</h1>
+      <h1 className="font-bold text-black1/90  text-lg lg:text-xl mt-4">
+        1. Clean Energy
+      </h1>
       <p className="text-lightgray text-[14px] mt-1">
         Nuclear energy produces the least CO2 equivalent emissions versus other
         energy forms, helping solidify its place in global decarbonization

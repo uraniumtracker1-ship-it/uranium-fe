@@ -30,6 +30,10 @@ const DataSupply = () => {
 
       {/* charts */}
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-7">
+        <div className="mt-5">
+          <Data5SupplyNuclearGenerationCountry />
+        </div>
+
         <div className=" grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-12 mt-16 px-4 md:px-16 -mb-24">
           <Data5SupplyPowerplant />
           <Data5SupplySecondQuarter />
@@ -40,9 +44,8 @@ const DataSupply = () => {
 
         {/* <Data5SupplyPerformanceTable /> */}
         <Data5SupplyUraniumProduction />
-        <Data5SupplyUraniumProjects />
+        {/* <Data5SupplyUraniumProjects /> */}
         <Data1CitiBaseTable />
-        <Data5SupplyNuclearGenerationCountry />
       </div>
     </div>
   );
