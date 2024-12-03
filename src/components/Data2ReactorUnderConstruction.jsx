@@ -87,8 +87,8 @@ const Data2ReactorUnderConstruction = () => {
   return (
     <div className="p- bg-green/0  border-date/20 rounded-md">
       <h1 className="font-medium text-black1/90 text-start text-[15px] md:text-[20px]">
-        Reactors Under Construction{" "}
-        <span className="text-xs">(Top 10 by Net Capacity)</span>
+        Reactors Under Construction
+        {/* <span className="text-xs">(Top 10 by Net Capacity)</span> */}
       </h1>
       <p className="mt-1 font-medium text-date text-sm">
         Source:{" "}
