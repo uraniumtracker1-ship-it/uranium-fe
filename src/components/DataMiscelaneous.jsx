@@ -75,7 +75,6 @@ const DataMiscelaneous = () => {
         <div className="px-6 md:px-20 pb-10">
           <Data3DrivingForces nationsCommittingData={nationsCommittingData} />
         </div>
-        <Data3SmallModularReactor />
       </div>
     </div>
   );
