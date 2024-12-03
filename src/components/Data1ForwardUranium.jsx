@@ -1,10 +1,23 @@
-import { data } from "../forward-uranium"; 
+import { data } from "../forward-uranium";
 import Chart from "react-apexcharts";
 
 // Custom function to format YYYY-MM to 'Mon YYYY' (e.g., 'Oct 2024')
 const formatDate = (dateStr) => {
   const [year, month] = dateStr.split("-");
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const months = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
   return `${months[parseInt(month) - 1]} ${year}`;
 };
 
@@ -40,7 +53,7 @@ const Data1ForwardUranium = () => {
       labels: {
         style: {
           colors: "#494949a1",
-          fontSize: "0px",
+          fontSize: 1,
         },
         offsetY: 10,
         rotate: -90, // Set labels to vertical
@@ -48,11 +61,11 @@ const Data1ForwardUranium = () => {
       },
       axisBorder: {
         show: true,
-        color: "#494949a1",
+        color: "#b9b7b767",
       },
       axisTicks: {
         show: true,
-        color: "#494949a1",
+        color: "#c0c0c067",
       },
     },
     yaxis: {
@@ -63,6 +76,7 @@ const Data1ForwardUranium = () => {
         formatter: (val) => `${val.toFixed(0)}`, // Ensure Y-axis shows 4 decimals
         style: {
           colors: "#494949a1",
+          fontSize: 1,
         },
       },
       title: {
@@ -92,26 +106,28 @@ const Data1ForwardUranium = () => {
   };
 
   return (
-    <div className=" bg-green/0 border border-date/20 rounded-lg p-4">
-      <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-2">
+    <div className=" bg-green/0 border-date/20 rounded-lg ">
+      <div className="pl-3">
+      <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-1">
         {data.title}
       </h1>
-      {/* <p className="mt-2 font-light text-white/70 text-sm">
+      <p className="mt-2 font-medium text-date text-sm">
         source:{" "}
         <a
           target="_blank"
-          rel="noopener noreferrer"
-          className="text-white/50 hover:text-lime2 transition-all duration-200"
+          className="text-date hover:text-lime2 transition-all duration-200"
+          // href="#"
         >
           -
         </a>
-      </p> */}
-      <div className="mt-5 md:-ml-[16px] ml-0 pr-0 md:pr-2">
+      </p>
+      </div>
+      <div className="mt-6 md:-ml-[16px] ml-0 pr-0 md:pr-2">
         <Chart
           options={chartOptions}
           series={series}
           type="line"
-          height={327}
+          height={310}
         />
       </div>
     </div>

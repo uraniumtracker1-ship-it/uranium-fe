@@ -32,7 +32,7 @@ const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
             {/* <Data1UraniumSpotPrice data={spotPriceData} /> */}
           </div>
 
-          <div className="mb-10 px-2 md:px-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="mb-10 px-2 md:px-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
             {/* <a href="/bull-market" className="block">
               <Data1BullMarket data={bullMarketData} />
             </a> */}

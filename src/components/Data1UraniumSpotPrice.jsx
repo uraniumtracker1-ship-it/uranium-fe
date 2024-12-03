@@ -251,14 +251,15 @@ const HomeLUraniumSpotPrice = () => {
       labels: {
         format: "MMM yyyy",
         datetimeUTC: false,
+        style: { colors: "#494949a1", fontSize: 1 },
       },
-      style: { colors: "#494949a1", fontSize: 11.5 },
     },
     yaxis: {
       labels: {
         formatter: (val) => `$${val.toFixed(2)}`,
+        style: { colors: "#494949a1", fontSize: 1 },
       },
-      style: { colors: "#494949a1", fontSize: 11.5 },
+      // style: { colors: "#494949a1", fontSize: 1 },
     },
     tooltip: {
       x: {
@@ -278,7 +279,7 @@ const HomeLUraniumSpotPrice = () => {
 
   return (
     <>
-      <div className="w-full p-1 py-3 md:p-4 bg-green/0  border border-date/20 rounded-lg">
+      <div className="w-full py-3  bg-green/0   border-date/20 rounded-lg">
         <a href="/uranium-spot-price">
           <h1 className="font-medium text-black1/90 text-lg lg:text-xl px-4">
             Uranium Spot Prices

@@ -57,22 +57,29 @@ const Data1PJM2Resource = () => {
           "2025",
         ],
         labels: {
-          style: { colors: "#494949a1", fontSize: "6px" },
+          style: { colors: "#494949a1", fontSize: 1 },
           // rotate: 90,
           // trim: true,
           // offsetX: 0,
           offsetY: 5,
         },
-        axisBorder: { show: true, color: "#494949a1" },
-        axisTicks: { show: true, color: "#494949a1" },
+       
+        axisBorder: {
+          show: true,
+          color: "#b9b7b767",
+        },
+        axisTicks: {
+          show: true,
+          color: "#c0c0c067",
+        },
       },
       yaxis: [
         {
-          labels: { style: { colors: "#494949a1", fontSize: 10 } },
+          labels: { style: { colors: "#494949a1", fontSize: 1 } },
         },
         {
           opposite: true,
-          labels: { style: { colors: "#494949a1" } },
+          labels: { style: { colors: "#494949a1", fontSize: 1 } },
         },
       ],
       grid: { borderColor: "#3333333e" },
@@ -84,11 +91,12 @@ const Data1PJM2Resource = () => {
   });
 
   return (
-    <div className=" bg-green/0 border border-date/20  rounded-lg p-4">
-       <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-2">
-        PJM resource clearing price versus U3O8*
-      </h1>
-      <p className="mt-2 font-medium text-date text-sm">
+    <div className=" bg-green/0  border-date/20  rounded-lg p-">
+      <div className="pl-8">
+        <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-2">
+          PJM resource clearing price versus U3O8*
+        </h1>
+        <p className="mt-2 font-medium text-date text-sm">
           source:{" "}
           <a
             target="_blank"
@@ -98,15 +106,15 @@ const Data1PJM2Resource = () => {
             Citigroup Inc
           </a>
         </p>
-      <div className="mt-5 md:-ml-[16px] ml-0 pr-0 md:pr-2">
+      </div>
+      <div className="mt-5 w-full ">
         <Chart
           options={chartData.options}
           series={chartData.series}
           type="line"
-          height={300}
+          height={310}
         />
       </div>
-     
     </div>
   );
 };
