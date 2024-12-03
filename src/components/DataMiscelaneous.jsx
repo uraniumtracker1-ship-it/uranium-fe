@@ -37,7 +37,7 @@ const DataMiscelaneous = () => {
       >
         <div className="flex md:flex-row flex-col items-center md:space-x-4 px-6 md:px-20">
           <h2 className="text-xl text-center md:text-start md:text-2xl w-auto md:w-[280px] font-bold text-black1/90 frank">
-            Miscelaneous
+            Uranium Trend Drivers
           </h2>
           <div className="w-full h-[4px] rounded-lg bg-green/70 mt-1 md:mt-0"></div>{" "}
           {/* Green Border Line with 50% width */}
@@ -55,8 +55,8 @@ const DataMiscelaneous = () => {
       className="border- border-white/10 pb-24 pt-8 rounded-md"
     >
       <div className="flex md:flex-row flex-col items-center md:space-x-4 px-6 md:px-20">
-        <h2 className="text-xl text-center md:text-start md:text-2xl w-auto md:w-[180px] font-bold text-black1/90 frank">
-          Miscelaneous
+        <h2 className="text-xl text-center md:text-start md:text-2xl w-auto md:w-[340px] font-bold text-black1/90 frank">
+          Uranium Trend Drivers
         </h2>
         <div className="w-full h-[4px] rounded-lg bg-green/70 mt-1 md:mt-0"></div>{" "}
         {/* Green Border Line with 50% width */}
@@ -75,7 +75,6 @@ const DataMiscelaneous = () => {
         <div className="px-6 md:px-20 pb-10">
           <Data3DrivingForces nationsCommittingData={nationsCommittingData} />
         </div>
-        <Data3SmallModularReactor />
       </div>
     </div>
   );

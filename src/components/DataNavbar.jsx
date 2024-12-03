@@ -18,7 +18,11 @@ const tabs = [
   { id: "#supply", label: "Supply", category: "supply" },
   { id: "#country", label: "Country Results", category: "country" },
   { id: "#smr", label: "SMR", category: "smr" },
-  { id: "#miscelaneous", label: "Miscellaneous", category: "miscelaneous" },
+  {
+    id: "#miscelaneous",
+    label: "Uranium Trend Drivers ",
+    category: "miscelaneous",
+  },
 ];
 
 const DataNavbar = ({ onSelectCategory }) => {

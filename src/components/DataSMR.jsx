@@ -1,6 +1,7 @@
 import React from "react";
 import Data6SMR from "./Data6SMR";
 import Data6SMRMarketSizeChart from "./Data6SMRMarketSizeChart";
+import Data3SmallModularReactor from "./Data3SmallModularReactor";
 
 const DataSMR = () => {
   return (
@@ -22,6 +23,10 @@ const DataSMR = () => {
         enhanced safety and security compared to earlier designs. Deployment of
         advanced SMRs can help drive economic growth.
       </p>
+
+      <div className="mb-40">
+        <Data3SmallModularReactor />;
+      </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-7 px-6 md:px-20">
         <Data6SMR />
