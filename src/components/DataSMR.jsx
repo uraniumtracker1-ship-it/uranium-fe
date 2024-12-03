@@ -24,11 +24,11 @@ const DataSMR = () => {
         advanced SMRs can help drive economic growth.
       </p>
 
-      <div className="mb-40">
+      <div className="mb-[14rem]">
         <Data3SmallModularReactor />;
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-1 gap-7 px-6 md:px-20">
+      <div className="grid grid-cols-1 sm:grid-cols-1 gap-7 px-6 md:px-20 ">
         <Data6SMR />
         <div className="mb-20">
           <Data6SMRMarketSizeChart />
