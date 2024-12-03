@@ -20,22 +20,19 @@ function TradingViewWidget() {
           "theme": "light",
           "style": "2",
           "locale": "en",
-          "backgroundColor": "rgba(255, 255, 255, 1)",
-          "gridColor": "rgba(238, 238, 238, 0.97)",
           "hide_top_toolbar": true,
-          "allow_symbol_change": false,
-          "save_image": false,
+          "allow_symbol_change": true,
           "compareSymbols": [
             {
               "symbol": "NASDAQ:URNJ",
               "position": "SameScale"
             },
             {
-              "symbol": "NEO:HURA",
+              "symbol": "AMEX:URA",
               "position": "SameScale"
             },
             {
-              "symbol": "AMEX:URA",
+              "symbol": "NEO:HURA",
               "position": "SameScale"
             }
           ],
