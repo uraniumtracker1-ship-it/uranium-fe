@@ -52,7 +52,7 @@ const InvestmentTabs = React.forwardRef(
     return (
       <NavigationMenuPrimitives.Root
         ref={ref}
-        className="relative w-full mt-24"
+        className="relative w-full mt-4"
         {...props}
       >
         <NavigationMenuPrimitives.List
