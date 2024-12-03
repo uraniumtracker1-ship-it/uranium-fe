@@ -27,8 +27,12 @@ const Data2ReactorOperable = ({ data }) => {
           <a href="/reactor-country-voltage">
             <Data2ReactorCountryVoltageData data={data} />
           </a>
-          <Data2ReactorUnderConstruction />
-          <Data2ReactorGlobalNuclearGeneration />
+          <a href="/reactor-under-construction">
+            <Data2ReactorUnderConstruction />
+          </a>
+          <a href="/reactor-global-nuclear-generation">
+            <Data2ReactorGlobalNuclearGeneration />
+          </a>
         </div>
 
         <Data2ReactorMostRecentGridConnection data={data} />

@@ -114,10 +114,7 @@ const Data2NuclearElectricity2 = () => {
 
 export default Data2NuclearElectricity2;
 
-
-
-
-// =======another (nuclear electicity alternate) =============== 
+// =======another (nuclear electicity alternate) ===============
 
 // import React from "react";
 // import { data } from "../nuclear_power_generation"; // Assuming this file exports your data

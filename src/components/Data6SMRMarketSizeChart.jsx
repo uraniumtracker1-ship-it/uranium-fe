@@ -90,7 +90,7 @@ const Data6SMRMarketSizeChart = () => {
   return (
     <div className="w-full mx-auto p-1 py-6 md:p-4 bg- border border-date/20 rounded-md">
       <h1 className="font-medium text-black1/90 text-lg lg:text-xl px-4">
-        {title}
+        SMR Market Size
       </h1>
       <p className="mt-2 font-normal text-date text-sm px-4">
         source:{" "}

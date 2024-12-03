@@ -41,7 +41,7 @@ const Data2CountryVoltage = () => {
     <>
       <DataBreadcrumb
         link={"/reactor-country-voltage"}
-        title={"Total Operable Reactor Net Capacity (Top 10)"}
+        title={"⁠Reactor Net Capacity"}
       />
 
       <UraniumLiveSpotPrice />
@@ -55,7 +55,7 @@ const Data2CountryVoltage = () => {
         {/* detail */}
         <div className="mt-10">
           <h1 className="text-2xl font-bold text-green mb-5">
-            Total Operable Reactor Net Capacity (Top 10)
+            ⁠Reactor Net Capacity
           </h1>
 
           <p className="text-lightgray font-normal">

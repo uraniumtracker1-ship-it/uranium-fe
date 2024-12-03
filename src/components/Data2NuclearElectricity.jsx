@@ -138,9 +138,7 @@
 
 // export default Data2NuclearElectricity;
 
-
-
-// without border 
+// without border
 
 import React from "react";
 import { data } from "../nuclear_power_generation"; // Assuming this file exports your data
@@ -197,14 +195,14 @@ const Data2NuclearElectricity = () => {
       axisTicks: {
         show: false,
         color: "#bebebea0",
-        fontSize: 1
+        fontSize: 1,
       },
     },
     yaxis: {
       labels: {
         style: {
           colors: "#494949a1",
-          fontSize: 1
+          fontSize: 1,
         },
       },
       min: 0,
@@ -255,7 +253,7 @@ const Data2NuclearElectricity = () => {
     <div className="bg-zinc-800/4 p- px-  border-date/20 rounded-lg">
       <div>
         <h1 className="font-semibold text-black1/90 text-lg lg:text-xl mt-2">
-          Nuclear Electricity
+          ⁠Nuclear Electricity Generation
         </h1>
         <p className="text-lightgray text-[15px] mt-2 font-normal">
           Nuclear reactors generated a total of 2602 TWh of electricity in 2023,

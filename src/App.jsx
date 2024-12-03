@@ -72,6 +72,12 @@ import PressReleaseDetailPageWithAds from "./pages/PressReleaseDetailPageWithAds
 import StockDetail from "./pages/StockDetail";
 import StockDetailNewsPageWithAds from "./pages/StockDetailNewsPageWithAds";
 import NotFound from "./pages/NotFound";
+import Data5SupplyPower from "./pages/data_subpages/Data5SupplyPower";
+import Data5SupplyUProduction from "./pages/data_subpages/Data5SupplyUProduction";
+import Data2ReactorUConstruction from "./pages/data_subpages/Data2ReactorUConstruction";
+import Data2ReactorGNuclearGen from "./pages/data_subpages/Data2ReactorGNuclerGen";
+import Data6SMRMarketSize from "./pages/data_subpages/DataSMRMarketSize";
+import DataUTrendDrivers from "./pages/data_subpages/DataUTrendDrivers";
 
 const App = () => {
   useEffect(() => {
@@ -240,6 +246,14 @@ const App = () => {
             />
             <Route path="/forward-uranium" element={<Data1ForwardUrnm />} />
             <Route
+              path="/supply-sources-of-uranium-us-pp"
+              element={<Data5SupplyPower />}
+            />
+            <Route
+              path="/supply-uranium-production"
+              element={<Data5SupplyUProduction />}
+            />
+            <Route
               path="/swu"
               element={
                 <DataProvider>
@@ -264,6 +278,14 @@ const App = () => {
                   <Data2NElectricity />
                 </DataProvider>
               }
+            />
+            <Route
+              path="/reactor-under-construction"
+              element={<Data2ReactorUConstruction />}
+            />
+            <Route
+              path="/reactor-global-nuclear-generation"
+              element={<Data2ReactorGNuclearGen />}
             />
             <Route
               path="/demand-nuclear-reactor"
@@ -336,6 +358,14 @@ const App = () => {
                   <Data2AgeOfR />
                 </DataProvider>
               }
+            />
+            <Route
+              path="/smr-market-size-chart"
+              element={<Data6SMRMarketSize />}
+            />
+            <Route
+              path="/uranium-trend-drivers-clean-energy"
+              element={<DataUTrendDrivers />}
             />
 
             {/* calendar  */}

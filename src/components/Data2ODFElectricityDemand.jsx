@@ -91,11 +91,12 @@ const Data2ODFElectricityDemand = ({ data }) => {
 
   return (
     <div className="border border-date/20 rounded-lg p-7 px-7">
-      <h1 className="font-bold text-back1/90 text-lg mt-3">1. {data.title}</h1>
+      <h1 className="font-bold text-back1/90 text-lg mt-3">
+        1. ⁠Projected Electricity Demand Growth
+      </h1>
       <p className="text-lightgray text-[14px] mt-2">{data.headline}</p>
       <p className="mt-1 font-normal text-date text-sm">
-        source:{" "} IEA World Energy Outlook 2023 Net Zero Emissions Scenario
-       
+        source: IEA World Energy Outlook 2023 Net Zero Emissions Scenario
       </p>
 
       {/* Chart container */}

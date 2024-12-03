@@ -19,10 +19,7 @@ const Data1PJM = () => {
 
   return (
     <>
-      <DataBreadcrumb
-        link={"/pjm"}
-        title={"PJM resource clearing price versus U3O8*"}
-      />
+      <DataBreadcrumb link={"/pjm"} title={"⁠Clearing Price vs U308"} />
       <UraniumLiveSpotPrice />
       <div className="py-10 px-4 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
         {/* Chart */}
@@ -33,7 +30,7 @@ const Data1PJM = () => {
         {/* Detail */}
         <div className="mt-10 space-y-6">
           <h1 className="text-2xl font-bold text-green mb-5">
-            PJM resource clearing price versus U3O8*
+            ⁠Clearing Price vs U308
           </h1>
 
           <p className="text-lightgray font-normal">

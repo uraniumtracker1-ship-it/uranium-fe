@@ -42,7 +42,7 @@ const Data2ODFAiData = () => {
     <>
       <DataBreadcrumb
         link={"/ai-data-center"}
-        title={"AI and Data Center Growth To Drive Power Demand"}
+        title={"AI and Data Center Demand"}
       />
       <UraniumLiveSpotPrice />
 
@@ -55,7 +55,7 @@ const Data2ODFAiData = () => {
         {/* detail */}
         <div className="mt-10">
           <h1 className="text-2xl font-bold text-green mb-5">
-            AI and Data Center Growth To Drive Power Demand
+            AI and Data Center Demand
           </h1>
           <p className="text-lightgray font-normal">
             Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nisi

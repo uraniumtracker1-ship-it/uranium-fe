@@ -5,7 +5,9 @@ import Data2ODFAiNewsitem from "./Data2ODFAiNewsitem";
 const Data2ODFAiDataCenter = ({ data }) => {
   return (
     <div className="border border-date/20 rounded-lg p-7 px-7 mt-14">
-      <h1 className="font-bold text-black1/90 text-xl">4. {data.title}</h1>
+      <h1 className="font-bold text-black1/90 text-xl">
+        3. ⁠AI and Data Center Demand
+      </h1>
       {/* <p className="text-white/35 text-[14px] mt-2">{data.headline}</p> */}
 
       {/* chart  */}

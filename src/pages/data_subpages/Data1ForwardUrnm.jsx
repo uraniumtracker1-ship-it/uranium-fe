@@ -17,7 +17,7 @@ const Data1ForwardUrnm = () => {
     <>
       <DataBreadcrumb
         link={"/forward-uranium"}
-        title={"Uranium Forward Curve (USD/POUND)"}
+        title={"Uranium Forward Curve"}
       />
       <UraniumLiveSpotPrice />
 
@@ -30,7 +30,7 @@ const Data1ForwardUrnm = () => {
         {/* Detail */}
         <div className="mt-10 space-y-6">
           <h1 className="text-2xl font-bold text-green mb-5">
-            Uranium Forward Curve (USD/POUND)
+            Uranium Forward Curve
           </h1>
 
           <p className="text-lightgray font-normal">

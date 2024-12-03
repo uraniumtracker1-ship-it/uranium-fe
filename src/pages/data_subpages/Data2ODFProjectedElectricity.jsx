@@ -41,7 +41,7 @@ const Data2ODFProjectedElectricity = () => {
     <>
       <DataBreadcrumb
         link={"/projected-electricity-demand"}
-        title={"Projected Electricity Demand Growth Through 2050"}
+        title={"Projected Electricity Demand Growth"}
       />
 
       <UraniumLiveSpotPrice />
@@ -55,7 +55,7 @@ const Data2ODFProjectedElectricity = () => {
         {/* detail */}
         <div className="mt-10">
           <h1 className="text-2xl font-bold text-green mb-5">
-            Projected Electricity Demand Growth Through 2050
+            Projected Electricity Demand Growth
           </h1>
 
           <p className="text-lightgray font-normal">

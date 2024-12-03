@@ -72,8 +72,8 @@ const Data3DrivingForcesClean = () => {
   ];
 
   return (
-    <div className=" border border-date/20 rounded-lg p-5 mt-10">
-      <h1 className="font-bold text-black1/90  text-lg lg:text-xl mt-4">
+    <div className=" border border-date/20 rounded-lg p-5 ">
+      <h1 className="font-bold text-black1/90  text-lg lg:text-xl ">
         1. Clean Energy
       </h1>
       <p className="text-lightgray text-[14px] mt-1">

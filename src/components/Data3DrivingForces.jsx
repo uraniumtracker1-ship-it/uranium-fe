@@ -13,7 +13,10 @@ const Data3DrivingForces = ({ nationsCommittingData }) => {
         Driving Forces Behind Uranium{" "}
       </h1> */}
       <div className="flex flex-col flex-wrap -mt-4">
-        <Data3DrivingForcesClean />
+        <a href="/uranium-trend-drivers-clean-energy">
+          <Data3DrivingForcesClean />
+        </a>
+
         <div className="-mt-3">
           <Data2ODFNationsCommitting data={nationsCommittingData} />
         </div>

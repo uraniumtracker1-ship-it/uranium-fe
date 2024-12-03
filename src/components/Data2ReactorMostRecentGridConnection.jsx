@@ -5,7 +5,7 @@ const Data2ReactorMostRecentGridConnectionTable = () => {
   return (
     <div className="rounded-lg p- bg-green/0 borde border-date/20">
       <h1 className="font-medium text-black1/90 text-start text-[15px] md:text-[20px]">
-        Most Recent Grid Connections
+        Recent Grid Connections
       </h1>
       <p className="mt-1 font-medium text-date text-sm">
         source:{" "}

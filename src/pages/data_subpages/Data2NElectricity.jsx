@@ -19,7 +19,7 @@ const Data2NElectricity = () => {
     <>
       <DataBreadcrumb
         link={"/demand-nuclear-electricity"}
-        title={"Nuclear Electricity"}
+        title={"Nuclear Electricity Generation"}
       />
       <UraniumLiveSpotPrice />
 
@@ -32,7 +32,7 @@ const Data2NElectricity = () => {
         {/* detail  */}
         <div className="mt-10">
           <h1 className="text-2xl font-bold text-green mb-5">
-            Nuclear Electricity
+            Nuclear Electricity Generation
           </h1>
 
           <p className="text-lightgray font-normal">
