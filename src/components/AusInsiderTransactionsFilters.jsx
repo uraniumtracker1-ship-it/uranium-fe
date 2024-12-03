@@ -113,13 +113,10 @@ const AusInsiderTransactionsFilters = ({
   selectedCompanyName,
   selectedStartDate,
   selectedEndDate,
-  selectedSortColumn,
-  selectedSortDirection,
   handleTickerChange,
   handleCompanyNameChange,
   handleStartDateChange,
   handleEndDateChange,
-  handleSortChange,
 }) => {
   // Predefined ticker options remain the same
   const ticker_options = [
@@ -273,40 +270,6 @@ const AusInsiderTransactionsFilters = ({
             onChange={handleEndDateChange}
             className="p-2 bg-white text-black1/90 rounded border border-date/10 focus:outline-none"
           />
-        </div>
-
-        {/* Sort Dropdown */}
-        <div className="relative w-34 flex flex-col mb-6">
-          <label
-            htmlFor="sortColumn"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
-          >
-            Sort By
-          </label>
-          <select
-            id="sortColumn"
-            value={`${selectedSortColumn}-${selectedSortDirection}`}
-            onChange={handleSortChange}
-            className="p-2 bg-white text-black1/90 rounded border border-date/10 focus:outline-none"
-          >
-            <option value="">No Sorting</option>
-            {sortOptions.map((option) => (
-              <>
-                <option
-                  key={`${option.value}-asc`}
-                  value={`${option.value}-asc`}
-                >
-                  {option.label} (Ascending)
-                </option>
-                <option
-                  key={`${option.value}-desc`}
-                  value={`${option.value}-desc`}
-                >
-                  {option.label} (Descending)
-                </option>
-              </>
-            ))}
-          </select>
         </div>
       </div>
     </div>
