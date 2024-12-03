@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import Data3DrivingForces from "./Data3DrivingForces";
-import Data3SmallModularReactor from "./Data3SmallModularReactor";
 
 const DataMiscelaneous = () => {
   const [nationsCommittingData, setNationsCommittingData] = useState([]);
