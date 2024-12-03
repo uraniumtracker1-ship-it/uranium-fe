@@ -1,4 +1,3 @@
-
 import React from "react";
 import map from "../assets/DataPage_Img/Nuclear-reactor-transparent.png";
 
@@ -6,14 +5,15 @@ const Data2NuclearReactorTable = ({ data }) => {
   const regions = Object.keys(data.regional_breakdown);
 
   return (
-    <div className="bg-zinc-800/2 border border-date/20 rounded-lg p-5 lg:p-7">
+    <div className="bg-zinc-800/2  border-date/20 rounded-lg">
       <div>
-        <h1 className="font-semibold text-black1/90 text-lg lg:text-xl">
+        <h1 className="font-semibold text-black1/90 text-lg lg:text-xl mt-2">
           Nuclear Reactor by Region
         </h1>
         <p className="text-lightgray text-sm lg:text-[15px] mt-2 font-normal">
           {data.title}. <br /> The table below shows the number of operational,
-          under-construction, and planned nuclear reactors across various regions.
+          under-construction, and planned nuclear reactors across various
+          regions.
         </p>
 
         <p className="mt-2 font-medium text-date text-xs lg:text-sm">
@@ -69,8 +69,12 @@ const Data2NuclearReactorTable = ({ data }) => {
       </div> */}
 
       {/* Responsive image */}
-      <div className="mt-2 h-[300px] sm:h-[400px] lg:h-[510px] w-full">
-        <img className="w-full h-full object-contain" src={map} alt="Nuclear Reactor Map" />
+      <div className="mt- h-[300px]  md:h-[470px] w-full">
+        <img
+          className="w-full h-full object-contain"
+          src={map}
+          alt="Nuclear Reactor Map"
+        />
       </div>
     </div>
   );
