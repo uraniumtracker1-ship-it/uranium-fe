@@ -266,6 +266,8 @@ import urEnergy from "../assets/UTrackerIntraReturn_Img/UREnergy.png";
 import alligatorEnergy from "../assets/UTrackerIntraReturn_Img/AlligatorEnergy.png";
 import goviex from "../assets/UTrackerIntraReturn_Img/goviex-black.png";
 import atomicMineralsCorp from "../assets/UTrackerIntraReturn_Img/atomic_minerals_logo.png";
+import bannermanEnergy from "../assets/UTrackerIntraReturn_Img/Bannerman-Energy-Ltd.png";
+import deepYellow from "../assets/UTrackerIntraReturn_Img/Deep-Yellow-Limited.png";
 
 const logos = [
   { name: "Baselode Energy Corp.", image: baseload },
@@ -293,6 +295,8 @@ const logos = [
   { name: "Alligator Energy Limited", image: alligatorEnergy },
   { name: "GoviEx Uranium Inc", image: goviex },
   { name: "Atomic Minerals Corp.", image: atomicMineralsCorp },
+  { name: "Bannerman Energy Ltd", image: bannermanEnergy },
+  { name: "Deep Yellow Limited", image: deepYellow },
 ];
 
 const InvestmentsTopPerformers = () => {
@@ -432,7 +436,13 @@ const InvestmentsTopPerformers = () => {
                           stock.name === "Alligator Energy Limited"
                             ? "h-8 scale-95"
                             : "h-8"
-                        } ${
+                        } 
+                        ${
+                          stock.name === "Bannerman Energy Ltd"
+                            ? "h-6 scale-75"
+                            : "h-8"
+                        }
+                        ${
                           stock.name === "Global Atomic Corporation"
                             ? "h-8 scale-95"
                             : "h-8"
