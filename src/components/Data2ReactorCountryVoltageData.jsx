@@ -41,7 +41,7 @@ const Data2ReactorCountryVoltageData = () => {
       labels: {
         style: {
           colors: "#494949a1", // X-axis label color
-          fontSize: "12px", // Font size
+          fontSize: 1, // Font size
         },
       },
       axisBorder: {
@@ -57,7 +57,7 @@ const Data2ReactorCountryVoltageData = () => {
       labels: {
         style: {
           colors: "#494949a1", // Y-axis label color
-          fontSize: "12px", // Font size
+          fontSize: 1, // Font size
         },
       },
     },
@@ -85,8 +85,8 @@ const Data2ReactorCountryVoltageData = () => {
   };
 
   return (
-    <div className="p-4 bg-green/0 border border-date/20 rounded-md">
-      <h1 className="font-medium text-black1/90 text-start text-[15px] md:text-[20px] mt-2">
+    <div className="p- bg-green/0  border-date/20 rounded-md">
+      <h1 className="font-medium text-black1/90 text-start text-[15px] md:text-[20px] mt-">
         Total Operable Reactor Net Capacity (Top 10)
       </h1>
       <p className="mt-1 font-medium text-date text-sm">
@@ -101,12 +101,12 @@ const Data2ReactorCountryVoltageData = () => {
         </a>
       </p>
       {/* Responsive chart container */}
-      <div className="p- bg- borde border-[#373535] rounded-md mt-2">
+      <div className="-ml-8 mr-6 border-[#373535] rounded-md mt-2">
         <Chart
           options={chartOptions}
           series={chartData.series}
           type="bar"
-          height={380} // Adjust height as necessary
+          height={350} // Adjust height as necessary
         />
       </div>
     </div>

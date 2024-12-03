@@ -41,7 +41,7 @@ const Data2ReactorUnderConstruction = () => {
       labels: {
         style: {
           colors: "#494949a1", // X-axis label color
-          fontSize: "12px", // Font size
+          fontSize: 1, // Font size
         },
       },
       axisBorder: {
@@ -50,14 +50,14 @@ const Data2ReactorUnderConstruction = () => {
       },
       axisTicks: {
         show: true,
-        color: "#494949a1", // Change this to the desired color for the tick marks
+        color: "#edececa0", // Change this to the desired color for the tick marks
       },
     },
     yaxis: {
       labels: {
         style: {
           colors: "#494949a1", // Y-axis label color
-          fontSize: "12px", // Font size
+          fontSize: 1, // Font size
         },
       },
     },
@@ -85,9 +85,10 @@ const Data2ReactorUnderConstruction = () => {
   };
 
   return (
-    <div className="p-4 bg-green/0 border border-date/20 rounded-md">
+    <div className="p- bg-green/0  border-date/20 rounded-md">
       <h1 className="font-medium text-black1/90 text-start text-[15px] md:text-[20px]">
-        Reactors Under Construction (Top 10 by Net Capacity)
+        Reactors Under Construction{" "}
+        <span className="text-xs">(Top 10 by Net Capacity)</span>
       </h1>
       <p className="mt-1 font-medium text-date text-sm">
         Source:{" "}
@@ -101,12 +102,12 @@ const Data2ReactorUnderConstruction = () => {
         </a>
       </p>
       {/* Responsive chart container */}
-      <div className="rounded-md mt-2">
+      <div className="-ml-8 mr-6 rounded-md mt-[7px]">
         <Chart
           options={chartOptions}
           series={chartData.series}
           type="bar"
-          height={380} // Adjust height as necessary
+          height={353} // Adjust height as necessary
         />
       </div>
     </div>
