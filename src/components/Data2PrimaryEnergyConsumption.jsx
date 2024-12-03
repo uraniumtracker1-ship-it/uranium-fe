@@ -12,7 +12,7 @@ import { GiCoalWagon } from "react-icons/gi";
 import { MdEnergySavingsLeaf } from "react-icons/md";
 const Data2PrimaryEnergyConsumption = () => {
   return (
-    <div className="bg-green/10 px-6 md:px-20 rounded-sm w-full mt-16 py-20 frank">
+    <div className="bg-green/10 px-6 md:px-20 rounded-sm w-full mt-16 py-20 frank -mb-[2rem] md:-mb-[9rem]">
       <h2 className="flex frank items-center text-[1rem] md:text-[1.4rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
         U.S. Primary Energy Consumption By Source, 2022
       </h2>

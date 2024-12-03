@@ -164,7 +164,7 @@ const DataDemandDatabase = () => {
           aiDataCenterData={aiDataCenterError ? null : aiDataCenterData}
         />
 
-        <div className="grid grid-cols-1  md:grid-cols-2 gap-6 md:gap-14 px-6 md:px-20 mt-20">
+        <div className="grid grid-cols-1  md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10 px-6 md:px-20 mt-20">
           <a href="/demand-nuclear-electricity">
             <Data2NuclearElectricity />
           </a>
@@ -175,10 +175,10 @@ const DataDemandDatabase = () => {
             <Data2NuclearReactor data={nucleaReactorData} />
           )}
           {/* </a> */}
+          <Data2AgeOfReactors />
         </div>
 
         <Data2PrimaryEnergyConsumption />
-        <Data2AgeOfReactors />
       </div>
     </div>
   );

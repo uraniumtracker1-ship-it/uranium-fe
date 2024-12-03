@@ -92,31 +92,28 @@ const Data2AgeOfReactorsChart = () => {
       margin: 10, // Margin between chart and title
       style: {
         color: "#494949a1", // Title color
-        fontSize: "13px", // Title font size
+        fontSize: 1, // Title font size
         fontWeight: 300,
       },
     },
     xaxis: {
       categories: data.labels,
       title: {
-        text: "Age of Reactor (years)",
-        style: {
-          color: "#494949a1", // X-axis title color
-          fontSize: 12,
-          fontWeight: 200,
-        },
+        // text: "Age of Reactor (years)",
       },
       axisBorder: {
-        show: true,
+        show: false,
         color: "#494949a1", // Change this to the desired color for the X-axis line
       },
       axisTicks: {
-        show: true,
+        show: false,
         color: "#494949a1", // Change this to the desired color for the tick marks
       },
       labels: {
         style: {
-          colors: "#494949a1", // X-axis labels color
+          color: "#494949a1", // X-axis title color
+          fontSize: 1,
+          // fontWeight: 200,
         },
       },
       grid: {
@@ -125,16 +122,13 @@ const Data2AgeOfReactorsChart = () => {
     },
     yaxis: {
       title: {
-        text: "Capacity Factor (%)",
-        style: {
-          color: "#494949a1", // Y-axis title color
-          fontSize: 12,
-          fontWeight: 200,
-        },
+        // text: "Capacity Factor (%)",
       },
       labels: {
         style: {
-          colors: "#494949a1", // Y-axis labels color
+          color: "#494949a1", // X-axis title color
+          fontSize: 1,
+          // fontWeight: 200,
         },
       },
       grid: {
@@ -157,14 +151,14 @@ const Data2AgeOfReactorsChart = () => {
   return (
     <div>
       <div
-        className="border border-date/20 rounded-lg  p-7 px-7 mt-8"
-        style={{ height: "400px" }}
+        className=" border-date/20 rounded-lg  mt-3 -ml-[30px] pr-2"
+        // style={{ height: "400px" }}
       >
         <Chart
           options={options}
           series={data.series}
           type="line"
-          height="100%" // Full height
+          height={260} // Full height
         />
       </div>
     </div>

@@ -191,11 +191,11 @@ const Data2NuclearElectricity = () => {
         rotate: -45,
       },
       axisBorder: {
-        show: true,
+        show: false,
         color: "#bebebea0",
       },
       axisTicks: {
-        show: true,
+        show: false,
         color: "#bebebea0",
         fontSize: 1
       },
@@ -275,8 +275,8 @@ const Data2NuclearElectricity = () => {
           </a>
         </p>
       </div>
-      <div className="-ml-[16px] pr-2 mt-7">
-        <Chart options={chartOptions} series={series} type="bar" height={400} />
+      <div className="-ml-[16px] pr-2 mt-3">
+        <Chart options={chartOptions} series={series} type="bar" height={260} />
       </div>
     </div>
   );
