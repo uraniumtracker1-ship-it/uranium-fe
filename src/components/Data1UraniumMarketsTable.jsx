@@ -7,7 +7,7 @@ export const FullUraniumMarketsTable = () => {
     <div className=" bg- py-20 md:-mb-8">
       <div className="w-full max-w-full">
         <h1 className="font-bold text-black1/90 text-start text-[16px] md:text-[25px] mt-3 py-1 w-full">
-          Complete Uranium Markets Table
+          Uranium Markets Table
         </h1>
         <p className="mt-2 font-normal text-date text-sm">
           source:{" "}
@@ -50,22 +50,22 @@ export const FullUraniumMarketsTable = () => {
                   <tbody>
                     {market.entries.map((entry, idx) => (
                       <tr key={idx} className="text-lightgray text-sm">
-                        <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px] font-light whitespace-nowrap w-[150px]">
+                        <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px]  whitespace-nowrap w-[150px]">
                           {entry.bid}
                         </td>
-                        <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px] font-light whitespace-nowrap w-[150px]">
+                        <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px]  whitespace-nowrap w-[150px]">
                           {entry.ask}
                         </td>
-                        <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px] font-light whitespace-nowrap w-[150px]">
+                        <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px]  whitespace-nowrap w-[150px]">
                           {entry.delivery}
                         </td>
-                        <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px] font-light whitespace-nowrap w-[150px]">
+                        <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px]  whitespace-nowrap w-[150px]">
                           {entry.quantity}
                         </td>
-                        <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px] font-light whitespace-nowrap w-[150px]">
+                        <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px]  whitespace-nowrap w-[150px]">
                           {entry.unit}
                         </td>
-                        <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px] font-light whitespace-nowrap w-[150px]">
+                        <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px]  whitespace-nowrap w-[150px]">
                           {entry.conditions}
                         </td>
                       </tr>

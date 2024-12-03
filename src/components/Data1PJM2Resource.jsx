@@ -63,7 +63,7 @@ const Data1PJM2Resource = () => {
           // offsetX: 0,
           offsetY: 5,
         },
-       
+
         axisBorder: {
           show: true,
           color: "#b9b7b767",
@@ -94,7 +94,7 @@ const Data1PJM2Resource = () => {
     <div className=" bg-green/0  border-date/20  rounded-lg p-">
       <div className="pl-8">
         <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-2">
-          PJM resource clearing price versus U3O8*
+          ⁠Clearing Price vs U308
         </h1>
         <p className="mt-2 font-medium text-date text-sm">
           source:{" "}

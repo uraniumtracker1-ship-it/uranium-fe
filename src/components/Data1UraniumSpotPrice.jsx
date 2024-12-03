@@ -282,7 +282,7 @@ const HomeLUraniumSpotPrice = () => {
       <div className="w-full py-3  bg-green/0   border-date/20 rounded-lg">
         <a href="/uranium-spot-price">
           <h1 className="font-medium text-black1/90 text-lg lg:text-xl px-4">
-            Uranium Spot Prices
+            ⁠Uranium Spot Price
           </h1>
           <p className="text-lightgray text-sm mt-2 px-4">
             A long-term time series of the uranium price.
