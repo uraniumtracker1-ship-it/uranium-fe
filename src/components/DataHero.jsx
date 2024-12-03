@@ -1,10 +1,6 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import bg from "../assets/essentials.jpg";
-
-// Register the ScrollTrigger plugin
-gsap.registerPlugin(ScrollTrigger);
 
 const DataHero = () => {
   const containerRef = useRef(null);
@@ -13,14 +9,8 @@ const DataHero = () => {
   const bgImageRef = useRef(null); // Reference for the background image
 
   useEffect(() => {
-    // Scroll animation for the section
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top center", // Animation starts when the top of the container hits the center of the viewport
-        toggleActions: "play none none reverse", // Play the animation forward on enter, and reverse it on leave
-      },
-    });
+    // Animation that plays once on load
+    const tl = gsap.timeline();
 
     tl.from(headingRef.current, {
       y: 50,
@@ -49,9 +39,8 @@ const DataHero = () => {
       ); // Background image scale animation overlapping with content
 
     return () => {
-      if (ScrollTrigger) {
-        ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-      }
+      // Cleanup any active animations
+      tl.kill();
     };
   }, []);
 
