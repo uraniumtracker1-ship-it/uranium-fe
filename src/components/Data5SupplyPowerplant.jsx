@@ -25,7 +25,7 @@ const Data5SupplyPowerplant = () => {
       },
     },
     tooltip: {
-      theme: "theme",
+      theme: "light",
       x: {
         formatter: (value, { seriesIndex, dataPointIndex }) => {
           // Display the year corresponding to the data point index
@@ -45,30 +45,28 @@ const Data5SupplyPowerplant = () => {
       labels: {
         style: {
           colors: "#494949a1",
-          fontSize: 12,
+          fontSize: 1,
         },
         rotate: 0, // Set the rotation to 0 for horizontal labels
       },
       axisBorder: {
-        show: true,
-        color: "#494949a1",
+        show: false,
+        color: "#b7b6b6a0",
       },
       axisTicks: {
-        show: true,
+        show: false,
         color: "#494949a1",
       },
       tickAmount: 6, // Adjust this for more ticks if necessary
     },
     yaxis: {
       title: {
-        style: {
-          color: "#494949a1",
-          fontSize: 11,
-        },
+       
       },
       labels: {
         style: {
-          colors: "#494949a1",
+          color: "#494949a1",
+          fontSize: 1,
         },
       },
     },
@@ -106,11 +104,11 @@ const Data5SupplyPowerplant = () => {
   ];
 
   return (
-    <div className="px-6 md:px-20 pb-10 my-14">
-      <div className="bg-zinc-800/4 p-4 px-7 border border-date/20 rounded-lg ">
-        <div>
+    <div className="px-">
+      <div className="bg-zinc-800/4  border-date/20 rounded-lg ">
+        <div className="pl-3">
           <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-2">
-            Sources of uranium for U.S. nuclear power plants, 1950-2022
+            Sources of Uranium for United States Nuclear Power Plants, from 1950 to 2022
           </h1>
           <p className="mt-2 font-normal text-date text-sm">
             source:{" "}
@@ -123,12 +121,12 @@ const Data5SupplyPowerplant = () => {
             </a>
           </p>
         </div>
-        <div className="mt-7">
+        <div className="mt-2 -ml-4">
           <Chart
             options={chartOptions}
             series={chartSeries}
             type="line"
-            height={350}
+            height={280}
           />
         </div>
       </div>

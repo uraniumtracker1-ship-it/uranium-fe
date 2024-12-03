@@ -56,31 +56,28 @@ const Data5SupplySecondQuarter = () => {
       labels: {
         style: {
           colors: "#494949a1",
-          fontSize: "11px",
+          fontSize: 1,
         },
         rotateAlways: true,
         rotate: -45,
       },
       axisBorder: {
-        show: true,
+        show: false,
         color: "#494949a1",
       },
       axisTicks: {
-        show: true,
+        show: false,
         color: "#494949a1",
       },
     },
     yaxis: {
       title: {
         // text: data.unit, // Assuming your data has a unit field
-        style: {
-          color: "#494949a1",
-          fontSize: "11px",
-        },
       },
       labels: {
         style: {
-          colors: "#494949a1",
+          color: "#494949a1",
+          fontSize: 1,
         },
       },
       min: 0,
@@ -119,15 +116,15 @@ const Data5SupplySecondQuarter = () => {
   };
 
   return (
-    <div className="px-6 md:px-20 mb-24">
-      <div className="bg-zinc-800/4 p-4 px-7 border border-date/20 rounded-lg">
-        <div>
-          <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-2">
+    <div className="">
+      <div className="bg-zinc-800/4  border-date/20 rounded-lg">
+        <div className="pl-3">
+          <h1 className="font-medium text-black1/90 text-lg lg:text-xl">
             {data.title} {/* Display the chart title */}
           </h1>
-          <p className="text-lightgray text-[15px] mt-2 font-light">
+          {/* <p className="text-lightgray text-[15px] mt-2 font-light">
             This chart illustrates the production in each quarter.
-          </p>
+          </p> */}
           <p className="mt-2 font-normal text-date text-sm">
             source:{" "}
             <a
@@ -139,12 +136,12 @@ const Data5SupplySecondQuarter = () => {
             </a>
           </p>
         </div>
-        <div className="mt-7">
+        <div className="mt-4 -ml-4">
           <Chart
             options={chartOptions}
             series={series}
             type="bar"
-            height={350}
+            height={300}
           />
         </div>
       </div>
