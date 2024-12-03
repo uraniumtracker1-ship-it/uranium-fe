@@ -30,10 +30,14 @@ const DataSupply = () => {
 
       {/* charts */}
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-7">
-        <Data5SupplyPowerplant />
-        <Data5SupplySecondQuarter />
+        <div className=" grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-12 mt-16 px-4 md:px-16 -mb-24">
+          <Data5SupplyPowerplant />
+          <Data5SupplySecondQuarter />
+          <Data5SupplyAvailabilityMap />
+        </div>
+
         {/* <Data5SupplyAvailabilityOfUranium /> */}
-        <Data5SupplyAvailabilityMap />
+
         {/* <Data5SupplyPerformanceTable /> */}
         <Data5SupplyUraniumProduction />
         <Data5SupplyUraniumProjects />
