@@ -726,45 +726,47 @@ const TradingViewWidget = ({ ticker }) => {
   const containerRef = useRef(null);
 
   useEffect(() => {
-    let scriptElement = null;
+    const script = document.createElement("script");
+    script.type = "text/javascript";
+    script.async = true;
+    script.src =
+      "https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js";
+    script.innerHTML = JSON.stringify({
+      symbol: ticker, // Pass the ticker dynamically
+      width: "100%",
+      locale: "en",
+      colorTheme: "light",
+      isTransparent: false,
+    });
 
-    const loadWidget = () => {
-      // Clear any existing content
+    if (containerRef.current) {
+      // Clear previous widget and add the new one
+      containerRef.current.innerHTML = "";
+      containerRef.current.appendChild(script);
+    }
+
+    // Cleanup function to avoid multiple widgets
+    return () => {
       if (containerRef.current) {
         containerRef.current.innerHTML = "";
-
-        // Create script element
-        scriptElement = document.createElement("script");
-        scriptElement.src =
-          "https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js";
-        scriptElement.type = "text/javascript";
-        scriptElement.async = true;
-        scriptElement.innerHTML = JSON.stringify({
-          symbol: ticker,
-          width: "100%",
-          locale: "en",
-          colorTheme: "light",
-          isTransparent: true,
-        });
-
-        // Append script to container
-        containerRef.current.appendChild(scriptElement);
-      }
-    };
-
-    // Load widget after a short delay to ensure container is ready
-    const timeoutId = setTimeout(loadWidget, 100);
-
-    // Cleanup function
-    return () => {
-      clearTimeout(timeoutId);
-      if (scriptElement) {
-        scriptElement.remove();
       }
     };
   }, [ticker]);
 
-  return <div ref={containerRef} />;
+  return (
+    <div className="tradingview-widget-container" ref={containerRef}>
+      <div className="tradingview-widget-container__widget"></div>
+      <div className="tradingview-widget-copyright">
+        <a
+          href="https://www.tradingview.com/"
+          rel="noopener nofollow"
+          target="_blank"
+        >
+          <span className="blue-text">Track all markets on TradingView</span>
+        </a>
+      </div>
+    </div>
+  );
 };
 
 const StockDetail = () => {
@@ -954,7 +956,7 @@ const StockDetail = () => {
             <TradingViewWidget
               ticker={data.stock_chart.stock_data.symbol.split(".")[0]}
             />
-            <div className="flex gap-x-14">
+            {/* <div className="flex gap-x-14">
               <div className="flex gap-x-12">
                 <ul className="flex flex-col text-start text-[13px] text-date">
                   <li>Volume</li>
@@ -999,7 +1001,7 @@ const StockDetail = () => {
                   </li>
                 </ul>
               </div>
-            </div>
+            </div> */}
           </div>
 
           <div className="my-10">
