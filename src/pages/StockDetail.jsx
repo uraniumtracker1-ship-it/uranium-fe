@@ -711,6 +711,7 @@ import HomeLAdvertis from "../components/HomeLAdvertis";
 import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 import StockDetailInsiderTransaction from "../components/StockDetailInsiderTransaction";
 import StockDetailsProfile from "../components/StockDetailsProfile"
+import StockDetailsFinancials from "../components/StockDetailsFinancials";
 
 const formatNumber = (value) => {
   if (value >= 1e9) {
@@ -1010,13 +1011,18 @@ const StockDetail = () => {
               ticker={data.stock_chart.stock_data.symbol.split(".")[0]}
             />
           </div>
-          <div className="my-10">
+          <div className="my-5">
             <StockDetailsProfile
               ticker={data.stock_chart.stock_data.symbol.split(".")[0]}
             />
           </div>
+          <div className="my-5">
+            <StockDetailsFinancials
+              ticker={data.stock_chart.stock_data.symbol.split(".")[0]}
+            />
+          </div>
 
-          <div className="my-10">
+          <div className="my-5">
             <StockDetailInsiderTransaction data={data.insider_transactions} />
           </div>
 
