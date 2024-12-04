@@ -702,7 +702,7 @@ import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import StockDetailNewsSec from "../components/StockDetailNewsSec";
 import StockDetailNewsVideoSec from "../components/StockDetailNewsVideoSec";
 import Footer from "../components/Footer";
-import StockDetailChart from "../components/StockDetailChart";
+import StockDetailChart2 from "../components/StockDetailChart2";
 import MostFollowed from "../components/StockDetailMostFollowed";
 import StockDetailSidebarVideo from "../components/StockDetailSidebarVideo";
 import Navbar from "../components/Navbar";
@@ -1003,7 +1003,9 @@ const StockDetail = () => {
           </div>
 
           <div className="my-10">
-            <StockDetailChart data={data} />
+            <StockDetailChart2
+              ticker={data.stock_chart.stock_data.symbol.split(".")[0]}
+            />
           </div>
 
           <div className="my-10">
