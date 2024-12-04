@@ -710,6 +710,7 @@ import Loader from "../components/Loader";
 import HomeLAdvertis from "../components/HomeLAdvertis";
 import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 import StockDetailInsiderTransaction from "../components/StockDetailInsiderTransaction";
+import StockDetailsProfile from "../components/StockDetailsProfile"
 
 const formatNumber = (value) => {
   if (value >= 1e9) {
@@ -1006,6 +1007,11 @@ const StockDetail = () => {
 
           <div className="my-10">
             <StockDetailChart2
+              ticker={data.stock_chart.stock_data.symbol.split(".")[0]}
+            />
+          </div>
+          <div className="my-10">
+            <StockDetailsProfile
               ticker={data.stock_chart.stock_data.symbol.split(".")[0]}
             />
           </div>
