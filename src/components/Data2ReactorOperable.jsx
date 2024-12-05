@@ -7,6 +7,7 @@ import Data2ReactorGlobalNuclearGeneration from "./Data2ReactorGlobalNuclearGene
 import Data2ReactorMostRecentConstructionStarts from "./Data2ReactorMostRecentConstructionStarts";
 import Data2ReactorTopLoadFactor from "./Data2ReactorTopLoadFactor";
 import Data2ReactorTopLifetimeGeneration from "./Data2ReactorTopLifetimeGeneration";
+import { Link } from "react-router-dom";
 // import { data } from "../nuclear";
 
 const Data2ReactorOperable = ({ data }) => {
@@ -35,8 +36,21 @@ const Data2ReactorOperable = ({ data }) => {
           </a>
         </div>
 
-        <Data2ReactorMostRecentGridConnection data={data} />
-        <Data2ReactorMostRecentConstructionStarts />
+        {/* <Data2ReactorMostRecentGridConnection data={data} /> */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <Link to="/table/recent-grid-connections">
+            <Data2ReactorMostRecentGridConnection
+              showFullTable={false}
+              visibleRows={3}
+            />
+          </Link>
+          <Link to="/table/recent-construction-starts">
+            <Data2ReactorMostRecentConstructionStarts
+              showFullTable={false}
+              visibleRows={3}
+            />
+          </Link>
+        </div>
         <Data2ReactorTopLoadFactor />
         <Data2ReactorTopGeneration data={data} />
         <Data2ReactorTopLifetimeGeneration />

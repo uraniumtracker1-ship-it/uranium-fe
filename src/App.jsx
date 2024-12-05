@@ -78,6 +78,8 @@ import Data2ReactorUConstruction from "./pages/data_subpages/Data2ReactorUConstr
 import Data2ReactorGNuclearGen from "./pages/data_subpages/Data2ReactorGNuclerGen";
 import Data6SMRMarketSize from "./pages/data_subpages/DataSMRMarketSize";
 import DataUTrendDrivers from "./pages/data_subpages/DataUTrendDrivers";
+import Data2ReactorRecentGridConnectionsT from "./pages/tables_subpages/Data2ReactorRecentGridConnectionsT";
+import Data2ReactorRecentConstructionStartsT from "./pages/tables_subpages/Data2ReactorRecentConstructionStartsT";
 
 const App = () => {
   useEffect(() => {
@@ -422,6 +424,16 @@ const App = () => {
           </Route>
 
           <Route path="*" element={<NotFound />} />
+
+          {/* tables subpages routes  */}
+          <Route
+            path="/table/recent-grid-connections"
+            element={<Data2ReactorRecentGridConnectionsT />}
+          />
+          <Route
+            path="/table/recent-construction-starts"
+            element={<Data2ReactorRecentConstructionStartsT />}
+          />
         </Routes>
       </Suspense>
     </AuthProvider>
