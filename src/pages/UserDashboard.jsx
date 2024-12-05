@@ -29,26 +29,68 @@ const UserDashboard = () => {
   console.log(followedStocks);
 
   // Handle follow/unfollow
+  // const handleFollowToggle = async (stockTicker) => {
+  //   try {
+  //     if (followedStocks.some((stock) => stock.stock_ticker === stockTicker)) {
+  //       // Unfollow
+  //       const stockToUnfollow = followedStocks.find(
+  //         (stock) => stock.stock_ticker === stockTicker
+  //       );
+  //       await axiosPrivate.delete(`${followApiUrl}${stockToUnfollow.id}/`);
+  //       setFollowedStocks((prev) =>
+  //         prev.filter((stock) => stock.stock_ticker !== stockTicker)
+  //       );
+  //     } else {
+  //       // Follow
+  //       const response = await axiosPrivate.post(followApiUrl, {
+  //         stock_ticker: stockTicker,
+  //       });
+  //       setFollowedStocks((prev) => [...prev, response.data]);
+  //     }
+  //   } catch (err) {
+  //     console.error("Error toggling follow status:", err);
+  //   }
+  // };
+
   const handleFollowToggle = async (stockTicker) => {
     try {
-      if (followedStocks.some((stock) => stock.stock_ticker === stockTicker)) {
-        // Unfollow
+      // Determine if the stock is currently followed
+      const isCurrentlyFollowed = followedStocks.some(
+        (stock) => stock.stock_ticker === stockTicker
+      );
+
+      if (isCurrentlyFollowed) {
+        // Find the stock to unfollow
         const stockToUnfollow = followedStocks.find(
           (stock) => stock.stock_ticker === stockTicker
         );
-        await axiosPrivate.delete(`${followApiUrl}${stockToUnfollow.id}/`);
-        setFollowedStocks((prev) =>
-          prev.filter((stock) => stock.stock_ticker !== stockTicker)
-        );
+
+        if (stockToUnfollow) {
+          // Optimistic UI update - remove stock immediately
+          const updatedFollowedStocks = followedStocks.filter(
+            (stock) => stock.stock_ticker !== stockTicker
+          );
+
+          // Update state immediately
+          setFollowedStocks((prevStocks) =>
+            prevStocks.filter((stock) => stock.stock_ticker !== stockTicker)
+          );
+
+          // Backend deletion
+          await axiosPrivate.delete(`${followApiUrl}${stockToUnfollow.id}/`);
+        }
       } else {
-        // Follow
+        // Follow logic
         const response = await axiosPrivate.post(followApiUrl, {
           stock_ticker: stockTicker,
         });
-        setFollowedStocks((prev) => [...prev, response.data]);
+
+        // Add new followed stock to state
+        setFollowedStocks((prevStocks) => [...prevStocks, response.data]);
       }
     } catch (err) {
       console.error("Error toggling follow status:", err);
+      // Optional: Add user-friendly error handling or notification
     }
   };
 
