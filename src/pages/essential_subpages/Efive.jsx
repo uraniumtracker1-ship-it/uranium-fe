@@ -9,7 +9,7 @@ const Efive = () => {
       <EssentialSubHero
         heading={"The History Of Uranium"}
         subheading={
-          "Uranium's journey from a little-known element to a central player in nuclear science and global geopolitics is marked by numerous significant milestones. These key events highlight the scientific discoveries, technological advancements, and historical moments that have shaped the use of Uranium and its impact on the world."
+          "Global Adoption of Nuclear Power and the AI Revolution. In 2024, the global push for clean energy saw accelerated adoption of advanced nuclear technologies, including small modular reactors, as nations prioritized decarbonization and energy security. The rise of AI revolutionized the nuclear industry, enhancing reactor safety, efficiency, and deployment speed, solidifying nuclear energy's role in a sustainable future."
         }
       />
 
