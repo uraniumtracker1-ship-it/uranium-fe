@@ -7,7 +7,7 @@ const Data5UraniumProduction = () => {
   return (
     <div>
       <Navbar />
-      <div className="py-32 mt-5 px-2">
+      <div className=" py-12 px-2 md:px-16">
         <Data5SupplyUraniumProduction showFullTable={true} />
       </div>
       <Footer />

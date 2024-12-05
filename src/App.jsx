@@ -83,6 +83,9 @@ import Data2ReactorRecentConstructionStartsT from "./pages/tables_subpages/Data2
 import Data2ReactorTopLoadFactorT from "./pages/tables_subpages/Data2ReactorTopLoadFactorT";
 import Data2ReactorTopGenerationT from "./pages/tables_subpages/Data2ReactorTopGenerationT";
 import Data2ReactorTopLifetimeGenerationT from "./pages/tables_subpages/Data2ReactorTopLifetimeGenerationT";
+import Data3NuclearGenByCountryT from "./pages/tables_subpages/Data3NuclearGenByCountryT";
+import Data5UraniumProductionT from "./pages/tables_subpages/Data5UraniumProuductionT";
+import Data5CitiBaseT from "./pages/tables_subpages/Data5CitiBaseT";
 
 const App = () => {
   useEffect(() => {
@@ -449,6 +452,15 @@ const App = () => {
             path="/table/top-lifetime-generation"
             element={<Data2ReactorTopLifetimeGenerationT />}
           />
+          <Route
+            path="/table/nuclear-gen-country"
+            element={<Data3NuclearGenByCountryT />}
+          />
+          <Route
+            path="/table/uranium-production"
+            element={<Data5UraniumProductionT />}
+          />
+          <Route path="/table/citi-base-table" element={<Data5CitiBaseT />} />
         </Routes>
       </Suspense>
     </AuthProvider>

@@ -7,7 +7,7 @@ const Data3NuclearGenByCountryT = () => {
   return (
     <div>
       <Navbar />
-      <div className="py-32 mt-5 px-2 md:px-16">
+      <div className="py-28 px-2 md:px-16">
         <CitiBaseTable showFullTable={true} />
       </div>
       <Footer />

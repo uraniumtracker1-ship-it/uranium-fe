@@ -8,6 +8,7 @@ import Data5SupplySecondQuarter from "./Data5SupplySecondQuarter";
 import Data5SupplyUraniumProduction from "./Data5SupplyUraniumProduction";
 import Data5SupplyUraniumProjects from "./Data5SupplyUraniumProjects";
 import { Link } from "react-router-dom";
+import ScrollToTopLink from "./ScrollToTopLink";
 
 const DataSupply = () => {
   return (
@@ -32,12 +33,12 @@ const DataSupply = () => {
       {/* charts */}
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-7">
         <div className="mt-5">
-          <Link to="/table/nuclear-gen-country">
+          <ScrollToTopLink to="/table/nuclear-gen-country">
             <Data5SupplyNuclearGenerationCountry
               showFullTable={false}
               visibleRows={5}
             />
-          </Link>
+          </ScrollToTopLink>
         </div>
 
         <div className=" grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-12 mt-16 px-4 md:px-16 -mb-24">
@@ -59,15 +60,15 @@ const DataSupply = () => {
         {/* <Data1CitiBaseTable /> */}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 px-3 md:px-20 ">
-          <Link to="/table/uranium-production">
+          <ScrollToTopLink to="/table/uranium-production">
             <Data5SupplyUraniumProduction
               showFullTable={false}
               visibleRows={5}
             />
-          </Link>
-          <Link to="/table/citi-base-table">
+          </ScrollToTopLink>
+          <ScrollToTopLink to="/table/citi-base-table">
             <Data1CitiBaseTable showFullTable={false} visibleRows={3} />
-          </Link>
+          </ScrollToTopLink>
         </div>
       </div>
     </div>
