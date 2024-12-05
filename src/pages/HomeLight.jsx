@@ -50,12 +50,13 @@ const HomeLight = () => {
       <Navbar />
       <Marquee homeData={uraniumStocksLatestData} />
       <HomeLHero homeData={pricesData} />
-      <div className="px-3 lg:px-12 h-full grid grid-cols-1 lg:grid-cols-2 gap-x-12">
+
+      {/* 2 charts  */}
+      {/* <div className="px-3 lg:px-12 h-full grid grid-cols-1 lg:grid-cols-2 gap-x-12">
         <div>
           <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
             Uranium Price Chart
           </h2>
-          {/* <HomeLUraniumPriceChart /> */}
           <HomeLUraniumSpotPrice />
         </div>
 
@@ -65,7 +66,7 @@ const HomeLight = () => {
           </h2>
           <HomeLUraniumChart />
         </div>
-      </div>
+      </div> */}
 
       {/* 2 divs  */}
       <div className="flex flex-col lg:flex-row justify-between px-3 lg:px-12 mt-24">
@@ -81,6 +82,13 @@ const HomeLight = () => {
         {/* right sec  */}
         <div className="w-full lg:w-[28%] flex flex-col gap-y-[3.8rem]">
           <HomeLiveUraniumPrice />
+          <div>
+            <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
+              UXC Uranium U308 Futures
+            </h2>
+            <HomeLUraniumChart />
+          </div>
+
           <HomeLMostPopularIntradayReturn />
           <HomeLPopularTools />
           <HomeLAdBSD1 />
