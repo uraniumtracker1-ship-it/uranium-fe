@@ -180,9 +180,20 @@ const Data5SupplyNuclearGenerationCountry = ({
   return (
     <div className="overflow-x-auto py-10 w-full px-6 md:px-20">
       {/* Heading */}
-      <h1 className="flex frank items-center text-[1rem] md:text-[1.3rem] font-bold text-black1/80 capitalize mb-4">
+      <h1 className="flex frank items-center text-[1rem] md:text-[1.3rem] font-bold text-black1/80 capitalize mb-2">
         Nuclear Generation By Country
       </h1>
+
+      <p className="mb-5 font-normal text-date text-sm">
+        source:{" "}
+        <a
+          target="_blank"
+          className="text-date hover:text-green2 "
+          href="https://world-nuclear.org/"
+        >
+          World Nuclear Association
+        </a>
+      </p>
 
       <div className="overflow-x-auto bg-zinc-800/2 border border-date/20 p-6 rounded-lg">
         <table className="min-w-full border-collapse text-start border-b border-date/10">
@@ -273,17 +284,6 @@ const Data5SupplyNuclearGenerationCountry = ({
         </table>
 
         {/* Additional Information */}
-        <p className="mt-4 text-[13px] text-date text-center">
-          Source:{" "}
-          <a
-            href="https://world-nuclear.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-green2 hover:underline"
-          >
-            World Nuclear Association
-          </a>
-        </p>
       </div>
     </div>
   );
