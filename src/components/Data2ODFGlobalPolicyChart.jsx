@@ -94,7 +94,7 @@ const Data2ODFGlobalPolicyChart = ({ data }) => {
   };
 
   return (
-    <div className="bg-transparent -mt-6 px-6 rounded-md w-full">
+    <div className="bg-transparent  px-6 rounded-md w-full">
       <p className="text-white/30 text-base mt-">
         {/* Global policy initiatives supporting nuclear energy funding. */}
       </p>

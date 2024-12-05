@@ -25,14 +25,15 @@ const Data2OtherDemandFactors = ({
       </p>
       {/* <Data2ReactorOperable data={reactorOperableData} /> */}
 
-      <div className="grid grid-col-1 sm:grid-cols-1 gap-4 sm:gap-10">
+      <div className="grid grid-col-1 sm:grid-cols-2 gap-4 sm:gap-10">
         <a href="/projected-electricity-demand">
           <Data2ODFElectricityDemand data={electricityDemandData} />
         </a>
+        <Data2ODFGlobalPolicy data={globalPolicyData} />
       </div>
 
       {/* <Data2ODFNationsCommitting data={nationsCommittingData} /> */}
-      <Data2ODFGlobalPolicy data={globalPolicyData} />
+      {/* <Data2ODFGlobalPolicy data={globalPolicyData} /> */}
       <Data2ODFAiDataCenter data={aiDataCenterData} />
     </div>
   );

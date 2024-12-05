@@ -3,7 +3,7 @@ import Data2ODFGlobalPolicyChart from "./Data2ODFGlobalPolicyChart";
 
 const Data2ODFGlobalPolicy = ({ data }) => {
   return (
-    <div className="border border-date/20 rounded-lg p-7 px-7 mt-14">
+    <div className="border border-date/20 rounded-lg p-7 px-7 ">
       <h1 className="font-bold text-black1/90 text-xl">
         2. Global Policy Initiatives Supporting Nuclear
       </h1>
