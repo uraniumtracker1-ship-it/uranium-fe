@@ -60,6 +60,9 @@ const StockDetailInsiderTransaction = ({ data }) => {
   return (
     <div className="w-full mb-10 lg:mb-0" id="uranium-table-section">
       <div id="uranium-compo" className="overflow-x-auto bg-white">
+        <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/90 capitalize border-b border-black1/20 pb-2 mb-5">
+          Insider Transaction
+        </h2>
         <table className="w-full uranium-stocks-table min-w-[600px] mb-8">
           <thead className="bg-bg text-date/50 font-semibold border-b border-date/10">
             <tr>
