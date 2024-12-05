@@ -85,7 +85,7 @@ const HomeLPressRelease = () => {
                   className="w-full h-[300px] object-cover rounded-md"
                 />
                 <div className="pt-4">
-                  <div className="mb-2">
+                  {/* <div className="mb-2">
                     <div className="flex flex-wrap gap-x-3 ">
                       {pressReleases[0].tickers.slice(0).map((ticker) => (
                         <div key={ticker}>
@@ -95,7 +95,17 @@ const HomeLPressRelease = () => {
                         </div>
                       ))}
                     </div>
+                  </div> */}
+                  <div className="mb-2">
+                    <div className="flex gap-x-3">
+                      {pressReleases[0].tickers.length > 0 && (
+                        <span className="bg-green text-[11px] rounded-sm text-white px-2 py-1">
+                          {pressReleases[0].tickers[0].ticker}
+                        </span>
+                      )}
+                    </div>
                   </div>
+
                   <h3 className="text-[18px] font-medium leading-tight mb-2 frank group-hover:underline">
                     {pressReleases[0].title}
                   </h3>
@@ -119,7 +129,7 @@ const HomeLPressRelease = () => {
             >
               <Link to={`/news/press-release/${release.id}`} className="flex">
                 <div className="">
-                  <div className="mb-2">
+                  {/* <div className="mb-2">
                     <div className="flex flex-wrap gap-x-3 ">
                       {release.tickers.slice(0, 5).map((ticker) => (
                         <div key={ticker}>
@@ -129,7 +139,17 @@ const HomeLPressRelease = () => {
                         </div>
                       ))}
                     </div>
+                  </div> */}
+                  <div className="mb-2">
+                    <div className="flex gap-x-3">
+                      {release.tickers.length > 0 && (
+                        <span className="bg-green text-[11px] rounded-sm text-white px-2 py-1">
+                          {release.tickers[0].ticker}
+                        </span>
+                      )}
+                    </div>
                   </div>
+
                   <h3 className="text-[15px] leading-tight mb-1 frank font-medium group-hover:underline">
                     {release.title.length > 90
                       ? `${release.title.slice(0, 90)}...`
