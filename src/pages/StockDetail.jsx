@@ -710,7 +710,7 @@ import Loader from "../components/Loader";
 import HomeLAdvertis from "../components/HomeLAdvertis";
 import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 import StockDetailInsiderTransaction from "../components/StockDetailInsiderTransaction";
-import StockDetailsProfile from "../components/StockDetailsProfile"
+import StockDetailsProfile from "../components/StockDetailsProfile";
 import StockDetailsFinancials from "../components/StockDetailsFinancials";
 
 const formatNumber = (value) => {
@@ -725,6 +725,7 @@ const formatNumber = (value) => {
 };
 
 const TradingViewWidget = ({ ticker }) => {
+  console.log(ticker);
   const containerRef = useRef(null);
 
   useEffect(() => {
@@ -955,9 +956,13 @@ const StockDetail = () => {
               </div>
             </div> */}
 
-            <TradingViewWidget
+            {/* <TradingViewWidget
               ticker={data.stock_chart.stock_data.symbol.split(".")[0]}
+            /> */}
+            <TradingViewWidget
+              ticker={`${data.stock_detail.tv_exchange}:${data.stock_detail.tv_ticker}`}
             />
+
             {/* <div className="flex gap-x-14">
               <div className="flex gap-x-12">
                 <ul className="flex flex-col text-start text-[13px] text-date">
@@ -1008,17 +1013,17 @@ const StockDetail = () => {
 
           <div className="my-10">
             <StockDetailChart2
-              ticker={data.stock_chart.stock_data.symbol.split(".")[0]}
+              ticker={`${data.stock_detail.tv_exchange}:${data.stock_detail.tv_ticker}`}
             />
           </div>
           <div className="my-5">
             <StockDetailsProfile
-              ticker={data.stock_chart.stock_data.symbol.split(".")[0]}
+              ticker={`${data.stock_detail.tv_exchange}:${data.stock_detail.tv_ticker}`}
             />
           </div>
           <div className="my-5">
             <StockDetailsFinancials
-              ticker={data.stock_chart.stock_data.symbol.split(".")[0]}
+              ticker={`${data.stock_detail.tv_exchange}:${data.stock_detail.tv_ticker}`}
             />
           </div>
 
