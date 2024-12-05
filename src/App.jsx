@@ -86,6 +86,7 @@ import Data2ReactorTopLifetimeGenerationT from "./pages/tables_subpages/Data2Rea
 import Data3NuclearGenByCountryT from "./pages/tables_subpages/Data3NuclearGenByCountryT";
 import Data5UraniumProductionT from "./pages/tables_subpages/Data5UraniumProuductionT";
 import Data5CitiBaseT from "./pages/tables_subpages/Data5CitiBaseT";
+import UraniumMarketsTableT from "./pages/tables_subpages/UraniumMarketsTableT";
 
 const App = () => {
   useEffect(() => {
@@ -461,6 +462,9 @@ const App = () => {
             element={<Data5UraniumProductionT />}
           />
           <Route path="/table/citi-base-table" element={<Data5CitiBaseT />} />
+          
+          <Route path="/table/uranium-market-table" element={<UraniumMarketsTableT />} />
+
         </Routes>
       </Suspense>
     </AuthProvider>

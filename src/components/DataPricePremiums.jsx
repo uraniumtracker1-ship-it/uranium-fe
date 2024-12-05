@@ -5,7 +5,8 @@ import Data1UraniumSpotPrice from "./Data1UraniumSpotPrice";
 import Data1PJM2Resource from "./Data1PJM2Resource";
 import Data1CitiBaseTable from "./Data1CitiBaseTable";
 import Data1ForwardUranium from "./Data1ForwardUranium";
-import { FullUraniumMarketsTable } from "./Data1UraniumMarketsTable";
+import { HalfUraniumMarketsTable } from "./Data1UraniumMarketsTable";
+import ScrollToTopLink from "./ScrollToTopLink";
 
 const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
   return (
@@ -48,7 +49,10 @@ const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
           </div>
 
           <div className="w-full px-2 md:px-20 bg-green/10">
-            <FullUraniumMarketsTable />
+            {/* <FullUraniumMarketsTable /> */}
+            <ScrollToTopLink to="/table/uranium-market-table">
+              <HalfUraniumMarketsTable showFullTable={false} visibleRows={5} />
+            </ScrollToTopLink>
           </div>
         </div>
       </div>
