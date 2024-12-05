@@ -37,7 +37,7 @@ const Data2ReactorOperable = ({ data }) => {
         </div>
 
         {/* <Data2ReactorMostRecentGridConnection data={data} /> */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 gap-y-10">
           <ScrollToTopLink to="/table/recent-grid-connections">
             <Data2ReactorMostRecentGridConnection
               showFullTable={false}
@@ -53,10 +53,23 @@ const Data2ReactorOperable = ({ data }) => {
           <ScrollToTopLink to="/table/top-load-factor">
             <Data2ReactorTopLoadFactor showFullTable={false} visibleRows={3} />
           </ScrollToTopLink>
+          <ScrollToTopLink to="/table/top-reactor-generation">
+            <Data2ReactorTopGeneration
+              data={data}
+              showFullTable={false}
+              visibleRows={3}
+            />
+          </ScrollToTopLink>
+          <ScrollToTopLink to="/table/top-lifetime-generation">
+            <Data2ReactorTopLifetimeGeneration
+              showFullTable={false}
+              visibleRows={3}
+            />
+          </ScrollToTopLink>
         </div>
         {/* <Data2ReactorTopLoadFactor /> */}
-        <Data2ReactorTopGeneration data={data} />
-        <Data2ReactorTopLifetimeGeneration />
+        {/* <Data2ReactorTopGeneration data={data} /> */}
+        {/* <Data2ReactorTopLifetimeGeneration /> */}
       </div>
     </div>
   );

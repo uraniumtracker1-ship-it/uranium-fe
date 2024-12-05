@@ -81,6 +81,8 @@ import DataUTrendDrivers from "./pages/data_subpages/DataUTrendDrivers";
 import Data2ReactorRecentGridConnectionsT from "./pages/tables_subpages/Data2ReactorRecentGridConnectionsT";
 import Data2ReactorRecentConstructionStartsT from "./pages/tables_subpages/Data2ReactorRecentConstructionStartsT";
 import Data2ReactorTopLoadFactorT from "./pages/tables_subpages/Data2ReactorTopLoadFactorT";
+import Data2ReactorTopGenerationT from "./pages/tables_subpages/Data2ReactorTopGenerationT";
+import Data2ReactorTopLifetimeGenerationT from "./pages/tables_subpages/Data2ReactorTopLifetimeGenerationT";
 
 const App = () => {
   useEffect(() => {
@@ -438,6 +440,14 @@ const App = () => {
           <Route
             path="/table/top-load-factor"
             element={<Data2ReactorTopLoadFactorT />}
+          />
+          <Route
+            path="/table/top-reactor-generation"
+            element={<Data2ReactorTopGenerationT />}
+          />
+          <Route
+            path="/table/top-lifetime-generation"
+            element={<Data2ReactorTopLifetimeGenerationT />}
           />
         </Routes>
       </Suspense>
