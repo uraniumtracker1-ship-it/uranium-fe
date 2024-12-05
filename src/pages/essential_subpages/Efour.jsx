@@ -24,9 +24,9 @@ const Efour = () => {
             className="bg-green/10 py-5 px-3 md:p-10 rounded-md border border-date/20 mb-5"
           >
             <div>
-              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-black1/90 capitalize">
+              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-bold text-green2 capitalize">
                 {/* <i className="ri-menu-4-fill text-green2 font-bold text-xl mr-3"></i> */}
-                01. Igneous Rocks
+                1. Igneous Rocks
               </h2>
             </div>
 
@@ -202,9 +202,9 @@ const Efour = () => {
             className="bg-green/10 py-5 px-3 md:p-10 rounded-md border border-date/20 mb-5"
           >
             <div>
-              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-black1/90 capitalize">
+              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-bold text-green2 capitalize">
                 {/* <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i> */}
-                02. Sedimentary Deposits
+                2. Sedimentary Deposits
               </h2>
             </div>
 
@@ -429,9 +429,9 @@ const Efour = () => {
             className="bg-green/10 py-5 px-3 md:p-10 rounded-md border border-date/20 mb-5"
           >
             <div>
-              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-black1/90 capitalize">
+              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-bold text-green2 capitalize">
                 {/* <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i> */}
-                03. Uranium In Breccia Complexes
+                3. Uranium In Breccia Complexes
               </h2>
             </div>
 
@@ -487,9 +487,9 @@ const Efour = () => {
             className="bg-green/10 py-5 px-3 md:p-10 rounded-md border border-date/20 mb-5"
           >
             <div>
-              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-black1/90 capitalize">
+              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-bold text-green2 capitalize">
                 {/* <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i> */}
-                04. Uranium In Surficial Deposits Rocks
+                4. Uranium In Surficial Deposits Rocks
               </h2>
             </div>
 
@@ -649,9 +649,9 @@ const Efour = () => {
             className="bg-green/10 py-5 px-3 md:p-10 rounded-md border border-date/20 mb-5"
           >
             <div>
-              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-black1/90 capitalize">
+              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-bold text-green2 capitalize">
                 {/* <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i> */}
-                05. Uranium In Volcanic Deposits
+                5. Uranium In Volcanic Deposits
               </h2>
             </div>
 
