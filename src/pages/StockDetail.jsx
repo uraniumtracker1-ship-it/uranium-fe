@@ -713,6 +713,7 @@ import StockDetailInsiderTransaction from "../components/StockDetailInsiderTrans
 import StockDetailInsiderTransactionUS from "../components/StockDetailInsiderTransactionUS";
 import StockDetailsProfile from "../components/StockDetailsProfile";
 import StockDetailsFinancials from "../components/StockDetailsFinancials";
+import StockDetailsTechAnalysis from "../components/StockDetailsTechAnalysis";
 
 const formatNumber = (value) => {
   if (value >= 1e9) {
@@ -1071,6 +1072,10 @@ const StockDetail = () => {
           <div className="-mt-4">
             <HomeLAdvertis />
           </div>
+          <StockDetailsTechAnalysis
+              ticker={`${data.stock_detail.tv_exchange}:${data.stock_detail.tv_ticker}`}
+            />
+
           <StockDetailSidebarVideo data={data} />
 
           <div className="p-2 border border-date/20">
