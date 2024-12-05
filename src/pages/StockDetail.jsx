@@ -714,6 +714,7 @@ import StockDetailInsiderTransactionUS from "../components/StockDetailInsiderTra
 import StockDetailsProfile from "../components/StockDetailsProfile";
 import StockDetailsFinancials from "../components/StockDetailsFinancials";
 import StockDetailsTechAnalysis from "../components/StockDetailsTechAnalysis";
+import StockDetailsNewsTV from "../components/StockDetailsNewsTV";
 
 const formatNumber = (value) => {
   if (value >= 1e9) {
@@ -1018,12 +1019,12 @@ const StockDetail = () => {
               ticker={`${data.stock_detail.tv_exchange}:${data.stock_detail.tv_ticker}`}
             />
           </div>
-          <div className="my-5">
+          <div className="my-3">
             <StockDetailsProfile
               ticker={`${data.stock_detail.tv_exchange}:${data.stock_detail.tv_ticker}`}
             />
           </div>
-          <div className="my-5">
+          <div className="my-3">
             <StockDetailsFinancials
               ticker={`${data.stock_detail.tv_exchange}:${data.stock_detail.tv_ticker}`}
             />
@@ -1041,7 +1042,7 @@ const StockDetail = () => {
               <StockDetailInsiderTransaction data={data.insider_transactions} />
             )}
           </div> */}
-          <div className="my-5">
+          <div className="my-3">
             {(() => {
               const transactions = data.insider_transactions || [];
               const country =
@@ -1059,11 +1060,11 @@ const StockDetail = () => {
             })()}
           </div>
 
-          <div className="mt-7">
+          {/* <div className="mt-7">
             <StockDetailNewsSec stockTicker={stockTicker} data={data} />
-          </div>
+          </div> */}
 
-          <div className="my-10">
+          <div className="my-3">
             <StockDetailNewsVideoSec data={data} />
           </div>
         </div>
@@ -1073,8 +1074,8 @@ const StockDetail = () => {
             <HomeLAdvertis />
           </div>
           <StockDetailsTechAnalysis
-              ticker={`${data.stock_detail.tv_exchange}:${data.stock_detail.tv_ticker}`}
-            />
+            ticker={`${data.stock_detail.tv_exchange}:${data.stock_detail.tv_ticker}`}
+          />
 
           <StockDetailSidebarVideo data={data} />
 
@@ -1084,6 +1085,7 @@ const StockDetail = () => {
             </h2>
             <MostFollowed />
           </div>
+          <StockDetailsNewsTV />
         </div>
       </div>
       <Footer />
