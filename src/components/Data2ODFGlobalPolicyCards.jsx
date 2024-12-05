@@ -63,7 +63,7 @@ import { FaPlus, FaTimes } from "react-icons/fa";
 
 const PolicyCards = ({ data }) => {
   return (
-    <div className="rounded-md grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="rounded-md grid grid-cols-1 md:grid-cols-1 gap-4">
       {data.nuclearPolicyChart.regions.map((regionData, index) => (
         <PolicyCard key={index} regionData={regionData} />
       ))}
@@ -76,15 +76,15 @@ const PolicyCard = ({ regionData }) => {
 
   return (
     <div
-      className={`bg-white rounded-lg border border-date/10 p-4 transition-all duration-300 ease-in-out ${
-        isOpen ? "h-auto" : "h-[60px]"
+      className={`bg-white rounded-lg border border-date/10 p-3 transition-all duration-300 ease-in-out ${
+        isOpen ? "h-auto" : "h-[48px]"
       }`}
     >
       <div
         className="flex justify-between items-center cursor-pointer"
         onClick={() => setIsOpen(!isOpen)}
       >
-        <h2 className="text-[16px] font-bold text-lightgray">
+        <h2 className="text-[15px] font-bold text-lightgray">
           {regionData.region}
         </h2>
         <div className="relative">

@@ -8,7 +8,7 @@ import Data2ReactorMostRecentConstructionStarts from "./Data2ReactorMostRecentCo
 import Data2ReactorTopLoadFactor from "./Data2ReactorTopLoadFactor";
 import Data2ReactorTopLifetimeGeneration from "./Data2ReactorTopLifetimeGeneration";
 import { Link } from "react-router-dom";
-// import { data } from "../nuclear";
+import ScrollToTopLink from "./ScrollToTopLink";
 
 const Data2ReactorOperable = ({ data }) => {
   return (
@@ -37,23 +37,39 @@ const Data2ReactorOperable = ({ data }) => {
         </div>
 
         {/* <Data2ReactorMostRecentGridConnection data={data} /> */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <Link to="/table/recent-grid-connections">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 gap-y-10">
+          <ScrollToTopLink to="/table/recent-grid-connections">
             <Data2ReactorMostRecentGridConnection
               showFullTable={false}
               visibleRows={3}
             />
-          </Link>
-          <Link to="/table/recent-construction-starts">
+          </ScrollToTopLink>
+          <ScrollToTopLink to="/table/recent-construction-starts">
             <Data2ReactorMostRecentConstructionStarts
               showFullTable={false}
               visibleRows={3}
             />
-          </Link>
+          </ScrollToTopLink>
+          <ScrollToTopLink to="/table/top-load-factor">
+            <Data2ReactorTopLoadFactor showFullTable={false} visibleRows={3} />
+          </ScrollToTopLink>
+          <ScrollToTopLink to="/table/top-reactor-generation">
+            <Data2ReactorTopGeneration
+              data={data}
+              showFullTable={false}
+              visibleRows={3}
+            />
+          </ScrollToTopLink>
+          <ScrollToTopLink to="/table/top-lifetime-generation">
+            <Data2ReactorTopLifetimeGeneration
+              showFullTable={false}
+              visibleRows={3}
+            />
+          </ScrollToTopLink>
         </div>
-        <Data2ReactorTopLoadFactor />
-        <Data2ReactorTopGeneration data={data} />
-        <Data2ReactorTopLifetimeGeneration />
+        {/* <Data2ReactorTopLoadFactor /> */}
+        {/* <Data2ReactorTopGeneration data={data} /> */}
+        {/* <Data2ReactorTopLifetimeGeneration /> */}
       </div>
     </div>
   );

@@ -92,12 +92,12 @@ const Data3DrivingForcesClean = () => {
         </a>
       </p>
       {/* Horizontal Bar Chart */}
-      <div className="py-1 w-full min-h-[300px]">
+      <div className="py-1 mt-3 w-full min-h-[300px]">
         <Chart
           options={chartOptions}
           series={chartSeries}
           type="bar"
-          height="360"
+          height="300"
         />
       </div>
     </div>

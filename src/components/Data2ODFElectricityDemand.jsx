@@ -100,12 +100,12 @@ const Data2ODFElectricityDemand = ({ data }) => {
       </p>
 
       {/* Chart container */}
-      <div className="py-1 mt-12 w-full" style={{ width: "100%" }}>
+      <div className="py-1 mt-10 w-full" style={{ width: "100%" }}>
         <Chart
           options={chartData.options}
           series={chartData.series}
           type="bar"
-          height={300}
+          height={260}
         />
       </div>
     </div>
