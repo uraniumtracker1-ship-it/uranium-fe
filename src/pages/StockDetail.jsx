@@ -710,6 +710,7 @@ import Loader from "../components/Loader";
 import HomeLAdvertis from "../components/HomeLAdvertis";
 import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 import StockDetailInsiderTransaction from "../components/StockDetailInsiderTransaction";
+import StockDetailInsiderTransactionUS from "../components/StockDetailInsiderTransactionUS";
 import StockDetailsProfile from "../components/StockDetailsProfile";
 import StockDetailsFinancials from "../components/StockDetailsFinancials";
 
@@ -1027,8 +1028,34 @@ const StockDetail = () => {
             />
           </div>
 
-          <div className="my-5">
+          {/* <div className="my-5">
             <StockDetailInsiderTransaction data={data.insider_transactions} />
+          </div> */}
+          {/* <div className="my-5">
+            {data.insider_transactions?.country === "US" ? (
+              <StockDetailInsiderTransactionUS
+                data={data.insider_transactions}
+              />
+            ) : (
+              <StockDetailInsiderTransaction data={data.insider_transactions} />
+            )}
+          </div> */}
+          <div className="my-5">
+            {(() => {
+              const transactions = data.insider_transactions || [];
+              const country =
+                transactions.length > 0 ? transactions[0]?.country : null;
+
+              return country === "US" ? (
+                <StockDetailInsiderTransactionUS
+                  data={data.insider_transactions}
+                />
+              ) : (
+                <StockDetailInsiderTransaction
+                  data={data.insider_transactions}
+                />
+              );
+            })()}
           </div>
 
           <div className="mt-7">
