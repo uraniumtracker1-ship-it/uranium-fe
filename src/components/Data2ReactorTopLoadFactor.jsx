@@ -16,8 +16,8 @@ const Data2ReactorTopLoadFactor = ({
     : ["name", "model", "type"];
 
   return (
-    <div className="rounded-lg">
-      <h1 className="font-medium text-black1/90 text-start text-[15px] md:text-[20px]">
+    <div className="rounded-lg group">
+      <h1 className="font-medium group-hover:underline text-black1/90 text-start text-[15px] md:text-[20px]">
         ⁠Top Load Factor Reactors
       </h1>
       <p className="mt-1 font-medium text-date text-sm">
@@ -33,7 +33,7 @@ const Data2ReactorTopLoadFactor = ({
       </p>
       <div className="mt-4">
         {/* Scrollable container for the table */}
-        <div className="w-full overflow-y-scroll bg-green/10  p-2 rounded-md">
+        <div className="w-full overflow-y-scroll bg-green/10 group-hover:bg-green/20  p-2 rounded-md">
           <table className="w-full text-[10.2px] text-left text-lightgray">
             <thead className="border-b border-date/10 uppercase text-[13px]">
               <tr>
