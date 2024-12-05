@@ -67,9 +67,7 @@ const Data2ReactorOperable = ({ data }) => {
             />
           </ScrollToTopLink>
         </div>
-        {/* <Data2ReactorTopLoadFactor /> */}
-        {/* <Data2ReactorTopGeneration data={data} /> */}
-        {/* <Data2ReactorTopLifetimeGeneration /> */}
+   
       </div>
     </div>
   );

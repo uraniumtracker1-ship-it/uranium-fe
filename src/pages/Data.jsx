@@ -1,4 +1,5 @@
-import { useState, useContext } from "react";
+import { useState, useEffect, useContext } from "react";
+import { useLocation } from "react-router-dom";
 import DataNavbar from "../components/DataNavbar";
 import Navbar from "../components/Navbar";
 import DataHero from "../components/DataHero";
@@ -29,12 +30,18 @@ const Data = () => {
     globalPolicyData,
     aiDataCenterData,
     nucleaReactorData,
-    // etfData,
     etfChartData,
     spotPriceData,
     loading,
     error,
-  } = useContext(DataContext); // Changed homeData to data
+  } = useContext(DataContext);
+
+  const location = useLocation();
+
+  useEffect(() => {
+    const currentTab = location.hash.replace('#', '') || 'pricepremium';
+    setSelectedCategory(currentTab);
+  }, [location.hash]);
 
   if (loading) {
     return <Loader />;
@@ -51,10 +58,9 @@ const Data = () => {
       <DataHero />
       <DataNavbar onSelectCategory={setSelectedCategory} />
 
-      <div className=" md:pb-28 md:pt-7 grid gap-y-8">
+      <div className="md:pb-28 md:pt-7 grid gap-y-8">
         {/* Render components based on the selected category */}
-
-        {selectedCategory === "pricepremium" ? (
+        {selectedCategory === "pricepremium" && (
           <DataPricePremiums
             spotPriceData={spotPriceData}
             pricesData={pricesData}
@@ -63,9 +69,9 @@ const Data = () => {
             pjmData={pjmData}
             nuclearElectricityData={nuclearElectricityData}
           />
-        ) : null}
+        )}
 
-        {selectedCategory === "demanddatabase" ? (
+        {selectedCategory === "demanddatabase" && (
           <DataDemandDatabase
             reactorNuclearData={reactorNuclearData}
             reactorOperableData={reactorOperableData}
@@ -75,19 +81,15 @@ const Data = () => {
             aiDataCenterData={aiDataCenterData}
             nucleaReactorData={nucleaReactorData}
           />
-        ) : null}
+        )}
 
-        {selectedCategory === "supply" ? <DataSupply /> : null}
-        {selectedCategory === "country" ? <DataCountry /> : null}
-        {selectedCategory === "smr" ? <DataSMR /> : null}
-
-        {selectedCategory === "etf" ? (
-          <DataETF etfChartData={etfChartData} />
-        ) : null}
-
-        {selectedCategory === "miscelaneous" ? (
+        {selectedCategory === "supply" && <DataSupply />}
+        {selectedCategory === "country" && <DataCountry />}
+        {selectedCategory === "smr" && <DataSMR />}
+        {selectedCategory === "etf" && <DataETF etfChartData={etfChartData} />}
+        {selectedCategory === "miscelaneous" && (
           <DataMiscelaneous nationsCommittingData={nationsCommittingData} />
-        ) : null}
+        )}
       </div>
 
       <Footer />

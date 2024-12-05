@@ -1,36 +1,26 @@
 import React, { useState } from "react";
 import * as NavigationMenuPrimitives from "@radix-ui/react-navigation-menu";
+import { Link } from "react-router-dom";
 
 // Utility function to combine classes
 const cx = (...classes) => classes.filter(Boolean).join(" ");
 
+// Define your tabs
 const tabs = [
-  {
-    id: "#pricepremium",
-    label: "Price and Premiums",
-    category: "pricepremium",
-  },
-  {
-    id: "#demanddatabase",
-    label: "Demand Database",
-    category: "demanddatabase",
-  },
-  { id: "#supply", label: "Supply", category: "supply" },
-  { id: "#country", label: "Country Results", category: "country" },
-  { id: "#smr", label: "SMR", category: "smr" },
-  {
-    id: "#miscelaneous",
-    label: "Uranium Trend Drivers ",
-    category: "miscelaneous",
-  },
+  { id: "pricepremium", label: "Price and Premiums", category: "pricepremium" },
+  { id: "demanddatabase", label: "Demand Database", category: "demanddatabase" },
+  { id: "supply", label: "Supply", category: "supply" },
+  { id: "country", label: "Country Results", category: "country" },
+  { id: "smr", label: "SMR", category: "smr" },
+  { id: "miscelaneous", label: "Uranium Trend Drivers", category: "miscelaneous" },
 ];
 
 const DataNavbar = ({ onSelectCategory }) => {
-  const [activeTab, setActiveTab] = useState("#pricepremium");
+  const activeTabFromUrl = window.location.hash.replace('#', '') || 'pricepremium';
+  const [activeTab, setActiveTab] = useState(activeTabFromUrl);
 
-  const handleTabClick = (event, tabId, category) => {
-    event.preventDefault();
-    setActiveTab(tabId);
+  const handleTabClick = (category) => {
+    setActiveTab(category);
     onSelectCategory(category);
   };
 
@@ -46,11 +36,9 @@ const DataNavbar = ({ onSelectCategory }) => {
         >
           {tabs.map((tab) => (
             <NavigationMenuPrimitives.Item key={tab.id} className="flex">
-              <NavigationMenuPrimitives.Link
-                active={activeTab === tab.id}
-                onSelect={(event) =>
-                  handleTabClick(event, tab.id, tab.category)
-                }
+              <Link
+                to={`#${tab.id}`}  // This updates the URL with the correct tab
+                onClick={() => handleTabClick(tab.category)}  // Update the active tab
                 className={cx(
                   "group relative flex shrink-0 select-none items-center justify-center",
                   "px-4 py-3 cursor-pointer frank text-xs md:text-sm font-semibold",
@@ -61,7 +49,7 @@ const DataNavbar = ({ onSelectCategory }) => {
                 )}
               >
                 <span className="whitespace-nowrap">{tab.label}</span>
-              </NavigationMenuPrimitives.Link>
+              </Link>
             </NavigationMenuPrimitives.Item>
           ))}
         </NavigationMenuPrimitives.List>
