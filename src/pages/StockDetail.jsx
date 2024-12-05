@@ -740,6 +740,7 @@ const TradingViewWidget = ({ ticker }) => {
     script.innerHTML = JSON.stringify({
       symbol: ticker, // Pass the ticker dynamically
       width: "100%",
+      height: 200,
       locale: "en",
       colorTheme: "light",
       isTransparent: false,
@@ -1014,17 +1015,17 @@ const StockDetail = () => {
             </div> */}
           </div>
 
-          <div className="my-10">
+          <div className="-my-1">
             <StockDetailChart2
               ticker={`${data.stock_detail.tv_exchange}:${data.stock_detail.tv_ticker}`}
             />
           </div>
-          <div className="my-3">
+          <div className="my-1">
             <StockDetailsProfile
               ticker={`${data.stock_detail.tv_exchange}:${data.stock_detail.tv_ticker}`}
             />
           </div>
-          <div className="my-3">
+          <div className="my-1">
             <StockDetailsFinancials
               ticker={`${data.stock_detail.tv_exchange}:${data.stock_detail.tv_ticker}`}
             />
