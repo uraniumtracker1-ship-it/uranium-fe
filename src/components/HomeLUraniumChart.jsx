@@ -13,7 +13,7 @@ function TradingViewWidget() {
     script.innerHTML = `
         {
           "width": "100%",
-          "height": "500",
+          "height": "300",
           "symbol": "COMEX:UX1!",
           "interval": "D",
           "timezone": "Etc/UTC",
