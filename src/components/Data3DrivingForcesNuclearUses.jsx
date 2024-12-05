@@ -2,9 +2,9 @@ import React from "react";
 
 const Data3DrivingForcesNuclearUses = () => {
   return (
-    <div className=" border border-date/20 rounded-lg p-5 mt-10">
-      <h1 className="font-bold text-black1/90  text-lg lg:text-xl mt-4">
-        4. Land-Efficient
+    <div className=" border border-date/20 rounded-lg p-5">
+      <h1 className="font-bold text-black1/90  text-lg lg:text-xl">
+        2. Land-Efficient
       </h1>
       <ul className="text-lightgray text-[14px] mt-1 list-disc pl-4">
         <li>
@@ -28,7 +28,7 @@ const Data3DrivingForcesNuclearUses = () => {
       </p>
 
       {/* Horizontal Bar Chart */}
-      <div className="flex flex-col items-start justify-center p-7 mt-6  border border-date/10 rounded-md  w-fit ">
+      <div className="flex flex-col items-start justify-center p-7 mt-6   border-date/10 rounded-md  w-fit ">
         <h2 className="text-black1/90 text-[16px] capitalize">
           Nuclear has the lowest land footprint
         </h2>

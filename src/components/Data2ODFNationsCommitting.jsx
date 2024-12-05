@@ -84,7 +84,7 @@ const Data2ODFNationsCommitting = ({ data }) => {
   return (
     <div className="bg-zinc-800/4 border border-date/20 rounded-lg p-5 px-5 mt-14">
       <h1 className="font-bold text-black1/90 text-xl">
-        2. Nations Zero Emissions Targets
+        3. Nations Zero Emissions Targets
       </h1>
 
       <div className="grid grid-cols-1 sm:grid-cols-2">
