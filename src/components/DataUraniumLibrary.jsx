@@ -21,7 +21,7 @@ const DataUraniumLibrary = () => {
         </p>
       </div>
 
-      <div className="px-6 md:px-20 pb-28 flex flex-col space-y-10">
+      <div className="px-6 md:px-20 pb-28 flex flex-col space-y-28">
         {/* featured  */}
         <UrnmlibFeatured />
         <UrnmLibCompanyPresentations/>
