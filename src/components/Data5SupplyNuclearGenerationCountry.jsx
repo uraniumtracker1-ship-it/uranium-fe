@@ -204,19 +204,19 @@ const Data5SupplyNuclearGenerationCountry = ({
               <tr>
                 <th
                   rowSpan={2}
-                  className="border-b border-date/20 border-r px-4 py-[14px] text-left"
+                  className="border-b border-date/20 border-r px-4 py-[8px] text-left"
                 >
                   Country
                 </th>
                 <th
                   colSpan={yearKeys.length}
-                  className="border-b border-date/20 border-r px-4 py-[14px] text-left"
+                  className="border-b border-date/20 border-r px-4 py-[8px] text-left"
                 >
                   Nuclear Share of Electricity (%)
                 </th>
                 <th
                   colSpan={2}
-                  className="border-b border-date/20 px-4 py-[14px] text-left"
+                  className="border-b border-date/20 px-4 py-[8px] text-left"
                 >
                   Nuclear Electricity Production (Billion kWh)
                 </th>
