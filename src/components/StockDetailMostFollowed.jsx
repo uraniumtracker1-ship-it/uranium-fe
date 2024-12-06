@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import ScrollToTopLink from "./ScrollToTopLink";
 
 const MostFollowed = () => {
   const [stocks, setStocks] = useState([]);
@@ -38,11 +39,23 @@ const MostFollowed = () => {
     }
   };
 
+  // const handleStockClick = async (stockTicker) => {
+  //   setErrorMessage("");
+  //   const exists = await checkSubpageExists(stockTicker);
+
+  //   if (exists) {
+  //     navigate(`/stock-details/${stockTicker}`);
+  //   } else {
+  //     setErrorMessage(`Details for ${stockTicker} are not available.`);
+  //     setIsModalOpen(true);
+  //   }
+  // };
   const handleStockClick = async (stockTicker) => {
     setErrorMessage("");
     const exists = await checkSubpageExists(stockTicker);
 
     if (exists) {
+      window.scrollTo({ top: 0, behavior: "smooth" }); // Scroll to top
       navigate(`/stock-details/${stockTicker}`);
     } else {
       setErrorMessage(`Details for ${stockTicker} are not available.`);

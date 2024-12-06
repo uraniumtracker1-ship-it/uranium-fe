@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Loader from "./Loader";
 import noimg from "../assets/no-image.png";
+import ScrollToTopLink from "./ScrollToTopLink";
 
 const NewsStockNews = () => {
   const [newsData, setNewsData] = useState([]);
@@ -78,7 +79,7 @@ const NewsStockNews = () => {
         <div className="col-span-4">
           {newsData[0] && (
             <div className="overflow-hidden group">
-              <Link to={`/news/stocknews/${newsData[0].id}`}>
+              <ScrollToTopLink to={`/news/stocknews/${newsData[0].id}`}>
                 <img
                   src={newsData[0].image_url || noimg}
                   alt={newsData[0].title}
@@ -98,7 +99,7 @@ const NewsStockNews = () => {
                     <span>{newsData[0].publisher}</span>
                   </div>
                 </div>
-              </Link>
+              </ScrollToTopLink>
             </div>
           )}
         </div>
@@ -110,7 +111,10 @@ const NewsStockNews = () => {
               key={newsItem.id}
               className="flex items-center overflow-hidden group "
             >
-              <Link to={`/news/stocknews/${newsItem.id}`} className="flex">
+              <ScrollToTopLink
+                to={`/news/stocknews/${newsItem.id}`}
+                className="flex"
+              >
                 <div>
                   <p className="w-fit bg-green text-[11px] rounded-sm text-white px-2 py-1 mb-2">
                     {newsItem.ticker}
@@ -125,7 +129,7 @@ const NewsStockNews = () => {
                     <div className="border-b border-gray-300 pt-4"></div>
                   </div>
                 </div>
-              </Link>
+              </ScrollToTopLink>
             </div>
           ))}
         </div>
