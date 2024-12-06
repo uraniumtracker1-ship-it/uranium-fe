@@ -462,9 +462,11 @@ const App = () => {
             element={<Data5UraniumProductionT />}
           />
           <Route path="/table/citi-base-table" element={<Data5CitiBaseT />} />
-          
-          <Route path="/table/uranium-market-table" element={<UraniumMarketsTableT />} />
 
+          <Route
+            path="/table/uranium-market-table"
+            element={<UraniumMarketsTableT />}
+          />
         </Routes>
       </Suspense>
     </AuthProvider>
