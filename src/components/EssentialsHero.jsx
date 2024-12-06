@@ -13,14 +13,8 @@ const EssentialsHero = () => {
   const bgImageRef = useRef(null); // Reference for the background image
 
   useEffect(() => {
-    // Scroll animation for the section
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top center", // Animation starts when the top of the container hits the center of the viewport
-        toggleActions: "play none none reverse", // Play the animation forward on enter, and reverse it on leave
-      },
-    });
+    // Animation that plays once on load
+    const tl = gsap.timeline();
 
     tl.from(headingRef.current, {
       y: 50,
@@ -49,9 +43,8 @@ const EssentialsHero = () => {
       ); // Background image scale animation overlapping with content
 
     return () => {
-      if (ScrollTrigger) {
-        ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-      }
+      // Cleanup any active animations
+      tl.kill();
     };
   }, []);
 
@@ -78,7 +71,7 @@ const EssentialsHero = () => {
         <div className="lg:w-[70%] md:w-[90%] w-[90%]">
           <h2
             ref={headingRef}
-            className="custom-heading frank text-[0.6rem] sm:text-[0.8rem] md:text-[0.9rem] font-semibold bg-green text-black1 inline-block px-3 py-[2px] uppercase"
+            className="custom-heading frank text-[0.6rem] sm:text-[0.8rem] md:text-[0.9rem] font-semibold bg-lime2 text-black1 inline-block px-3 py-[2px] uppercase"
           >
             Understanding Uranium
           </h2>
