@@ -1,6 +1,9 @@
 import React from "react";
 import UrnmlibFeatured from "./UrnmlibFeatured";
 import UrnmLibCompanyPresentations from "./UrnmLibCompanyPresentations";
+import UrnmLibIndustryReports from "./UrnmLibIndustryReports";
+import UrnmLibInfographics from "./UrnmLibInfographics";
+import UrnmLibResearchReports from "./UrnmLibResearchReports";
 
 const DataUraniumLibrary = () => {
   return (
@@ -21,10 +24,13 @@ const DataUraniumLibrary = () => {
         </p>
       </div>
 
-      <div className="px-6 md:px-20 pb-28 flex flex-col space-y-28">
+      <div className="px-6 md:px-20 pb-28 flex flex-col space-y-20">
         {/* featured  */}
         <UrnmlibFeatured />
-        <UrnmLibCompanyPresentations/>
+        <UrnmLibCompanyPresentations />
+        <UrnmLibInfographics />
+        <UrnmLibResearchReports />
+        <UrnmLibIndustryReports />
       </div>
     </div>
   );
