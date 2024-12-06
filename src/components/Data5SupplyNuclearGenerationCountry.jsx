@@ -12,19 +12,19 @@
 //         <table className="min-w-full border-collapse text-start border-b border-date/10">
 //           <thead className=" border-b border-date/20">
 //             <tr>
-//               <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
+//               <th className="text-start border-b border-date.10 px-4 py-[13.5px] whitespace-nowrap uppercase text-[13px]">
 //                 Country
 //               </th>
-//               <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
+//               <th className="text-start border-b border-date.10 px-4 py-[13.5px] whitespace-nowrap uppercase text-[13px]">
 //                 2022 Share (%)
 //               </th>
-//               <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
+//               <th className="text-start border-b border-date.10 px-4 py-[13.5px] whitespace-nowrap uppercase text-[13px]">
 //                 2023 Share (%)
 //               </th>
-//               <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
+//               <th className="text-start border-b border-date.10 px-4 py-[13.5px] whitespace-nowrap uppercase text-[13px]">
 //                 2022 Production (B kWh)
 //               </th>
-//               <th className="text-start border-b border-date.10 px-4 py-[14px] whitespace-nowrap uppercase text-[13px]">
+//               <th className="text-start border-b border-date.10 px-4 py-[13.5px] whitespace-nowrap uppercase text-[13px]">
 //                 2023 Production (B kWh)
 //               </th>
 //             </tr>
@@ -37,17 +37,17 @@
 //                   index % 2 === 0 ? "bg-green/10" : "bg-white"
 //                 }`}
 //               >
-//                 <td className="px-4 py-[14px] whitespace-nowrap text-black1/90">{countryData.country}</td>
-//                 <td className="px-4 py-[14px] whitespace-nowrap">
+//                 <td className="px-4 py-[13.5px] whitespace-nowrap text-black1/90">{countryData.country}</td>
+//                 <td className="px-4 py-[13.5px] whitespace-nowrap">
 //                   {countryData.nuclear_share_percentage[2022] || "N/A"}
 //                 </td>
-//                 <td className="px-4 py-[14px] whitespace-nowrap">
+//                 <td className="px-4 py-[13.5px] whitespace-nowrap">
 //                   {countryData.nuclear_share_percentage[2023] || "N/A"}
 //                 </td>
-//                 <td className="px-4 py-[14px] whitespace-nowrap">
+//                 <td className="px-4 py-[13.5px] whitespace-nowrap">
 //                   {countryData.nuclear_production_billion_kwh[2022] || "N/A"}
 //                 </td>
-//                 <td className="px-4 py-[14px] whitespace-nowrap">
+//                 <td className="px-4 py-[13.5px] whitespace-nowrap">
 //                   {countryData.nuclear_production_billion_kwh[2023] || "N/A"}
 //                 </td>
 //               </tr>
@@ -78,19 +78,19 @@
 //             <tr>
 //               <th
 //                 rowSpan={2}
-//                 className="border-b border-date/20 border-r px-4 py-[14px] text-left uppercase text-[13px]"
+//                 className="border-b border-date/20 border-r px-4 py-[13.5px] text-left uppercase text-[13px]"
 //               >
 //                 Country
 //               </th>
 //               <th
 //                 colSpan={11}
-//                 className="border-b border-date/20 border-r  px-4 py-[14px] text-left uppercase text-[13px]"
+//                 className="border-b border-date/20 border-r  px-4 py-[13.5px] text-left uppercase text-[13px]"
 //               >
 //                 Nuclear Share of Electricity (%)
 //               </th>
 //               <th
 //                 colSpan={2}
-//                 className="border-b border-date/20 px-4 py-[14px] text-left uppercase text-[13px]"
+//                 className="border-b border-date/20 px-4 py-[13.5px] text-left uppercase text-[13px]"
 //               >
 //                 Nuclear Electricity Production (Billion kWh)
 //               </th>
@@ -101,7 +101,7 @@
 //                 (year, index, array) => (
 //                   <th
 //                     key={year}
-//                     className={`border-b border-date/20 px-4 py-[14px] text-center uppercase text-[13px] ${
+//                     className={`border-b border-date/20 px-4 py-[13.5px] text-center uppercase text-[13px] ${
 //                       index === array.length - 1
 //                         ? "border-r border-date/10"
 //                         : ""
@@ -111,10 +111,10 @@
 //                   </th>
 //                 )
 //               )}
-//               <th className="border-b border-date/20 border-r  px-4 py-[14px] text-center uppercase text-[13px]">
+//               <th className="border-b border-date/20 border-r  px-4 py-[13.5px] text-center uppercase text-[13px]">
 //                 2022
 //               </th>
-//               <th className="border-b border-date/20 px-4 py-[14px] text-center uppercase text-[13px]">
+//               <th className="border-b border-date/20 px-4 py-[13.5px] text-center uppercase text-[13px]">
 //                 2023
 //               </th>
 //             </tr>
@@ -129,7 +129,7 @@
 //                 }`}
 //               >
 //                 {/* Country Name */}
-//                 <td className="px-4 py-[14px] border-r border-date/10 whitespace-nowrap text-black1/90">
+//                 <td className="px-4 py-[13.5px] border-r border-date/10 whitespace-nowrap text-black1/90">
 //                   {countryData.country}
 //                 </td>
 //                 {/* Nuclear Share of Electricity Data */}
@@ -137,7 +137,7 @@
 //                   (share, idx, array) => (
 //                     <td
 //                       key={idx}
-//                       className={`px-4 py-[14px] whitespace-nowrap text-center ${
+//                       className={`px-4 py-[13.5px] whitespace-nowrap text-center ${
 //                         idx === array.length - 1
 //                           ? "border-r border-date/10"
 //                           : ""
@@ -148,10 +148,10 @@
 //                   )
 //                 )}
 //                 {/* Nuclear Production Data */}
-//                 <td className="px-4 py-[14px] border-r border-date/10 whitespace-nowrap text-center">
+//                 <td className="px-4 py-[13.5px] border-r border-date/10 whitespace-nowrap text-center">
 //                   {countryData.nuclear_production_billion_kwh[2022] || 0}
 //                 </td>
-//                 <td className="px-4 py-[14px] whitespace-nowrap text-center">
+//                 <td className="px-4 py-[13.5px] whitespace-nowrap text-center">
 //                   {countryData.nuclear_production_billion_kwh[2023] || 0}
 //                 </td>
 //               </tr>
@@ -225,7 +225,7 @@ const Data5SupplyNuclearGenerationCountry = ({
                 {yearKeys.map((year, index, array) => (
                   <th
                     key={year}
-                    className={`border-b border-date/20 px-4 py-[14px] text-center ${
+                    className={`border-b border-date/20 px-4 py-[13.5px] text-center ${
                       index === array.length - 1
                         ? "border-r border-date/10"
                         : ""
@@ -234,24 +234,24 @@ const Data5SupplyNuclearGenerationCountry = ({
                     {year}
                   </th>
                 ))}
-                <th className="border-b border-date/20 border-r px-4 py-[14px] text-center">
+                <th className="border-b border-date/20 border-r px-4 py-[13.5px] text-center">
                   2022
                 </th>
-                <th className="border-b border-date/20 px-4 py-[14px] text-center">
+                <th className="border-b border-date/20 px-4 py-[13.5px] text-center">
                   2023
                 </th>
               </tr>
             </thead>
             <tbody className="bg-bg text-date font-normal">
               {rowsToDisplay.map((countryData, index) => (
-                <tr key={index} className="border-b border-date/20 ">
-                  <td className="px-4 py-[14px] border-r border-date/10 whitespace-nowrap">
+                <tr key={index} className="border-b border-date/10 ">
+                  <td className="px-4 py-[13.5px] border-r border-date/10 whitespace-nowrap">
                     {countryData.country}
                   </td>
                   {yearKeys.map((year, idx, array) => (
                     <td
                       key={year}
-                      className={`px-4 py-[14px] text-center ${
+                      className={`px-4 py-[13.5px] text-center ${
                         idx === array.length - 1
                           ? "border-r border-date/10"
                           : ""
@@ -260,10 +260,10 @@ const Data5SupplyNuclearGenerationCountry = ({
                       {countryData.nuclear_share_percentage[year] || 0}
                     </td>
                   ))}
-                  <td className="px-4 py-[14px] border-r border-date/10 text-center">
+                  <td className="px-4 py-[13.5px] border-r border-date/10 text-center">
                     {countryData.nuclear_production_billion_kwh[2022] || 0}
                   </td>
-                  <td className="px-4 py-[14px] text-center">
+                  <td className="px-4 py-[13.5px] text-center">
                     {countryData.nuclear_production_billion_kwh[2023] || 0}
                   </td>
                 </tr>
