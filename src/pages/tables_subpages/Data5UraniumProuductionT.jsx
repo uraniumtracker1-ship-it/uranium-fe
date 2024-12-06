@@ -1,13 +1,18 @@
 import React from "react";
-import Navbar from "../../components/Navbar";
+import Breadcrumb from "./Breadcrumb";
 import Data5SupplyUraniumProduction from "../../components/Data5SupplyUraniumProduction";
 import Footer from "../../components/Footer";
 
 const Data5UraniumProduction = () => {
   return (
     <div>
-      <Navbar />
-      <div className=" py-12 px-2 md:px-16">
+      <Breadcrumb
+        link="/table/uranium-production"
+        tabName="Supply"
+        tabhref="/data#supply"
+        title="Uranium Production"
+      />
+      <div className=" py-28 px-2 md:px-16">
         <Data5SupplyUraniumProduction showFullTable={true} />
       </div>
       <Footer />
