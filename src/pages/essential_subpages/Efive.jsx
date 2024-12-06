@@ -9,7 +9,7 @@ const Efive = () => {
       <EssentialSubHero
         heading={"The History Of Uranium"}
         subheading={
-          "Global Adoption of Nuclear Power and the AI Revolution. In 2024, the global push for clean energy saw accelerated adoption of advanced nuclear technologies, including small modular reactors, as nations prioritized decarbonization and energy security. The rise of AI revolutionized the nuclear industry, enhancing reactor safety, efficiency, and deployment speed, solidifying nuclear energy's role in a sustainable future."
+          "Uranium's journey from a little-known element to a central player in nuclear science and global geopolitics is marked by numerous significant milestones. These key events highlight the scientific discoveries, technological advancements, and historical moments that have shaped the use of Uranium and its impact on the world."
         }
       />
 
@@ -231,6 +231,32 @@ const Efive = () => {
                   a massive earthquake and tsunami in Japan, led to reactor
                   meltdowns and significant radioactive release, prompting a
                   global reassessment of nuclear safety.
+                </p>
+              </div>
+            </div>
+            <div className="flex">
+              <div className="w-[87px] md:w-32 text-right pr-8 mt-[5.5px]">
+                <span className="inline-block font-semibold inter px-4 py-1 bg-green text-black1/90 rounded-full text-sm">
+                  2024
+                </span>
+              </div>
+              <div className="w-px bg-green2 relative">
+                <div className="absolute flex justify-center items-center w-8 h-8 rounded-full bg-green -left-4 top-1">
+                  <i className="ri-robot-3-fill text-black1/90 text-[17px]"></i>
+                </div>
+              </div>
+              <div className="flex-1 pl-8 pb-8">
+                <h2 className="text-xl capitalize text-black1/90 font-bold mt-1">
+                  Global Adoption of Nuclear Power and the AI Revolution
+                </h2>
+                <p className="mt-2 text-lightgray text-[16px]">
+                  In 2024, the global push for clean energy saw accelerated
+                  adoption of advanced nuclear technologies, including small
+                  modular reactors, as nations prioritized decarbonization and
+                  energy security. The rise of AI revolutionized the nuclear
+                  industry, enhancing reactor safety, efficiency, and deployment
+                  speed, solidifying nuclear energy's role in a
+                  sustainable future.
                 </p>
               </div>
             </div>
