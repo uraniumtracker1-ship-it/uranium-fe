@@ -3,36 +3,51 @@ import React from "react";
 const UrnmLibResearchReports = () => {
   const pdfs = [
     {
-      id: "1z7_3oqVEYp3BnoWlShWjpauLgF1TbAx6",
-      title: "Yellow Cake Investor Presentation",
-      link: "https://drive.google.com/file/d/1z7_3oqVEYp3BnoWlShWjpauLgF1TbAx6/view?usp=drive_link",
+      id: "1Ug63wyDkFGxFZq33XZZlkKHTbnNnaSm",
+      title: "Uranium Market Outlook - March 2023 Jefferies",
+      link: "https://drive.google.com/file/d/1Ug63wyDkFGxFZq33XZZlkKHTbnNnaSm-/view?usp=drive_link",
     },
     {
-      id: "1kiI1CjCJQJoRCMnTtn3plsQcWg0R2TE9",
-      title: "Western Uranium & Vanadium Corporate Presentation",
-      link: "https://drive.google.com/file/d/1kiI1CjCJQJoRCMnTtn3plsQcWg0R2TE9/",
+      id: "1NpntrdGdkB_jKihJTYEC_MTmUtvKK6Mf",
+      title: "Uranium Macro Update November 2024 - Cantor Fitzgerald",
+      link: "https://drive.google.com/file/d/1NpntrdGdkB_jKihJTYEC_MTmUtvKK6Mf/view?usp=drive_link",
     },
     {
-      id: "19_YCqwpDaASUBm8UvcVw8OAt9d1OiZjb",
-      title: "Ur-Energy Corprporate Presentation",
-      link: "https://drive.google.com/file/d/19_YCqwpDaASUBm8UvcVw8OAt9d1OiZjb/",
+      id: "1n34ADoOvNY1LCewmpX9FLXAsjn0YHZMZ",
+      title: "Uranium Macro Update August 2024 - Cantor Fitzgerald",
+      link: "https://drive.google.com/file/d/1n34ADoOvNY1LCewmpX9FLXAsjn0YHZMZ/view?usp=drive_link",
     },
     {
-      id: "1QHD255JFPln_CA5H8r0NgVlMW9vlWoM2",
-      title: "UEC-Corporate-Presentation",
-      link: "https://drive.google.com/file/d/1QHD255JFPln_CA5H8r0NgVlMW9vlWoM2/",
+      id: "1cSVbxKZ46W6izGmpA9VIWg3rZ93yIHhJ",
+      title: "RBC Uranium report  Nov 2024 - RBC",
+      link: "https://drive.google.com/file/d/1cSVbxKZ46W6izGmpA9VIWg3rZ93yIHhJ/view?usp=drive_link",
     },
     {
-      id: "1i9Rp4GbBXVo568e4bveMcniMkou_4kwa",
-      title: "Sprott-Uranium-Miners ETF Presentation Q2",
-      link: "https://drive.google.com/file/d/1i9Rp4GbBXVo568e4bveMcniMkou_4kwa/",
+      id: "11KXHMk2pVQ3-M3JjP7DmvEEJsDcThVhs",
+      title: "NexGen Research Report - RBC",
+      link: "https://drive.google.com/file/d/11KXHMk2pVQ3-M3JjP7DmvEEJsDcThVhs/view?usp=drive_link",
+    },
+    {
+      id: "1kR3SF8XKjmZEWgB-wBTdDbWoTtiRqqL6",
+      title: "Fission Uranium Resarch Report Jan 2024 - Cantor Fitzgerald",
+      link: "https://drive.google.com/file/d/1kR3SF8XKjmZEWgB-wBTdDbWoTtiRqqL6/view?usp=drive_link",
+    },
+    {
+      id: "15sI6sOQ3xUeb5w3eR3ZW2DV9uthnaJyP",
+      title: "Fission Uranium Aug 2024- Haywood Securities",
+      link: "https://drive.google.com/file/d/15sI6sOQ3xUeb5w3eR3ZW2DV9uthnaJyP/view?usp=drive_link",
+    },
+    {
+      id: "1tvbjP0i3dxaR7lHcsV4AVJyubKZErbgM",
+      title: "Denison Mines Research Report Nov 2024 - Cantor Fitzgerald",
+      link: "https://drive.google.com/file/d/1tvbjP0i3dxaR7lHcsV4AVJyubKZErbgM/view?usp=drive_link",
     },
   ];
 
   return (
     <div>
       <h2 className="flex frank items-center text-[1rem] md:text-[1.4rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-7">
-        Industry Reports
+        Research Reports
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-y-1 gap-x-9">

@@ -29,8 +29,8 @@ const DataUraniumLibrary = () => {
         <UrnmlibFeatured />
         <UrnmLibCompanyPresentations />
         <UrnmLibInfographics />
-        <UrnmLibIndustryReports />
         <UrnmLibResearchReports />
+        <UrnmLibIndustryReports />
       </div>
     </div>
   );
