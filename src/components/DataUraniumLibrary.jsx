@@ -27,10 +27,10 @@ const DataUraniumLibrary = () => {
       <div className="px-6 md:px-20 pb-28 flex flex-col space-y-20">
         {/* featured  */}
         <UrnmlibFeatured />
-        <UrnmLibCompanyPresentations/>
-        <UrnmLibIndustryReports/>
-        <UrnmLibInfographics/>
-        <UrnmLibResearchReports/>
+        <UrnmLibCompanyPresentations />
+        <UrnmLibInfographics />
+        <UrnmLibIndustryReports />
+        <UrnmLibResearchReports />
       </div>
     </div>
   );

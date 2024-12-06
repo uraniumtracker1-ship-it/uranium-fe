@@ -3,36 +3,33 @@ import React from "react";
 const UrnmLibInfographics = () => {
   const pdfs = [
     {
-      id: "1z7_3oqVEYp3BnoWlShWjpauLgF1TbAx6",
-      title: "Yellow Cake Investor Presentation",
-      link: "https://drive.google.com/file/d/1z7_3oqVEYp3BnoWlShWjpauLgF1TbAx6/view?usp=drive_link",
+      id: "1WuEr4dsKrwsN7j-HNhSDLs4DXs-LzJ6k",
+      title: "What are Microreactors infographics - US Department of Energy",
+      link: "https://drive.google.com/file/d/1WuEr4dsKrwsN7j-HNhSDLs4DXs-LzJ6k/view?usp=drive_link",
     },
     {
-      id: "1kiI1CjCJQJoRCMnTtn3plsQcWg0R2TE9",
-      title: "Western Uranium & Vanadium Corporate Presentation",
-      link: "https://drive.google.com/file/d/1kiI1CjCJQJoRCMnTtn3plsQcWg0R2TE9/",
+      id: "1bkn1uBQ1tyeZi3WZ5nYC8lb28k1iDHfr",
+      title: "The Flexibility of Nuclear Infographic - US Department of Energy",
+      link: "https://drive.google.com/file/d/1bkn1uBQ1tyeZi3WZ5nYC8lb28k1iDHfr/view?usp=drive_link",
     },
     {
-      id: "19_YCqwpDaASUBm8UvcVw8OAt9d1OiZjb",
-      title: "Ur-Energy Corprporate Presentation",
-      link: "https://drive.google.com/file/d/19_YCqwpDaASUBm8UvcVw8OAt9d1OiZjb/",
+      id: "19N--tYNKT75r9TROLsaPY190M-3BE-qK",
+      title:
+        "High Assey Low Enriched Uranium Infographics - US Department of Energy",
+      link: "https://drive.google.com/file/d/19N--tYNKT75r9TROLsaPY190M-3BE-qK/view?usp=drive_link",
     },
     {
-      id: "1QHD255JFPln_CA5H8r0NgVlMW9vlWoM2",
-      title: "UEC-Corporate-Presentation",
-      link: "https://drive.google.com/file/d/1QHD255JFPln_CA5H8r0NgVlMW9vlWoM2/",
-    },
-    {
-      id: "1i9Rp4GbBXVo568e4bveMcniMkou_4kwa",
-      title: "Sprott-Uranium-Miners ETF Presentation Q2",
-      link: "https://drive.google.com/file/d/1i9Rp4GbBXVo568e4bveMcniMkou_4kwa/",
+      id: "1IOclOP41nPQtCY04RPgSP7DIKkFvZL9N",
+      title:
+        "5 Fast Fascts on Spent Nuclear Fuel Infographics - US Department of Energy",
+      link: "https://drive.google.com/file/d/1IOclOP41nPQtCY04RPgSP7DIKkFvZL9N/view?usp=drive_link",
     },
   ];
 
   return (
     <div>
       <h2 className="flex frank items-center text-[1rem] md:text-[1.4rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-7">
-        Industry Reports
+        Infographics
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-y-1 gap-x-9">
