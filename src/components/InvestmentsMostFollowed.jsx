@@ -459,14 +459,14 @@ const InvestmentsTopPerformers = () => {
                       stock.current_price >= 0 ? "text-green" : "text-red-500"
                     }`}
                   >
-                    ${stock.current_price?.toFixed(2) ?? "0"}
+                    ${stock.current_price?.toFixed(2) ?? "0.00"}
                   </span>
                   <span
                     className={`inline-flex ${
                       stock.intraday_change >= 0 ? "text-green" : "text-red-500"
                     }`}
                   >
-                    {stock.intraday_change?.toFixed(2) ?? "0"}%
+                    {stock.intraday_change?.toFixed(2) ?? "0.00"}
                   </span>
                 </div>
               </div>
