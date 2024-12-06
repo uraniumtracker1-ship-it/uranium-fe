@@ -25,9 +25,9 @@ const Esix = () => {
             className="bg-green/10 py-5 px-3 md:p-10 rounded-md border border-date/20 mb-5"
           >
             <div>
-              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-black1/90 capitalize">
+              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-green2 capitalize">
                 {/* <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i> */}
-                01. Environmental Impact Of Uranium Mining Rocks
+                1. Environmental Impact Of Uranium Mining Rocks
               </h2>
 
               <p className="text-lightgray lato  text-[16.5px] p-0 md:p-1">
@@ -109,9 +109,9 @@ const Esix = () => {
             className="bg-green/10 p-10 rounded-md border border-date/20 mb-5"
           >
             <div>
-              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-black1/90 capitalize">
+              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-green2 capitalize">
                 {/* <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i> */}
-                02. Processing and Enrichment: Environmental Considerations
+                2. Processing and Enrichment: Environmental Considerations
               </h2>
               <p className="text-lightgray lato  text-[16.5px] p-1">
                 After mining, Uranium undergoes several processing steps to
@@ -182,9 +182,9 @@ const Esix = () => {
             className="bg-green/10 p-10 rounded-md border border-date/20 mb-5"
           >
             <div>
-              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-black1/90 capitalize">
+              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-green2 capitalize">
                 {/* <i className="ri-menu-4-fill text-green2 font-bold text-xl mr-3"></i> */}
-                03. adiation Risks And Environmental Contamination
+                3. adiation Risks And Environmental Contamination
               </h2>
               <p className="text-lightgray lato  text-[16.5px] p-1">
                 Uranium’s inherent radioactivity presents ongoing risks
@@ -260,9 +260,9 @@ const Esix = () => {
             className="bg-green/10 p-10 rounded-md border border-date/20 mb-5"
           >
             <div>
-              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-black1/90 capitalize">
+              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-green2 capitalize">
                 {/* <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i> */}
-                04. Nuclear Waste Management
+                4. Nuclear Waste Management
               </h2>
               <p className="text-lightgray lato  text-[16.5px] p-1">
                 The disposal of nuclear waste is one of the most pressing
@@ -340,9 +340,9 @@ const Esix = () => {
             className="bg-green/10 p-10 rounded-md border border-date/20 mb-5"
           >
             <div>
-              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-black1/90 capitalize">
+              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-green2 capitalize">
                 {/* <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i> */}
-                05. Long-Term Environmental Sustainability And The Future Of
+                5. Long-Term Environmental Sustainability And The Future Of
                 Uranium
               </h2>
               <p className="text-lightgray lato  text-[16.5px] p-1">
@@ -435,9 +435,9 @@ const Esix = () => {
             className="bg-green/10 p-10 rounded-md border border-date/20 mb-5"
           >
             <div>
-              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-black1/90 capitalize">
+              <h2 className="ml-0 flex items-center text-xl md:text-2xl frank mb-4 md:mb-5 font-semibold text-green2 capitalize">
                 {/* <i className="ri-menu-4-fill text-lime2 font-bold text-xl mr-3"></i> */}
-                06. Sustainability And Debate Over Nuclear Power
+                6. Sustainability And Debate Over Nuclear Power
               </h2>
               <p className="text-lightgray lato  text-[16.5px] p-1">
                 The environmental impact of Uranium is central to the debate
