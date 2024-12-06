@@ -12,7 +12,7 @@ const Data3NuclearGenByCountryT = () => {
         tabhref="/data#supply"
         title="Nuclear Generation By Country"
       />
-      <div className="py-16 mt-5 px-2">
+      <div className="py-16 mt-5 px-2 md:px-20">
         <Data5SupplyNuclearGenerationCountry showFullTable={true} />
       </div>
       <Footer />
