@@ -14,7 +14,7 @@ const Data2OtherDemandFactors = ({
       <h2 className="flex frank items-center text-[1rem] md:text-[1.4rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
         Other Demand Factors
       </h2>
-      <p className="text-lightgray text-[15px] md:text-[16.5px] leading-7 mt-4 font-light mb-3 md:mb-16">
+      <p className="text-lightgray text-[15px] md:text-[16.5px] leading-7 mt-4  mb-3 md:mb-16">
         The Other Demand Factors section explores key drivers of future power
         demand, including a projected 165% increase in electricity demand by
         2050 and the widespread adoption of Net-Zero Emissions Targets. Nuclear
