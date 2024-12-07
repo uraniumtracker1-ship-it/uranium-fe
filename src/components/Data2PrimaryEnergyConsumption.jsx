@@ -12,7 +12,7 @@ import { GiCoalWagon } from "react-icons/gi";
 import { MdEnergySavingsLeaf } from "react-icons/md";
 const Data2PrimaryEnergyConsumption = () => {
   return (
-    <div className="bg-green/10 px-6 md:px-20 rounded-sm w-full mt-16 py-20 frank -mb-[2rem] md:-mb-[9rem]">
+    <div className="bg-green/10 px-6 md:px-20 rounded-sm w-full mt-16 py-20  -mb-[2rem] md:-mb-[9rem]">
       <h2 className="flex frank items-center text-[1rem] md:text-[1.4rem] font-bold text-black1/80 capitalize border-b border-black1/10 pb-2 mb-6 lg:mb-4">
         US Energy Consumption by Source
       </h2>
@@ -28,7 +28,7 @@ const Data2PrimaryEnergyConsumption = () => {
               <p className="text-[15px] md:text-[19px] mt-1 font-semibold text-lightgray lato">
                 4.9%
               </p>
-              <p className="text-lightgray font-normal text-[12px] md:text-[13px] mt-[1px]">
+              <p className="text-lightgray font-normal text-[12px] md:text-[14px] mt-[1px]">
                 renewable heating, electricity, transportation
               </p>
             </div>
@@ -46,7 +46,7 @@ const Data2PrimaryEnergyConsumption = () => {
               <p className="text-[15px] md:text-[19px] mt-1 font-semibold text-lightgray lato">
                 35.7%
               </p>
-              <p className="text-lightgray font-normal text-[12px] md:text-[13px] mt-[1px]">
+              <p className="text-lightgray font-normal text-[12px] md:text-[14px] mt-[1px]">
                 nonrenewable transportation, manufacturing, electricity
               </p>
             </div>
@@ -64,7 +64,7 @@ const Data2PrimaryEnergyConsumption = () => {
               <p className="text-[15px] md:text-[19px] mt-1 font-semibold text-lightgray lato">
                 2.3%
               </p>
-              <p className="text-lightgray font-normal text-[12px] md:text-[13px] mt-[1px]">
+              <p className="text-lightgray font-normal text-[12px] md:text-[14px] mt-[1px]">
                 renewable electricity
               </p>
             </div>
@@ -82,7 +82,7 @@ const Data2PrimaryEnergyConsumption = () => {
               <p className="text-[15px] md:text-[19px] mt-1 font-semibold text-lightgray lato">
                 33.3%
               </p>
-              <p className="text-lightgray font-normal text-[12px] md:text-[13px] mt-[1px]">
+              <p className="text-lightgray font-normal text-[12px] md:text-[14px] mt-[1px]">
                 nonrenewable heating, manufacturing, electricity, transportation
               </p>
             </div>
@@ -100,7 +100,7 @@ const Data2PrimaryEnergyConsumption = () => {
               <p className="text-[15px] md:text-[19px] mt-1 font-semibold text-lightgray lato">
                 3.8%
               </p>
-              <p className="text-lightgray font-normal text-[12px] md:text-[13px] mt-[1px]">
+              <p className="text-lightgray font-normal text-[12px] md:text-[14px] mt-[1px]">
                 renewable electricity
               </p>
             </div>
@@ -118,7 +118,7 @@ const Data2PrimaryEnergyConsumption = () => {
               <p className="text-[15px] md:text-[19px] mt-1 font-semibold text-lightgray lato">
                 9.8%
               </p>
-              <p className="text-lightgray font-normal text-[12px] md:text-[13px] mt-[1px]">
+              <p className="text-lightgray font-normal text-[12px] md:text-[14px] mt-[1px]">
                 nonrenewable electricity, manufacturing
               </p>
             </div>
@@ -136,7 +136,7 @@ const Data2PrimaryEnergyConsumption = () => {
               <p className="text-[15px] md:text-[19px] mt-1 font-semibold text-lightgray lato">
                 1.9%
               </p>
-              <p className="text-lightgray font-normal text-[12px] md:text-[13px] mt-[1px]">
+              <p className="text-lightgray font-normal text-[12px] md:text-[14px] mt-[1px]">
                 renewable heating, electricity
               </p>
             </div>
@@ -154,7 +154,7 @@ const Data2PrimaryEnergyConsumption = () => {
               <p className="text-[15px] md:text-[19px] mt-1 font-semibold text-lightgray lato">
                 8.0%
               </p>
-              <p className="text-lightgray font-normal text-[12px] md:text-[13px] mt-[1px]">
+              <p className="text-lightgray font-normal text-[12px] md:text-[14px] mt-[1px]">
                 nonrenewable electricity
               </p>
             </div>
@@ -172,7 +172,7 @@ const Data2PrimaryEnergyConsumption = () => {
               <p className="text-[15px] md:text-[19px] mt-1 font-semibold text-lightgray lato">
                 0.2%
               </p>
-              <p className="text-lightgray font-normal text-[12px] md:text-[13px] mt-[1px]">
+              <p className="text-lightgray font-normal text-[12px] md:text-[14px] mt-[1px]">
                 renewable heating, electricity
               </p>
             </div>
