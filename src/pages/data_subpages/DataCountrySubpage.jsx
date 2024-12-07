@@ -3,7 +3,47 @@ import { useEffect, useState } from "react";
 import Loader from "../../components/Loader";
 import { flags } from "../../datacountryimages"; // Import the flags data
 import Footer from "../../components/Footer";
-// import pdf from "../../../public/featured_pdfs/" 
+import pdf from "../../../public/data_country_results/World Nuclear Performance Report 2024 - World Nuclear Association.pdf";
+
+const countryPageMapping = {
+  "Argentina": 12,
+  "Armenia": 13,
+  "Bangladesh": 13,
+  "Belarus": 14,
+  "Belgium": 14,
+  "Brazil": 15,
+  "Bulgaria": 15,
+  "Canada": 16,
+  "China (mainland)": 16,
+  "Taiwan, China": 17,
+  "Czechia": 17,
+  "Egypt": 18,
+  "Finland": 18,
+  "France": 19,
+  "Germany": 19,
+  "Hungary": 20,
+  "India": 20,
+  "Iran": 21,
+  "Japan": 21,
+  "Mexico": 22,
+  "Netherlands": 22,
+  "Pakistan": 23,
+  "Romania": 23,
+  "Russia": 24,
+  "Slovakia": 24,
+  "Slovenia": 25,
+  "South Africa": 25,
+  "South Korea": 26,
+  "Spain": 26,
+  "Sweden": 27,
+  "Switzerland": 27,
+  "Turkey": 28,
+  "Ukraine": 28,
+  "United Arab Emirates": 29,
+  "United Kingdom": 29,
+  "United States of America": 30
+  // Add all other countries and their corresponding page numbers
+};
 
 const DataCountrySubpage = () => {
   const { id } = useParams();
@@ -49,11 +89,16 @@ const DataCountrySubpage = () => {
     return <p>No data found</p>;
   }
 
-  // Extract the country name and find the corresponding flag
   const countryName = data.title.split(" - ")[0];
   const flagData = flags.countries.find(
     (flag) => flag.name.toLowerCase() === countryName.toLowerCase()
   );
+
+  // Get the page number for the country
+  const pageNumber = countryPageMapping[countryName] || 1; // Default to page 1 if not found
+
+  // Construct the URL for the PDF with the page number
+  const pdfUrlWithPage = `${pdf}#page=${pageNumber}`;
 
   return (
     <>
@@ -114,12 +159,12 @@ const DataCountrySubpage = () => {
             ))}
           </div>
           <a
-            href={data.link}
+            href={pdfUrlWithPage}
             target="_blank"
             rel="noopener noreferrer"
             className="text-white text-[15px] bg-green px-3 py-2 rounded-sm hover:bg-green2"
           >
-            Download PDF
+            View PDF
           </a>
         </div>
       </div>
