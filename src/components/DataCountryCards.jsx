@@ -1,24 +1,25 @@
 import Loader from "./Loader";
 import { useEffect, useState } from "react";
 import { flags } from "../datacountryimages";
+import { useNavigate } from "react-router-dom";
 
 const DataCountryCards = () => {
-  const [data, setData] = useState([]); // State to store API data
-  const [loading, setLoading] = useState(true); // State for loading indicator
-  const [error, setError] = useState(null); // State for error handling
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
-    // Fetch data from the API
     const fetchData = async () => {
       try {
         const response = await fetch(
           "https://web-production-d96b.up.railway.app/api/country-tab-data"
-        ); // Replace with actual API URL
+        );
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
         const result = await response.json();
-        setData(result); // Update state with fetched data
+        setData(result);
         setLoading(false);
       } catch (err) {
         setError(err.message);
@@ -29,7 +30,6 @@ const DataCountryCards = () => {
     fetchData();
   }, []);
 
-  // Conditional rendering for loading and error states
   if (loading) {
     return (
       <p>
@@ -42,7 +42,6 @@ const DataCountryCards = () => {
     return <p>Error: {error}</p>;
   }
 
-  // Filter out cards with the specific title
   const filteredData = data.filter(
     (item) => !item.title.startsWith("Introduction to country pages")
   );
@@ -50,10 +49,7 @@ const DataCountryCards = () => {
   return (
     <div className="px-4 sm:px-6 md:px-20 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-6">
       {filteredData.map((item) => {
-        // Extract the country name from the title
         const countryName = item.title.split(" - ")[0];
-
-        // Find the corresponding flag from flagsData
         const flagData = flags.countries.find(
           (flag) => flag.name.toLowerCase() === countryName.toLowerCase()
         );
@@ -61,7 +57,8 @@ const DataCountryCards = () => {
         return (
           <div
             key={item.id}
-            className="border p-3 rounded-md bg-green/10 transition duration-200 flex flex-col"
+            className="border p-3 rounded-md bg-green/10 transition duration-200 flex flex-col cursor-pointer"
+            onClick={() => navigate(`/country/${item.id}`)} // Navigate to the subpage
           >
             <div className="w-full h-[240px]">
               {flagData ? (
@@ -77,7 +74,7 @@ const DataCountryCards = () => {
               )}
             </div>
             <p className="text-sm font-normal text-date/70 mt-3 mb-1">
-              {item.pretitle} 
+              {item.pretitle}
             </p>
             <h2 className="text-[1.4rem] font-normal frank text-black1/90 mb-6">
               {item.title}

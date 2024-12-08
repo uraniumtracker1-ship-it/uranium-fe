@@ -87,6 +87,7 @@ import Data3NuclearGenByCountryT from "./pages/tables_subpages/Data3NuclearGenBy
 import Data5UraniumProductionT from "./pages/tables_subpages/Data5UraniumProuductionT";
 import Data5CitiBaseT from "./pages/tables_subpages/Data5CitiBaseT";
 import UraniumMarketsTableT from "./pages/tables_subpages/UraniumMarketsTableT";
+import DataCountrySubpage from "./pages/data_subpages/DataCountrySubpage";
 
 const App = () => {
   useEffect(() => {
@@ -431,6 +432,7 @@ const App = () => {
           </Route>
 
           <Route path="*" element={<NotFound />} />
+          <Route path="/country/:id" element={<DataCountrySubpage />} />
 
           {/* tables subpages routes  */}
           <Route
