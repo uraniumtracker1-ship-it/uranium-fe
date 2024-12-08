@@ -26,7 +26,7 @@ const Data2NElectricity = () => {
       <div className='"py-10 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8'>
         {/* chart  */}
         <div className="">
-          <Data2NuclearElectricity />
+          <Data2NuclearElectricity fontSize={12}/>
         </div>
 
         {/* detail  */}

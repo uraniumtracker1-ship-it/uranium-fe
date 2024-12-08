@@ -166,7 +166,7 @@ const DataDemandDatabase = () => {
 
         <div className="grid grid-cols-1  md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10 px-6 md:px-20 mt-20">
           <a href="/demand-nuclear-electricity">
-            <Data2NuclearElectricity />
+            <Data2NuclearElectricity fontSize={1}/>
           </a>
           {/* <a href="/demand-nuclear-reactor"> */}
           {nucleaReactorError ? (
@@ -175,7 +175,7 @@ const DataDemandDatabase = () => {
             <Data2NuclearReactor data={nucleaReactorData} />
           )}
           {/* </a> */}
-          <Data2AgeOfReactors />
+          <Data2AgeOfReactors/>
         </div>
 
         <Data2PrimaryEnergyConsumption />
