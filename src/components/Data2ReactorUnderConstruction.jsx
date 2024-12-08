@@ -2,7 +2,7 @@ import React from "react";
 import Chart from "react-apexcharts"; // Assuming you're using react-apexcharts for charts
 import { data } from "../nuclear"; // Importing data
 
-const Data2ReactorUnderConstruction = () => {
+const Data2ReactorUnderConstruction = ({ fontSize }) => {
   // Prepare the capacity data by stripping non-numeric characters and converting to integers
   const capacityData = data.reactors_under_construction_net_capacity_top_10.map(
     (country) => parseInt(country.capacity.replace(/[^\d]/g, ""))
@@ -41,7 +41,7 @@ const Data2ReactorUnderConstruction = () => {
       labels: {
         style: {
           colors: "#494949a1", // X-axis label color
-          fontSize: 1, // Font size
+          fontSize: fontSize, // Dynamic font size for labels
         },
       },
       axisBorder: {
@@ -57,7 +57,7 @@ const Data2ReactorUnderConstruction = () => {
       labels: {
         style: {
           colors: "#494949a1", // Y-axis label color
-          fontSize: 1, // Font size
+          fontSize: fontSize, // Dynamic font size for labels
         },
       },
     },
@@ -88,7 +88,6 @@ const Data2ReactorUnderConstruction = () => {
     <div className="p- bg-green/0  border-date/20 rounded-md">
       <h1 className="font-medium text-black1/90 text-start text-[15px] md:text-[20px]">
         Reactors Under Construction
-        {/* <span className="text-xs">(Top 10 by Net Capacity)</span> */}
       </h1>
       <p className="mt-1 font-medium text-date text-sm">
         Source:{" "}
