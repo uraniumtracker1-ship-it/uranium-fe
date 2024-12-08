@@ -36,17 +36,18 @@ const UrnmLibInfographics = () => {
         {pdfs.map((pdf) => (
           <div
             key={pdf.id}
-            className="bg-green/0 border-b border-date/15 py-2 pb-4 rounded-sm"
+            className="bg-green/0 border-b border-date/15 py-2 pb-4 rounded-sm cursor-pointer hover:underline"
+            onClick={() => window.open(pdf.link, "_blank")}
           >
             <h1 className="text-lg text-black1/90 font-medium"> {pdf.title}</h1>
-            <a
+            {/* <a
               href={pdf.link}
               target="_blank"
               rel="noopener noreferrer"
               className="text-green2/90 w-fit text-[13px] hover:underline mt-1 block"
             >
               Open PDF &rarr;
-            </a>
+            </a> */}
           </div>
         ))}
       </div>
