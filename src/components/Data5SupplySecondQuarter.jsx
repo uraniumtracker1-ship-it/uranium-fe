@@ -2,7 +2,7 @@ import React from "react";
 import { data } from "../Second-quarter";
 import Chart from "react-apexcharts";
 
-const Data5SupplySecondQuarter = () => {
+const Data5SupplySecondQuarter = ({ fontSize }) => {
   // Prepare the data for the chart
   const years = data.data.map((item) => item.year);
   const firstQuarterProduction = data.data.map(
@@ -29,7 +29,6 @@ const Data5SupplySecondQuarter = () => {
     chart: {
       type: "bar",
       height: 400,
-
       stacked: true, // Set to true for stacked bar graph
       toolbar: {
         show: false,
@@ -56,7 +55,7 @@ const Data5SupplySecondQuarter = () => {
       labels: {
         style: {
           colors: "#494949a1",
-          fontSize: 1,
+          fontSize: fontSize || "12px", // Use the passed fontSize prop, defaulting to 12px
         },
         rotateAlways: true,
         rotate: -45,
@@ -77,7 +76,7 @@ const Data5SupplySecondQuarter = () => {
       labels: {
         style: {
           color: "#494949a1",
-          fontSize: 1,
+          fontSize: fontSize || "12px", // Use the passed fontSize prop, defaulting to 12px
         },
       },
       min: 0,
@@ -122,9 +121,6 @@ const Data5SupplySecondQuarter = () => {
           <h1 className="font-medium text-black1/90 text-lg lg:text-xl">
             ⁠Production of Uranium in US
           </h1>
-          {/* <p className="text-lightgray text-[15px] mt-2 font-light">
-            This chart illustrates the production in each quarter.
-          </p> */}
           <p className="mt-2 font-normal text-date text-sm">
             source:{" "}
             <a

@@ -2,7 +2,7 @@ import React from "react";
 import { data } from "../powerplant";
 import Chart from "react-apexcharts";
 
-const Data5SupplyPowerplant = () => {
+const Data5SupplyPowerplant = ({ fontSize}) => {
   // Prepare the data for the chart
   const years = data.data.map((item) => item.year);
   const domesticConcentrateProduction = data.data.map(
@@ -34,9 +34,10 @@ const Data5SupplyPowerplant = () => {
       },
     },
     title: {
+      text: "Sources of Uranium for US Nuclear PP",
       align: "center",
       style: {
-        fontSize: "16px",
+        fontSize: fontSize,
         color: "#494949a1",
       },
     },
@@ -45,7 +46,7 @@ const Data5SupplyPowerplant = () => {
       labels: {
         style: {
           colors: "#494949a1",
-          fontSize: 1,
+          fontSize: fontSize,
         },
         rotate: 0, // Set the rotation to 0 for horizontal labels
       },
@@ -64,7 +65,7 @@ const Data5SupplyPowerplant = () => {
       labels: {
         style: {
           color: "#494949a1",
-          fontSize: 1,
+          fontSize: fontSize,
         },
       },
     },
@@ -103,7 +104,7 @@ const Data5SupplyPowerplant = () => {
 
   return (
     <div className="px-">
-      <div className="bg-zinc-800/4  border-date/20 rounded-lg ">
+      <div className="bg-zinc-800/4 border-date/20 rounded-lg">
         <div className="pl-3">
           <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-2">
             ⁠Sources of Uranium for US Nuclear PP
