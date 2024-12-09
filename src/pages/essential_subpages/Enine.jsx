@@ -1,4 +1,5 @@
 import Breadcrumb from "../../components/essential_components/Breadcrumb";
+import E9FeaturedBooks from "../../components/essential_components/E9FeaturedBooks";
 import EssentialSubHero from "../../components/essential_components/EssentialSubHero";
 
 const Enine = () => {
@@ -11,6 +12,10 @@ const Enine = () => {
           "Explore an extensive collection of books, textbooks, and publications dedicated to uranium. Dive into comprehensive knowledge on its history, properties, applications, and the science that drives innovation in the field."
         }
       />
+
+      <div className="px-3 md:px-20 py-20">
+        <E9FeaturedBooks/>
+      </div>
     </div>
   );
 };
