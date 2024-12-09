@@ -147,7 +147,7 @@ const UrnmlibFeatured = () => {
               }}
             />
             {/* PDF Title */}
-            <h3 className="text-lg text-black1/90 font-medium mt-2 ">
+            <h3 className="text-base text-black1/90 font-medium mt-2 ">
               {pdf.title}
             </h3>
           </div>
