@@ -1,4 +1,5 @@
 import Breadcrumb from "../../components/essential_components/Breadcrumb";
+import E9Books from "../../components/essential_components/E9Books";
 import E9FeaturedBooks from "../../components/essential_components/E9FeaturedBooks";
 import EssentialSubHero from "../../components/essential_components/EssentialSubHero";
 
@@ -13,8 +14,9 @@ const Enine = () => {
         }
       />
 
-      <div className="px-3 md:px-20 py-20">
+      <div className="px-3 md:px-20 py-20 flex flex-col space-y-14">
         <E9FeaturedBooks/>
+        <E9Books/>
       </div>
     </div>
   );
