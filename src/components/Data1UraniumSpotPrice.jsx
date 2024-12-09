@@ -294,7 +294,7 @@ const HomeLUraniumSpotPrice = ({ fontSize = 1 }) => {
         </p>
       </a>
 
-      <div className="mt-5 mb-4 text-white flex gap-2 ml-0 md:ml-4">
+      <div className="mt-5 mb-4 text-white flex gap-2 ml-4 md:ml-4">
         {["all", "1y", "2y", "3y", "4y", "5y"].map((range) => (
           <button
             key={range}
