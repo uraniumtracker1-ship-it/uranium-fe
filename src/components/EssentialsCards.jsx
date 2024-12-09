@@ -3,6 +3,7 @@ import { gsap } from "gsap";
 import e1 from "../assets/e1.jpg";
 import e2 from "../assets/e2.jpg";
 import e8 from "../assets/e8.jpg";
+import e9 from "../assets/e9.jpg";
 
 const cardData = [
   {
@@ -64,6 +65,13 @@ const cardData = [
     title: "Uranium Glossary",
     description:
       "This glossary provides clear definitions of important terms in nuclear science and technology...",
+  },
+  {
+    href: "/essentials/e9",
+    image: e9,
+    title: "Reading List",
+    description:
+      "Explore an extensive collection of books, textbooks, and publications dedicated to uranium...",
   },
 ];
 
