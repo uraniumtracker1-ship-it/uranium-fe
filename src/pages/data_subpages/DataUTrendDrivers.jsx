@@ -12,13 +12,8 @@ const DataUTrendDrivers = () => {
       />
       <UraniumLiveSpotPrice />
       <div className="py-10 px-4 md:px-20 md:pb-28  grid gap-y-8">
-        {/* Chart */}
-        <div className="">
-          <Data3DrivingForcesClean />
-        </div>
-
         {/* Detail */}
-        <div className="mt-10 space-y-6">
+        <div className="space-y-6">
           <h1 className="text-2xl font-bold text-green mb-5">Clean Energy</h1>
 
           <p className="text-lightgray font-normal">
@@ -46,6 +41,10 @@ const DataUTrendDrivers = () => {
             beatae ea tenetur est tempora, ipsum facilis eos molestiae? Lorem
             ipsum dolor sit amet consectetur adipisicing elit.
           </p>
+        </div>
+        {/* Chart */}
+        <div className="py-16">
+          <Data3DrivingForcesClean />
         </div>
       </div>
     </>

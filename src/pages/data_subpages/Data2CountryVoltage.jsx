@@ -47,13 +47,8 @@ const Data2CountryVoltage = () => {
       <UraniumLiveSpotPrice />
 
       <div className="py-10 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
-        {/* chart */}
-        <div className="">
-          <Data2ReactorCountryVoltageData data={reactorOperableData} fontSize={12} />
-        </div>
-
         {/* detail */}
-        <div className="mt-10">
+        <div className="">
           <h1 className="text-2xl font-bold text-green mb-5">
             ⁠Reactor Net Capacity
           </h1>
@@ -85,6 +80,13 @@ const Data2CountryVoltage = () => {
             beatae ea tenetur est tempora, ipsum facilis eos molestiae? Lorem
             ipsum dolor sit amet consectetur adipisicing elit.
           </p>
+        </div>
+        {/* chart */}
+        <div className="py-16">
+          <Data2ReactorCountryVoltageData
+            data={reactorOperableData}
+            fontSize={12}
+          />
         </div>
       </div>
     </>
