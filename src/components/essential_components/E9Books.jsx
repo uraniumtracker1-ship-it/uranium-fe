@@ -128,7 +128,7 @@ const E9Books = () => {
         Books
       </h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-2 ">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-2 ">
         {books.map((book) => (
           <div
             key={book.id}
