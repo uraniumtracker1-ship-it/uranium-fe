@@ -24,7 +24,7 @@ const Data1ForwardUrnm = () => {
       <div className="py-10 px-4 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
         {/* Chart */}
         <div className="">
-          <Data1ForwardUranium />
+          <Data1ForwardUranium fontSize={12}/>
         </div>
 
         {/* Detail */}

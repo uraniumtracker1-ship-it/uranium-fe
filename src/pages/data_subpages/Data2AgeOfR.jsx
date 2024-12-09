@@ -24,7 +24,7 @@ const Data2AgeOfR = () => {
       <div className=" px-1 md:px-20 md:pb-28  grid gap-y-8">
         {/* chart  */}
         <div className="">
-          <Data2AgeOfReactorsChart />
+          <Data2AgeOfReactorsChart fontSize={12}/>
         </div>
 
         {/* detail  */}

@@ -16,7 +16,7 @@ const Data2AgeOfReactors = () => {
       </p>
 
       <a href="/age-of-reactors">
-        <Data2AgeOfReactorsChart />
+        <Data2AgeOfReactorsChart fontSize={1}/>
       </a>
     </div>
   );

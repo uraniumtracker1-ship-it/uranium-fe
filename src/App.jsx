@@ -88,6 +88,7 @@ import Data5UraniumProductionT from "./pages/tables_subpages/Data5UraniumProuduc
 import Data5CitiBaseT from "./pages/tables_subpages/Data5CitiBaseT";
 import UraniumMarketsTableT from "./pages/tables_subpages/UraniumMarketsTableT";
 import DataCountrySubpage from "./pages/data_subpages/DataCountrySubpage";
+import Enine from "./pages/essential_subpages/Enine";
 
 const App = () => {
   useEffect(() => {
@@ -107,6 +108,7 @@ const App = () => {
       Esix.preload();
       Eseven.preload();
       Eeight.preload();
+      Enine.preload();
       Data.preload();
       Calender.preload();
       SignUp.preload();
@@ -220,6 +222,7 @@ const App = () => {
                 </GlossaryProvider>
               }
             />
+            <Route path="/essentials/e9" element={<Enine />} />
             <Route
               path="/data"
               element={

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Chart from "react-apexcharts";
 
-const Data1PJM2Resource = () => {
+const Data1PJM2Resource = ({ fontSize }) => {
   const [chartData] = useState({
     series: [
       {
@@ -57,13 +57,9 @@ const Data1PJM2Resource = () => {
           "2025",
         ],
         labels: {
-          style: { colors: "#494949a1", fontSize: 1 },
-          // rotate: 90,
-          // trim: true,
-          // offsetX: 0,
+          style: { colors: "#494949a1", fontSize: fontSize }, // Dynamic fontSize
           offsetY: 5,
         },
-
         axisBorder: {
           show: true,
           color: "#b9b7b767",
@@ -75,11 +71,11 @@ const Data1PJM2Resource = () => {
       },
       yaxis: [
         {
-          labels: { style: { colors: "#494949a1", fontSize: 1 } },
+          labels: { style: { colors: "#494949a1", fontSize: fontSize } }, // Dynamic fontSize
         },
         {
           opposite: true,
-          labels: { style: { colors: "#494949a1", fontSize: 1 } },
+          labels: { style: { colors: "#494949a1", fontSize: fontSize } }, // Dynamic fontSize
         },
       ],
       grid: { borderColor: "#3333333e" },

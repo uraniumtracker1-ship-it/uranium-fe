@@ -28,7 +28,7 @@ const Data1USP = () => {
       <div className="py-16 px-4 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
         {/* Chart */}
         <div className="md:mt-[3.9rem]">
-          <Data1UraniumSpotPrice data={spotPriceData} />
+          <Data1UraniumSpotPrice data={spotPriceData} fontSize={12}/>
         </div>
 
         {/* Detail */}

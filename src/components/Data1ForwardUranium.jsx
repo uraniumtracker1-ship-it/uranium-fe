@@ -21,7 +21,7 @@ const formatDate = (dateStr) => {
   return `${months[parseInt(month) - 1]} ${year}`;
 };
 
-const Data1ForwardUranium = () => {
+const Data1ForwardUranium = ({ fontSize }) => {
   // Prepare the data for the chart
   const dates = data.data.map((item) => formatDate(item.date)); // Format dates manually
   const prices = data.data.map((item) => item.price);
@@ -53,7 +53,7 @@ const Data1ForwardUranium = () => {
       labels: {
         style: {
           colors: "#494949a1",
-          fontSize: 1,
+          fontSize: fontSize, // Dynamic fontSize
         },
         offsetY: 10,
         rotate: -90, // Set labels to vertical
@@ -76,11 +76,10 @@ const Data1ForwardUranium = () => {
         formatter: (val) => `${val.toFixed(0)}`, // Ensure Y-axis shows 4 decimals
         style: {
           colors: "#494949a1",
-          fontSize: 1,
+          fontSize: fontSize, // Dynamic fontSize
         },
       },
       title: {
-        // text: data.unit, // Show the unit (USD/Pound)
         style: {
           color: "#494949a1",
           fontSize: "11px",
@@ -106,7 +105,7 @@ const Data1ForwardUranium = () => {
   };
 
   return (
-    <div className=" bg-green/0 border-date/20 rounded-lg ">
+    <div className="bg-green/0 border-date/20 rounded-lg">
       <div className="pl-3">
         <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-1">
           Uranium Forward Curve
@@ -116,7 +115,6 @@ const Data1ForwardUranium = () => {
           <a
             target="_blank"
             className="text-date hover:text-lime2 transition-all duration-200"
-            // href="#"
           >
             -
           </a>

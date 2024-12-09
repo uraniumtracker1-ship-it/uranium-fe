@@ -165,17 +165,15 @@
 // =============================================== new works in safari =====================
 
 // --------------------------
-
 import React, { useState, useMemo } from "react";
 import Chart from "react-apexcharts";
 import { uranium_price } from "../uranium_price2";
 
-const HomeLUraniumSpotPrice = () => {
+const HomeLUraniumSpotPrice = ({ fontSize = 1 }) => {
   const [selectedRange, setSelectedRange] = useState("1y"); // Default to 1Y
 
   // Prepare chart data with explicit date parsing
   const chartData = useMemo(() => {
-    // Transform spot prices with explicit month index
     const spotData = uranium_price.spotPrices.flatMap((yearData) =>
       yearData.prices.map((monthData, index) => ({
         x: new Date(yearData.year, index, 1).getTime(),
@@ -183,7 +181,6 @@ const HomeLUraniumSpotPrice = () => {
       }))
     );
 
-    // Transform long-term prices with explicit month index
     const longTermData = uranium_price.longTermPrices.flatMap((yearData) =>
       yearData.prices.map((monthData, index) => ({
         x: new Date(yearData.year, index, 1).getTime(),
@@ -223,7 +220,7 @@ const HomeLUraniumSpotPrice = () => {
     };
   }, [selectedRange, chartData]);
 
-  // Ensure compatibility with ApexCharts options
+  // ApexCharts options with dynamic font size
   const options = {
     chart: {
       type: "line",
@@ -251,15 +248,14 @@ const HomeLUraniumSpotPrice = () => {
       labels: {
         format: "MMM yyyy",
         datetimeUTC: false,
-        style: { colors: "#494949a1", fontSize: 1 },
+        style: { colors: "#494949a1", fontSize },
       },
     },
     yaxis: {
       labels: {
         formatter: (val) => `$${val.toFixed(2)}`,
-        style: { colors: "#494949a1", fontSize: 1 },
+        style: { colors: "#494949a1", fontSize },
       },
-      // style: { colors: "#494949a1", fontSize: 1 },
     },
     tooltip: {
       x: {
@@ -278,45 +274,43 @@ const HomeLUraniumSpotPrice = () => {
   ];
 
   return (
-    <>
-      <div className="w-full py-3  bg-green/0   border-date/20 rounded-lg">
-        <a href="/uranium-spot-price">
-          <h1 className="font-medium text-black1/90 text-lg lg:text-xl px-4">
-            ⁠Uranium Spot Price
-          </h1>
-          <p className="text-lightgray text-sm mt-2 px-4">
-            A long-term time series of the uranium price.
-          </p>
-          <p className="mt-2 font-medium text-date text-sm px-4">
-            source:{" "}
-            <a
-              target="_blank"
-              className="text-date hover:text-green transition-all duration-200"
-              href="https://www.cameco.com/invest/markets/uranium-price"
-            >
-              cameco.com
-            </a>
-          </p>
-        </a>
+    <div className="w-full py-3 bg-green/0 border-date/20 rounded-lg">
+      <a href="/uranium-spot-price">
+        <h1 className="font-medium text-black1/90 text-lg lg:text-xl px-4">
+          ⁠Uranium Spot Price
+        </h1>
+        <p className="text-lightgray text-sm mt-2 px-4">
+          A long-term time series of the uranium price.
+        </p>
+        <p className="mt-2 font-medium text-date text-sm px-4">
+          source:{" "}
+          <a
+            target="_blank"
+            className="text-date hover:text-green transition-all duration-200"
+            href="https://www.cameco.com/invest/markets/uranium-price"
+          >
+            cameco.com
+          </a>
+        </p>
+      </a>
 
-        <div className="mt-5 mb-4 text-white flex gap-2 ml-0 md:ml-4">
-          {["all", "1y", "2y", "3y", "4y", "5y"].map((range) => (
-            <button
-              key={range}
-              onClick={() => setSelectedRange(range)}
-              className={`text-[12px] px-[6px] py-[5px] ${
-                selectedRange === range
-                  ? "bg-lime2 font-bold text-black1"
-                  : "bg-zinc-800"
-              }`}
-            >
-              {range === "all" ? "All" : `${range.replace("y", "Y")}`}
-            </button>
-          ))}
-        </div>
-        <Chart options={options} series={series} type="line" height={230} />
+      <div className="mt-5 mb-4 text-white flex gap-2 ml-0 md:ml-4">
+        {["all", "1y", "2y", "3y", "4y", "5y"].map((range) => (
+          <button
+            key={range}
+            onClick={() => setSelectedRange(range)}
+            className={`text-[12px] px-[6px] py-[5px] ${
+              selectedRange === range
+                ? "bg-lime2 font-bold text-black1"
+                : "bg-zinc-800"
+            }`}
+          >
+            {range === "all" ? "All" : `${range.replace("y", "Y")}`}
+          </button>
+        ))}
       </div>
-    </>
+      <Chart options={options} series={series} type="line" height={230} />
+    </div>
   );
 };
 

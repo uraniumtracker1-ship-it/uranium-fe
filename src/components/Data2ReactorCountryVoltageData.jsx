@@ -2,7 +2,7 @@ import React from "react";
 import Chart from "react-apexcharts";
 import { data } from "../nuclear"; // Adjust this path as necessary
 
-const Data2ReactorCountryVoltageData = () => {
+const Data2ReactorCountryVoltageData = ({ fontSize }) => {
   // Prepare the capacity data by stripping non-numeric characters and converting to integers
   const capacityData = data.total_operable_reactor_net_capacity_top_10.map(
     (country) => parseInt(country.capacity.replace(/[^\d]/g, ""))
@@ -41,7 +41,7 @@ const Data2ReactorCountryVoltageData = () => {
       labels: {
         style: {
           colors: "#494949a1", // X-axis label color
-          fontSize: 1, // Font size
+          fontSize: fontSize, // Dynamic font size for labels
         },
       },
       axisBorder: {
@@ -57,7 +57,7 @@ const Data2ReactorCountryVoltageData = () => {
       labels: {
         style: {
           colors: "#494949a1", // Y-axis label color
-          fontSize: 1, // Font size
+          fontSize: fontSize, // Dynamic font size for labels
         },
       },
     },
@@ -85,7 +85,7 @@ const Data2ReactorCountryVoltageData = () => {
   };
 
   return (
-    <div className="p- bg-green/0  border-date/20 rounded-md">
+    <div className="p- bg-green/0 border-date/20 rounded-md">
       <h1 className="font-medium text-black1/90 text-start text-[15px] md:text-[20px] mt-">
         ⁠Reactor Net Capacity
       </h1>
