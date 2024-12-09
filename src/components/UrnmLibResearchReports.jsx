@@ -50,14 +50,17 @@ const UrnmLibResearchReports = () => {
         Research Reports
       </h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-y-1 gap-x-9">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-y-1 gap-x-9">
         {pdfs.map((pdf) => (
           <div
             key={pdf.id}
-            className="bg-green/0 border-b border-date/15 py-2 pb-4 rounded-sm cursor-pointer hover:underline"
+            className="bg-green/0  py-2 pb-4 rounded-sm cursor-pointer hover:underline"
             onClick={() => window.open(pdf.link, "_blank")}
           >
-            <h1 className="text-lg text-black1/90 font-medium"> {pdf.title}</h1>
+            <h1 className="text-base text-black1/90 font-medium">
+              {" "}
+              {pdf.title}
+            </h1>
             {/* <a
               href={pdf.link}
               target="_blank"
