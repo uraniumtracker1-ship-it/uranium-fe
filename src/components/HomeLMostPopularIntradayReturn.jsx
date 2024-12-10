@@ -185,43 +185,47 @@ const HomeLMostPopularIntradayReturn = () => {
           </tr>
         </thead>
         <tbody>
-          {stockData.slice(0, 10).map((stock) => (
-            <tr
-              key={stock.ticker}
-              onClick={() => handleRowClick(stock.ticker)}
-              className="border-b border-gray-200 cursor-pointer hover:bg-gray-100"
-            >
-              <td className="py-2">
-                <div>
-                  <strong className="text-green">{stock.ticker}</strong>
-                </div>
-                <div className="text-black1/70">{stock.name || "N/A"}</div>
-              </td>
-              <td className="py-2 text-right">
-                <div>
-                  $
-                  {typeof stock.current_price === "number" &&
-                  !isNaN(stock.current_price)
-                    ? stock.current_price.toFixed(2)
-                    : "0.00"}
-                </div>
-                <div
-                  className={`${
-                    typeof stock.intraday_percentage === "number" &&
-                    stock.intraday_percentage < 0
-                      ? "text-red-600"
-                      : "text-green"
-                  }`}
-                >
-                  {typeof stock.intraday_percentage === "number" &&
-                  !isNaN(stock.intraday_percentage)
-                    ? stock.intraday_percentage.toFixed(2)
-                    : "0.00"}
-                  %
-                </div>
-              </td>
-            </tr>
-          ))}
+          {stockData
+            .slice()
+            .sort((a, b) => b.intraday_percentage - a.intraday_percentage) // Sort by intraday percentage
+            .slice(0, 10)
+            .map((stock) => (
+              <tr
+                key={stock.ticker}
+                onClick={() => handleRowClick(stock.ticker)}
+                className="border-b border-gray-200 cursor-pointer hover:bg-gray-100"
+              >
+                <td className="py-2">
+                  <div>
+                    <strong className="text-green">{stock.ticker}</strong>
+                  </div>
+                  <div className="text-black1/70">{stock.name || "N/A"}</div>
+                </td>
+                <td className="py-2 text-right">
+                  <div>
+                    $
+                    {typeof stock.current_price === "number" &&
+                    !isNaN(stock.current_price)
+                      ? stock.current_price.toFixed(2)
+                      : "0.00"}
+                  </div>
+                  <div
+                    className={`${
+                      typeof stock.intraday_percentage === "number" &&
+                      stock.intraday_percentage < 0
+                        ? "text-red-600"
+                        : "text-green"
+                    }`}
+                  >
+                    {typeof stock.intraday_percentage === "number" &&
+                    !isNaN(stock.intraday_percentage)
+                      ? stock.intraday_percentage.toFixed(2)
+                      : "0.00"}
+                    %
+                  </div>
+                </td>
+              </tr>
+            ))}
         </tbody>
       </table>
       {/* View More Link */}

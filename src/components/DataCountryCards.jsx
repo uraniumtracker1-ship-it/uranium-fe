@@ -79,7 +79,7 @@ const DataCountryCards = () => {
             <h2 className="text-[1.4rem] font-normal frank text-black1/90 mb-6">
               {item.title}
             </h2>
-            <p className="text-lightgray">{item.text}</p>
+            <p className="text-lightgray line-clamp-3">{item.text}</p>
           </div>
         );
       })}

@@ -6,42 +6,42 @@ import Footer from "../../components/Footer";
 import pdf from "../../../public/data_country_results/World Nuclear Performance Report 2024 - World Nuclear Association.pdf";
 
 const countryPageMapping = {
-  "Argentina": 12,
-  "Armenia": 13,
-  "Bangladesh": 13,
-  "Belarus": 14,
-  "Belgium": 14,
-  "Brazil": 15,
-  "Bulgaria": 15,
-  "Canada": 16,
+  Argentina: 12,
+  Armenia: 13,
+  Bangladesh: 13,
+  Belarus: 14,
+  Belgium: 14,
+  Brazil: 15,
+  Bulgaria: 15,
+  Canada: 16,
   "China (mainland)": 16,
   "Taiwan, China": 17,
-  "Czechia": 17,
-  "Egypt": 18,
-  "Finland": 18,
-  "France": 19,
-  "Germany": 19,
-  "Hungary": 20,
-  "India": 20,
-  "Iran": 21,
-  "Japan": 21,
-  "Mexico": 22,
-  "Netherlands": 22,
-  "Pakistan": 23,
-  "Romania": 23,
-  "Russia": 24,
-  "Slovakia": 24,
-  "Slovenia": 25,
+  Czechia: 17,
+  Egypt: 18,
+  Finland: 18,
+  France: 19,
+  Germany: 19,
+  Hungary: 20,
+  India: 20,
+  Iran: 21,
+  Japan: 21,
+  Mexico: 22,
+  Netherlands: 22,
+  Pakistan: 23,
+  Romania: 23,
+  Russia: 24,
+  Slovakia: 24,
+  Slovenia: 25,
   "South Africa": 25,
   "South Korea": 26,
-  "Spain": 26,
-  "Sweden": 27,
-  "Switzerland": 27,
-  "Turkey": 28,
-  "Ukraine": 28,
+  Spain: 26,
+  Sweden: 27,
+  Switzerland: 27,
+  Turkey: 28,
+  Ukraine: 28,
   "United Arab Emirates": 29,
   "United Kingdom": 29,
-  "United States of America": 30
+  "United States of America": 30,
   // Add all other countries and their corresponding page numbers
 };
 
@@ -150,14 +150,26 @@ const DataCountrySubpage = () => {
 
           {/* Title and content */}
           <h1 className="text-3xl frank font-bold mt-5">{data.title}</h1>
-          <p className="text-date mt-">{data.text}</p>
-          <div className="mt-5 mb-10">
-            {data.article_content.map((content, index) => (
-              <p key={index} className="mb-4">
-                {content}
-              </p>
-            ))}
+          <p className="text-date mt-2">{data.text}</p>
+
+          <div className="text-date mt-5 mb-10">
+            {data.article_content && typeof data.article_content === "string"
+              ? JSON.parse(data.article_content).map((content, index) => (
+                  <div key={index} className="mb-4">
+                    {content.split(/\\r\\n|\\n/).map((line, lineIndex) => (
+                      <p key={lineIndex} className="mb-2">
+                        {line}
+                      </p>
+                    ))}
+                  </div>
+                ))
+              : data.article_content.map((content, index) => (
+                  <div key={index} className="mb-4">
+                    {content}
+                  </div>
+                ))}
           </div>
+
           <a
             href={pdfUrlWithPage}
             target="_blank"

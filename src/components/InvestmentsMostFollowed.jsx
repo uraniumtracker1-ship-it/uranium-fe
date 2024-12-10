@@ -468,6 +468,15 @@ const InvestmentsTopPerformers = () => {
                   >
                     {stock.intraday_change?.toFixed(2) ?? "0.00"}
                   </span>
+                  <span
+                    className={`inline-flex ${
+                      stock.intraday_percentage >= 0
+                        ? "text-green"
+                        : "text-red-500"
+                    }`}
+                  >
+                    {stock.intraday_percentage?.toFixed(2) ?? "0.00"}%
+                  </span>
                 </div>
               </div>
             ))
