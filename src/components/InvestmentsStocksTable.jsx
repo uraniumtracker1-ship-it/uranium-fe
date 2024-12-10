@@ -774,27 +774,39 @@ const InvestmentsStocksTable = ({
                 onClick={() => handleRowClick(stock.ticker)}
                 className="hover:bg-green/10 border-b border-date/10 text-[13px] cursor-pointer"
               >
-                <td className="px-4 py-[18px] whitespace-nowrap truncate">
+                {/* <td className="px-4 py-[18px] whitespace-nowrap truncate">
                   {stock.stock_type === "Junior/Exploration Companies"
                     ? "Jr Explo"
                     : stock.stock_type}
+                </td> */}
+                <td className="px-4 py-[10px] ">
+                  {stock.stock_type === "Junior/Exploration Companies"
+                    ? "Jr Explo"
+                    : stock.stock_type === "Uranium Supply Chain"
+                    ? "U Supply Chain"
+                    : stock.stock_type === "Uranium Royalty Company"
+                    ? "U Royalty Company"
+                    : stock.stock_type}
                 </td>
-                <td className="px-4 py-[18px] ">{stock.company_name}</td>
-                <td className="px-4 py-[18px] font-semibold">{stock.ticker}</td>
-                <td className="px-4 py-[18px]">{stock.stock_exchange}</td>
-                <td className="px-4 py-[18px]">{stock.domiciled}</td>
-                <td className="px-4 py-[18px]">{stock.mine_location}</td>
-                <td className="px-4 py-[18px]">
+
+                <td className="px-4 py-[10px] whitespace-nowrap truncate">
+                  {stock.company_name}
+                </td>
+                <td className="px-4 py-[10px] font-semibold">{stock.ticker}</td>
+                <td className="px-4 py-[10px]">{stock.stock_exchange}</td>
+                <td className="px-4 py-[10px]">{stock.domiciled}</td>
+                <td className="px-4 py-[10px]">{stock.mine_location}</td>
+                <td className="px-4 py-[10px]">
                   {formatMarketCap(stock.marketcap)}
                 </td>
-                <td className="px-4 py-[18px]">
+                <td className="px-4 py-[10px]">
                   {stock.stock_close == null || stock.stock_close === ""
                     ? "0.00"
                     : stock.stock_close.toFixed(2)}
                 </td>
 
                 <td
-                  className={`px-4 py-[18px] ${getColorClass(
+                  className={`px-4 py-[10px] ${getColorClass(
                     stock.intraday_percentage
                   )}`}
                 >
@@ -804,30 +816,30 @@ const InvestmentsStocksTable = ({
                     : "0.00%"}
                 </td>
 
-                <td className="px-4 py-[18px]">
+                <td className="px-4 py-[10px]">
                   {stock.volume != null && stock.volume !== ""
                     ? formatVolume(stock.volume)
                     : "0.00"}
                 </td>
 
-                <td className={`px-4 py-[18px] ${getColorClass(stock.ytd)}`}>
+                <td className={`px-4 py-[10px] ${getColorClass(stock.ytd)}`}>
                   {stock.ytd != null && stock.ytd !== ""
                     ? `${stock.ytd.toFixed(2)}%`
                     : "0.00%"}
                 </td>
 
-                <td className="px-4 py-[18px]">
+                <td className="px-4 py-[10px]">
                   {stock.week_52_low != null && stock.week_52_low !== ""
                     ? stock.week_52_low.toFixed(2)
                     : "0.00"}
                 </td>
 
-                <td className="px-4 py-[18px]">
+                <td className="px-4 py-[10px]">
                   {stock.week_52_high != null && stock.week_52_high !== ""
                     ? stock.week_52_high.toFixed(2)
                     : "0.00"}
                 </td>
-                <td className="px-4 py-[18px]">
+                <td className="px-4 py-[10px]">
                   <button
                     onClick={(e) => handleFollowClick(e, stock.ticker)}
                     className={`px-3 py-1 rounded-md text-sm font-medium ${
@@ -849,7 +861,7 @@ const InvestmentsStocksTable = ({
             ))
           ) : (
             <tr>
-              <td colSpan="16" className="text-center text-gray-300 py-[18px]">
+              <td colSpan="16" className="text-center text-gray-300 py-[10px]">
                 No data available.
               </td>
             </tr>

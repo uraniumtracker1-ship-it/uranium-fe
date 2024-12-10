@@ -185,7 +185,7 @@ import StockFilters from "./InvestmentsStocksTableFilters";
 import InvestmentsStocksTable from "./InvestmentsStocksTable";
 import useStockFilterHandlers from "./StockFilterHandlers";
 import useAxiosPrivate from "../hooks/useAxiosPrivate"; // Import useAxiosPrivate
-const PAGE_SIZE = 15;
+const PAGE_SIZE = 20;
 
 const followApiUrl =
   "https://web-production-d96b.up.railway.app/api/followed-stocks/";
