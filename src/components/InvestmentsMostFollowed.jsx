@@ -454,13 +454,17 @@ const InvestmentsTopPerformers = () => {
                 })}
 
                 <div className="flex space-x-4 font-semibold text-[13px] md:text-[13.8px] mt-2 text-black1/90">
-                  <span
+                  {/* <span
                     className={`inline-flex ${
                       stock.current_price >= 0 ? "text-green" : "text-red-500"
                     }`}
                   >
                     ${stock.current_price?.toFixed(2) ?? "0.00"}
+                  </span> */}
+                  <span className="inline-flex">
+                    ${stock.current_price?.toFixed(2) ?? "0.00"}
                   </span>
+
                   <span
                     className={`inline-flex ${
                       stock.intraday_change >= 0 ? "text-green" : "text-red-500"
