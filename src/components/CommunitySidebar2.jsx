@@ -167,7 +167,7 @@ const CommunitySidebar = ({
           <p className="mb-4">Please log in to create a post</p>
           <button
             onClick={() => navigate("/login")}
-            className="bg-blue-500 text-white px-4 py-2 rounded"
+            className="bg-green text-white px-4 py-2 rounded"
           >
             Log In
           </button>
