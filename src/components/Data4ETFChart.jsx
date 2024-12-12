@@ -46,7 +46,7 @@ const Data4ETFChart = () => {
   }
 
   // Manually reorder data as [data[1], data[4], data[2], data[3]]
-  const dataOrder = [data[1], data[4], data[2], data[3]];
+  const dataOrder = [data[1], data[4], data[2], data[3], data[0]];
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
@@ -58,7 +58,10 @@ const Data4ETFChart = () => {
         } = etfData || {};
 
         return (
-          <div key={index} className="bg-white border border-date/10 rounded-lg px-2 py-3 md:py-6 md:px-8">
+          <div
+            key={index}
+            className="bg-white border border-date/10 rounded-lg px-2 py-3 md:py-6 md:px-8"
+          >
             {/* ETF Overview */}
             <h2 className="flex items-center text-[1rem] md:text-[1.6rem] ml-[-7px] frank mb-6 lg:mb-6 font-semibold text-green capitalize">
               <i className="ri-color-filter-fill text-green mr-2 ml-2"></i>
@@ -101,7 +104,10 @@ const Data4ETFChart = () => {
                     </thead>
                     <tbody>
                       {topHoldings.map((holding, index) => (
-                        <tr key={index} className="text-start border-b border-date/10">
+                        <tr
+                          key={index}
+                          className="text-start border-b border-date/10"
+                        >
                           <td className="px-4 py-2 text-[13px] text-date font-medium">
                             {holding.Symbol || "N/A"}
                           </td>
@@ -116,7 +122,9 @@ const Data4ETFChart = () => {
                     </tbody>
                   </table>
                 ) : (
-                  <p className="text-date/100">No Top 10 Holdings Data Available</p>
+                  <p className="text-date/100">
+                    No Top 10 Holdings Data Available
+                  </p>
                 )}
               </div>
             </div>
