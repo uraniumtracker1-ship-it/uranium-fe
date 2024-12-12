@@ -78,18 +78,18 @@ const HomeLHeroSpotPrice = () => {
                 <p>No Data</p>
               )}
             </li>
-            {/* <li className="w-fit">
+            <li className="w-fit">
               {uraniumPrice && uraniumPrice.length > 0 ? (
                 <div className="flex gap-x-2 items-center text-white p-1 px-2 text-[15px] rounded-full w-fit">
                   <span>
-                    <span className="mr-1">%</span> Change:{" "}
+                    <span className="mr-1"></span> Change:{" "}
                   </span>{" "}
                   <p>{uraniumPrice[0].percentage_change}</p>
                 </div>
               ) : (
                 <p>No Data</p>
               )}
-            </li> */}
+            </li>
           </ul>
         </div>
       </div>
