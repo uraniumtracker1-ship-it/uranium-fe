@@ -46,7 +46,7 @@ const Data4ETFChart = () => {
   }
 
   // Manually reorder data as [data[1], data[4], data[2], data[3]]
-  const dataOrder = [data[1], data[4], data[2], data[3], data[0]];
+  const dataOrder = [data[1], data[4], data[2], data[3], data[0], data[5]];
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
