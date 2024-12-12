@@ -373,7 +373,7 @@ const PostList = ({
                       }
                       likePost(post.id);
                     }}
-                    className="flex items-center text-sm hover:text-blue-600"
+                    className="flex items-center text-sm hover:text-green2"
                   >
                     <RiThumbUpFill className="mr-1 text-sm" />
                     {post.likes_count} Likes
@@ -388,7 +388,7 @@ const PostList = ({
                       }
                       toggleComments(post.id);
                     }}
-                    className="flex items-center text-sm hover:text-green"
+                    className="flex items-center text-sm hover:text-green2"
                   >
                     <BiSolidCommentDetail className="mr-1 text-sm" />
                     {post.comment_count} Comments
