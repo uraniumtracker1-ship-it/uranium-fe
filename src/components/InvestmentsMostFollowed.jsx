@@ -470,7 +470,7 @@ const InvestmentsTopPerformers = () => {
                       stock.intraday_change >= 0 ? "text-green" : "text-red-500"
                     }`}
                   >
-                    {stock.intraday_change?.toFixed(2) ?? "0.00"}
+                    ${stock.intraday_change?.toFixed(2) ?? "0.00"}
                   </span>
                   <span
                     className={`inline-flex ${
