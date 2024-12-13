@@ -465,8 +465,8 @@ const ChatInterface = () => {
 
   async function sendPost() {
     // Check if either the title or content is provided
-    if (!postTitle.trim() && !newPost.trim()) {
-      alert("Please enter either a title or content for your post");
+    if (!postTitle.trim() || !newPost.trim()) {
+      alert("Please enter a  title and content for your post");
       return;
     }
 
@@ -595,7 +595,7 @@ const ChatInterface = () => {
   return (
     <div>
       <Navbar />
-      <div className="px-4 mt-[100px] flex flex-col lg:flex-row">
+      <div className="px-4 mt-[100px] flex flex-col lg:flex-row mb-20">
         {/* Sidebar */}
         <div className="lg:w-[450px] w-full overflow-y-auto h-auto lg:h-screen">
           <CommunitySidebar
@@ -617,7 +617,7 @@ const ChatInterface = () => {
         </div>
 
         {/* Post List */}
-        <div className="flex-1 mt-4 lg:ml-6 lg:mt-0 overflow-y-auto h-auto lg:h-screen mb-5 bg-gray-50 p-5">
+        <div className="flex-1 lg:ml-6 lg:mt-0 overflow-y-auto h-auto lg:h-screen mb-5 bg-gray-50 p-5">
           {/* <PostList
             posts={posts}
             auth={auth}
