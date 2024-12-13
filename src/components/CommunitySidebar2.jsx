@@ -141,7 +141,7 @@ const CommunitySidebar = ({
             </label>
             <button
               onClick={sendPost}
-              className="flex-1 bg-green text-white p-2 rounded flex items-center justify-center"
+              className="flex-1 bg-green hover:bg-green2 transition-all duration-300 text-white p-2 rounded flex items-center justify-center"
             >
               <RiSendPlaneFill className="mr-2" /> Post
             </button>
