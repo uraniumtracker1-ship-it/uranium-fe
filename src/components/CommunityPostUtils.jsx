@@ -23,8 +23,19 @@ const PostUtils = ({
     const hashtagRegex = /(#\w+)/g;
     const dollarWordRegex = /(\$\w+)/g;
 
+    // const getRandomColor = () => {
+    //   return `#${Math.floor(Math.random() * 16777215).toString(16)}`;
+    // };
     const getRandomColor = () => {
-      return `#${Math.floor(Math.random() * 16777215).toString(16)}`;
+      // Generate a random integer between 0 and 128 (darker spectrum)
+      const randomChannel = () => Math.floor(Math.random() * 128);
+
+      // Construct the RGB color
+      const r = randomChannel();
+      const g = randomChannel();
+      const b = randomChannel();
+
+      return `rgb(${r}, ${g}, ${b})`;
     };
 
     // Function to check and render URLs
