@@ -22,12 +22,14 @@ const CanadaInsiderTransactions = () => {
 
   // Change refresh interval to 20 minutes (20 * 60 * 1000 milliseconds)
   const refreshInterval = 20 * 60 * 1000;
+  // Change refresh interval to 1 minute (1 * 60 * 1000 milliseconds)
+  //const refreshInterval = 1 * 60 * 1000;
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          "http://web-production-d96b.up.railway.app/api/canada-insider-transactions/historic/list/"
+          "https://web-production-d96b.up.railway.app/api/canada-insider-transactions/historic/list/"
         );
         if (!response.ok) throw new Error(`Error: ${response.status}`);
         const data = await response.json();
@@ -43,6 +45,8 @@ const CanadaInsiderTransactions = () => {
         setLoading(false);
       }
     };
+
+    console.log(transactionsData);
 
     const checkDataAndFetchIfNeeded = () => {
       const storedData = sessionStorage.getItem("canadaTransactions");
