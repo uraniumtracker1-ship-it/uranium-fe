@@ -72,9 +72,9 @@ const DownloadReport = () => {
           </p>
           <button
             className="bg-white/20 border border-white text-white px-6 py-2 rounded-lg font-medium shadow-lg 
-                 backdrop-blur-sm hover:bg-white/30 hover:scale-105 transition-all duration-300"
+                 backdrop-blur-sm hover:bg-white/30 transition-all duration-300"
           >
-            Get Started
+            Download PDF
           </button>
         </div>
       </div>
