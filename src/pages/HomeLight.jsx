@@ -33,6 +33,7 @@ import HomeLUraniumPriceChart from "../components/HomeLUraniumPriceChart";
 import Data1UraniumSpotPrice from "../components/Data1UraniumSpotPrice";
 import HomeLUraniumSpotPrice from "../components/HomeLUraniumSpotPrice";
 import HomeLArticleCarousel from "../components/HomeLArticleCarousel";
+import DownloadReport from "../components/DownloadReport";
 
 const HomeLight = () => {
   const { pricesData, uraniumStocksLatestData, loading, error } =
@@ -82,12 +83,14 @@ const HomeLight = () => {
         {/* right sec  */}
         <div className="w-full lg:w-[28%] flex flex-col gap-y-[3.8rem]">
           <HomeLiveUraniumPrice />
+
           <div>
             <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
               UXC Uranium U308 Futures
             </h2>
             <HomeLUraniumChart />
           </div>
+          <DownloadReport />
 
           <HomeLMostPopularIntradayReturn />
           <HomeLPopularTools />
