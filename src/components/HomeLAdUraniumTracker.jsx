@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import logo from "../assets/logo.png";
+import logo from "../assets/logodark.png";
 
 const HomeLAdUraniumTracker = () => {
   // Define state for email and loading
@@ -25,7 +25,7 @@ const HomeLAdUraniumTracker = () => {
         <img
           src={logo}
           alt="Uranium Tracker Logo"
-          className="w-full h-full object-contain"
+          className="w-full h-full md:scale-125 object-contain"
         />
       </div>
       <h1 className="text-center text-xl font-semibold mt-4">
