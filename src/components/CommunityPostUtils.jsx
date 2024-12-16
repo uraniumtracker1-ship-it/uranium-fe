@@ -23,19 +23,16 @@ const PostUtils = ({
     const hashtagRegex = /(#\w+)/g;
     const dollarWordRegex = /(\$\w+)/g;
 
-    // const getRandomColor = () => {
-    //   return `#${Math.floor(Math.random() * 16777215).toString(16)}`;
-    // };
-    const getRandomColor = () => {
-      // Generate a random integer between 0 and 128 (darker spectrum)
-      const randomChannel = () => Math.floor(Math.random() * 128);
+    // Extract hashtags
+    const extractHashtags = (text) => {
+      const hashtagRegex = /(?:^|\s)#(\w+)/g;
+      const hashtags = [];
+      let match;
 
-      // Construct the RGB color
-      const r = randomChannel();
-      const g = randomChannel();
-      const b = randomChannel();
-
-      return `rgb(${r}, ${g}, ${b})`;
+      while ((match = hashtagRegex.exec(text)) !== null) {
+        hashtags.push(match[1]);
+      }
+      return [...new Set(hashtags)];
     };
 
     // Function to check and render URLs
@@ -60,74 +57,72 @@ const PostUtils = ({
     // Split the text by newlines first to preserve line breaks
     const lines = text.split(/\r?\n/);
 
-    return lines.map((line, lineIndex) => {
-      const parts = line.split(/(\s+)/);
+    return {
+      renderedContent: lines.map((line, lineIndex) => {
+        const parts = line.split(/(\s+)/);
 
-      const renderedParts = parts.map((part, index) => {
-        // Check for URLs first (improved URL detection)
-        const urlResult = renderUrls(part);
-        if (urlResult !== part) return urlResult;
+        const renderedParts = parts.map((part, index) => {
+          const urlResult = renderUrls(part);
+          if (urlResult !== part) return urlResult;
 
-        // Check for mentions
-        if (mentionRegex.test(part)) {
-          const randomColor = getRandomColor();
-          return (
-            <span
-              key={`${lineIndex}-${index}`}
-              style={{ color: randomColor, fontWeight: "bold" }}
-            >
-              {part}
-            </span>
-          );
-        }
+          // Check for mentions
+          if (mentionRegex.test(part)) {
+            return (
+              <span
+                key={`${lineIndex}-${index}`}
+                className="text-green-600 font-bold"
+              >
+                {part}
+              </span>
+            );
+          }
 
-        // Check for hashtags
-        if (hashtagRegex.test(part)) {
-          return (
-            <span
-              key={`${lineIndex}-${index}`}
-              className="text-green-600 font-semibold"
-            >
-              {part}
-            </span>
-          );
-        }
+          // Check for hashtags
+          if (hashtagRegex.test(part)) {
+            return (
+              <span
+                key={`${lineIndex}-${index}`}
+                className="text-red-800 font-semibold bg-red-50 text-sm"
+              >
+                {part}
+              </span>
+            );
+          }
 
-        // Check for $ words
-        if (dollarWordRegex.test(part)) {
-          return (
-            <span
-              key={`${lineIndex}-${index}`}
-              className="text-purple-600 font-bold"
-            >
-              {part}
-            </span>
-          );
-        }
+          // Check for $ words
+          if (dollarWordRegex.test(part)) {
+            return (
+              <span
+                key={`${lineIndex}-${index}`}
+                className="bg-pink-50 text-pink-800"
+              >
+                {part}
+              </span>
+            );
+          }
 
-        // Return plain text for other parts
-        return part;
-      });
+          return part;
+        });
 
-      // Wrap each line in a div to preserve linebreaks
-      return (
-        <div key={lineIndex} className="break-words">
-          {renderedParts}
-        </div>
-      );
-    });
+        return (
+          <div key={lineIndex} className="break-words">
+            {renderedParts}
+          </div>
+        );
+      }),
+      hashtags: extractHashtags(text),
+    };
   };
 
-  // Format post content
   const formatPostContent = (content, limit = 100) => {
     const words = content.split(" ");
     const limitedContent =
       words.length > limit ? words.slice(0, limit).join(" ") + "..." : content;
 
-    return <div>{detectAndRenderContent(limitedContent)}</div>;
+    const { renderedContent } = detectAndRenderContent(limitedContent);
+    return <div>{renderedContent}</div>;
   };
 
-  // Format time ago
   const formatTimeAgo = (createdAt) => {
     try {
       return formatDistanceToNow(new Date(createdAt), { addSuffix: true });
@@ -137,7 +132,6 @@ const PostUtils = ({
     }
   };
 
-  // Fetch comments for a specific post
   const fetchComments = async (postId) => {
     try {
       const response = await axiosInstance.get(`posts/${postId}/comments/`);
@@ -153,7 +147,6 @@ const PostUtils = ({
     }
   };
 
-  // Toggle comments visibility
   const toggleComments = async (postId) => {
     if (!expandedPostComments[postId]) {
       await fetchComments(postId);
@@ -165,7 +158,6 @@ const PostUtils = ({
     }));
   };
 
-  // Add a comment
   const addComment = async (postId) => {
     const commentText = commentInputs[postId];
 
@@ -186,16 +178,13 @@ const PostUtils = ({
         content: commentText,
       });
 
-      // Refresh comments
       await fetchComments(postId);
 
-      // Clear comment input
       setCommentInputs((prev) => ({
         ...prev,
         [postId]: "",
       }));
 
-      // Update posts to increment comment count
       setPosts((prevPosts) =>
         prevPosts.map((post) =>
           post.id === postId
@@ -209,15 +198,11 @@ const PostUtils = ({
     }
   };
 
-  // Delete a comment
   const deleteComment = async (postId, commentId) => {
     try {
       await axiosPrivate.delete(`/api/forum/comments/${commentId}/`);
-
-      // Refresh comments
       await fetchComments(postId);
 
-      // Update posts to decrement comment count
       setPosts((prevPosts) =>
         prevPosts.map((post) =>
           post.id === postId
@@ -242,6 +227,11 @@ const PostUtils = ({
     addComment,
     deleteComment,
     detectAndRenderContent,
+    extractHashtags: (text) => {
+      const hashtagRegex = /(#\w+)/g;
+      const hashtags = text.match(hashtagRegex) || [];
+      return hashtags.map((tag) => tag.slice(1));
+    },
   };
 };
 

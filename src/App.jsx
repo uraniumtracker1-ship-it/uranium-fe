@@ -420,6 +420,7 @@ const App = () => {
             />
             <Route path="/forum" element={<Forum />} />
             <Route path="/forum/category/:id" element={<ForumCategory />} />
+
             <Route
               path="/stock-details/:stockTicker/news/:slug/:newsIndex"
               element={<StockDetailNewsPageWithAds />}

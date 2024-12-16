@@ -4,6 +4,7 @@ import Loader from "../../components/Loader";
 import { flags } from "../../datacountryimages"; // Import the flags data
 import Footer from "../../components/Footer";
 import pdf from "../../../public/data_country_results/World Nuclear Performance Report 2024 - World Nuclear Association.pdf";
+import Navbar from "../../components/Navbar";
 
 const countryPageMapping = {
   Argentina: 12,
@@ -102,9 +103,10 @@ const DataCountrySubpage = () => {
 
   return (
     <>
+      <Navbar />
       <div className="p-6">
         {/* Breadcrumb */}
-        <div className="bg-white shadow-lg px-6 md:px-20 py-5 fixed top-0 left-0 w-full z-50">
+        <div className="bg-white shadow-lg px-6 mt-20 md:px-20 py-5 fixed top-0 left-0 w-full z-50">
           <ul className="flex gap-x-1 md:gap-x-2 text-[12px] md:text-sm text-lightgray lato tracking-[0.3px]">
             <li>
               <a
@@ -136,7 +138,7 @@ const DataCountrySubpage = () => {
           </ul>
         </div>
 
-        <div className="px-3 md:px-16 mt-24 mb-16">
+        <div className="px-3 md:px-16 mt-40 mb-16">
           {/* Flag image */}
           {flagData ? (
             <img
@@ -150,25 +152,15 @@ const DataCountrySubpage = () => {
 
           {/* Title and content */}
           <h1 className="text-3xl frank font-bold mt-5">{data.title}</h1>
-          <p className="text-date mt-2">{data.text}</p>
-
-          <div className="text-date mt-5 mb-10">
-            {data.article_content && typeof data.article_content === "string"
-              ? JSON.parse(data.article_content).map((content, index) => (
-                  <div key={index} className="mb-4">
-                    {content.split(/\\r\\n|\\n/).map((line, lineIndex) => (
-                      <p key={lineIndex} className="mb-2">
-                        {line}
-                      </p>
-                    ))}
-                  </div>
-                ))
-              : data.article_content.map((content, index) => (
-                  <div key={index} className="mb-4">
-                    {content}
-                  </div>
-                ))}
-          </div>
+          {/* <p className="text-date my-5">{data.text}</p> */}
+          <p className="text-date my-8">
+            {data.text.split("\n").map((line, index) => (
+              <span key={index}>
+                {line}
+                <br />
+              </span>
+            ))}
+          </p>
 
           <a
             href={pdfUrlWithPage}

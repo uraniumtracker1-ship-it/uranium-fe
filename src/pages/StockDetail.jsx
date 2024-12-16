@@ -715,6 +715,7 @@ import StockDetailsProfile from "../components/StockDetailsProfile";
 import StockDetailsFinancials from "../components/StockDetailsFinancials";
 import StockDetailsTechAnalysis from "../components/StockDetailsTechAnalysis";
 import StockDetailsNewsTV from "../components/StockDetailsNewsTV";
+import StockDetailInsiderTransactionCanada from "../components/StockDetailInsiderTransactionCanada";
 
 const formatNumber = (value) => {
   if (value >= 1e9) {
@@ -932,87 +933,12 @@ const StockDetail = () => {
                 {isFollowed ? "Following" : "Follow"}
               </button>
             </div>
-            {/* <a
-              href={data.stock_chart.stock_data.company_info.website}
-              target="_blank"
-              className="text-blue-600 hover:underline border-b border-black1/20 pb-2"
-            >
-              {data.stock_chart.stock_data.company_info.website}
-            </a> */}
           </div>
 
           <div className="flex justify-between items-center border-date/20 pb-7 border-b">
-            {/* <div className="flex items-center gap-x-4">
-              <span className="text-6xl font-extrabold text-green">
-                $
-                {data.stock_chart.stock_data.current_trading_info.current_price}
-              </span>
-              <div className="flex flex-col items-center gap-x-2 text-green-600 font-normal text-green">
-                <span
-                  className={`${
-                    lastDailyReturn < 0 ? "text-red-500" : "text-green"
-                  }`}
-                >
-                  {lastDailyReturn !== "N/A"
-                    ? `${lastDailyReturn}%`
-                    : "Data not available"}
-                </span>
-              </div>
-            </div> */}
-
-            {/* <TradingViewWidget
-              ticker={data.stock_chart.stock_data.symbol.split(".")[0]}
-            /> */}
             <TradingViewWidget
               ticker={`${data.stock_detail.tv_exchange}:${data.stock_detail.tv_ticker}`}
             />
-
-            {/* <div className="flex gap-x-14">
-              <div className="flex gap-x-12">
-                <ul className="flex flex-col text-start text-[13px] text-date">
-                  <li>Volume</li>
-                  <li>Open</li>
-                  <li>PE Ratio</li>
-                </ul>
-
-                <ul className="flex flex-col text-end text-[13px] text-lightgray">
-                  <li>
-                    {formatNumber(
-                      data.stock_chart.stock_data.current_trading_info.volume
-                    )}
-                  </li>
-                  <li>
-                    ${data.stock_chart.stock_data.daily_trading_data[0].open}
-                  </li>
-                  <li>
-                    {data.stock_chart.stock_data.current_trading_info.pe_ratio}
-                  </li>
-                </ul>
-              </div>
-
-              <div className="flex gap-x-12">
-                <ul className="flex flex-col text-start text-[13px] text-date">
-                  <li>Day High</li>
-                  <li>Day Low</li>
-                  <li>Market Cap</li>
-                </ul>
-
-                <ul className="flex flex-col text-end text-[13px] text-lightgray">
-                  <li>
-                    ${data.stock_chart.stock_data.daily_trading_data[0].high}
-                  </li>
-                  <li>
-                    ${data.stock_chart.stock_data.daily_trading_data[0].low}
-                  </li>
-                  <li>
-                    {formatNumber(
-                      data.stock_chart.stock_data.current_trading_info
-                        .market_cap
-                    )}
-                  </li>
-                </ul>
-              </div>
-            </div> */}
           </div>
 
           <div className="-my-1">
@@ -1031,19 +957,7 @@ const StockDetail = () => {
             />
           </div>
 
-          {/* <div className="my-5">
-            <StockDetailInsiderTransaction data={data.insider_transactions} />
-          </div> */}
-          {/* <div className="my-5">
-            {data.insider_transactions?.country === "US" ? (
-              <StockDetailInsiderTransactionUS
-                data={data.insider_transactions}
-              />
-            ) : (
-              <StockDetailInsiderTransaction data={data.insider_transactions} />
-            )}
-          </div> */}
-          <div className="my-3">
+          {/* <div className="my-3">
             {(() => {
               const transactions = data.insider_transactions || [];
               const country =
@@ -1059,11 +973,28 @@ const StockDetail = () => {
                 />
               );
             })()}
-          </div>
-
-          {/* <div className="mt-7">
-            <StockDetailNewsSec stockTicker={stockTicker} data={data} />
           </div> */}
+          <div className="my-3">
+            {(() => {
+              const transactions = data.insider_transactions || [];
+              const country =
+                transactions.length > 0 ? transactions[0]?.country : null;
+
+              return country === "US" ? (
+                <StockDetailInsiderTransactionUS
+                  data={data.insider_transactions}
+                />
+              ) : country === "Canada" ? (
+                <StockDetailInsiderTransactionCanada
+                  ticker={data.stock_chart.stock_data.symbol}
+                />
+              ) : (
+                <StockDetailInsiderTransaction
+                  data={data.insider_transactions}
+                />
+              );
+            })()}
+          </div>
 
           <div className="my-3">
             <StockDetailNewsVideoSec data={data} />
