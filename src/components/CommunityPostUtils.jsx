@@ -3,6 +3,7 @@ import { formatDistanceToNow } from "date-fns";
 import { toast } from "react-toastify";
 import axiosInstance from "../api/axios";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
+import PostList from "./PostList2";
 
 const PostUtils = ({
   auth,
@@ -57,6 +58,51 @@ const PostUtils = ({
     // Split the text by newlines first to preserve line breaks
     const lines = text.split(/\r?\n/);
 
+    const hashtagClick = async (hashtag) => {
+
+      let resultHT = hashtag.replace("#", "");
+
+      try {
+        const response = await axiosInstance.get(
+          `/api/forum/posts/?hashtag=${resultHT}`,
+          {
+            headers: auth.accessToken
+              ? { Authorization: `Bearer ${auth.accessToken}` }
+              : {},
+          }
+        );
+
+        const postsWithImage = response.data.map((post) => ({
+          ...post,
+          post_image: post.post_image
+            ? GeneralHelpers.getImageUrl(post.post_image)
+            : null,
+        }));
+
+        setPosts(postsWithImage);
+
+        // Optional: Log number of posts found
+        console.log(`Found ${postsWithImage.length} posts for #${hashtag}`);
+      } catch (error) {
+        console.error("Error fetching hashtag posts:", error);
+        // Ensure you're setting posts to an empty array on error
+        setPosts([]);
+        alert("Failed to fetch posts for this hashtag");
+      }
+
+      return (
+        <PostList
+          posts={posts}
+          setPosts={setPosts}
+          auth={auth}
+          deletePost={deletePost}
+          likePost={likePost}
+          openModal={openModal}
+          hashtag={hashtag} // Add this line
+        />
+      )
+    }
+
     return {
       renderedContent: lines.map((line, lineIndex) => {
         const parts = line.split(/(\s+)/);
@@ -82,7 +128,8 @@ const PostUtils = ({
             return (
               <span
                 key={`${lineIndex}-${index}`}
-                className="text-red-800 font-semibold bg-red-50 text-sm"
+                className="text-red-800 font-semibold bg-red-50 text-sm cursor-pointer"
+                onClick={() => hashtagClick(part)}
               >
                 {part}
               </span>
