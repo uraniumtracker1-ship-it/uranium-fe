@@ -281,7 +281,9 @@ export const FullUraniumMarketsTable = () => {
                           <tr key={idx} className="text-lightgray text-sm">
                             <td
                               className={`text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px]  whitespace-nowrap w-[150px] ${
-                                isRed ? "text-green text-2xl font-extrabold" : ""
+                                isRed
+                                  ? "text-green text-2xl font-extrabold"
+                                  : ""
                               }`}
                             >
                               {entry["U3O8"]}
@@ -292,9 +294,17 @@ export const FullUraniumMarketsTable = () => {
                             <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px]  whitespace-nowrap w-[150px]">
                               {entry["X.3"]}
                             </td>
-                            <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px]  whitespace-nowrap w-[150px]">
+                            {/* <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px]  whitespace-nowrap w-[150px]">
                               {entry["X.4"]}
+                            </td> */}
+                            <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px] whitespace-nowrap w-[150px]">
+                              {entry["X.4"]
+                                ? Number(
+                                    entry["X.4"].replace(/,/g, "")
+                                  ).toLocaleString()
+                                : "-"}
                             </td>
+
                             <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px]  whitespace-nowrap w-[150px]">
                               {entry["X.5"]}
                             </td>
@@ -315,11 +325,7 @@ export const FullUraniumMarketsTable = () => {
   );
 };
 
-
-
-
-// limited rows 
-
+// limited rows
 
 export const HalfUraniumMarketsTable = ({
   showFullTable = false, // Control whether to show the full table
@@ -453,8 +459,15 @@ export const HalfUraniumMarketsTable = ({
                             <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px]  whitespace-nowrap w-[150px]">
                               {entry["X.3"]}
                             </td>
-                            <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px]  whitespace-nowrap w-[150px]">
+                            {/* <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px]  whitespace-nowrap w-[150px]">
                               {entry["X.4"]}
+                            </td> */}
+                            <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px] whitespace-nowrap w-[150px]">
+                              {entry["X.4"]
+                                ? Number(
+                                    entry["X.4"].replace(/,/g, "")
+                                  ).toLocaleString()
+                                : "-"}
                             </td>
                             <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px]  whitespace-nowrap w-[150px]">
                               {entry["X.5"]}
