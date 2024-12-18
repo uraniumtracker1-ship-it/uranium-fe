@@ -288,9 +288,9 @@ const ChatInterface = () => {
           <div className="bg-gray-50 p-4 mb-4">
             <CommunitySidebarLatestNews />
           </div>
-          <div className="bg-gray-50 p-4">
+          {/* <div className="bg-gray-50 p-4">
             <CommunitySidebarLatestNews />
-          </div>
+          </div> */}
         </div>
 
         {/* Right Side - Post List and Create Post */}
