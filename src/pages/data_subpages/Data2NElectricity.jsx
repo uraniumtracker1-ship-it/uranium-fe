@@ -23,14 +23,11 @@ const Data2NElectricity = () => {
       />
       <UraniumLiveSpotPrice />
 
-      <div className='"py-10 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8'>
-        {/* chart  */}
-        <div className="">
-          <Data2NuclearElectricity fontSize={12}/>
-        </div>
+      <div className='" px-1 md:px-20 md:pb-28 grid gap-y-8'>
+       
 
         {/* detail  */}
-        <div className="mt-10">
+        <div className="mt-5">
           <h1 className="text-2xl font-bold text-green mb-5">
             Nuclear Electricity Generation
           </h1>
@@ -62,6 +59,11 @@ const Data2NElectricity = () => {
             beatae ea tenetur est tempora, ipsum facilis eos molestiae? Lorem
             ipsum dolor sit amet consectetur adipisicing elit.
           </p>
+        </div>
+
+         {/* chart  */}
+         <div className="mt-10 ">
+          <Data2NuclearElectricity fontSize={13} legend={true} height={450}/>
         </div>
       </div>
     </>

@@ -46,14 +46,9 @@ const Data2ODFAiData = () => {
       />
       <UraniumLiveSpotPrice />
 
-      <div className="py-10 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
-        {/* chart */}
-        <div className="">
-          <Data2ODFAiChart1 data={aiDataCenterData} />
-        </div>
-
+      <div className=" px-1 md:px-20 md:pb-10">
         {/* detail */}
-        <div className="mt-10">
+        {/* <div className="mt-10">
           <h1 className="text-2xl font-bold text-green mb-5">
             AI and Data Center Demand
           </h1>
@@ -82,10 +77,15 @@ const Data2ODFAiData = () => {
             beatae ea tenetur est tempora, ipsum facilis eos molestiae? Lorem
             ipsum dolor sit amet consectetur adipisicing elit.
           </p>
-        </div>
+        </div> */}
       </div>
 
       <Data2ODFAiDataArticleData />
+
+      {/* chart */}
+      <div className="mt-14 px-4 md:px-20 py-16">
+        <Data2ODFAiChart1 data={aiDataCenterData} />
+      </div>
     </>
   );
 };

@@ -170,7 +170,8 @@
 import React from "react";
 import Chart from "react-apexcharts";
 
-const Data2AgeOfReactorsChart = ({ fontSize }) => {
+const Data2AgeOfReactorsChart = ({ fontSize, legend = false,
+  height = 260,   }) => {
   // Extracting the given data for capacity factor and reactor age
   const reactorData = [
     { age_of_reactor_years: 1, capacity_factor_percent: 78 },
@@ -247,6 +248,9 @@ const Data2AgeOfReactorsChart = ({ fontSize }) => {
       toolbar: { show: false },
       zoom: { enabled: false },
     },
+    legend: {
+      show: legend,
+    },
     stroke: {
       curve: "straight",
       width: 2,
@@ -301,7 +305,7 @@ const Data2AgeOfReactorsChart = ({ fontSize }) => {
           options={options}
           series={data.series}
           type="line"
-          height={260}
+          height={height}
         />
       </div>
     </div>

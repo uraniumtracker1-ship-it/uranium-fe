@@ -47,13 +47,10 @@ const Data2ODFProjectedElectricity = () => {
       <UraniumLiveSpotPrice />
 
       <div className="py-10 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
-        {/* chart */}
-        <div className="">
-          <Data2ODFElectricityDemand data={electricityDemandData} />
-        </div>
+       
 
         {/* detail */}
-        <div className="mt-10">
+        <div className="mt-0">
           <h1 className="text-2xl font-bold text-green mb-5">
             Projected Electricity Demand Growth
           </h1>
@@ -85,6 +82,11 @@ const Data2ODFProjectedElectricity = () => {
             beatae ea tenetur est tempora, ipsum facilis eos molestiae? Lorem
             ipsum dolor sit amet consectetur adipisicing elit.
           </p>
+        </div>
+
+         {/* chart */}
+         <div className="mt-14">
+          <Data2ODFElectricityDemand data={electricityDemandData} />
         </div>
       </div>
     </>

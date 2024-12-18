@@ -22,13 +22,8 @@ const Data2AgeOfR = () => {
       <DataBreadcrumb link={"/age-of-reactors"} title={"Age Of Reactors"} />
       <UraniumLiveSpotPrice />
       <div className=" px-1 md:px-20 md:pb-28  grid gap-y-8">
-        {/* chart  */}
-        <div className="">
-          <Data2AgeOfReactorsChart fontSize={12}/>
-        </div>
-
         {/* detail  */}
-        <div className="mt-10">
+        <div className="">
           <h1 className="text-2xl font-bold text-green mb-5">
             Age Of Reactors
           </h1>
@@ -60,6 +55,11 @@ const Data2AgeOfR = () => {
             beatae ea tenetur est tempora, ipsum facilis eos molestiae? Lorem
             ipsum dolor sit amet consectetur adipisicing elit.
           </p>
+        </div>
+
+        {/* chart  */}
+        <div className="mt-14">
+          <Data2AgeOfReactorsChart fontSize={13} legend={true} height={350} />
         </div>
       </div>
     </>

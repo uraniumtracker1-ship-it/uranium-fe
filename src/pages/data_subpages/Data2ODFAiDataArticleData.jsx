@@ -2,9 +2,9 @@ import React from "react";
 
 const Data2ODFAiDataArticleData = () => {
   return (
-    <div className="bg-green/10 py-16 px-1 md:px-20 md:pb-28 md:pt-7">
+    <div className="pb-10 px-1 md:px-20 ">
       {/* Article content */}
-      <h1 className="text-2xl font-bold text-green mb-5 mt-12">
+      <h1 className="text-2xl font-bold text-green mb-5">
         The AI industry is pushing a nuclear power revival — partly to fuel
         itself
       </h1>
