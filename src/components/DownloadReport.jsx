@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import Modal from "react-modal";
+import uraniumInvest from "../assets/uranium_invest.png";
+import uraniumInvestModal from "../assets/uranium_invest_modal.png";
 
 const DownloadReport = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -50,28 +52,15 @@ const DownloadReport = () => {
       >
         {/* Background Image with Blackish Overlay */}
         <img
-          src="https://cdn.pixabay.com/photo/2012/10/26/02/21/uranium-63095_1280.jpg"
+          src={uraniumInvest}
           alt="Invest in Uranium"
-          className="w-full h-full object-cover brightness-50 transform transition-transform duration-500 group-hover:scale-105"
+          className="w-full h-full object-cover brightness-75 transform transition-transform duration-500 group-hover:scale-105"
         />
 
         {/* Text Content */}
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
-          <h3
-            className="text-3xl font-semibold text-white mb-2 drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)] 
-                 group-hover:text-green-300 transition-all duration-300"
-          >
-            How To Invest in Uranium
-          </h3>
-          <p
-            className="text-sm font-medium text-gray-200 mb-4 px-4 md:px-6 leading-relaxed 
-                 drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)]"
-          >
-            Discover proven strategies to grow your portfolio in the energy
-            sector.
-          </p>
           <button
-            className="bg-white/20 border border-white text-white px-6 py-2 rounded-lg font-medium shadow-lg 
+            className="bg-white/20 border border-white mt-28 text-white px-6 py-2 rounded-lg font-medium shadow-lg 
                  backdrop-blur-sm hover:bg-white/30 transition-all duration-300"
           >
             Download PDF
@@ -100,8 +89,13 @@ const DownloadReport = () => {
         <div className="flex flex-col md:flex-row">
           {/* Left Section: Image */}
           <div className="w-full md:w-1/2 hidden md:block">
-            <img
+            {/* <img
               src="https://img.freepik.com/free-photo/person-working-nuclear-power-plant_23-2150957719.jpg?ga=GA1.1.1715057406.1723727821&semt=ais_hybrid"
+              alt="Uranium Report"
+              className="h-[450px] w-[450px] object-cover rounded-l-lg"
+            /> */}
+            <img
+              src={uraniumInvestModal}
               alt="Uranium Report"
               className="h-[450px] w-[450px] object-cover rounded-l-lg"
             />
