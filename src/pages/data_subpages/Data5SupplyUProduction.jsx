@@ -45,8 +45,8 @@ const Data5SupplyUProduction = () => {
           </p>
         </div>
         {/* Chart */}
-        <div className="py-16">
-          <Data5SupplySecondQuarter fontSize={12} />
+        <div className="pt-16 md:-px-20">
+          <Data5SupplySecondQuarter fontSize={13} legend={true} height={450} />
         </div>
       </div>
     </>

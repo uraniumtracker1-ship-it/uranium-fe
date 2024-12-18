@@ -2,7 +2,8 @@ import React from "react";
 import { data } from "../Second-quarter";
 import Chart from "react-apexcharts";
 
-const Data5SupplySecondQuarter = ({ fontSize }) => {
+const Data5SupplySecondQuarter = ({ fontSize, legend = false,
+  height = 300, }) => {
   // Prepare the data for the chart
   const years = data.data.map((item) => item.year);
   const firstQuarterProduction = data.data.map(
@@ -82,7 +83,7 @@ const Data5SupplySecondQuarter = ({ fontSize }) => {
       min: 0,
     },
     legend: {
-      show: false,
+      show: legend,
     },
     tooltip: {
       theme: "light",
@@ -137,7 +138,7 @@ const Data5SupplySecondQuarter = ({ fontSize }) => {
             options={chartOptions}
             series={series}
             type="bar"
-            height={300}
+            height={height}
           />
         </div>
       </div>

@@ -2,7 +2,8 @@ import React from "react";
 import { data } from "../powerplant";
 import Chart from "react-apexcharts";
 
-const Data5SupplyPowerplant = ({ fontSize}) => {
+const Data5SupplyPowerplant = ({ fontSize, legend = false,
+  height = 280, }) => {
   // Prepare the data for the chart
   const years = data.data.map((item) => item.year);
   const domesticConcentrateProduction = data.data.map(
@@ -79,7 +80,7 @@ const Data5SupplyPowerplant = ({ fontSize}) => {
       "#0ec09c",
     ],
     legend: {
-      show: false,
+      show: legend,
       position: "top",
     },
     grid: {
@@ -125,7 +126,7 @@ const Data5SupplyPowerplant = ({ fontSize}) => {
             options={chartOptions}
             series={chartSeries}
             type="line"
-            height={280}
+            height={height}
           />
         </div>
       </div>

@@ -1,6 +1,6 @@
 import React from "react";
 
-const Data5SupplyAvailabilityMap = () => {
+const Data5SupplyAvailabilityMap = ({ height = "460", width = "100%" }) => {
   return (
     <div className="w-full">
       <div className="pl-3">
@@ -19,12 +19,12 @@ const Data5SupplyAvailabilityMap = () => {
         </p>
       </div>
 
-      <div className="w-full mt-5 sm:mt-12 flex justify-center">
+      <div className="w-full mt-5 sm:mt-12 flex justify-center mx-auto">
         <iframe
           title="Uranium Availability Map"
           src="https://datawrapper.dwcdn.net/Evbfc/1/"
-          width="100%"
-          height="460"
+          width={width}
+          height={height}
           frameBorder="0"
           scrolling="no"
           className=" w-[95%] mx-auto sm:w-full  text-black1/90"

@@ -89,6 +89,7 @@ import Data5CitiBaseT from "./pages/tables_subpages/Data5CitiBaseT";
 import UraniumMarketsTableT from "./pages/tables_subpages/UraniumMarketsTableT";
 import DataCountrySubpage from "./pages/data_subpages/DataCountrySubpage";
 import Enine from "./pages/essential_subpages/Enine";
+import Data5SupplyAvlMap from "./pages/data_subpages/Data5SupplyAvlMap";
 
 const App = () => {
   useEffect(() => {
@@ -266,6 +267,11 @@ const App = () => {
               path="/supply-uranium-production"
               element={<Data5SupplyUProduction />}
             />
+            <Route
+              path="/supply-availability-map"
+              element={<Data5SupplyAvlMap />}
+            />
+
             <Route
               path="/swu"
               element={

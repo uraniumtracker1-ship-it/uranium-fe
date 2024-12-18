@@ -45,8 +45,8 @@ const Data5SupplyPower = () => {
           </p>
         </div>
         {/* Chart */}
-        <div className="py-16">
-          <Data5SupplyPowerplant fontSize={12} />
+        <div className="pt-16 mt-10 md:px-28">
+          <Data5SupplyPowerplant  fontSize={13} legend={true} height={450} />
         </div>
       </div>
     </>
