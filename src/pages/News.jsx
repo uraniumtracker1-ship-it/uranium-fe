@@ -19,6 +19,7 @@ import NewsMoreNews from "../components/NewsMoreNews";
 import NewsFeaturedVideos from "../components/NewsFeaturedVideos";
 import MostFollowed from "../components/StockDetailMostFollowed";
 import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
+import DownloadReport from "../components/DownloadReport";
 
 const News = () => {
   const { latestNewsData, newsHero2Data, loading, error } =
@@ -56,7 +57,7 @@ const News = () => {
         {/* right sec  */}
         <div className="w-full md:w-[28%] flex flex-col gap-y-[3.8rem]">
           <HomeLAdUraniumTracker />
-
+          <DownloadReport />
           <HomeLUraniumSubstacks />
           <HomeLAdBSD2 />
           <HomeLAdvertis />
