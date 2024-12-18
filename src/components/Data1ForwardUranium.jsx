@@ -21,7 +21,7 @@ const formatDate = (dateStr) => {
   return `${months[parseInt(month) - 1]} ${year}`;
 };
 
-const Data1ForwardUranium = ({ fontSize }) => {
+const Data1ForwardUranium = ({ fontSize, height = 320, legend = false }) => {
   // Prepare the data for the chart
   const dates = data.data.map((item) => formatDate(item.date)); // Format dates manually
   const prices = data.data.map((item) => item.price);
@@ -43,6 +43,10 @@ const Data1ForwardUranium = ({ fontSize }) => {
       zoom: {
         enabled: false,
       },
+    },
+    legend: {
+      show: legend,
+      position: "top",
     },
     stroke: {
       curve: "smooth", // Make the line smooth
@@ -125,7 +129,7 @@ const Data1ForwardUranium = ({ fontSize }) => {
           options={chartOptions}
           series={series}
           type="line"
-          height={310}
+          height={height}
         />
       </div>
     </div>

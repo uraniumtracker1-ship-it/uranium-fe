@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Chart from "react-apexcharts";
 
-const Data1PJM2Resource = ({ fontSize }) => {
+const Data1PJM2Resource = ({ fontSize, height = 330, legend = false }) => {
   const [chartData] = useState({
     series: [
       {
@@ -81,7 +81,8 @@ const Data1PJM2Resource = ({ fontSize }) => {
       grid: { borderColor: "#3333333e" },
       tooltip: { theme: "light" },
       legend: {
-        show: false,
+        show: legend,
+        position: "top",
       },
     },
   });
@@ -108,7 +109,7 @@ const Data1PJM2Resource = ({ fontSize }) => {
           options={chartData.options}
           series={chartData.series}
           type="line"
-          height={310}
+          height={height}
         />
       </div>
     </div>

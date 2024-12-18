@@ -58,8 +58,8 @@ const Data1USP = () => {
         </div>
 
         {/* Chart */}
-        <div className="md:mt-[3.9rem]">
-          <Data1UraniumSpotPrice data={spotPriceData} fontSize={12} />
+        <div className="md:mt-[3.9rem] md:px-20">
+          <Data1UraniumSpotPrice data={spotPriceData} fontSize={13} legend={true} height={350} />
         </div>
 
         {/* Detail */}

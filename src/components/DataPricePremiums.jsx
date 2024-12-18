@@ -37,12 +37,12 @@ const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
             {/* <a href="/bull-market" className="block">
               <Data1BullMarket data={bullMarketData} />
             </a> */}
-            <Data1UraniumSpotPrice data={spotPriceData} fontSize={1} />
+            <Data1UraniumSpotPrice data={spotPriceData} fontSize={10} />
             <a href="/pjm" className="block">
-              <Data1PJM2Resource fontSize={1} />
+              <Data1PJM2Resource fontSize={10} />
             </a>
             <a href="/forward-uranium" className="block">
-              <Data1ForwardUranium fontSize={1} />
+              <Data1ForwardUranium fontSize={8} />
             </a>
 
             {/* Add more chart components here as needed */}

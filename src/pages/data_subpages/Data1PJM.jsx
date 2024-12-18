@@ -55,8 +55,8 @@ const Data1PJM = () => {
           </p>
         </div>
         {/* Chart */}
-        <div className="py-16">
-          <Data1PJM2Resource data={pjmData} fontSize={12} />
+        <div className="py-16 mt=5 md:px-20">
+          <Data1PJM2Resource data={pjmData} fontSize={13} legend={true} height={380} />
         </div>
       </div>
     </>

@@ -55,8 +55,8 @@ const Data1ForwardUrnm = () => {
           </p>
         </div>
         {/* Chart */}
-        <div className="py-16">
-          <Data1ForwardUranium fontSize={12} />
+        <div className="py-16 md:px-20">
+          <Data1ForwardUranium fontSize={13} legend={true} height={360} />
         </div>
       </div>
     </>

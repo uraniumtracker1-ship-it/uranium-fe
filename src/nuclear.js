@@ -2,16 +2,16 @@ export const data = {
   page_title: "Nuclear Reactor Database Summary",
   summary_statistics: {
     operating_reactors: {
-      total: 439,
-      net_capacity: "396,312 MWe",
+      total: 440,
+      net_capacity: "397,438 MWe",
     },
     global_electricity_generation: {
       share: "9%",
       total: "2,601,617 GWh (2023)",
     },
     reactors_under_construction: {
-      total: 66,
-      net_capacity: "67,340 MWe",
+      total: 65,
+      net_capacity: "66,214 MWe",
     },
   },
   total_operable_reactor_net_capacity_top_10: [

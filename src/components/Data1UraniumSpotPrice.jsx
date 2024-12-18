@@ -165,11 +165,16 @@
 // =============================================== new works in safari =====================
 
 // --------------------------
+
 import React, { useState, useMemo } from "react";
 import Chart from "react-apexcharts";
 import { uranium_price } from "../uranium_price2";
 
-const HomeLUraniumSpotPrice = ({ fontSize = 1 }) => {
+const HomeLUraniumSpotPrice = ({
+  fontSize = 1,
+  legend = false,
+  height = 230,
+}) => {
   const [selectedRange, setSelectedRange] = useState("1y"); // Default to 1Y
 
   // Prepare chart data with explicit date parsing
@@ -229,7 +234,9 @@ const HomeLUraniumSpotPrice = ({ fontSize = 1 }) => {
       zoom: { enabled: false },
     },
     legend: {
-      show: false,
+      show: legend,
+      position: "top",
+      offsetY: 10,
     },
     grid: { borderColor: "#3333333e" },
     axisBorder: { show: true, color: "#494949a1" },
@@ -309,7 +316,7 @@ const HomeLUraniumSpotPrice = ({ fontSize = 1 }) => {
           </button>
         ))}
       </div>
-      <Chart options={options} series={series} type="line" height={230} />
+      <Chart options={options} series={series} type="line" height={height} />
     </div>
   );
 };
