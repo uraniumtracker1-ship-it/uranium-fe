@@ -40,6 +40,7 @@ import { DataProvider } from "./context/DataContext";
 import { CalendarProvider } from "./context/CalendarContext";
 import { GlossaryProvider } from "./context/GlossaryContext";
 import { NewsVideoProvider } from "./context/NewsVideoContext";
+import { SidebarLatestNewsProvider } from "./context/SidebarLatestNewsContext";
 import Data1USP from "./pages/data_subpages/Data1USP";
 import Data1BM from "./pages/data_subpages/Data1BM";
 import Data1PJM from "./pages/data_subpages/Data1PJM";
@@ -425,7 +426,11 @@ const App = () => {
               }
             />
             <Route path="/forum" element={<Forum />} />
-            <Route path="/forum/category/:id" element={<ForumCategory />} />
+            <Route path="/forum/category/:id" element={
+              <SidebarLatestNewsProvider>
+                <ForumCategory />
+              </SidebarLatestNewsProvider>
+              } />
 
             <Route
               path="/stock-details/:stockTicker/news/:slug/:newsIndex"

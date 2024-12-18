@@ -4,7 +4,8 @@ import { toast } from "react-toastify";
 import axiosInstance from "../api/axios";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import PostList from "./PostList2";
-
+import CommunitySidebarLatestNews from "./CommunitySidebarLatestNews";
+import { useSidebarLatestNews } from "../context/SidebarLatestNewsContext";
 const PostUtils = ({
   auth,
   expandedPostComments,
@@ -16,6 +17,7 @@ const PostUtils = ({
   setPosts,
 }) => {
   const axiosPrivate = useAxiosPrivate();
+  const { updateNewsData } = useSidebarLatestNews();
 
   // Content detection and rendering
   const detectAndRenderContent = (text) => {
@@ -79,6 +81,7 @@ const PostUtils = ({
         }));
 
         setPosts(postsWithImage);
+        updateNewsData(resultHT);
 
         // Optional: Log number of posts found
         console.log(`Found ${postsWithImage.length} posts for #${hashtag}`);
@@ -90,6 +93,7 @@ const PostUtils = ({
       }
 
       return (
+        <>
         <PostList
           posts={posts}
           setPosts={setPosts}
@@ -99,6 +103,10 @@ const PostUtils = ({
           openModal={openModal}
           hashtag={hashtag} // Add this line
         />
+
+        <CommunitySidebarLatestNews/>
+
+        </>
       );
     };
 
