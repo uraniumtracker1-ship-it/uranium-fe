@@ -82,10 +82,10 @@ const Data2CountryVoltage = () => {
           </p>
         </div>
         {/* chart */}
-        <div className="py-16">
+        <div className="pt-16 mt-10 md:px-20">
           <Data2ReactorCountryVoltageData
             data={reactorOperableData}
-            fontSize={12}
+            fontSize={13} legend={true} height={380}
           />
         </div>
       </div>

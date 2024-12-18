@@ -2,7 +2,11 @@ import React from "react";
 import Chart from "react-apexcharts"; // Assuming you're using react-apexcharts for charts
 import { data } from "../nuclear"; // Importing data
 
-const Data2ReactorUnderConstruction = ({ fontSize }) => {
+const Data2ReactorUnderConstruction = ({
+  fontSize,
+  legend = false,
+  height = 353,
+}) => {
   // Prepare the capacity data by stripping non-numeric characters and converting to integers
   const capacityData = data.reactors_under_construction_net_capacity_top_10.map(
     (country) => parseInt(country.capacity.replace(/[^\d]/g, ""))
@@ -29,6 +33,9 @@ const Data2ReactorUnderConstruction = ({ fontSize }) => {
       toolbar: {
         show: false,
       },
+    },
+    legend: {
+      show: legend,
     },
     plotOptions: {
       bar: {
@@ -106,7 +113,7 @@ const Data2ReactorUnderConstruction = ({ fontSize }) => {
           options={chartOptions}
           series={chartData.series}
           type="bar"
-          height={353} // Adjust height as necessary
+          height={height} // Adjust height as necessary
         />
       </div>
     </div>

@@ -45,8 +45,8 @@ const Data2ReactorUConstruction = () => {
           </p>
         </div>
         {/* Chart */}
-        <div className="py-16">
-          <Data2ReactorUnderConstruction fontSize={12} />
+        <div className="pt-16 mt-10 md:px-20">
+          <Data2ReactorUnderConstruction fontSize={13} legend={true} height={380} />
         </div>
       </div>
     </>

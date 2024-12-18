@@ -2,7 +2,9 @@ import React from "react";
 import Chart from "react-apexcharts";
 import { data } from "../nuclear";
 
-const Data2ReactorGlobalNuclearGeneration = ({ fontSize }) => {
+const Data2ReactorGlobalNuclearGeneration = ({ fontSize,
+  legend = false,
+  height = 350, }) => {
   // Prepare the generation data
   const generationData = data.global_nuclear_generation_by_year.map(
     (entry) => entry.generation
@@ -27,6 +29,9 @@ const Data2ReactorGlobalNuclearGeneration = ({ fontSize }) => {
       toolbar: {
         show: false,
       },
+    },
+    legend: {
+      show: legend,
     },
     plotOptions: {
       bar: {
@@ -104,7 +109,7 @@ const Data2ReactorGlobalNuclearGeneration = ({ fontSize }) => {
           options={chartOptions}
           series={chartData.series}
           type="bar"
-          height={350} // Adjust height as necessary
+          height={height} // Adjust height as necessary
         />
       </div>
     </div>

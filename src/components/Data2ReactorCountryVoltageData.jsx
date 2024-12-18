@@ -2,7 +2,11 @@ import React from "react";
 import Chart from "react-apexcharts";
 import { data } from "../nuclear"; // Adjust this path as necessary
 
-const Data2ReactorCountryVoltageData = ({ fontSize }) => {
+const Data2ReactorCountryVoltageData = ({
+  fontSize,
+  legend = false,
+  height = 350,
+}) => {
   // Prepare the capacity data by stripping non-numeric characters and converting to integers
   const capacityData = data.total_operable_reactor_net_capacity_top_10.map(
     (country) => parseInt(country.capacity.replace(/[^\d]/g, ""))
@@ -29,6 +33,9 @@ const Data2ReactorCountryVoltageData = ({ fontSize }) => {
       toolbar: {
         show: false,
       },
+    },
+    legend: {
+      show: legend,
     },
     plotOptions: {
       bar: {
@@ -106,7 +113,7 @@ const Data2ReactorCountryVoltageData = ({ fontSize }) => {
           options={chartOptions}
           series={chartData.series}
           type="bar"
-          height={350} // Adjust height as necessary
+          height={height} // Adjust height as necessary
         />
       </div>
     </div>
