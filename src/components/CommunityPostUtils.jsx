@@ -59,7 +59,6 @@ const PostUtils = ({
     const lines = text.split(/\r?\n/);
 
     const hashtagClick = async (hashtag) => {
-
       let resultHT = hashtag.replace("#", "");
 
       try {
@@ -100,8 +99,8 @@ const PostUtils = ({
           openModal={openModal}
           hashtag={hashtag} // Add this line
         />
-      )
-    }
+      );
+    };
 
     return {
       renderedContent: lines.map((line, lineIndex) => {
@@ -128,7 +127,7 @@ const PostUtils = ({
             return (
               <span
                 key={`${lineIndex}-${index}`}
-                className="text-red-800 font-semibold bg-red-50 text-sm cursor-pointer"
+                className="text-red-800 font-semibold bg-red-50 text-sm cursor-pointer hover:underline"
                 onClick={() => hashtagClick(part)}
               >
                 {part}

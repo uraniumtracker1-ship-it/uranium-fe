@@ -54,7 +54,7 @@ const PostList = ({
               <div className="flex justify-between items-center mb-2">
                 <h3 className="font-semibold text-base">
                   <span className=" text-purple-900 py-1">
-                    [@{post.author_name || "Anonymous"}]
+                    @{post.author_name || "Anonymous"}
                   </span>{" "}
                   — {post.post_title}
                 </h3>

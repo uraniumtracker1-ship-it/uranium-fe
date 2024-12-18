@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-// import { toast } from "react-hot-toast"; // Import toast
 import { toast } from "react-toastify";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -13,6 +12,7 @@ import ImageModal from "../components/CommunityPostImangeModal";
 import GeneralHelpers from "../utils/general-helpers";
 import CommunitySidebarLatestNews from "../components/CommunitySidebarLatestNews";
 import PostUtils from "../components/CommunityPostUtils";
+import { RiSearchLine, RiCloseLine } from "react-icons/ri";
 
 const ChatInterface = () => {
   const { id } = useParams();
@@ -21,13 +21,16 @@ const ChatInterface = () => {
 
   const [loading, setLoading] = useState(false);
   const [posts, setPosts] = useState([]);
+  const [originalPosts, setOriginalPosts] = useState([]);
   const [newPost, setNewPost] = useState("");
   const [postTitle, setPostTitle] = useState("");
   const [postImage, setPostImage] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
   const [unauthorized, setUnauthorized] = useState(false);
-
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState("");
+  const [searchResults, setSearchResults] = useState([]);
+  const [isSearchActive, setIsSearchActive] = useState(false);
 
   // Create an instance of PostUtils methods
   const { detectAndRenderContent } = PostUtils({
@@ -54,6 +57,7 @@ const ChatInterface = () => {
         };
       });
       setPosts(postsWithImage);
+      setOriginalPosts(postsWithImage);
     } catch (error) {
       console.error("Error fetching posts:", error);
       toast.error("Failed to fetch posts");
@@ -61,6 +65,62 @@ const ChatInterface = () => {
       setLoading(false);
     }
   }
+
+  const filterPosts = (query) => {
+    const cleanedQuery = query.toLowerCase().trim();
+
+    if (!cleanedQuery) {
+      setSearchResults([]);
+      setPosts(originalPosts);
+      setIsSearchActive(false);
+      return;
+    }
+
+    const filteredPosts = originalPosts.filter((post) => {
+      // Convert all searchable fields to lowercase for case-insensitive search
+      const content = post.post_content ? post.post_content.toLowerCase() : "";
+      const title = post.post_title ? post.post_title.toLowerCase() : "";
+      const hashtags = (post.hashtags || []).map((tag) => tag.toLowerCase());
+      const authorName = post.author_name ? post.author_name.toLowerCase() : "";
+
+      // Check if the query matches any of the fields
+      return (
+        content.includes(cleanedQuery) ||
+        title.includes(cleanedQuery) ||
+        hashtags.some((tag) => tag.includes(cleanedQuery)) ||
+        authorName.includes(cleanedQuery)
+      );
+    });
+
+    setSearchResults(filteredPosts);
+    setPosts(filteredPosts);
+    setIsSearchActive(true);
+  };
+
+  const handleSearchChange = (e) => {
+    const query = e.target.value;
+    setSearchQuery(query);
+    filterPosts(query);
+  };
+
+  const clearSearch = () => {
+    setSearchQuery("");
+    setSearchResults([]);
+    setPosts(originalPosts);
+    setIsSearchActive(false);
+  };
+
+  useEffect(() => {
+    const delayDebounce = setTimeout(() => {
+      if (searchQuery.trim() === "") {
+        setPosts(originalPosts);
+      } else {
+        filterPosts(searchQuery);
+      }
+    }, 300);
+
+    return () => clearTimeout(delayDebounce);
+  }, [searchQuery, originalPosts]);
 
   async function sendPost() {
     // Check if either the title or content is provided
@@ -220,40 +280,79 @@ const ChatInterface = () => {
   };
 
   return (
-    <div>
+    <div className="relative h-screen flex flex-col">
       <Navbar />
-      <div className="px-4 mt-[100px] flex flex-col lg:flex-row mb-20">
-        {/* Sidebar */}
-        <div className="lg:w-[450px] w-full overflow-y-auto h-auto lg:h-screen">
-          <CommunitySidebar
-            auth={auth}
-            navigate={navigate}
-            postTitle={postTitle}
-            setPostTitle={setPostTitle}
-            newPost={newPost}
-            setNewPost={setNewPost}
-            postImage={postImage}
-            setPostImage={setPostImage}
-            sendPost={sendPost}
-            setPosts={setPosts}
-          />
-
-          {/* Latest News Component */}
-          <div className="mt-6 px-5 bg-gray-50 p-4 hidden lg:block">
+      <div className="flex flex-1 overflow-hidden px-2 lg:px-4 mt-[80px] flex-col lg:flex-row">
+        {/* Left Sidebar - Full Height and Scrollable */}
+        <div className="lg:w-[450px] w-full h-full overflow-y-auto pr-1 lg:pr-2 order-2 lg:order-1">
+          <div className="bg-gray-50 p-4 mb-4">
+            <CommunitySidebarLatestNews />
+          </div>
+          <div className="bg-gray-50 p-4">
             <CommunitySidebarLatestNews />
           </div>
         </div>
 
-        {/* Post List */}
-        <div className="flex-1 lg:ml-6 lg:mt-0 overflow-y-auto h-auto lg:h-screen mb-5 bg-gray-50 p-5">
-          <PostList
-            posts={posts}
-            setPosts={setPosts}
-            auth={auth}
-            deletePost={deletePost}
-            likePost={likePost}
-            openModal={openModal}
-          />
+        {/* Right Side - Post List and Create Post */}
+        <div className="flex-1 lg:ml-2 h-full flex flex-col order-1 lg:order-2">
+          {/* Search Bar - Added to top of Post List */}
+          <div className="bg-gray-50 py-2 px-5 relative">
+            <div className="relative">
+              <input
+                type="text"
+                placeholder="Search posts by content, title, hashtags, or author"
+                value={searchQuery}
+                onChange={handleSearchChange}
+                className="w-full p-2 pl-10 pr-20 border rounded placeholder:text-sm"
+              />
+              <RiSearchLine className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+
+              {/* Search Results Indicator */}
+              {isSearchActive && (
+                <div className="absolute right-3 top-1/2 transform -translate-y-1/2 flex items-center space-x-2">
+                  <span className="bg-black text-white px-2 py-1 rounded text-xs">
+                    {searchResults.length} Results
+                  </span>
+                  <button
+                    onClick={clearSearch}
+                    className="bg-red-500 text-white px-2 py-1 rounded text-xs flex items-center"
+                  >
+                    <RiCloseLine className="mr-1" /> Clear
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Post List - Full Height */}
+          <div className="flex-1 overflow-y-auto bg-gray-50 p-5">
+            <PostList
+              posts={posts}
+              setPosts={setPosts}
+              auth={auth}
+              deletePost={deletePost}
+              likePost={likePost}
+              openModal={openModal}
+            />
+          </div>
+
+          {/* Create Post Section - Fixed Height */}
+          <div className="h-auto">
+            <div className="bg-white">
+              <CommunitySidebar
+                auth={auth}
+                navigate={navigate}
+                postTitle={postTitle}
+                setPostTitle={setPostTitle}
+                newPost={newPost}
+                setNewPost={setNewPost}
+                postImage={postImage}
+                setPostImage={setPostImage}
+                sendPost={sendPost}
+                setPosts={setPosts}
+              />
+            </div>
+          </div>
         </div>
       </div>
 

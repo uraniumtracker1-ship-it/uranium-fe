@@ -106,46 +106,30 @@ const CommunitySidebar = ({
   const handleSearchQueryChange = (e) => {
     setSearchQuery(e.target.value);
   };
-  return (
-    <div className="w-full md:w-[450px] bg-gray-50 p-4 space-y-6 overflow-y-auto h-auto md:h-fit">
-      {/* Hashtag Search Bar */}
-      <div className="relative">
-        <input
-          type="text"
-          placeholder="Search hashtags"
-          value={searchQuery}
-          onChange={handleSearchQueryChange}
-          className="w-full p-2 pl-10 border rounded placeholder:text-sm"
-        />
-        <RiSearchLine className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
-        {loading && (
-          <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-            <div className="loader border-2 border-gray-300 border-t-2 border-t-blue-500 rounded-full w-5 h-5 animate-spin"></div>
-          </div>
-        )}
-      </div>
 
+  return (
+    <div className="w-full p-4  bg-gray-50">
       {/* Post Creation Section */}
       {auth.user ? (
-        <div className="bg-white p-4 rounded-lg">
-          <h2 className="text-lg font-bold mb-4 flex items-center">
-            Create Post
-          </h2>
-          <input
-            type="text"
-            placeholder="Post Title"
-            value={postTitle}
-            onChange={(e) => setPostTitle(e.target.value)}
-            className="w-full p-2 mb-3 border rounded placeholder:text-sm"
-          />
-          <textarea
-            placeholder="What's on your mind?"
-            value={newPost}
-            onChange={(e) => setNewPost(e.target.value)}
-            className="w-full p-2 h-32 border rounded mb-3 placeholder:text-sm"
-          />
+        <div className="space-y-2">
           <div className="flex items-center space-x-2">
-            <label className="cursor-pointer">
+            <input
+              type="text"
+              placeholder="Post Title"
+              value={postTitle}
+              onChange={(e) => setPostTitle(e.target.value)}
+              className="flex-grow p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-green transition-all duration-300 placeholder:text-gray-500 text-sm"
+            />
+            <textarea
+              placeholder="content"
+              value={newPost}
+              onChange={(e) => setNewPost(e.target.value)}
+              className="flex-grow p-2 h-10 border border-gray-300 rounded-md resize-none focus:outline-none focus:ring-1 focus:ring-green transition-all duration-300 placeholder:text-gray-500 text-sm overflow-hidden"
+            />
+          </div>
+
+          <div className="flex items-center space-x-2">
+            <label className="cursor-pointer hover:bg-gray-100 transition-colors duration-300 p-1 rounded-md">
               <input
                 type="file"
                 className="hidden"
@@ -167,39 +151,44 @@ const CommunitySidebar = ({
                   setPostImage(file);
                 }}
               />
-              <div className="bg-gray-100 p-3 rounded">
-                <RiImageAddLine />
+              <div className="bg-gray-100 p-2 rounded-md text-gray-600 hover:text-green transition-colors">
+                <RiImageAddLine className="w-5 h-5" />
               </div>
             </label>
+
             <button
               onClick={sendPost}
-              className="flex-1 bg-green hover:bg-green2 text-white p-2 rounded flex items-center justify-center"
+              className="flex-1 bg-green hover:bg-green2 text-white p-2 rounded-md flex items-center justify-center space-x-1 text-sm "
             >
-              <RiSendPlaneFill className="mr-2" /> Post
+              <RiSendPlaneFill className="w-4 h-4" />
+              <span>Post</span>
             </button>
           </div>
+
           {postImage && (
-            <div className="mt-3 relative">
+            <div className="relative mt-2">
               <img
                 src={URL.createObjectURL(postImage)}
                 alt="Preview"
-                className="w-full h-32 object-cover rounded"
+                className="w-full h-24 object-cover rounded-md shadow-md"
               />
               <button
                 onClick={() => setPostImage(null)}
-                className="absolute top-2 right-2 bg-red-500 text-white p-1 rounded-full"
+                className="absolute top-1 right-1 bg-red-500 hover:bg-red-600 text-white p-1 rounded-full transition-colors duration-300"
               >
-                <RiCloseLine />
+                <RiCloseLine className="w-4 h-4" />
               </button>
             </div>
           )}
         </div>
       ) : (
-        <div className="text-center bg-white p-4 rounded-lg">
-          <p className="mb-4">Please log in to create a post</p>
+        <div className="text-center bg-gray-50 p-4 rounded-lg border border-gray-200">
+          <p className="mb-2 text-sm text-gray-700">
+            Please log in to create a post
+          </p>
           <button
             onClick={() => navigate("/login")}
-            className="bg-green text-white px-4 py-2 rounded"
+            className="bg-green text-white px-4 py-2 rounded-md hover:bg-green2 text-sm transition-colors duration-300"
           >
             Log In
           </button>
