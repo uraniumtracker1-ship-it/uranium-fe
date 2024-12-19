@@ -112,24 +112,27 @@ const CommunitySidebar = ({
       {/* Post Creation Section */}
       {auth.user ? (
         <div className="space-y-2">
+          {/* Combined Inputs and Buttons in One Line */}
           <div className="flex items-center space-x-2">
+            {/* Post Title */}
             <input
               type="text"
               placeholder="Post Title"
               value={postTitle}
               onChange={(e) => setPostTitle(e.target.value)}
-              className="flex-grow p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-green transition-all duration-300 placeholder:text-gray-500 text-sm"
+              className="flex-grow h-10 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-green placeholder:text-gray-500 text-sm"
             />
+
+            {/* Post Content */}
             <textarea
-              placeholder="content"
+              placeholder="Content"
               value={newPost}
               onChange={(e) => setNewPost(e.target.value)}
-              className="flex-grow p-2 h-10 border border-gray-300 rounded-md resize-none focus:outline-none focus:ring-1 focus:ring-green transition-all duration-300 placeholder:text-gray-500 text-sm overflow-hidden"
+              className="flex-grow h-10 p-2 border border-gray-300 rounded-md resize-none focus:outline-none focus:ring-1 focus:ring-green placeholder:text-gray-500 text-sm"
             />
-          </div>
 
-          <div className="flex items-center space-x-2">
-            <label className="cursor-pointer hover:bg-gray-100 transition-colors duration-300 p-1 rounded-md">
+            {/* Attach Image */}
+            <label className="cursor-pointer  transition-colors duration-300 p-1 rounded-md">
               <input
                 type="file"
                 className="hidden"
@@ -151,20 +154,22 @@ const CommunitySidebar = ({
                   setPostImage(file);
                 }}
               />
-              <div className="bg-gray-100 p-2 rounded-md text-gray-600 hover:text-green transition-colors">
-                <RiImageAddLine className="w-5 h-5" />
+              <div className="  rounded-md text-gray-600 hover:text-green transition-colors">
+                <RiImageAddLine className="w-6 h-6" />
               </div>
             </label>
 
+            {/* Post Button */}
             <button
               onClick={sendPost}
-              className="flex-1 bg-green hover:bg-green2 text-white p-2 rounded-md flex items-center justify-center space-x-1 text-sm "
+              className="bg-green hover:bg-green2 text-white p-2 rounded-sm flex items-center justify-center space-x-1 text-sm"
             >
               <RiSendPlaneFill className="w-4 h-4" />
               <span>Post</span>
             </button>
           </div>
 
+          {/* Image Preview */}
           {postImage && (
             <div className="relative mt-2">
               <img
@@ -188,7 +193,7 @@ const CommunitySidebar = ({
           </p>
           <button
             onClick={() => navigate("/login")}
-            className="bg-green text-white px-4 py-2 rounded-md hover:bg-green2 text-sm transition-colors duration-300"
+            className="bg-green text-white px-4 py-2 rounded-sm hover:bg-green2 text-sm transition-colors duration-300"
           >
             Log In
           </button>
