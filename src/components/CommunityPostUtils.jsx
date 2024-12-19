@@ -4,7 +4,8 @@ import { toast } from "react-toastify";
 import axiosInstance from "../api/axios";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import PostList from "./PostList2";
-
+import CommunitySidebarLatestNews from "./CommunitySidebarLatestNews";
+import { useSidebarLatestNews } from "../context/SidebarLatestNewsContext";
 const PostUtils = ({
   auth,
   expandedPostComments,
@@ -16,6 +17,7 @@ const PostUtils = ({
   setPosts,
 }) => {
   const axiosPrivate = useAxiosPrivate();
+  const { updateNewsData } = useSidebarLatestNews();
 
   // Content detection and rendering
   const detectAndRenderContent = (text) => {
@@ -79,6 +81,7 @@ const PostUtils = ({
         }));
 
         setPosts(postsWithImage);
+        updateNewsData(resultHT);
 
         // Optional: Log number of posts found
         console.log(`Found ${postsWithImage.length} posts for #${hashtag}`);
@@ -90,15 +93,19 @@ const PostUtils = ({
       }
 
       return (
-        <PostList
-          posts={posts}
-          setPosts={setPosts}
-          auth={auth}
-          deletePost={deletePost}
-          likePost={likePost}
-          openModal={openModal}
-          hashtag={hashtag} // Add this line
-        />
+        <>
+          <PostList
+            posts={posts}
+            setPosts={setPosts}
+            auth={auth}
+            deletePost={deletePost}
+            likePost={likePost}
+            openModal={openModal}
+            hashtag={hashtag} // Add this line
+          />
+
+          <CommunitySidebarLatestNews />
+        </>
       );
     };
 
@@ -127,7 +134,7 @@ const PostUtils = ({
             return (
               <span
                 key={`${lineIndex}-${index}`}
-                className="text-red-800 font-semibold bg-red-50 text-sm cursor-pointer hover:underline"
+                className="text-red-800 font-semibold bg-red-50 text-sm cursor-pointer hover:underline hover:bg-red-700 hover:text-white"
                 onClick={() => hashtagClick(part)}
               >
                 {part}
