@@ -18,7 +18,8 @@ const PostUtils = ({
   setPosts,
 }) => {
   const axiosPrivate = useAxiosPrivate();
-  const { updateNewsData } = useSidebarLatestNews();
+  const context = useSidebarLatestNews() || {};
+  const { updateNewsData } = context;
 
   // Content detection and rendering
   // const detectAndRenderContent = (text) => {
