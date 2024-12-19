@@ -2,8 +2,11 @@ import React from "react";
 import { data } from "../nuclear_power_generation"; // Assuming this file exports your data
 import Chart from "react-apexcharts";
 
-const Data2NuclearElectricity = ({ fontSize, legend = false,
-  height = 260,  }) => {
+const Data2NuclearElectricity = ({
+  fontSize,
+  legend = false,
+  height = 360,
+}) => {
   const categories = data.data.map((item) => item.year);
   const series = data.regions
     .map((region) => ({
@@ -111,7 +114,12 @@ const Data2NuclearElectricity = ({ fontSize, legend = false,
         </p>
       </div>
       <div className="-ml-[16px] pr-2 mt-3">
-        <Chart options={chartOptions} series={series} type="bar" height={height} />
+        <Chart
+          options={chartOptions}
+          series={series}
+          type="bar"
+          height={height}
+        />
       </div>
     </div>
   );

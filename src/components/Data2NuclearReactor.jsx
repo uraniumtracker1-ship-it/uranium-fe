@@ -29,7 +29,7 @@ const Data2NuclearReactorTable = ({ data }) => {
       </div>
 
       {/* Responsive image */}
-      <div className="mt- h-[320px] md:h-[350px] lg:h-[360px] w-full">
+      <div className="mt-10 h-[320px] w-full md:scale-110">
         <img
           className="w-full h-full object-contain"
           src={map}

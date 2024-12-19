@@ -8,16 +8,31 @@ const cx = (...classes) => classes.filter(Boolean).join(" ");
 // Define your tabs
 const tabs = [
   { id: "pricepremium", label: "Price and Premiums", category: "pricepremium" },
-  { id: "demanddatabase", label: "Demand Database", category: "demanddatabase" },
+  {
+    id: "demanddatabase",
+    label: "Demand Database",
+    category: "demanddatabase",
+  },
   { id: "supply", label: "Supply", category: "supply" },
   { id: "country", label: "Country Results", category: "country" },
   { id: "smr", label: "SMR", category: "smr" },
-  { id: "miscelaneous", label: "Uranium Trend Drivers", category: "miscelaneous" },
-  { id: "uraniumlibrary", label: "Uranium Library", category: "uraniumlibrary" },
+  { id: "reactor", label: "Reactors", category: "reactor" },
+
+  {
+    id: "miscelaneous",
+    label: "Uranium Trend Drivers",
+    category: "miscelaneous",
+  },
+  {
+    id: "uraniumlibrary",
+    label: "Uranium Library",
+    category: "uraniumlibrary",
+  },
 ];
 
 const DataNavbar = ({ onSelectCategory }) => {
-  const activeTabFromUrl = window.location.hash.replace('#', '') || 'pricepremium';
+  const activeTabFromUrl =
+    window.location.hash.replace("#", "") || "pricepremium";
   const [activeTab, setActiveTab] = useState(activeTabFromUrl);
 
   const handleTabClick = (category) => {
@@ -38,8 +53,8 @@ const DataNavbar = ({ onSelectCategory }) => {
           {tabs.map((tab) => (
             <NavigationMenuPrimitives.Item key={tab.id} className="flex">
               <Link
-                to={`#${tab.id}`}  // This updates the URL with the correct tab
-                onClick={() => handleTabClick(tab.category)}  // Update the active tab
+                to={`#${tab.id}`} // This updates the URL with the correct tab
+                onClick={() => handleTabClick(tab.category)} // Update the active tab
                 className={cx(
                   "group relative flex shrink-0 select-none items-center justify-center",
                   "px-4 py-3 cursor-pointer frank text-xs md:text-sm font-semibold",

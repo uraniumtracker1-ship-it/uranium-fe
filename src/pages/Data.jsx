@@ -15,6 +15,7 @@ import DataSMR from "../components/DataSMR";
 import DataCountry from "../components/DataCountry";
 import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 import DataUraniumLibrary from "../components/DataUraniumLibrary";
+import DataReactor from "../components/DataReactor";
 
 const Data = () => {
   const [selectedCategory, setSelectedCategory] = useState("pricepremium");
@@ -40,7 +41,7 @@ const Data = () => {
   const location = useLocation();
 
   useEffect(() => {
-    const currentTab = location.hash.replace('#', '') || 'pricepremium';
+    const currentTab = location.hash.replace("#", "") || "pricepremium";
     setSelectedCategory(currentTab);
   }, [location.hash]);
 
@@ -87,11 +88,12 @@ const Data = () => {
         {selectedCategory === "supply" && <DataSupply />}
         {selectedCategory === "country" && <DataCountry />}
         {selectedCategory === "smr" && <DataSMR />}
+        {selectedCategory === "reactor" && <DataReactor />}
         {selectedCategory === "etf" && <DataETF etfChartData={etfChartData} />}
         {selectedCategory === "miscelaneous" && (
           <DataMiscelaneous nationsCommittingData={nationsCommittingData} />
         )}
-        {selectedCategory === "uraniumlibrary" && <DataUraniumLibrary  />}
+        {selectedCategory === "uraniumlibrary" && <DataUraniumLibrary />}
       </div>
 
       <Footer />

@@ -171,7 +171,7 @@ import React from "react";
 import Chart from "react-apexcharts";
 
 const Data2AgeOfReactorsChart = ({ fontSize, legend = false,
-  height = 260,   }) => {
+  height = 340,   }) => {
   // Extracting the given data for capacity factor and reactor age
   const reactorData = [
     { age_of_reactor_years: 1, capacity_factor_percent: 78 },
