@@ -1,12 +1,9 @@
-import React from "react";
-import CitiBaseTable from "./citiBasetable";
-import Data1BullMarket from "./Data1BullMarket";
 import Data1UraniumSpotPrice from "./Data1UraniumSpotPrice";
 import Data1PJM2Resource from "./Data1PJM2Resource";
-import Data1CitiBaseTable from "./Data1CitiBaseTable";
 import Data1ForwardUranium from "./Data1ForwardUranium";
 import { HalfUraniumMarketsTable } from "./Data1UraniumMarketsTable";
 import ScrollToTopLink from "./ScrollToTopLink";
+import DataUraniumChart from "./DataUraniumChart";
 
 const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
   return (
@@ -33,7 +30,7 @@ const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
             {/* <Data1UraniumSpotPrice data={spotPriceData} /> */}
           </div>
 
-          <div className="mb-10 px-2 md:px-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+          <div className="mb-10 px-2 md:px-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 gap-y-4">
             {/* <a href="/bull-market" className="block">
               <Data1BullMarket data={bullMarketData} />
             </a> */}
@@ -44,6 +41,25 @@ const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
             <a href="/forward-uranium" className="block">
               <Data1ForwardUranium fontSize={8} />
             </a>
+
+            <div className="pl-3">
+              <div className=" mb-5">
+                <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-1">
+                  Uranium Daily Price
+                </h1>
+                <p className="mt-2 font-medium text-date text-sm">
+                  source:{" "}
+                  <a
+                    href="https://www.tradingview.com/"
+                    target="_blank"
+                    className="text-date hover:text-lime2 transition-all duration-200"
+                  >
+                    Trading View
+                  </a>
+                </p>
+              </div>
+              <DataUraniumChart />
+            </div>
 
             {/* Add more chart components here as needed */}
           </div>
