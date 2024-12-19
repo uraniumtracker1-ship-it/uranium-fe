@@ -17,6 +17,7 @@ import { RiSearchLine, RiCloseLine } from "react-icons/ri";
 import StockDetailChart2 from "../components/StockDetailChart2";
 import StockDetailsTechAnalysis from "../components/StockDetailsTechAnalysis";
 import HomeLAdUraniumTracker from "../components/HomeLAdUraniumTracker";
+import TradingViewWidget from "../components/TradingViewWidget";
 
 const ChatInterface = () => {
   const { id } = useParams();
@@ -51,55 +52,6 @@ const ChatInterface = () => {
     setCommentInputs: () => {},
     setPosts: () => {},
   });
-
-  const TradingViewWidget = ({ ticker }) => {
-    console.log(ticker);
-    const containerRef = useRef(null);
-
-    useEffect(() => {
-      const script = document.createElement("script");
-      script.type = "text/javascript";
-      script.async = true;
-      script.src =
-        "https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js";
-      script.innerHTML = JSON.stringify({
-        symbol: ticker, // Pass the ticker dynamically
-        width: "100%",
-        height: 260,
-        locale: "en",
-        colorTheme: "light",
-        isTransparent: false,
-      });
-
-      if (containerRef.current) {
-        // Clear previous widget and add the new one
-        containerRef.current.innerHTML = "";
-        containerRef.current.appendChild(script);
-      }
-
-      // Cleanup function to avoid multiple widgets
-      return () => {
-        if (containerRef.current) {
-          containerRef.current.innerHTML = "";
-        }
-      };
-    }, [ticker]);
-
-    return (
-      <div className="tradingview-widget-container" ref={containerRef}>
-        <div className="tradingview-widget-container__widget"></div>
-        <div className="tradingview-widget-copyright">
-          <a
-            href="https://www.tradingview.com/"
-            rel="noopener nofollow"
-            target="_blank"
-          >
-            <span className="blue-text">Track all markets on TradingView</span>
-          </a>
-        </div>
-      </div>
-    );
-  };
 
   useEffect(() => {
     if (contextNewsData) {
