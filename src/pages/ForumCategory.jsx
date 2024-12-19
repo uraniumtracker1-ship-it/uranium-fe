@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import Navbar from "../components/Navbar";
@@ -11,8 +11,12 @@ import CommunitySidebar from "../components/CommunitySidebar2";
 import ImageModal from "../components/CommunityPostImangeModal";
 import GeneralHelpers from "../utils/general-helpers";
 import CommunitySidebarLatestNews from "../components/CommunitySidebarLatestNews";
+import { useSidebarLatestNews } from "../context/SidebarLatestNewsContext";
 import PostUtils from "../components/CommunityPostUtils";
 import { RiSearchLine, RiCloseLine } from "react-icons/ri";
+import StockDetailChart2 from "../components/StockDetailChart2";
+import StockDetailsTechAnalysis from "../components/StockDetailsTechAnalysis";
+import HomeLAdUraniumTracker from "../components/HomeLAdUraniumTracker";
 
 const ChatInterface = () => {
   const { id } = useParams();
@@ -32,6 +36,10 @@ const ChatInterface = () => {
   const [searchResults, setSearchResults] = useState([]);
   const [isSearchActive, setIsSearchActive] = useState(false);
 
+  const { newsData: contextNewsData } = useSidebarLatestNews();
+
+  const [stockDetailsData, setStockDetailsData] = useState(null);
+
   // Create an instance of PostUtils methods
   const { detectAndRenderContent } = PostUtils({
     auth,
@@ -44,6 +52,76 @@ const ChatInterface = () => {
     setPosts: () => {},
   });
 
+  const TradingViewWidget = ({ ticker }) => {
+    console.log(ticker);
+    const containerRef = useRef(null);
+
+    useEffect(() => {
+      const script = document.createElement("script");
+      script.type = "text/javascript";
+      script.async = true;
+      script.src =
+        "https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js";
+      script.innerHTML = JSON.stringify({
+        symbol: ticker, // Pass the ticker dynamically
+        width: "100%",
+        height: 260,
+        locale: "en",
+        colorTheme: "light",
+        isTransparent: false,
+      });
+
+      if (containerRef.current) {
+        // Clear previous widget and add the new one
+        containerRef.current.innerHTML = "";
+        containerRef.current.appendChild(script);
+      }
+
+      // Cleanup function to avoid multiple widgets
+      return () => {
+        if (containerRef.current) {
+          containerRef.current.innerHTML = "";
+        }
+      };
+    }, [ticker]);
+
+    return (
+      <div className="tradingview-widget-container" ref={containerRef}>
+        <div className="tradingview-widget-container__widget"></div>
+        <div className="tradingview-widget-copyright">
+          <a
+            href="https://www.tradingview.com/"
+            rel="noopener nofollow"
+            target="_blank"
+          >
+            <span className="blue-text">Track all markets on TradingView</span>
+          </a>
+        </div>
+      </div>
+    );
+  };
+
+  useEffect(() => {
+    if (contextNewsData) {
+      fetchStockDetails(contextNewsData);
+    }
+  }, [contextNewsData]);
+
+  const fetchStockDetails = async (hashtag) => {
+    try {
+      const response = await axiosInstance.get(
+        `/api/stock-details/${hashtag}/`,
+        {
+          headers: auth.accessToken
+            ? { Authorization: `Bearer ${auth.accessToken}` }
+            : {},
+        }
+      );
+      setStockDetailsData(response.data);
+    } catch (error) {
+      console.error("Error fetching stock details:", error);
+    }
+  };
   async function fetchPosts(chatId) {
     setLoading(true);
     try {
@@ -285,12 +363,40 @@ const ChatInterface = () => {
       <div className="flex flex-1 overflow-hidden px-2 lg:px-4 mt-[80px] flex-col lg:flex-row">
         {/* Left Sidebar - Full Height and Scrollable */}
         <div className="lg:w-[450px] w-full h-full overflow-y-auto pr-1 lg:pr-2 order-2 lg:order-1">
+          {/* Display Ticker Above the News */}
+          {stockDetailsData && (
+            <div className="bg-gray-50 p-4 rounded-sm mb-4">
+              <div className="flex items-center p-2 mb-5 bg-green text-white">
+                <h1 className="text-xl font-bold">
+                  {stockDetailsData.stock_detail.stock_name}
+                </h1>
+                <span className="text-lg ">
+                  ({stockDetailsData.stock_detail.stock_ticker})
+                </span>
+              </div>
+
+              <div className="pb-8">
+                <TradingViewWidget
+                  ticker={`${stockDetailsData.stock_detail.tv_exchange}:${stockDetailsData.stock_detail.tv_ticker}`}
+                />
+              </div>
+
+              <div className="pb-8">
+                <StockDetailChart2
+                  ticker={`${stockDetailsData.stock_detail.tv_exchange}:${stockDetailsData.stock_detail.tv_ticker}`}
+                />
+              </div>
+              <div className="">
+                <StockDetailsTechAnalysis
+                  ticker={`${stockDetailsData.stock_detail.tv_exchange}:${stockDetailsData.stock_detail.tv_ticker}`}
+                />
+              </div>
+            </div>
+          )}
+
           <div className="bg-gray-50 p-4 mb-4">
             <CommunitySidebarLatestNews />
           </div>
-          {/* <div className="bg-gray-50 p-4">
-            <CommunitySidebarLatestNews />
-          </div> */}
         </div>
 
         {/* Right Side - Post List and Create Post */}

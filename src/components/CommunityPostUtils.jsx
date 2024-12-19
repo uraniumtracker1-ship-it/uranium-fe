@@ -94,18 +94,17 @@ const PostUtils = ({
 
       return (
         <>
-        <PostList
-          posts={posts}
-          setPosts={setPosts}
-          auth={auth}
-          deletePost={deletePost}
-          likePost={likePost}
-          openModal={openModal}
-          hashtag={hashtag} // Add this line
-        />
+          <PostList
+            posts={posts}
+            setPosts={setPosts}
+            auth={auth}
+            deletePost={deletePost}
+            likePost={likePost}
+            openModal={openModal}
+            hashtag={hashtag} // Add this line
+          />
 
-        <CommunitySidebarLatestNews/>
-
+          <CommunitySidebarLatestNews />
         </>
       );
     };
@@ -135,7 +134,7 @@ const PostUtils = ({
             return (
               <span
                 key={`${lineIndex}-${index}`}
-                className="text-red-800 font-semibold bg-red-50 text-sm cursor-pointer hover:underline"
+                className="text-red-800 font-semibold bg-red-50 text-sm cursor-pointer hover:underline hover:bg-red-700 hover:text-white"
                 onClick={() => hashtagClick(part)}
               >
                 {part}
