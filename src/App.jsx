@@ -430,7 +430,11 @@ const App = () => {
                 </NewsVideoProvider>
               }
             />
-            <Route path="/forum" element={<Forum />} />
+            <Route path="/forum" element={
+              <SidebarLatestNewsProvider>
+                <Forum />
+              </SidebarLatestNewsProvider>
+              } />
             <Route path="/forum/category/:id" element={
               <SidebarLatestNewsProvider>
                 <ForumCategory />

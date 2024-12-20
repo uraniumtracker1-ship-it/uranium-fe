@@ -8,7 +8,9 @@ export const SidebarLatestNewsProvider = ({ children }) => {
   const [newsData, setNewsData] = useState(null);
 
   // Function to update news data
-  const updateNewsData = (newData) => setNewsData(newData);
+  const updateNewsData = (newData) => {
+    setNewsData(newData);
+  };
 
   return (
     <SidebarLatestNewsContext.Provider value={{ newsData, updateNewsData }}>

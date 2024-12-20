@@ -52,18 +52,22 @@ const Forum = () => {
   }, [contextNewsData]);
 
   const fetchStockDetails = async (hashtag) => {
-    try {
-      const response = await axiosInstance.get(
-        `/api/stock-details/${hashtag}/`,
-        {
-          headers: auth.accessToken
-            ? { Authorization: `Bearer ${auth.accessToken}` }
-            : {},
-        }
-      );
-      setStockDetailsData(response.data);
-    } catch (error) {
-      console.error("Error fetching stock details:", error);
+    if ((Array.isArray(hashtag) && hashtag.length === 0) || (!hashtag || (typeof hashtag === 'object' && Object.keys(hashtag).length === 0))) {
+      console.log("hashtag is empty");
+    } else {
+      try {
+        const response = await axiosInstance.get(
+          `/api/stock-details/${hashtag}/`,
+          {
+            headers: auth.accessToken
+              ? { Authorization: `Bearer ${auth.accessToken}` }
+              : {},
+          }
+        );
+        setStockDetailsData(response.data);
+      } catch (error) {
+        console.error("Error fetching stock details:", error);
+      }
     }
   };
 
@@ -290,7 +294,7 @@ const Forum = () => {
           isSearchActive={isSearchActive}
           searchResults={searchResults}
           clearSearch={clearSearch}
-          posts={posts}
+          posts={posts.length > 0 ? posts : originalPosts}
           setPosts={setPosts}
           auth={auth}
           deletePost={deletePost}
