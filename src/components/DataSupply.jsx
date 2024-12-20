@@ -49,11 +49,7 @@ const DataSupply = () => {
             <Data5SupplySecondQuarter fontSize={1} />
           </a>
 
-          <a
-            href="https://datawrapper.dwcdn.net/Evbfc/1/"
-            target="_blank"
-            // href="/supply-availability-map"
-          >
+          <a href="/supply-availability-map">
             <Data5SupplyAvailabilityMap />
           </a>
         </div>

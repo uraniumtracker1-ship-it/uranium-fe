@@ -46,9 +46,7 @@ const Data2ODFProjectedElectricity = () => {
 
       <UraniumLiveSpotPrice />
 
-      <div className="py-10 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
-       
-
+      <div className="py-10 px-1 md:px-20 lg:px-40 md:pb-28 md:pt-7 grid gap-y-8">
         {/* detail */}
         <div className="mt-0">
           <h1 className="text-2xl font-bold text-green mb-5">
@@ -56,36 +54,21 @@ const Data2ODFProjectedElectricity = () => {
           </h1>
 
           <p className="text-lightgray font-normal">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nisi
-            aspernatur, et, est magnam nemo animi debitis voluptatum consequatur
-            exercitationem, atque provident accusantium saepe cum? Adipisci
-            veritatis explicabo odit earum itaque? Lorem ipsum dolor sit, amet
-            consectetur adipisicing elit. Exercitationem consectetur aperiam
-            quam sunt odio culpa quos error accusantium facere quidem dolores
-            beatae ea tenetur est tempora, ipsum facilis eos molestiae? Lorem
-            ipsum dolor sit amet consectetur adipisicing elit. Doloribus
-            consequatur dolor excepturi non deserunt. Impedit debitis, harum
-            quia asperiores non pariatur expedita rerum soluta ipsam voluptatem
-            exercitationem voluptate, vel accusantium? Lorem ipsum dolor sit
-            amet
-          </p>
-
-          <br />
-
-          <p className="text-lightgray font-normal">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nisi
-            aspernatur, et, est magnam nemo animi debitis voluptatum consequatur
-            exercitationem, atque provident accusantium saepe cum? Adipisci
-            veritatis explicabo odit earum itaque? Lorem ipsum dolor sit, amet
-            consectetur adipisicing elit. Exercitationem consectetur aperiam
-            quam sunt odio culpa quos error accusantium facere quidem dolores
-            beatae ea tenetur est tempora, ipsum facilis eos molestiae? Lorem
-            ipsum dolor sit amet consectetur adipisicing elit.
+            Global electricity demand is on the rise, with the U.S. Energy
+            Information Administration (EIA) forecasting record-breaking
+            consumption this year and beyond. Demand for power in 2024 is
+            expected to reach an unprecedented 4.086 trillion kWh, with
+            projections for 2025 climbing even higher to 4.165 trillion kWh.
+            This surge in electricity consumption underscores the growing need
+            for reliable energy sources, with nuclear power playing a critical
+            role in meeting these demands while supporting decarbonization
+            goals. The chart reflects these trends, highlighting the increasing
+            pressure on energy infrastructure worldwide.
           </p>
         </div>
 
-         {/* chart */}
-         <div className="mt-14">
+        {/* chart */}
+        <div className="mt-14">
           <Data2ODFElectricityDemand data={electricityDemandData} />
         </div>
       </div>

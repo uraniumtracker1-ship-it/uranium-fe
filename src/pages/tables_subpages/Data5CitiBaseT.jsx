@@ -13,7 +13,22 @@ const Data3NuclearGenByCountryT = () => {
         title="Uranium Supply/Demand Model by Citibank"
       />
       <div className="py-28 px-2 md:px-16">
-        <CitiBaseTable showFullTable={true} />
+        <div className=" mt-10">
+          <div className="mb-10">
+            <h1 className="text-2xl font-bold text-green mb-5">
+              Uranium Supply/Demand Model by Citibank
+            </h1>
+
+            <p className="text-lightgray font-normal">
+              This chart presents Citibank's Uranium Supply/Demand Model,
+              providing insights into the balance between global uranium
+              production and consumption trends.
+            </p>
+          </div>
+        </div>
+        <div className="">
+          <CitiBaseTable showFullTable={true} />
+        </div>
       </div>
       <Footer />
     </div>

@@ -13,39 +13,18 @@ const Data2ReactorUConstruction = () => {
       <UraniumLiveSpotPrice />
       <div className="py-10 px-4 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
         {/* Detail */}
-        <div className="space-y-6">
+        <div className="md:px-20">
           <h1 className="text-2xl font-bold text-green mb-5">
             Reactors Under Construction
           </h1>
 
           <p className="text-lightgray font-normal">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nisi
-            aspernatur, et, est magnam nemo animi debitis voluptatum consequatur
-            exercitationem, atque provident accusantium saepe cum? Adipisci
-            veritatis explicabo odit earum itaque? Lorem ipsum dolor sit, amet
-            consectetur adipisicing elit. Exercitationem consectetur aperiam
-            quam sunt odio culpa quos error accusantium facere quidem dolores
-            beatae ea tenetur est tempora, ipsum facilis eos molestiae? Lorem
-            ipsum dolor sit amet consectetur adipisicing elit. Doloribus
-            consequatur dolor excepturi non deserunt. Impedit debitis, harum
-            quia asperiores non pariatur expedita rerum soluta ipsam voluptatem
-            exercitationem voluptate, vel accusantium? Lorem ipsum dolor sit
-            amet.
+          This chart highlights nuclear reactors currently under construction around the world, offering a glimpse into the future expansion of nuclear energy. The data underscores the growing commitment of various nations to nuclear power as a reliable and sustainable energy source. It provides insights into global trends, showcasing where the next generation of nuclear reactors will come online to meet increasing energy demands and climate goals.
           </p>
 
-          <p className="text-lightgray font-normal">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nisi
-            aspernatur, et, est magnam nemo animi debitis voluptatum consequatur
-            exercitationem, atque provident accusantium saepe cum? Adipisci
-            veritatis explicabo odit earum itaque? Lorem ipsum dolor sit, amet
-            consectetur adipisicing elit. Exercitationem consectetur aperiam
-            quam sunt odio culpa quos error accusantium facere quidem dolores
-            beatae ea tenetur est tempora, ipsum facilis eos molestiae? Lorem
-            ipsum dolor sit amet consectetur adipisicing elit.
-          </p>
         </div>
         {/* Chart */}
-        <div className="pt-16 mt-10 md:px-20">
+        <div className=" mt-5 md:px-20">
           <Data2ReactorUnderConstruction fontSize={13} legend={true} height={380} />
         </div>
       </div>

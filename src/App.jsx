@@ -91,6 +91,7 @@ import UraniumMarketsTableT from "./pages/tables_subpages/UraniumMarketsTableT";
 import DataCountrySubpage from "./pages/data_subpages/DataCountrySubpage";
 import Enine from "./pages/essential_subpages/Enine";
 import Data5SupplyAvlMap from "./pages/data_subpages/Data5SupplyAvlMap";
+import Data2AiDataCenter from "./pages/data_subpages/Data2AiDataCenter";
 
 const App = () => {
   useEffect(() => {
@@ -271,6 +272,10 @@ const App = () => {
             <Route
               path="/supply-availability-map"
               element={<Data5SupplyAvlMap />}
+            />
+             <Route
+              path="/ai-datacenter-demand"
+              element={<Data2AiDataCenter />}
             />
 
             <Route

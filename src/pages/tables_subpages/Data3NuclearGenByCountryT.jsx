@@ -13,7 +13,27 @@ const Data3NuclearGenByCountryT = () => {
         title="Nuclear Generation By Country"
       />
       <div className="py-16 mt-5 px-2 md:px-20">
-        <Data5SupplyNuclearGenerationCountry showFullTable={true} />
+        <div className=" mt-10">
+          <div className="mb-10">
+            <h1 className="text-2xl font-bold text-green mb-5">
+              Nuclear Generation by Country
+            </h1>
+
+            <p className="text-lightgray font-normal">
+              This chart highlights the contribution of nuclear energy to
+              electricity generation across various countries. It showcases the
+              global diversity in nuclear power adoption, with nations like
+              France leading in the percentage of electricity generated from
+              nuclear (approximately 70%), while others such as the United
+              States dominate in total nuclear output. The data reflects each
+              country's energy strategy, balancing nuclear with other energy
+              sources to meet growing demand and climate goals.
+            </p>
+          </div>
+        </div>
+        <div className="">
+          <Data5SupplyNuclearGenerationCountry showFullTable={true} />
+        </div>
       </div>
       <Footer />
     </div>

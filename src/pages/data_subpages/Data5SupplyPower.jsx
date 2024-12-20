@@ -13,40 +13,28 @@ const Data5SupplyPower = () => {
       <UraniumLiveSpotPrice />
       <div className="py-10 px-4 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
         {/* Detail */}
-        <div className="space-y-6">
+        <div className="md:px-20">
           <h1 className="text-2xl font-bold text-green mb-5">
             ⁠Sources of Uranium for US Nuclear PP
           </h1>
 
           <p className="text-lightgray font-normal">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nisi
-            aspernatur, et, est magnam nemo animi debitis voluptatum consequatur
-            exercitationem, atque provident accusantium saepe cum? Adipisci
-            veritatis explicabo odit earum itaque? Lorem ipsum dolor sit, amet
-            consectetur adipisicing elit. Exercitationem consectetur aperiam
-            quam sunt odio culpa quos error accusantium facere quidem dolores
-            beatae ea tenetur est tempora, ipsum facilis eos molestiae? Lorem
-            ipsum dolor sit amet consectetur adipisicing elit. Doloribus
-            consequatur dolor excepturi non deserunt. Impedit debitis, harum
-            quia asperiores non pariatur expedita rerum soluta ipsam voluptatem
-            exercitationem voluptate, vel accusantium? Lorem ipsum dolor sit
-            amet.
-          </p>
-
-          <p className="text-lightgray font-normal">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nisi
-            aspernatur, et, est magnam nemo animi debitis voluptatum consequatur
-            exercitationem, atque provident accusantium saepe cum? Adipisci
-            veritatis explicabo odit earum itaque? Lorem ipsum dolor sit, amet
-            consectetur adipisicing elit. Exercitationem consectetur aperiam
-            quam sunt odio culpa quos error accusantium facere quidem dolores
-            beatae ea tenetur est tempora, ipsum facilis eos molestiae? Lorem
-            ipsum dolor sit amet consectetur adipisicing elit.
+            The United States sources uranium for its nuclear power plants from
+            both domestic production and imports, with the majority coming from
+            international suppliers. Key sources include countries such as
+            Canada, Kazakhstan, and Australia, which are known for their
+            abundant uranium reserves and well-established mining operations.
+            While the U.S. has significant uranium resources, domestic
+            production has declined, leading to a greater reliance on imports to
+            meet the needs of its nuclear energy sector. The chart below
+            highlights the distribution of uranium sources, reflecting the
+            global nature of the supply chain that supports U.S. nuclear power
+            generation.
           </p>
         </div>
         {/* Chart */}
-        <div className="pt-16 mt-10 md:px-28">
-          <Data5SupplyPowerplant  fontSize={13} legend={true} height={450} />
+        <div className="mt-12 md:px-24">
+          <Data5SupplyPowerplant fontSize={13} legend={true} height={450} />
         </div>
       </div>
     </>

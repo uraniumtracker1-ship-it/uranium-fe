@@ -12,6 +12,7 @@ const UraniumMarketsTableT = () => {
         tabhref="/data#pricepremium"
         title="Uranium Markets Table"
       />
+
       <div className="py-10  px-2 md:px-16">
         <FullUraniumMarketsTable />
       </div>

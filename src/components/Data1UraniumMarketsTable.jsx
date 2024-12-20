@@ -223,6 +223,11 @@ export const FullUraniumMarketsTable = () => {
           >
             Uranium Markets LLC
           </a>
+          <p className="text-lightgray font-normal mt-5 text-[15px]">
+            This table showcases the uranium market forward curve, detailing
+            expected prices at future intervals based on current market
+            conditions.
+          </p>
         </p>
 
         <div className="overflow-x-auto bg-white border border-date/20 p-2 md:p-6 rounded-lg w-full mt-6">

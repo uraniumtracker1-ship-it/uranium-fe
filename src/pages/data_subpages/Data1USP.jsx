@@ -26,40 +26,32 @@ const Data1USP = () => {
       />
 
       <div className="py-16 px-4 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
-        <div className="pt-10 md:pt-20">
+        <div className="pt-10 md:pt-20 md:px-20">
           <h1 className="text-2xl font-bold text-green mb-5">
             U3O8 3-Year Spot Price Overview
           </h1>
 
           <p className="text-lightgray font-normal mt-5">
-            From March 17, 2021, to July 30, 2024, uranium spot prices have
-            exhibited a strong upward trend, with notable fluctuations. Starting
-            around $30 in early 2021, prices climbed due to increasing demand,
-            supply constraints, and renewed interest in nuclear energy. By the
-            end of 2021, prices had risen to approximately $50.
-          </p>
-          <br />
-          <p className="text-lightgray font-normal">
-            In 2022, uranium prices continued to fluctuate, peaking around $70
-            before settling at $60 by year-end. This volatility was influenced
-            by geopolitical tensions and shifts in energy markets. The trend of
-            rising prices persisted into 2023, with prices reaching a record
-            high of $105 in November, driven by heightened demand, supply
-            shortages, and favorable nuclear energy policies. However, in 2024,
-            prices saw a correction, starting at $90 and ending at $75, as
-            supply and demand began to rebalance.
-          </p>
-          <br />
-          <p className="text-lightgray font-normal">
-            Overall, from early 2021 to late 2023, uranium prices experienced a
-            significant range from $30 to $105, illustrating the impact of
-            global energy transitions and geopolitical events on the market.
+            The uranium spot price has experienced significant movement over the
+            past year, reflecting growing interest in nuclear energy as a
+            reliable and clean power source. After reaching a multi-year high in
+            February 2024, driven by supply constraints and increasing demand,
+            prices have shown fluctuations influenced by geopolitical events and
+            evolving energy policies. Despite these variations, the long-term
+            outlook for uranium remains strong, with many countries reinvesting
+            in nuclear energy to meet their climate goals and ensure energy
+            security.
           </p>
         </div>
 
         {/* Chart */}
         <div className="md:mt-[3.9rem] md:px-20">
-          <Data1UraniumSpotPrice data={spotPriceData} fontSize={13} legend={true} height={350} />
+          <Data1UraniumSpotPrice
+            data={spotPriceData}
+            fontSize={13}
+            legend={true}
+            height={350}
+          />
         </div>
 
         {/* Detail */}

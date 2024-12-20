@@ -13,7 +13,22 @@ const Data2ReactorTopGenerationT = () => {
         title="Top Reactor Generation"
       />
       <div className="py-32 mt-5 px-2 md:px-16">
-        <Data2ReactorTopGeneration showFullTable={true} />
+        <div className="">
+          <div className="mb-10">
+            <h1 className="text-2xl font-bold text-green mb-5">
+              Top Reactor Generation
+            </h1>
+
+            <p className="text-lightgray font-normal">
+              This chart showcases the top nuclear reactors by generation,
+              highlighting their significant contributions to global electricity
+              production through consistent and efficient operation.
+            </p>
+          </div>
+        </div>
+        <div className="">
+          <Data2ReactorTopGeneration showFullTable={true} />
+        </div>
       </div>
       <Footer />
     </div>

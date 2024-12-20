@@ -14,7 +14,22 @@ const Data2ReactorRecentConstructionStartsT = () => {
         title="Recent Construction Starts"
       />
       <div className="py-32 mt-5 px-2 md:px-16">
-        <Data2ReactorMostRecentConstructionStarts showFullTable={true} />
+        <div className="">
+          <div className="mb-10">
+            <h1 className="text-2xl font-bold text-green mb-5">
+              Recent Construction Starts
+            </h1>
+
+            <p className="text-lightgray font-normal">
+              As of December 2024, several countries have initiated construction
+              on new nuclear power plants, reflecting a global commitment to
+              expanding nuclear energy capacity.
+            </p>
+          </div>
+        </div>
+        <div className="">
+          <Data2ReactorMostRecentConstructionStarts showFullTable={true} />
+        </div>
       </div>
       <Footer />
     </div>
