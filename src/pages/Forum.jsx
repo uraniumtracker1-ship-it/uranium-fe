@@ -176,7 +176,9 @@ const Forum = () => {
           : null,
       };
 
-      setPosts((prev) => [newPostWithImage, ...prev]);
+      const updatedResult = [newPostWithImage, ...originalPosts];
+      setOriginalPosts(updatedResult);
+      setPosts(updatedResult);
       setPostTitle("");
       setNewPost("");
       setPostImage(null);
