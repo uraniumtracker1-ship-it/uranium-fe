@@ -57,7 +57,7 @@ const Forum = () => {
     } else {
       try {
         const response = await axiosInstance.get(
-          `/api/stock-details/${hashtag}/`,
+          `/api/stock-details/${hashtag.toUpperCase()}/`,
           {
             headers: auth.accessToken
               ? { Authorization: `Bearer ${auth.accessToken}` }
@@ -67,6 +67,7 @@ const Forum = () => {
         setStockDetailsData(response.data);
       } catch (error) {
         console.error("Error fetching stock details:", error);
+        setStockDetailsData([])
       }
     }
   };

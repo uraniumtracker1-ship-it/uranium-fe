@@ -9,31 +9,31 @@ const CommunityChatInterfaceLeftSide = ({ stockDetailsData }) => {
   return (
     <div className="lg:w-[450px] w-full h-full overflow-y-auto pr-1 lg:pr-2 order-2 lg:order-1">
       {/* Display Ticker Above the News */}
-      {stockDetailsData && (
+      {(stockDetailsData && stockDetailsData.stock_detail) && (
         <div className="bg-gray-50 p-4 rounded-sm mb-4">
           <div className="flex items-center p-2 mb-5 bg-green text-white">
             <h1 className="text-xl font-bold">
-              {stockDetailsData.stock_detail.stock_name}
+              {stockDetailsData?.stock_detail?.stock_name}
             </h1>
             <span className="text-lg ">
-              ({stockDetailsData.stock_detail.stock_ticker})
+              ({stockDetailsData?.stock_detail?.stock_ticker})
             </span>
           </div>
 
           <div className="pb-8">
             <TradingViewWidget
-              ticker={`${stockDetailsData.stock_detail.tv_exchange}:${stockDetailsData.stock_detail.tv_ticker}`}
+              ticker={`${stockDetailsData?.stock_detail?.tv_exchange}:${stockDetailsData?.stock_detail?.tv_ticker}`}
             />
           </div>
 
           <div className="pb-8">
             <StockDetailChart2
-              ticker={`${stockDetailsData.stock_detail.tv_exchange}:${stockDetailsData.stock_detail.tv_ticker}`}
+              ticker={`${stockDetailsData?.stock_detail?.tv_exchange}:${stockDetailsData?.stock_detail?.tv_ticker}`}
             />
           </div>
           <div className="">
             <StockDetailsTechAnalysis
-              ticker={`${stockDetailsData.stock_detail.tv_exchange}:${stockDetailsData.stock_detail.tv_ticker}`}
+              ticker={`${stockDetailsData?.stock_detail?.tv_exchange}:${stockDetailsData?.stock_detail?.tv_ticker}`}
             />
           </div>
         </div>
