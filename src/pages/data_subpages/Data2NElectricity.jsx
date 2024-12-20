@@ -24,8 +24,6 @@ const Data2NElectricity = () => {
       <UraniumLiveSpotPrice />
 
       <div className='" px-1 md:px-20 md:pb-28 grid gap-y-8'>
-       
-
         {/* detail  */}
         <div className="mt-5">
           <h1 className="text-2xl font-bold text-green mb-5">
@@ -33,37 +31,22 @@ const Data2NElectricity = () => {
           </h1>
 
           <p className="text-lightgray font-normal">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nisi
-            aspernatur, et, est magnam nemo animi debitis voluptatum consequatur
-            exercitationem, atque provident accusantium saepe cum? Adipisci
-            veritatis explicabo odit earum itaque? Lorem ipsum dolor sit, amet
-            consectetur adipisicing elit. Exercitationem consectetur aperiam
-            quam sunt odio culpa quos error accusantium facere quidem dolores
-            beatae ea tenetur est tempora, ipsum facilis eos molestiae? Lorem
-            ipsum dolor sit amet consectetur adipisicing elit. Doloribus
-            consequatur dolor excepturi non deserunt. Impedit debitis, harum
-            quia asperiores non pariatur expedita rerum soluta ipsam voluptatem
-            exercitationem voluptate, vel accusantium? Lorem ipsum dolor sit
-            amet
-          </p>
-
-          <br />
-
-          <p className="text-lightgray font-normal">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nisi
-            aspernatur, et, est magnam nemo animi debitis voluptatum consequatur
-            exercitationem, atque provident accusantium saepe cum? Adipisci
-            veritatis explicabo odit earum itaque? Lorem ipsum dolor sit, amet
-            consectetur adipisicing elit. Exercitationem consectetur aperiam
-            quam sunt odio culpa quos error accusantium facere quidem dolores
-            beatae ea tenetur est tempora, ipsum facilis eos molestiae? Lorem
-            ipsum dolor sit amet consectetur adipisicing elit.
+            Nuclear power generation has seen remarkable growth across various
+            regions since the 1970s. Initially dominated by West & Central
+            Europe and North America, nuclear energy steadily expanded into East
+            Europe, Russia, and Asia. By the late 20th century, significant
+            contributions emerged from South America, reflecting a global shift
+            toward nuclear as a reliable energy source. While growth rates
+            varied, regions like Asia showcased consistent increases, driven by
+            technological advancements and rising energy demands. This trend
+            underscores the importance of nuclear energy in meeting global
+            electricity needs sustainably.
           </p>
         </div>
 
-         {/* chart  */}
-         <div className="mt-10 ">
-          <Data2NuclearElectricity fontSize={13} legend={true} height={450}/>
+        {/* chart  */}
+        <div className="mt-10 ">
+          <Data2NuclearElectricity fontSize={13} legend={true} height={450} />
         </div>
       </div>
     </>
