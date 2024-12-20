@@ -128,6 +128,7 @@ const Forum = () => {
     const query = e.target.value;
     setSearchQuery(query);
     filterPosts(query);
+    fetchStockDetails(query);
   };
 
   const clearSearch = () => {
