@@ -67,7 +67,7 @@ const Data3DrivingForcesClean = () => {
   const chartSeries = [
     {
       name: "CO2 Emissions (gCO2/kWh)",
-      data: [0, 4, 5, 34, 154, 490, 720, 820],
+      data: [6,11, 53, 24, 78, 440, 720, 970],
     },
   ];
 
