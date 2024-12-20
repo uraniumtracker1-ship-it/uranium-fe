@@ -13,8 +13,8 @@ class GeneralHelpers {
     return `https://cdn.pixabay.com/photo/2017/11/10/05/48/user-2935527_640.png`;
   }
 
-  static getPostPlaceHolderUrl(){
-    return "https://eldermoraes.com/wp-content/uploads/2023/05/placeholder.png"
+  static getPostPlaceHolderUrl() {
+    return "https://eldermoraes.com/wp-content/uploads/2023/05/placeholder.png";
   }
 
   static getTimeAgo(date) {

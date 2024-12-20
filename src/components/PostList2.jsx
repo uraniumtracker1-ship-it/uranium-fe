@@ -56,7 +56,7 @@ const PostList = ({
                   <span className=" text-purple-900 py-1">
                     @{post.author_name || "Anonymous"}
                   </span>{" "}
-                  — {post.post_title}
+                  {post.post_title}
                 </h3>
 
                 {/* Delete Post Button */}

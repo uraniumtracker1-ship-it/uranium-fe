@@ -6,7 +6,7 @@ import Loader from "../components/Loader";
 import axiosInstance from "../api/axios";
 import ImageModal from "../components/CommunityPostImangeModal";
 import CommunityChatInterfaceLeftSide from "../components/CommunityChatInterfaceLeftSide";
-import CommunityChatInterfaceRightSide from "../components/CommunityChatInterfaceRightSide"
+import CommunityChatInterfaceRightSide from "../components/CommunityChatInterfaceRightSide";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
@@ -15,11 +15,9 @@ import PostUtils from "../components/CommunityPostUtils";
 import axios from "axios";
 
 const Forum = () => {
-
   const navigate = useNavigate();
   const { auth, logout } = useAuth();
   const { newsData: contextNewsData = [] } = useSidebarLatestNews() || {};
-  
 
   const [loading, setLoading] = useState(false);
   const [posts, setPosts] = useState([]);
@@ -52,7 +50,11 @@ const Forum = () => {
   }, [contextNewsData]);
 
   const fetchStockDetails = async (hashtag) => {
-    if ((Array.isArray(hashtag) && hashtag.length === 0) || (!hashtag || (typeof hashtag === 'object' && Object.keys(hashtag).length === 0))) {
+    if (
+      (Array.isArray(hashtag) && hashtag.length === 0) ||
+      !hashtag ||
+      (typeof hashtag === "object" && Object.keys(hashtag).length === 0)
+    ) {
       console.log("hashtag is empty");
     } else {
       try {
@@ -67,7 +69,7 @@ const Forum = () => {
         setStockDetailsData(response.data);
       } catch (error) {
         console.error("Error fetching stock details:", error);
-        setStockDetailsData([])
+        setStockDetailsData([]);
       }
     }
   };
@@ -79,7 +81,7 @@ const Forum = () => {
         "https://web-production-d96b.up.railway.app/api/forum/posts/"
       );
 
-      console.log("respopnse ------- ",response)
+      console.log("respopnse ------- ", response);
       const postsWithImage = response.data.reverse().map((post) => ({
         ...post,
         post_image: post.post_image
@@ -140,7 +142,7 @@ const Forum = () => {
   };
 
   const sendPost = async () => {
-    if (!postTitle.trim() || !newPost.trim()) {
+    if (!postTitle.trim() && !newPost.trim()) {
       toast.error("Please enter a title and content for your post");
       return;
     }
@@ -259,7 +261,7 @@ const Forum = () => {
   };
 
   useEffect(() => {
-      fetchPosts();
+    fetchPosts();
   }, []);
 
   useEffect(() => {
@@ -285,7 +287,6 @@ const Forum = () => {
   };
 
   if (loading) return <Loader />;
-  
 
   return (
     <div className="relative h-screen flex flex-col">
