@@ -31,7 +31,7 @@ function TradingViewWidget({ ticker }) {
       calendar: false,
       hide_volume: true,
       support_host: "https://www.tradingview.com",
-      height: 480,
+      height: 200,
       width: "100%",
     });
 
@@ -63,9 +63,9 @@ function TradingViewWidget({ ticker }) {
       ref={container}
       className="tradingview-widget-container"
       style={{
-        height: "480px",
+        height: "300px",
         width: "100%",
-        minHeight: "400px",
+        minHeight: "300px",
       }}
     />
   );
