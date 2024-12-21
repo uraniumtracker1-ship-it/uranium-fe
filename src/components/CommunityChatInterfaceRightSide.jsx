@@ -26,9 +26,9 @@ const CoomunityChatInterfaceRightSide = ({
   sendPost,
 }) => {
   return (
-    <div className="flex-1 lg:ml-2 h-full flex flex-col order-1 lg:order-2 bg-gray-50">
+    <div className="flex-1 lg:ml-2 h-full flex flex-col order-1 lg:order-2">
       {/* Search Bar */}
-      <div className=" py-2 pt-3 px-5 relative bg-gray-50 z-[1000]">
+      <div className=" py-3 px-5 relative bg-gray-50">
         <div className="relative">
           <input
             type="text"
@@ -57,7 +57,7 @@ const CoomunityChatInterfaceRightSide = ({
       </div>
 
       {/* Post List */}
-      <div className="flex-1 overflow-y-auto p-5 -mt-4">
+      <div className="flex-1 overflow-y-auto p-5 bg-gray-50">
         <PostList
           posts={posts}
           setPosts={setPosts}
