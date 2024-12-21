@@ -314,7 +314,7 @@ const CommunitySidebar = ({
   };
 
   return (
-    <div className="w-full p-4 bg-gray-50">
+    <div className="w-full p-4 bg-gray-100">
       {/* Post Creation Section */}
       {auth.user ? (
         <div className="space-y-2">
@@ -325,7 +325,7 @@ const CommunitySidebar = ({
               placeholder="What's on your mind?"
               value={newPost}
               onChange={(e) => setNewPost(e.target.value)}
-              className="flex-grow h-10 p-2 bg-  rounded-md placeholder:text-sm placeholder:text-gray-300 focus:outline-gray-100 resize-none  text-sm"
+              className="flex-grow h-10 p-2 bg-  rounded-md placeholder:text-sm placeholder:text-black1/50 focus:outline-gray-100 resize-none  text-sm"
             />
 
             {/* Attach Image */}
