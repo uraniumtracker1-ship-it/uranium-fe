@@ -103,7 +103,7 @@ const Forum = () => {
     setLoading(true);
     try {
       const response = await axios.get(
-        "http://web-production-d96b.up.railway.app/api/forum/posts/"
+        "https://web-production-d96b.up.railway.app/api/forum/posts/"
       );
 
       console.log("response ------- ", response);
