@@ -5,7 +5,9 @@ import {
   RiThumbUpFill,
   RiSendPlaneLine,
 } from "react-icons/ri";
+import { BiSolidSend } from "react-icons/bi";
 import { BiSolidCommentDetail } from "react-icons/bi";
+import { FaComment } from "react-icons/fa";
 import PostUtils from "../components/CommunityPostUtils";
 import { toast } from "react-toastify";
 import GeneralHelpers from "../utils/general-helpers";
@@ -45,15 +47,18 @@ const PostList = ({
   );
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {sortedPosts.length > 0 ? (
         sortedPosts.map((post) => {
           return (
-            <div key={post.id} className="bg-white p-4 rounded-lg relative">
+            <div
+              key={post.id}
+              className="bg-white p-5 rounded-lg relative"
+            >
               {/* Post Header */}
               <div className="flex justify-between items-center mb-2">
                 <h3 className="font-semibold text-base">
-                  <span className=" text-purple-900 py-1">
+                  <span className=" text-blue-500 py-1">
                     @{post.author_name || "Anonymous"}
                   </span>{" "}
                   {post.post_title}
@@ -63,7 +68,7 @@ const PostList = ({
                 {auth.user?.name === post.author_name && (
                   <button
                     onClick={() => deletePost(post.id)}
-                    className="text-red-500 hover:text-red-700"
+                    className="text-red-400 hover:text-red-600"
                   >
                     <RiDeleteBin6Fill size={16} />
                   </button>
@@ -80,13 +85,13 @@ const PostList = ({
                 <img
                   src={post.post_image}
                   alt="Post"
-                  className="w-40 h-40 object-cover rounded-lg mb-3 cursor-pointer"
+                  className="w-auto h-40 object-cover rounded-lg mb-3 cursor-pointer"
                   onClick={() => openModal(post.post_image)}
                 />
               )}
 
               {/* Post Actions */}
-              <div className="flex justify-between items-center mt-5 text-gray-600">
+              <div className="flex justify-between items-center mt-5 text-black1/30">
                 <div className="flex items-center space-x-3">
                   {/* Like Button */}
                   <button
@@ -100,7 +105,7 @@ const PostList = ({
                     className="flex items-center text-sm hover:text-green-500"
                   >
                     <RiThumbUpFill className="mr-1 text-sm" />
-                    {post.likes_count} Likes
+                    {post.likes_count}
                   </button>
 
                   {/* Comment Button */}
@@ -114,21 +119,21 @@ const PostList = ({
                     }}
                     className="flex items-center text-sm hover:text-green-500"
                   >
-                    <BiSolidCommentDetail className="mr-1 text-sm" />
-                    {post.comment_count} Comments
+                    <FaComment className="mr-1 text-sm" />
+                    {post.comment_count}
                   </button>
                 </div>
 
                 {/* Time Display */}
-                <div className="text-xs text-gray-500">
+                <div className="text-xs text-gray-300 text-thin">
                   {formatTimeAgo(post.created_at)}
                 </div>
               </div>
 
               {/* Comments Section */}
               {expandedPostComments[post.id] && (
-                <div className="mt-4 border-t pt-3">
-                  <div className="flex mb-3">
+                <div className="mt-4 border- pt-1">
+                  <div className="flex items-end mb-3">
                     <input
                       type="text"
                       placeholder="Write a comment..."
@@ -139,13 +144,13 @@ const PostList = ({
                           [post.id]: e.target.value,
                         }))
                       }
-                      className="flex-grow p-2 border rounded focus:outline-none mr-2"
+                      className="flex-grow p-1 pb-2 border-b rounded focus:outline-none mr-2 placeholder:text-sm placeholder:text-gray-300"
                     />
                     <button
                       onClick={() => addComment(post.id)}
-                      className="bg-green text-white px-3 rounded"
+                      className="bg-lime2 text-white px-2 rounded h-7"
                     >
-                      <RiSendPlaneLine />
+                      <BiSolidSend className="text-sm" />
                     </button>
                   </div>
 
@@ -153,10 +158,10 @@ const PostList = ({
                   {postComments[post.id]?.map((comment) => (
                     <div
                       key={comment.id}
-                      className="bg-gray-100 p-2 rounded mb-2 flex justify-between items-center"
+                      className="bg-lime2/10 p-3 px-4 rounded-md mb-2 flex justify-between items-center"
                     >
                       <div>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-black1/40">
                           {comment.created_by_name} •{" "}
                           {formatTimeAgo(comment.created_at)}
                         </p>
@@ -165,7 +170,7 @@ const PostList = ({
                       {auth.user?.name === comment.created_by_name && (
                         <button
                           onClick={() => deleteComment(post.id, comment.id)}
-                          className="text-red-500 hover:text-red-700"
+                          className="text-red-400 hover:text-red-600"
                         >
                           <RiDeleteBin6Fill size={16} />
                         </button>

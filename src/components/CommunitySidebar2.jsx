@@ -213,6 +213,7 @@ import {
   RiCloseLine,
   RiSearchLine,
 } from "react-icons/ri";
+
 import axiosInstance from "../api/axios";
 import GeneralHelpers from "../utils/general-helpers";
 import { useParams } from "react-router-dom";
@@ -324,7 +325,7 @@ const CommunitySidebar = ({
               placeholder="What's on your mind?"
               value={newPost}
               onChange={(e) => setNewPost(e.target.value)}
-              className="flex-grow h-10 p-2 border border-gray-300 rounded-md resize-none focus:outline-none focus:ring-1 focus:ring-green placeholder:text-gray-500 text-sm"
+              className="flex-grow h-10 p-2 bg-  rounded-md placeholder:text-sm placeholder:text-gray-300 focus:outline-gray-100 resize-none  text-sm"
             />
 
             {/* Attach Image */}
@@ -350,7 +351,7 @@ const CommunitySidebar = ({
                   setPostImage(file);
                 }}
               />
-              <div className="rounded-md text-gray-600 hover:text-green transition-colors">
+              <div className="rounded-md text-gray-400 hover:text-lime2 transition-colors">
                 <RiImageAddLine className="w-6 h-6" />
               </div>
             </label>
@@ -358,7 +359,7 @@ const CommunitySidebar = ({
             {/* Post Button */}
             <button
               onClick={sendPost}
-              className="bg-green hover:bg-green2 text-white p-2 rounded-sm flex items-center justify-center space-x-1 text-sm"
+              className="bg-lime2 hover:bg-lime2/60 text-white p-2 rounded-md flex items-center justify-center space-x-1 text-sm"
             >
               <RiSendPlaneFill className="w-4 h-4" />
               <span>Post</span>

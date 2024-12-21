@@ -26,28 +26,28 @@ const CoomunityChatInterfaceRightSide = ({
   sendPost,
 }) => {
   return (
-    <div className="flex-1 lg:ml-2 h-full flex flex-col order-1 lg:order-2">
+    <div className="flex-1 lg:ml-2 h-full flex flex-col order-1 lg:order-2 bg-gray-50">
       {/* Search Bar */}
-      <div className="bg-gray-50 py-2 px-5 relative">
+      <div className=" py-2 pt-3 px-5 relative bg-gray-50 z-[1000]">
         <div className="relative">
           <input
             type="text"
             placeholder="Search posts by content, title, hashtags, or author"
             value={searchQuery}
             onChange={handleSearchChange}
-            className="w-full p-2 pl-10 pr-20 border rounded placeholder:text-sm"
+            className="w-full p-2 lato pl-10 pr-20  rounded-md placeholder:text-sm placeholder:text-gray-300 focus:outline-gray-100"
           />
-          <RiSearchLine className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+          <RiSearchLine className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-300" />
 
           {/* Search Results Indicator */}
           {isSearchActive && (
             <div className="absolute right-3 top-1/2 transform -translate-y-1/2 flex items-center space-x-2">
-              <span className="bg-black text-white px-2 py-1 rounded text-xs">
+              <span className="bg-lime2 text-white px-3 py-1.5 rounded text-xs">
                 {searchResults.length} Results
               </span>
               <button
                 onClick={clearSearch}
-                className="bg-red-500 text-white px-2 py-1 rounded text-xs flex items-center"
+                className="bg-red-500 text-white px-3 py-1.5 rounded text-xs flex items-center"
               >
                 <RiCloseLine className="mr-1" /> Clear
               </button>
@@ -57,7 +57,7 @@ const CoomunityChatInterfaceRightSide = ({
       </div>
 
       {/* Post List */}
-      <div className="flex-1 overflow-y-auto bg-gray-50 p-5">
+      <div className="flex-1 overflow-y-auto p-5 -mt-4">
         <PostList
           posts={posts}
           setPosts={setPosts}
