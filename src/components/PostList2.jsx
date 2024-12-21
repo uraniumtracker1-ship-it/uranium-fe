@@ -247,7 +247,7 @@ const PostList = ({
               {/* Post Header */}
               <div className="flex justify-between items-center mb-2">
                 <h3 className="font-semibold text-base">
-                  <span style={{ color: randomColor }} className="py-1">
+                  <span className="py-1 text-purple-900">
                     @{post.author_name || "Anonymous"}
                   </span>{" "}
                   {post.post_title}
@@ -280,7 +280,7 @@ const PostList = ({
               )}
 
               {/* Post Actions */}
-              <div className="flex justify-between items-center mt-5 text-black1/30">
+              <div className="flex justify-between items-center mt-5 text-black1/50">
                 <div className="flex items-center space-x-3">
                   {/* Like Button */}
                   <button
@@ -291,7 +291,7 @@ const PostList = ({
                       }
                       likePost(post.id);
                     }}
-                    className="flex items-center text-sm hover:text-green-500"
+                    className="flex items-center text-sm hover:text-green"
                   >
                     <RiThumbUpFill className="mr-1 text-sm" />
                     {post.likes_count}
@@ -306,7 +306,7 @@ const PostList = ({
                       }
                       toggleComments(post.id);
                     }}
-                    className="flex items-center text-sm hover:text-green-500"
+                    className="flex items-center text-sm hover:text-green"
                   >
                     <FaComment className="mr-1 text-sm" />
                     {post.comment_count}
@@ -314,7 +314,7 @@ const PostList = ({
                 </div>
 
                 {/* Time Display */}
-                <div className="text-xs text-gray-300 text-thin">
+                <div className="text-xs text-black1/50 text-thin">
                   {formatTimeAgo(post.created_at)}
                 </div>
               </div>
@@ -333,7 +333,7 @@ const PostList = ({
                           [post.id]: e.target.value,
                         }))
                       }
-                      className="flex-grow p-1 pb-2 border-b rounded focus:outline-none mr-2 placeholder:text-sm placeholder:text-gray-300"
+                      className="flex-grow p-1 pb-2 border-b rounded focus:outline-none mr-2 placeholder:text-sm placeholder:text-black1/50"
                     />
                     <button
                       onClick={() => addComment(post.id)}
@@ -350,7 +350,7 @@ const PostList = ({
                       className="bg-lime2/10 p-3 px-4 rounded-md mb-2 flex justify-between items-center"
                     >
                       <div>
-                        <p className="text-xs text-black1/40">
+                        <p className="text-xs text-black1/50">
                           {comment.created_by_name} •{" "}
                           {formatTimeAgo(comment.created_at)}
                         </p>
