@@ -237,8 +237,8 @@ const Forum = () => {
       );
 
       const { status, likes_count } = response.data;
-      setPosts((prevPosts) =>
-        prevPosts.map((post) =>
+      setPosts(
+        originalPosts.map((post) =>
           post.id === postId ? { ...post, likes_count } : post
         )
       );
