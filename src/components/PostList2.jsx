@@ -337,7 +337,7 @@ const PostList = ({
                     />
                     <button
                       onClick={() => addComment(post.id)}
-                      className="bg-lime2 text-white px-2 rounded h-7"
+                      className="bg-green text-white px-2 rounded h-7"
                     >
                       <BiSolidSend className="text-sm" />
                     </button>

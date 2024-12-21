@@ -42,7 +42,7 @@ const CoomunityChatInterfaceRightSide = ({
           {/* Search Results Indicator */}
           {isSearchActive && (
             <div className="absolute right-3 top-1/2 transform -translate-y-1/2 flex items-center space-x-2">
-              <span className="bg-lime2 text-white px-3 py-1.5 rounded text-xs">
+              <span className="bg-green text-white px-3 py-1.5 rounded text-xs">
                 {searchResults.length} Results
               </span>
               <button

@@ -351,7 +351,7 @@ const CommunitySidebar = ({
                   setPostImage(file);
                 }}
               />
-              <div className="rounded-md text-gray-400 hover:text-lime2 transition-colors">
+              <div className="rounded-md text-gray-400 hover:text-green transition-colors">
                 <RiImageAddLine className="w-6 h-6" />
               </div>
             </label>
@@ -359,7 +359,7 @@ const CommunitySidebar = ({
             {/* Post Button */}
             <button
               onClick={sendPost}
-              className="bg-lime2 hover:bg-lime2/60 text-white p-2 rounded-md flex items-center justify-center space-x-1 text-sm"
+              className="bg-green hover:bg-green2 text-white p-2 rounded-md flex items-center justify-center space-x-1 text-sm"
             >
               <RiSendPlaneFill className="w-4 h-4" />
               <span>Post</span>
