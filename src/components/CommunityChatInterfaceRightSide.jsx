@@ -35,9 +35,9 @@ const CoomunityChatInterfaceRightSide = ({
             placeholder="Search posts by content, title, hashtags, or author"
             value={searchQuery}
             onChange={handleSearchChange}
-            className="w-full p-2 lato pl-10 pr-20  rounded-md placeholder:text-sm placeholder:text-gray-300 focus:outline-gray-100"
+            className="w-full p-2 lato pl-10 pr-20  rounded-md placeholder:text-sm placeholder:text-black1/50 focus:outline-gray-100"
           />
-          <RiSearchLine className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-300" />
+          <RiSearchLine className="absolute left-3 top-1/2 transform -translate-y-1/2 text-black1/50" />
 
           {/* Search Results Indicator */}
           {isSearchActive && (
@@ -49,7 +49,7 @@ const CoomunityChatInterfaceRightSide = ({
                 onClick={clearSearch}
                 className="bg-red-500 text-white px-3 py-1.5 rounded text-xs flex items-center"
               >
-                <RiCloseLine className="mr-1" /> Clear
+                Clear
               </button>
             </div>
           )}
