@@ -256,6 +256,36 @@ const Forum = () => {
     }
   };
 
+  // const deletePost = async (postId) => {
+  //   if (!auth.user || !auth.accessToken) {
+  //     toast.error("Please log in to delete a post");
+  //     return;
+  //   }
+
+  //   if (!window.confirm("Are you sure you want to delete this post?")) {
+  //     return;
+  //   }
+
+  //   try {
+  //     await axiosInstance.delete(`/api/forum/posts/${postId}/`, {
+  //       headers: {
+  //         Authorization: `Bearer ${auth.accessToken}`,
+  //       },
+  //     });
+
+  //     setPosts((prev) => prev.filter((post) => post.id !== postId));
+  //     toast.success("Post deleted successfully.");
+  //   } catch (error) {
+  //     console.error("Error deleting post:", error);
+  //     if (error.response?.status === 401) {
+  //       toast.error("Session expired. Please log in again.");
+  //       logout();
+  //       navigate("/login");
+  //     } else {
+  //       toast.error("Failed to delete the post. Please try again.");
+  //     }
+  //   }
+  // };
   const deletePost = async (postId) => {
     if (!auth.user || !auth.accessToken) {
       toast.error("Please log in to delete a post");
@@ -273,7 +303,15 @@ const Forum = () => {
         },
       });
 
+      // Update both posts and originalPosts states
       setPosts((prev) => prev.filter((post) => post.id !== postId));
+      setOriginalPosts((prev) => prev.filter((post) => post.id !== postId));
+
+      // If there's an active search, update search results too
+      if (isSearchActive) {
+        setSearchResults((prev) => prev.filter((post) => post.id !== postId));
+      }
+
       toast.success("Post deleted successfully.");
     } catch (error) {
       console.error("Error deleting post:", error);
