@@ -7,6 +7,7 @@ import PostList from "./PostList2";
 import CommunitySidebarLatestNews from "./CommunitySidebarLatestNews";
 import { useSidebarLatestNews } from "../context/SidebarLatestNewsContext";
 import GeneralHelpers from "../utils/general-helpers";
+import { useCommunityPostUtils } from "../context/CommunityPostUtilsContext";
 const PostUtils = ({
   auth,
   expandedPostComments,
@@ -20,6 +21,9 @@ const PostUtils = ({
   const axiosPrivate = useAxiosPrivate();
   const context = useSidebarLatestNews() || {};
   const { updateNewsData } = context;
+
+  const postContext = useCommunityPostUtils() || {};
+  const { updatePostCommentData } = postContext;
 
   // Content detection and rendering
   // const detectAndRenderContent = (text) => {
@@ -396,6 +400,7 @@ const PostUtils = ({
             : post
         )
       );
+      updatePostCommentData(postId)
     } catch (error) {
       console.error("Error adding comment:", error);
       toast.error("Failed to add comment");

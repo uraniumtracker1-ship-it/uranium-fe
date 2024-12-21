@@ -13,11 +13,13 @@ import { useAuth } from "../hooks/useAuth";
 import { useSidebarLatestNews } from "../context/SidebarLatestNewsContext";
 import PostUtils from "../components/CommunityPostUtils";
 import axios from "axios";
+import { useCommunityPostUtils } from "../context/CommunityPostUtilsContext";
 
 const Forum = () => {
   const navigate = useNavigate();
   const { auth, logout } = useAuth();
   const { newsData: contextNewsData = [] } = useSidebarLatestNews() || {};
+  const { postCommentData: contextPostData = [] } = useCommunityPostUtils() || {};
 
   const [loading, setLoading] = useState(false);
   const [posts, setPosts] = useState([]);
@@ -47,7 +49,11 @@ const Forum = () => {
     if (contextNewsData) {
       fetchStockDetails(contextNewsData);
     }
-  }, [contextNewsData]);
+
+    if(contextPostData){
+      fetchPosts(false)
+    }
+  }, [contextNewsData, contextPostData]);
 
   const fetchStockDetails = async (hashtag) => {
     if (
@@ -99,8 +105,8 @@ const Forum = () => {
   //     setLoading(false);
   //   }
   // };
-  const fetchPosts = async () => {
-    setLoading(true);
+  const fetchPosts = async (loader = true) => {
+    loader && setLoading(true);
     try {
       const response = await axios.get(
         "https://web-production-d96b.up.railway.app/api/forum/posts/"
@@ -119,7 +125,7 @@ const Forum = () => {
       console.error("Error fetching posts:", error);
       toast.error("Failed to fetch posts");
     } finally {
-      setLoading(false);
+      loader && setLoading(false);
     }
   };
 

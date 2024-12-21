@@ -92,6 +92,7 @@ import DataCountrySubpage from "./pages/data_subpages/DataCountrySubpage";
 import Enine from "./pages/essential_subpages/Enine";
 import Data5SupplyAvlMap from "./pages/data_subpages/Data5SupplyAvlMap";
 import Data2AiDataCenter from "./pages/data_subpages/Data2AiDataCenter";
+import { CommunityPostUtilsProvider } from "./context/CommunityPostUtilsContext";
 
 const App = () => {
   useEffect(() => {
@@ -431,14 +432,18 @@ const App = () => {
               }
             />
             <Route path="/forum" element={
+              <CommunityPostUtilsProvider>
               <SidebarLatestNewsProvider>
                 <Forum />
               </SidebarLatestNewsProvider>
+              </CommunityPostUtilsProvider>
               } />
             <Route path="/forum/category/:id" element={
+              <CommunityPostUtilsProvider>
               <SidebarLatestNewsProvider>
                 <ForumCategory />
               </SidebarLatestNewsProvider>
+              </CommunityPostUtilsProvider>
               } />
 
             <Route
