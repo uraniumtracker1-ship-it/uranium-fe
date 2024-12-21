@@ -74,20 +74,45 @@ const Forum = () => {
     }
   };
 
+  // const fetchPosts = async () => {
+  //   setLoading(true);
+  //   try {
+  //     const response = await axios.get(
+  //       "https://web-production-d96b.up.railway.app/api/forum/posts/"
+  //     );
+
+  //     console.log("respopnse ------- ", response);
+
+  //     const postsWithImage = response.data.reverse().map((post) => ({
+  //       ...post,
+  //       post_image: post.post_image
+  //         ? GeneralHelpers.getImageUrl(post.post_image)
+  //         : null,
+  //     }));
+
+  //     setPosts(postsWithImage);
+  //     setOriginalPosts(postsWithImage);
+  //   } catch (error) {
+  //     console.error("Error fetching posts:", error);
+  //     toast.error("Failed to fetch posts");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
   const fetchPosts = async () => {
     setLoading(true);
     try {
       const response = await axios.get(
-        "https://web-production-d96b.up.railway.app/api/forum/posts/"
+        "http://web-production-d96b.up.railway.app/api/forum/posts/"
       );
 
-      console.log("respopnse ------- ", response);
+      console.log("response ------- ", response);
+
       const postsWithImage = response.data.reverse().map((post) => ({
         ...post,
-        post_image: post.post_image
-          ? GeneralHelpers.getImageUrl(post.post_image)
-          : null,
+        post_image: post.post_image,
       }));
+
       setPosts(postsWithImage);
       setOriginalPosts(postsWithImage);
     } catch (error) {
@@ -162,6 +187,8 @@ const Forum = () => {
     if (postImage) {
       formData.append("post_image", postImage);
     }
+
+    console.log(postImage);
 
     try {
       const response = await axiosInstance.post("/api/forum/posts/", formData, {
