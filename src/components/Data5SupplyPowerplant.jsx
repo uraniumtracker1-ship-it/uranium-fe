@@ -34,7 +34,7 @@ const Data5SupplyPowerplant = ({ fontSize, legend = false, height = 280 }) => {
       },
     },
     title: {
-      text: "Sources of Uranium for US Nuclear PP",
+      text: "Sources of Uranium for US Nuclear Power Plants",
       align: "center",
       style: {
         fontSize: fontSize,
