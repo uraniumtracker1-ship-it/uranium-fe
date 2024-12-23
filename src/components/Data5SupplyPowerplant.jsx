@@ -2,8 +2,7 @@ import React from "react";
 import { data } from "../powerplant";
 import Chart from "react-apexcharts";
 
-const Data5SupplyPowerplant = ({ fontSize, legend = false,
-  height = 280, }) => {
+const Data5SupplyPowerplant = ({ fontSize, legend = false, height = 280 }) => {
   // Prepare the data for the chart
   const years = data.data.map((item) => item.year);
   const domesticConcentrateProduction = data.data.map(
@@ -108,7 +107,7 @@ const Data5SupplyPowerplant = ({ fontSize, legend = false,
       <div className="bg-zinc-800/4 border-date/20 rounded-lg">
         <div className="pl-3">
           <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-2">
-            ⁠Sources of Uranium for US Nuclear PP
+            ⁠Sources of Uranium for US Nuclear Power Plants
           </h1>
           <p className="mt-2 font-normal text-date text-sm">
             source:{" "}

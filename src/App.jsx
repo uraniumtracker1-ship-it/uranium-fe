@@ -263,7 +263,7 @@ const App = () => {
             />
             <Route path="/forward-uranium" element={<Data1ForwardUrnm />} />
             <Route
-              path="/supply-sources-of-uranium-us-pp"
+              path="/supply-sources-of-uranium-us-power-plants"
               element={<Data5SupplyPower />}
             />
             <Route
@@ -274,7 +274,7 @@ const App = () => {
               path="/supply-availability-map"
               element={<Data5SupplyAvlMap />}
             />
-             <Route
+            <Route
               path="/ai-datacenter-demand"
               element={<Data2AiDataCenter />}
             />
@@ -431,20 +431,26 @@ const App = () => {
                 </NewsVideoProvider>
               }
             />
-            <Route path="/forum" element={
-              <CommunityPostUtilsProvider>
-              <SidebarLatestNewsProvider>
-                <Forum />
-              </SidebarLatestNewsProvider>
-              </CommunityPostUtilsProvider>
-              } />
-            <Route path="/forum/category/:id" element={
-              <CommunityPostUtilsProvider>
-              <SidebarLatestNewsProvider>
-                <ForumCategory />
-              </SidebarLatestNewsProvider>
-              </CommunityPostUtilsProvider>
-              } />
+            <Route
+              path="/forum"
+              element={
+                <CommunityPostUtilsProvider>
+                  <SidebarLatestNewsProvider>
+                    <Forum />
+                  </SidebarLatestNewsProvider>
+                </CommunityPostUtilsProvider>
+              }
+            />
+            <Route
+              path="/forum/category/:id"
+              element={
+                <CommunityPostUtilsProvider>
+                  <SidebarLatestNewsProvider>
+                    <ForumCategory />
+                  </SidebarLatestNewsProvider>
+                </CommunityPostUtilsProvider>
+              }
+            />
 
             <Route
               path="/stock-details/:stockTicker/news/:slug/:newsIndex"

@@ -7,15 +7,15 @@ const Data5SupplyPower = () => {
   return (
     <>
       <DataBreadcrumb
-        link={"/supply-sources-of-uranium-us-pp"}
-        title={"⁠Sources of Uranium for US Nuclear PP"}
+        link={"/supply-sources-of-uranium-us-power-plants"}
+        title={"⁠Sources of Uranium for US Nuclear Power Plants"}
       />
       <UraniumLiveSpotPrice />
       <div className="py-10 px-4 md:px-20 md:pb-28 md:pt-7 grid gap-y-8">
         {/* Detail */}
         <div className="md:px-20">
           <h1 className="text-2xl font-bold text-green mb-5">
-            ⁠Sources of Uranium for US Nuclear PP
+            ⁠Sources of Uranium for US Nuclear Power Plants
           </h1>
 
           <p className="text-lightgray font-normal">
