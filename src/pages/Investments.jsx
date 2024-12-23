@@ -20,6 +20,7 @@ import ETFEmbeddedChart from "../components/ETFEmbeddedChart";
 import InvestmentsAusInsiderTransactions from "../components/InvestmentsAusInsiderTransactions";
 import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 import InvestmentsCanadaInsiderTransactions from "../components/InvestmentsCanadaInsiderTransactions";
+import InvestmentsETFIntradayReturnTickers from "../components/InvestmentsETFIntradayReturnTickers";
 
 const Investments = () => {
   const { mostFollowedSrocksdata, loading, error } =
@@ -117,6 +118,10 @@ const Investments = () => {
             <div className="mb-20">
               {/* <ETFCombineChart data={etfChartData} /> */}
               <ETFEmbeddedChart />
+              <div className="mt-20">
+                <InvestmentsETFIntradayReturnTickers />
+              </div>
+
               <div className="bg-green/10 rounded-md border border-date/10 mt-24 p-1 md:p-5">
                 <Data4ETFChart />
               </div>
