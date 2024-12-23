@@ -84,7 +84,12 @@ const Data2ODFAiData = () => {
 
       {/* chart */}
       <div className="mt-14 px-4 md:px-20 py-16">
-        <Data2ODFAiChart1 data={aiDataCenterData} />
+        <Data2ODFAiChart1
+          data={aiDataCenterData}
+          fontSize={13}
+          legend={true}
+          height={350}
+        />
       </div>
     </>
   );

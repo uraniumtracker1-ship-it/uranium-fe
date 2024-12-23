@@ -1,7 +1,7 @@
 import React from "react";
 import Chart from "react-apexcharts";
 
-const Data2ODFAiChart1 = ({ data }) => {
+const Data2ODFAiChart1 = ({ data, fontSize, legend = false, height = 290 }) => {
   // Data from the uploaded image chart
   const consumptionValues = [74, 126, 320, 335, 390]; // 2020, 2022, 2030 Original, 2030 Min AI, 2030 Max AI
   const labels = [
@@ -53,14 +53,14 @@ const Data2ODFAiChart1 = ({ data }) => {
           // text: "Years / Scenarios",
           style: {
             color: "#494949a1", // X-axis title color
-            fontSize: 8,
+            fontSize: fontSize,
             fontWeight: 200,
           },
         },
         labels: {
           style: {
             colors: "#494949a1", // X-axis labels color
-            fontSize: 10,
+            fontSize: fontSize,
           },
         },
       },
@@ -69,14 +69,14 @@ const Data2ODFAiChart1 = ({ data }) => {
           text: "Electricity Consumption (TWh)",
           style: {
             color: "#494949a1", // Y-axis title color
-            fontSize: 8,
+            fontSize: fontSize,
             fontWeight: 200,
           },
         },
         labels: {
           style: {
             colors: "#494949a1", // Y-axis labels color
-            fontSize: 10,
+            fontSize: fontSize,
           },
         },
         min: 0, // Start y-axis at 0
@@ -91,7 +91,7 @@ const Data2ODFAiChart1 = ({ data }) => {
         borderColor: "#3333333e", // Grid line color
       },
       legend: {
-        show: false, // Disable legend for clarity
+        show: legend, // Disable legend for clarity
       },
     },
   };
@@ -102,12 +102,12 @@ const Data2ODFAiChart1 = ({ data }) => {
         Data Center Electricity Consumption Chart
       </p>
       {/* Chart */}
-      <div className="py-3 w-full">
+      <div className="py- w-full">
         <Chart
           options={chartData.options}
           series={chartData.series}
           type="bar" // Bar chart type
-          height={355} // Adjust height as needed
+          height={height} // Adjust height as needed
         />
       </div>
     </div>
