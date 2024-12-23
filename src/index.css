@@ -104,12 +104,12 @@ html {
 
 /* active link  ===========================================*/
 .active {
-  color: #01b98e;
+  color: #039a77;
   border-bottom: 2px solid #01b98e;
   width: fit-content;
 }
 .active:hover {
-  color: #01b98e;
+  color: #039a77;
 }
 
 /* Custom styles for play/pause button */
