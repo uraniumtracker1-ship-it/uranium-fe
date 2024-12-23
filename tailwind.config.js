@@ -10,7 +10,7 @@ export default {
         black: "#19310B",
         black1: "black",
         // green: "#25a66a",
-        green2: "#1c7d50",
+        green2: "#039a77",
         green: "#01b98e ",  
         // green2: "#20f9c6 ", // primary
         lightgray: "#292929",

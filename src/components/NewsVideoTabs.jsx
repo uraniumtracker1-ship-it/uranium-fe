@@ -52,7 +52,7 @@ const NewsVideoTabs = React.forwardRef(
                     // Adjusted font size and underline shadow
                     "frank text-xs md:text-sm font-semibold",
                     activeTab === tab.id
-                      ? "text-green border-b-2 border-[#1c7d50b0]"
+                      ? "text-green border-b-2 border-green"
                       : "text-lightgray",
                     "hover:text-green"
                   )}
