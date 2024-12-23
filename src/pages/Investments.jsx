@@ -118,7 +118,7 @@ const Investments = () => {
             <div className="mb-20">
               {/* <ETFCombineChart data={etfChartData} /> */}
               <ETFEmbeddedChart />
-              <div className="mt-20">
+              <div className="mt-10">
                 <InvestmentsETFIntradayReturnTickers />
               </div>
 
