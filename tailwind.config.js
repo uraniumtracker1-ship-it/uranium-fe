@@ -9,12 +9,12 @@ export default {
         lime2: "#27ecab",
         black: "#19310B",
         black1: "black",
-        green: "#25a66a",
+        // green: "#25a66a",
         green2: "#1c7d50",
-        // green: "#20f9c6 ",  primary
-        // green2: "#20f9c6 ",
-        // lightgray: "#292929",
-        lightgray: "#01b98e", // secondary
+        green: "#01b98e ",  
+        // green2: "#20f9c6 ", // primary
+        lightgray: "#292929",
+        // lightgray: "#01b98e", // secondary
         date: "#282828b9",
       },
       animation: {
