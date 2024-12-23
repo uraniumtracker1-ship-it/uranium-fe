@@ -1,3 +1,4 @@
+import Data2NuclearElectricity from "./Data2NuclearElectricity";
 import Data2ODFAiDataCenter from "./Data2ODFAiDataCenter";
 import Data2ODFElectricityDemand from "./Data2ODFElectricityDemand";
 import Data2ODFGlobalPolicy from "./Data2ODFGlobalPolicy";
@@ -10,11 +11,11 @@ const Data2OtherDemandFactors = ({
   aiDataCenterData,
 }) => {
   return (
-    <div className="pb-20 px-6 md:px-20 rounded-sm w-full mt-5">
+    <div className="pb-5 px-6 md:px-20 rounded-sm w-full mt-5">
       <h2 className="flex frank items-center text-[1rem] md:text-[1.4rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
         Other Demand Factors
       </h2>
-      <p className="text-lightgray text-[15px] md:text-[16.5px] leading-7 mt-4  mb-3 md:mb-16">
+      <p className="text-lightgray text-[15px] md:text-[16.5px] leading-7 mt-4  mb-3 md:mb-10">
         The Other Demand Factors section explores key drivers of future power
         demand, including a projected 165% increase in electricity demand by
         2050 and the widespread adoption of Net-Zero Emissions Targets. Nuclear
@@ -30,11 +31,11 @@ const Data2OtherDemandFactors = ({
           <Data2ODFElectricityDemand data={electricityDemandData} />
         </a>
         <Data2ODFGlobalPolicy data={globalPolicyData} />
+        <Data2ODFAiDataCenter data={aiDataCenterData} />
+        <Data2NuclearElectricity fontSize={1} />
+      
       </div>
 
-      {/* <Data2ODFNationsCommitting data={nationsCommittingData} /> */}
-      {/* <Data2ODFGlobalPolicy data={globalPolicyData} /> */}
-      <Data2ODFAiDataCenter data={aiDataCenterData} />
     </div>
   );
 };
