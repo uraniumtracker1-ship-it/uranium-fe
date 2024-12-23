@@ -300,7 +300,7 @@ const Data2AgeOfReactorsChart = ({ fontSize, legend = false,
 
   return (
     <div>
-      <div className="border-date/20 rounded-lg mt-3 -ml-[30px] pr-2">
+      <div className="border-date/20 rounded-lg mt-3 pr-7 -ml-[30px]">
         <Chart
           options={options}
           series={data.series}

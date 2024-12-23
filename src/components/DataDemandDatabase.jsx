@@ -142,12 +142,6 @@ const DataDemandDatabase = () => {
 
       {/* charts */}
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-4 sm:gap-10">
-        {reactorOperableError ? (
-          <div>Data Unavailable</div>
-        ) : (
-          <Data2Reactors reactorOperableData={reactorOperableData} />
-        )}
-
         {/* {reactorNuclearError ? (
           <div>Data Unavailable</div>
         ) : (

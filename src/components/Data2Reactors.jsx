@@ -1,7 +1,7 @@
 import Data2ReactorDatabase from "./Data2ReactorDatabase";
 import Data2ReactorOperable from "./Data2ReactorOperable";
 
-const Data2Reactors = ({ reactorOperableData }) => {
+const Data2Reactors = () => {
   return (
     <div className="bg-zinc-800/2 px-6 md:px-20 pb-28  rounded-sm w-full mt-">
       <h2 className="flex frank items-center text-[1rem] md:text-[1.4rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
@@ -23,7 +23,7 @@ const Data2Reactors = ({ reactorOperableData }) => {
       </div>
 
       <div className="mt-20">
-        <Data2ReactorOperable data={reactorOperableData} />
+        <Data2ReactorOperable />
       </div>
     </div>
   );

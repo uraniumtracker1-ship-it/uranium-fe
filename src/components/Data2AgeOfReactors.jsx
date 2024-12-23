@@ -3,7 +3,7 @@ import Data2AgeOfReactorsChart from "./Data2AgeOfReactorsChart";
 
 const Data2AgeOfReactors = () => {
   return (
-    <div className="bg-white  rounded-sm w-full ">
+    <div className="bg-white  rounded-sm w-full pr-8">
       <h2 className="font-semibold text-black1/90 text-lg lg:text-xl mt-2">
         Age Of Reactors
       </h2>
@@ -16,7 +16,7 @@ const Data2AgeOfReactors = () => {
       </p>
 
       <a href="/age-of-reactors">
-        <Data2AgeOfReactorsChart fontSize={1}/>
+        <Data2AgeOfReactorsChart fontSize={1} />
       </a>
     </div>
   );
