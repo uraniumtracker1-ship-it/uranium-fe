@@ -93,7 +93,7 @@ const Data6SMRMarketSizeChart = () => {
         SMR Market Size
       </h1>
       <p className="mt-2 font-normal text-date text-sm px-4">
-        source:{" "}
+        Source:{" "}
         <a
           target="_blank"
           className="text-date hover:text-green transition-all duration-200"

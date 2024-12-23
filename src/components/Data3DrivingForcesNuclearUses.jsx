@@ -17,7 +17,7 @@ const Data3DrivingForcesNuclearUses = () => {
         </li>
       </ul>
       <p className="mt-1 font-normal text-date text-sm">
-        source:{" "}
+        Source:{" "}
         <a
           target="_blank"
           className="text-date hover:text-green transition-all duration-200"

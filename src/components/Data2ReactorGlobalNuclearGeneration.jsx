@@ -93,7 +93,7 @@ const Data2ReactorGlobalNuclearGeneration = ({ fontSize,
         Global Nuclear Generation
       </h1>
       <p className="mt-1 font-medium text-date text-sm">
-        source:{" "}
+        Source:{" "}
         <a
           target="_blank"
           className="text-date hover:text-green transition-all duration-200"

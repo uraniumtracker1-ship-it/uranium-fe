@@ -102,7 +102,7 @@ const Data2NuclearElectricity = ({
           42 TWh increase in generation in France.
         </p>
         <p className="mt-2 font-medium text-date text-sm">
-          source:{" "}
+          Source:{" "}
           <a
             target="_blank"
             rel="noopener noreferrer"

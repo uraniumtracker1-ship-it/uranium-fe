@@ -21,7 +21,7 @@ const Data2ReactorTopGeneration = ({
         ⁠Top Reactor Generation
       </h1>
       <p className="mt-1 font-medium text-date text-sm">
-        source:{" "}
+        Source:{" "}
         <a
           target="_blank"
           className="text-date hover:text-lime2 transition-all duration-200"

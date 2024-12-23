@@ -17,7 +17,7 @@ const Data2NuclearReactorTable = ({ data }) => {
         </p>
 
         <p className="mt-2 font-medium text-date text-xs lg:text-sm">
-          source:{" "}
+          Source:{" "}
           <a
             target="_blank"
             className="text-date hover:text-green transition-all duration-200"
