@@ -13,9 +13,22 @@ import { MdEnergySavingsLeaf } from "react-icons/md";
 const Data2PrimaryEnergyConsumption = () => {
   return (
     <div className="bg-green/10 px-6 md:px-20 rounded-sm w-full mt-16 py-20  -mb-[2rem] md:-mb-[9rem]">
-      <h2 className="flex frank items-center text-[1rem] md:text-[1.4rem] font-bold text-black1/80 capitalize border-b border-black1/10 pb-2 mb-6 lg:mb-4">
+      <h2 className="flex frank items-center text-[1rem] md:text-[1.4rem] font-bold text-black1/80 capitalize ">
         US Energy Consumption by Source
       </h2>
+
+      <p className="mt-2 font-medium text-date text-sm border-b border-black1/10 pb-3 mb-6 lg:mb-8">
+        Source:{" "}
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-date hover:text-green transition-all duration-200"
+          href="https://www.ecoredux.com/united-states-energy-sources-consumption"
+        >
+          ecoredux.com
+        </a>
+      </p>
+
       <div className="grid grid-cols-1  sm:grid-cols-3 lg:grid-cols-5 gap-2">
         {/* Biomass */}
         <div className="bg-white border border-date/10 p-6 rounded-md">

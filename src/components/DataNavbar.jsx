@@ -13,11 +13,10 @@ const tabs = [
     label: "Demand Database",
     category: "demanddatabase",
   },
+  { id: "reactor", label: "Reactors", category: "reactor" },
   { id: "supply", label: "Supply", category: "supply" },
   { id: "country", label: "Country Results", category: "country" },
   { id: "smr", label: "SMR", category: "smr" },
-  { id: "reactor", label: "Reactors", category: "reactor" },
-
   {
     id: "miscelaneous",
     label: "Uranium Trend Drivers",
