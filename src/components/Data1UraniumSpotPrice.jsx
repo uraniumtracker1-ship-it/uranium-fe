@@ -290,7 +290,7 @@ const HomeLUraniumSpotPrice = ({
           A long-term time series of the uranium price.
         </p>
         <p className="mt-2 font-medium text-date text-sm px-4">
-          source:{" "}
+          Source:{" "}
           <a
             target="_blank"
             className="text-date hover:text-green transition-all duration-200"

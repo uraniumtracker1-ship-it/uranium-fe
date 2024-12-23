@@ -115,12 +115,12 @@ const Data1ForwardUranium = ({ fontSize, height = 320, legend = false }) => {
           Uranium Forward Curve
         </h1>
         <p className="mt-2 font-medium text-date text-sm">
-          source:{" "}
+          Source:{" "}
           <a
             target="_blank"
             className="text-date hover:text-lime2 transition-all duration-200"
           >
-            -
+            Citigroup Inc.
           </a>
         </p>
       </div>

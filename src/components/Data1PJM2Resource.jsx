@@ -94,7 +94,7 @@ const Data1PJM2Resource = ({ fontSize, height = 330, legend = false }) => {
           ⁠Clearing Price vs U308
         </h1>
         <p className="mt-2 font-medium text-date text-sm">
-          source:{" "}
+          Source:{" "}
           <a
             target="_blank"
             className="text-date hover:text-lime2 transition-all duration-200"

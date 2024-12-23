@@ -42,7 +42,7 @@ const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
               <Data1ForwardUranium fontSize={8} />
             </a>
 
-            <div className="pl-3">
+            {/* <div className="pl-3">
               <div className=" mb-5">
                 <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-1">
                   Uranium Daily Price
@@ -59,7 +59,7 @@ const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
                 </p>
               </div>
               <DataUraniumChart />
-            </div>
+            </div> */}
 
             {/* Add more chart components here as needed */}
           </div>
