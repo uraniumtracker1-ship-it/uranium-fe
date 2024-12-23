@@ -75,7 +75,7 @@ const Data5SupplyPowerplant = ({ fontSize, legend = false, height = 280 }) => {
     },
     colors: [
       "#087d5a", // color for region 1
-      "#4DEBC0", // color for region 2
+      "#606b69", // color for region 2
       "#0ec09c",
     ],
     legend: {
@@ -110,7 +110,7 @@ const Data5SupplyPowerplant = ({ fontSize, legend = false, height = 280 }) => {
             ⁠Sources of Uranium for US Nuclear Power Plants
           </h1>
           <p className="mt-2 font-normal text-date text-sm">
-            source:{" "}
+            Source:{" "}
             <a
               target="_blank"
               className="text-date hover:text-green transition-all duration-200"
