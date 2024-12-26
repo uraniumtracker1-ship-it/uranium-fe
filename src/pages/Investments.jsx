@@ -117,12 +117,12 @@ const Investments = () => {
           {activeTab === "etf" && (
             <div className="mb-20">
               {/* <ETFCombineChart data={etfChartData} /> */}
-              <ETFEmbeddedChart />
+              <InvestmentsETFIntradayReturnTickers />
               <div className="mt-14">
-                <InvestmentsETFIntradayReturnTickers />
+                <ETFEmbeddedChart />
               </div>
 
-              <div className="bg-green/10 rounded-md border border-date/10 mt-24 p-1 md:p-5">
+              <div className="bg-green/10 rounded-md border border-date/10 mt-10 p-1 md:p-5">
                 <Data4ETFChart />
               </div>
             </div>
