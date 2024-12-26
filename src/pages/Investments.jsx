@@ -122,7 +122,7 @@ const Investments = () => {
                 <ETFEmbeddedChart />
               </div>
 
-              <div className="bg-green/10 rounded-md border border-date/10 mt-10 p-1 md:p-5">
+              <div className=" mt-10 ">
                 <Data4ETFChart />
               </div>
             </div>
