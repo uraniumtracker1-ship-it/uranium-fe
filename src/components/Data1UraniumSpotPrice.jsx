@@ -173,7 +173,7 @@ import { uranium_price } from "../uranium_price2";
 const HomeLUraniumSpotPrice = ({
   fontSize = 1,
   legend = false,
-  height = 230,
+  height = 265,
 }) => {
   const [selectedRange, setSelectedRange] = useState("1y"); // Default to 1Y
 
