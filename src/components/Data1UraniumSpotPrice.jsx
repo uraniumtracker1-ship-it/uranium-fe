@@ -286,9 +286,9 @@ const HomeLUraniumSpotPrice = ({
         <h1 className="font-medium text-black1/90 text-lg lg:text-xl px-4">
           ⁠Uranium Spot Price
         </h1>
-        <p className="text-lightgray text-sm mt-2 px-4">
+        {/* <p className="text-lightgray text-sm mt-2 px-4">
           A long-term time series of the uranium price.
-        </p>
+        </p> */}
         <p className="mt-2 font-medium text-date text-sm px-4">
           Source:{" "}
           <a
