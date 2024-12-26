@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import logo from "../assets/logodark.png";
+import { Link } from "react-router-dom";
 
 const HomeLAdUraniumTracker = () => {
   // Define state for email and loading
@@ -33,28 +34,12 @@ const HomeLAdUraniumTracker = () => {
       </h1>
 
       {/* Email Subscription Form */}
-      <form
-        onSubmit={handleSubmit}
-        className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 mt-6"
+      <Link
+        to="/signup"
+        className={`flex justify-center items-center px-5 py-3 w-full mt-5 rounded-md bg-yellow-300 transition-all duration-300 ease-in-out hover:bg-yellow-300/90 text-black text-center font-semibold frank text-[15px] `}
       >
-        <input
-          type="email"
-          placeholder="E-mail address"
-          className="p-4 py-2 rounded-l-sm w-full sm:w-56 border border-green-500 bg-transparent bg-white text-black placeholder-gray-600 placeholder:font-light focus:outline-none focus:ring-2 focus:ring-green-500 h-8 text-[13.3px]"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-        <button
-          type="submit"
-          disabled={isLoading}
-          className={`h-8 bg-yellow-500 px-6 rounded-r-sm bg-green-500 text-white font-semibold hover:bg-yellow-600 text-[14px] ${
-            isLoading ? "cursor-not-allowed opacity-50" : ""
-          }`}
-        >
-          {isLoading ? "Subscribing..." : "Sign Up Free"}
-        </button>
-      </form>
+        Sign Up For Free
+      </Link>
 
       {/* Add the animation CSS */}
       <style jsx>{`

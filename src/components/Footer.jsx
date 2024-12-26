@@ -283,7 +283,7 @@ const Footer = () => {
                 to="/signup"
                 className={`px-5 py-2 w-fit rounded-r-sm bg-green transition-all duration-300 ease-in-out hover:bg-green2 text-white font-medium frank text-[14px] `}
               >
-                Sign Up Free
+                Sign Up For Free
               </Link>
 
               {/* Privacy Policy Text */}
