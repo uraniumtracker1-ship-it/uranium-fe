@@ -235,6 +235,7 @@ import { useState } from "react";
 import axios from "axios";
 import img from "../assets/news-mobile2.png";
 import Footer2 from "./Footer2";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   const [email, setEmail] = useState("");
@@ -277,28 +278,13 @@ const Footer = () => {
               </p>
 
               {/* Email Subscription Form */}
-              <form
-                onSubmit={handleSubmit}
-                className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0"
+
+              <Link
+                to="/signup"
+                className={`px-5 py-2 w-fit rounded-r-sm bg-green transition-all duration-300 ease-in-out hover:bg-green2 text-white font-medium frank text-[14px] `}
               >
-                <input
-                  type="email"
-                  placeholder="E-mail address"
-                  className="p-4 py-2 rounded-l-sm w-full sm:w-72 border border-green2 bg-transparent text-black1 placeholder-black1/75 placeholder:font-light focus:outline-none  focus:ring-green2 h-10"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-                <button
-                  type="submit"
-                  disabled={isLoading}
-                  className={`h-10 px-6 rounded-r-sm bg-green2 text-white font-light frank text-[14px] ${
-                    isLoading ? "cursor-not-allowed opacity-50" : ""
-                  }`}
-                >
-                  {isLoading ? "Subscribing..." : "Sign Up Free"}
-                </button>
-              </form>
+                Sign Up Free
+              </Link>
 
               {/* Privacy Policy Text */}
               <p className="w-full md:w-[90%] text-xs sm:text-[13px] md:text-sm mt-7 text-black1/70 font-normal">
