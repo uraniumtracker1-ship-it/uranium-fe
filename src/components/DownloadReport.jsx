@@ -32,8 +32,8 @@ const DownloadReport = () => {
 
     // Trigger PDF Download
     const link = document.createElement("a");
-    link.href = "/featured_pdfs/Nuclear Power Reactors in the World - IAEA.pdf";
-    link.download = "2024-Gold-Outlook-Report.pdf";
+    link.href = "/uranium_invest/How to Invest in Uranium.pdf";
+    link.download = "How to invest in Uranium.pdf";
     link.click();
   };
 
