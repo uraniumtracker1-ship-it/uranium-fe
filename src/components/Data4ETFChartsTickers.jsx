@@ -16,7 +16,7 @@ const Data4ETFChartTickers = ({ ticker }) => {
     script.async = true;
     script.innerHTML = JSON.stringify({
       symbol: ticker,
-      width: 320,
+      width: "100%",
       isTransparent: false,
       colorTheme: "light",
       locale: "en",
