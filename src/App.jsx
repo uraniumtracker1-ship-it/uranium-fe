@@ -93,6 +93,7 @@ import Enine from "./pages/essential_subpages/Enine";
 import Data5SupplyAvlMap from "./pages/data_subpages/Data5SupplyAvlMap";
 import Data2AiDataCenter from "./pages/data_subpages/Data2AiDataCenter";
 import { CommunityPostUtilsProvider } from "./context/CommunityPostUtilsContext";
+import NewPassword from "./pages/NewPassword";
 
 const App = () => {
   useEffect(() => {
@@ -414,6 +415,7 @@ const App = () => {
             <Route path="/thankyou" element={<ThankYou />} />
             <Route path="/login" element={<LogIn />} />
             <Route path="/forgetpassword" element={<ForgotPassword />} />
+            <Route path="/newpassword" element={<NewPassword />} />
 
             {/* <Route path="/stock-detail" element={<StockDetail />} /> */}
 
