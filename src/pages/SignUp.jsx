@@ -83,108 +83,127 @@ const SignUp = () => {
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-green/20">
-      <form
-        onSubmit={handleSubmit}
-        className="bg-black2 p-6 rounded-lg  w-full max-w-md"
-      >
-        <h1 className="text-[28px]  font-bold text-black1/90 mb-6 frank">
-          Sign Up
-        </h1>
-        {errors.form && <p className="text-red-500 mb-4">{errors.form}</p>}
-        <div className="mb-4">
-          <label htmlFor="name" className="block text-lightgray mb-2">
-            Name
-          </label>
-          <div className="flex items-center bg-white rounded-md border border-zinc-700/30 shadow-sm">
-            <FaUser className="text-zinc-400 mx-2 mr-3" />
+      <div className="bg-white border border-date/10 w-full max-w-[90%] md:max-w-[60%] rounded-lg p-8 md:flex">
+        {/* Left Side */}
+        <div className="hidden md:flex flex-col justify-center w-full md:w-1/2 bg-green rounded-l-lg p-8 text-black1/90">
+          <h2 className="text-[24px] md:text-[28px] font-bold text-white">
+            Join Us Today!
+          </h2>
+          <p className="mt-2 text-white/60">
+            Create an account and start your journey with us. It’s quick and
+            easy!
+          </p>
+          <p className="mt- text-white/60">Already have an account?</p>
+          <NavLink
+            to="/login"
+            className="mt-4 w-fit bg-white text-green py-2 px-6 rounded font-semibold hover:bg-white/80"
+          >
+            Login
+          </NavLink>
+        </div>
+        {/* Right Side (Form) */}
+        <form
+          onSubmit={handleSubmit}
+          className="bg-black2 sm:p-6 rounded-lg  w-full max-w-md"
+        >
+          <h2 className="text-2xl font-semibold text-center mb-6">Sign Up</h2>
+          {errors.form && <p className="text-red-500 mb-4">{errors.form}</p>}
+          <div className="mb-4">
+            <label
+              htmlFor="name"
+              className="text-lightgray flex items-center mb-1 text-[15px]"
+            >
+              <FaUser className="mr-2 mt-[2px]" /> Name
+            </label>
+
             <input
               type="text"
               id="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full ml-[-5px] p-2 bg-transparent placeholder  text-lightgray rounded-sm outline-none"
+              className="w-full px-4 py-2 text-lightgray bg-green/10 border border-date/5 placeholder rounded focus:outline-none focus:ring-1 focus:ring-green border-gray-300"
               placeholder="Enter name"
             />
+            {errors.name && <p className="text-red-500 mt-1">{errors.name}</p>}
           </div>
-          {errors.name && <p className="text-red-500 mt-1">{errors.name}</p>}
-        </div>
-        <div className="mb-4">
-          <label htmlFor="email" className="block text-lightgray mb-2">
-            Email
-          </label>
-          <div className="flex items-center bg-white rounded-md border border-zinc-700/30 shadow-sm">
-            <FaEnvelope className="text-zinc-400 mx-2 mr-3" />
+          <div className="mb-4">
+            <label
+              htmlFor="email"
+              className="text-lightgray flex items-center mb-1 text-[15px]"
+            >
+              <FaEnvelope className="mr-2 mt-[2px]" /> Email
+            </label>
+
             <input
               type="email"
               id="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full ml-[-5px] p-2 bg-transparent placeholder  text-lightgray rounded-sm outline-none"
+              className="w-full px-4 py-2 text-lightgray bg-green/10 border border-date/5 placeholder rounded focus:outline-none focus:ring-1 focus:ring-green border-gray-300"
               placeholder="Enter email"
             />
+
+            {errors.email && (
+              <p className="text-red-500 mt-1">{errors.email}</p>
+            )}
           </div>
-          {errors.email && <p className="text-red-500 mt-1">{errors.email}</p>}
-        </div>
-        <div className="mb-4">
-          <label htmlFor="password" className="block text-lightgray mb-2">
-            Password
-          </label>
-          <div className="flex items-center bg-white rounded-md border border-zinc-700/30 shadow-sm">
-            <FaLock className="text-zinc-400 mx-2 mr-3" />
+          <div className="mb-4">
+            <label
+              htmlFor="password"
+              className="text-lightgray flex items-center mb-1 text-[15px]"
+            >
+              <FaLock className="mr-2 mt-[2px]" /> Password
+            </label>
+
             <input
               type="password"
               id="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full ml-[-5px] p-2 bg-transparent placeholder  text-lightgray rounded-sm outline-none"
+              className="w-full px-4 py-2 text-lightgray bg-green/10 border border-date/5 placeholder rounded focus:outline-none focus:ring-1 focus:ring-green border-gray-300"
               placeholder="Enter password"
             />
+            {errors.password && (
+              <p className="text-red-500 mt-1">{errors.password}</p>
+            )}
           </div>
-          {errors.password && (
-            <p className="text-red-500 mt-1">{errors.password}</p>
-          )}
-        </div>
-        <div className="mb-4">
-          <label
-            htmlFor="confirmPassword"
-            className="block text-lightgray mb-2"
-          >
-            Confirm Password
-          </label>
-          <div className="flex items-center bg-white rounded-md border border-zinc-700/30 shadow-sm">
-            <FaLock className="text-zinc-400 mx-2 mr-3" />
+          <div className="mb-4">
+            <label
+              htmlFor="confirmPassword"
+              className="text-lightgray flex items-center mb-1 text-[15px]"
+            >
+              <FaLock className="mr-2 mt-[2px]" /> Confirm Password
+            </label>
+
             <input
               type="password"
               id="confirmPassword"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full ml-[-5px] p-2 bg-transparent placeholder  text-lightgray rounded-sm outline-none"
+              className="w-full px-4 py-2 text-lightgray bg-green/10 border border-date/5 placeholder rounded focus:outline-none focus:ring-1 focus:ring-green border-gray-300"
               placeholder="Confirm password"
             />
+            {errors.confirmPassword && (
+              <p className="text-red-500 mt-1">{errors.confirmPassword}</p>
+            )}
           </div>
-          {errors.confirmPassword && (
-            <p className="text-red-500 mt-1">{errors.confirmPassword}</p>
-          )}
-        </div>
-        <button
-          type="submit"
-          className="bg-green text-white font-semibold px-4 py-2 rounded-sm hover:bg-green2 transition-all duration-300 w-full"
-        >
-          Sign Up
-        </button>
-        {/* <Button
-          text="Sign Up"
-          onClick={handleSubmit}
-          className="bg-green text-black font-semibold w-full"
-        /> */}
-
-        <div className="mt-4 text-lightgray text-center">
-          Already have an account?{" "}
-          <NavLink to="/login" className="text-green hover:underline">
-            Log in
-          </NavLink>
-        </div>
-      </form>
+          <button
+            type="submit"
+            className="bg-green text-white font-semibold px-4 py-2 rounded-sm hover:bg-green2 transition-all duration-300 w-full"
+          >
+            Sign Up
+          </button>
+          <div className="flex md:hidden mt-2 mx-auto justify-center gap-x-2 items-center">
+            <span>Already have an account?</span>
+            <NavLink
+              to="/login"
+              className="-ml-1 w-fit mx-auto text-green rounded font-normal hover:bg-green2"
+            >
+              Login
+            </NavLink>
+          </div>
+        </form>
+      </div>
     </div>
   );
 };
