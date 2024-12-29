@@ -82,8 +82,12 @@
 
 import React, { useState } from "react";
 import { FaEnvelope } from "react-icons/fa";
+import axiosInstance from "../api/axios";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 const ForgotPassword = () => {
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -102,17 +106,23 @@ const ForgotPassword = () => {
     } else {
       setError("");
       try {
-        const response = await fetch("https://api", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ email }),
-        });
+        const response = await axiosInstance.post(
+          "auth/forgot-password/",
+          { email },
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+            withCredentials: true,
+          }
+        );
 
-        if (response.ok) {
-          setMessage("Password reset link has been sent to your email");
-          setIsLinkSent(true);
+        if (response.data.message) {
+          toast.success(response.data.message, {
+            position: "top-right",
+            autoClose: 3000
+          });
+          navigate("/login");
         } else {
           const errorData = await response.json();
           setError(errorData.message || "Failed to send reset link");
