@@ -4,6 +4,7 @@ import Data1ForwardUranium from "./Data1ForwardUranium";
 import { HalfUraniumMarketsTable } from "./Data1UraniumMarketsTable";
 import ScrollToTopLink from "./ScrollToTopLink";
 import DataUraniumChart from "./DataUraniumChart";
+import Data1UraniumSpotPriceByAPI from "./Data1UraniumSpotPriceByAPI";
 
 const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
   return (
@@ -35,6 +36,7 @@ const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
               <Data1BullMarket data={bullMarketData} />
             </a> */}
             <Data1UraniumSpotPrice data={spotPriceData} fontSize={10} />
+
             <a href="/pjm" className="block">
               <Data1PJM2Resource fontSize={10} />
             </a>
@@ -62,6 +64,12 @@ const DataPricePremiums = ({ spotPriceData, bullMarketData }) => {
             </div> */}
 
             {/* Add more chart components here as needed */}
+          </div>
+
+          <div className="px-2 md:px-16">
+            <a href="/spot-price-uranium" className="block">
+              <Data1UraniumSpotPriceByAPI />
+            </a>
           </div>
 
           <div className="w-full px-2 md:px-20 bg-green/10">
