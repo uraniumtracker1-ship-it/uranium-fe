@@ -239,15 +239,15 @@ const App = () => {
                 </DataProvider>
               }
             />
-            {/* <Route
+            <Route
               path="/uranium-spot-price"
               element={
                 <DataProvider>
                   <Data1USP />
                 </DataProvider>
               }
-            /> */}
-            <Route path="/uranium-spot-price" element={<Data1UraniumSPAPI />} />
+            />
+            <Route path="/spot-price-uranium" element={<Data1UraniumSPAPI />} />
             <Route
               path="/bull-market"
               element={
