@@ -62,7 +62,7 @@ const DataReactor = () => {
         <Data2ReactorOperable />
       </div>
 
-      <div className="mt-[5rem]  pb-10 grid grid-cols-1 md:grid-cols-2 px-3 md:px-20 space-x-12">
+      <div className="mt-[5rem]  pb-10 grid grid-cols-1 md:grid-cols-1 px-3 md:px-20 space-x-12">
         {isLoading ? (
           <div>Loading...</div>
         ) : nucleaReactorError ? (
@@ -70,7 +70,7 @@ const DataReactor = () => {
         ) : (
           <Data2NuclearReactor data={nucleaReactorData} />
         )}
-        <Data2AgeOfReactors />
+        {/* <Data2AgeOfReactors /> */}
       </div>
     </div>
   );
