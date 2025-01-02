@@ -8,7 +8,7 @@ import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 
 const Calendar = () => {
   const { data, loading, error } = useContext(CalendarContext);
-  const [selectedYear, setSelectedYear] = useState(2024); // State for the year
+  const [selectedYear, setSelectedYear] = useState(2025); // State for the year
 
   if (loading) {
     return <Loader />;
