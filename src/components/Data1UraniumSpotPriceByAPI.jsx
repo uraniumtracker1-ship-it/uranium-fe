@@ -94,9 +94,9 @@ const HomeLUraniumSpotPrice = ({
           <a
             target="_blank"
             className="text-date hover:text-green transition-all duration-200"
-            href="https://www.cameco.com/invest/markets/uranium-price"
+            href="https://markets.businessinsider.com/commodities/uranium-price"
           >
-            cameco.com
+            markets.businessinsider.com
           </a>
         </p>
       </a>
