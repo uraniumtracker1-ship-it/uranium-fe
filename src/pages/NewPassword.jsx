@@ -1,15 +1,17 @@
 import React, { useState } from "react";
-import { useSearchParams } from "react-router-dom"; // To get the token from the URL
+import { useNavigate, useParams } from "react-router-dom"; // To get the token from the URL
+import axiosInstance from "../api/axios";
+import { toast } from "react-toastify";
 
 const NewPassword = () => {
-  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
   // Get token from query params
-  const token = searchParams.get("token");
+  const { uid, token } = useParams();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -26,23 +28,29 @@ const NewPassword = () => {
 
     setError("");
     try {
-      const response = await fetch("https://api", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          token,
-          newPassword,
-        }),
-      });
+      let data = {
+        uid: uid,
+        token: token,
+        new_password: newPassword
+      }
 
-      if (response.ok) {
-        setMessage("Your password has been reset successfully!");
-        // Redirect to login page after a delay
-        setTimeout(() => {
-          window.location.href = "/login";
-        }, 2000);
+      const response = await axiosInstance.post(
+        "auth/reset-password/",
+        data,
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+          withCredentials: true,
+        }
+      );
+
+      if (response.data.message) {
+        toast.success(response.data.message, {
+          position: "top-right",
+          autoClose: 3000
+        });
+        navigate("/login");
       } else {
         const errorData = await response.json();
         setError(errorData.message || "Failed to reset password");

@@ -417,7 +417,7 @@ const App = () => {
             <Route path="/thankyou" element={<ThankYou />} />
             <Route path="/login" element={<LogIn />} />
             <Route path="/forgetpassword" element={<ForgotPassword />} />
-            <Route path="/newpassword" element={<NewPassword />} />
+            <Route path="/reset-password/:uid/:token" element={<NewPassword />} />
 
             {/* <Route path="/stock-detail" element={<StockDetail />} /> */}
 
