@@ -415,6 +415,7 @@ import { useSidebarLatestNews } from "../context/SidebarLatestNewsContext";
 import PostUtils from "../components/CommunityPostUtils";
 import axios from "axios";
 import { useCommunityPostUtils } from "../context/CommunityPostUtilsContext";
+import UraniumCategoriesSidebar from "../components/UraniumCategoriesSidebar";
 
 const Forum = () => {
   const navigate = useNavigate();
@@ -777,6 +778,16 @@ const Forum = () => {
           postImage={postImage}
           setPostImage={setPostImage}
           sendPost={sendPost}
+        />
+        <UraniumCategoriesSidebar
+          onCategoryClick={(hashtag) => {
+            const postsWithHashtag = originalPosts.filter((post) =>
+              post.hashtags?.includes(hashtag.toLowerCase())
+            );
+            setPosts(postsWithHashtag);
+            setSearchQuery(`#${hashtag}`);
+            setIsSearchActive(true);
+          }}
         />
       </div>
       <ImageModal
