@@ -1,7 +1,7 @@
 import React from "react";
 import Chart from "react-apexcharts";
 
-const Data2ODFAiChart1 = ({ data, fontSize, legend = false, height = 290 }) => {
+const Data2ODFAiChart1 = ({ data, fontSize, legend = false, height = 340 }) => {
   // Data from the uploaded image chart
   const consumptionValues = [74, 126, 320, 335, 390]; // 2020, 2022, 2030 Original, 2030 Min AI, 2030 Max AI
   const labels = [
@@ -62,6 +62,8 @@ const Data2ODFAiChart1 = ({ data, fontSize, legend = false, height = 290 }) => {
             colors: "#494949a1", // X-axis labels color
             fontSize: fontSize,
           },
+          rotateAlways: true,
+          rotate: -20,
         },
       },
       yaxis: {
