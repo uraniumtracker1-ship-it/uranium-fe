@@ -895,9 +895,486 @@
 
 // export default TableInsiderTransactions2;
 
+// import React, { useState } from "react";
+// import { flags } from "../flagsData";
+// import Pagination from "./InvestmentsStockListPagination"; // Adjust the path if needed
+
+// const TableInsiderTransactions2 = ({
+//   homeData,
+//   rows,
+//   sortColumn,
+//   sortDirection,
+//   onSort,
+// }) => {
+//   const [currentPage, setCurrentPage] = useState(1);
+
+//   // Number of rows per page
+//   const rowsPerPage = rows || 10;
+
+//   // Total pages
+//   const totalPages = Math.ceil(homeData.length / rowsPerPage);
+
+//   // Updated helper function to determine color based on value
+//   const getColorClass = (value) => {
+//     const num = parseFloat((value || "").replace(/[^\d.-]/g, "")); // Provide default empty string
+//     if (isNaN(num)) return ""; // If not a valid number, return no class
+
+//     // Return red for negative values and green for positive values
+//     return num < 0 ? "text-red-500" : "text-green";
+//   };
+
+//   const formatLargeNumber = (value) => {
+//     const valueStr = value || ""; // Provide default empty string
+//     const hasDollarSign = valueStr.includes("$");
+
+//     // Parse the numeric value from the input
+//     const num = parseFloat(valueStr.replace(/[^\d.-]/g, ""));
+//     if (isNaN(num)) return value; // Return the original value if invalid
+
+//     // Get the absolute value for checking size
+//     const absNum = Math.abs(num);
+
+//     // Format with suffixes and two decimal points
+//     let result;
+//     if (absNum >= 1000000000) {
+//       result = (num / 1000000000).toFixed(2) + "B";
+//     } else if (absNum >= 1000000) {
+//       result = (num / 1000000).toFixed(2) + "M";
+//     } else if (absNum >= 1000) {
+//       result = (num / 1000).toFixed(2) + "K";
+//     } else {
+//       result = num.toFixed(2); // Ensure two decimal points for small numbers
+//     }
+
+//     // Prepend the dollar sign if the original value had it
+//     return hasDollarSign ? `$${result}` : result;
+//   };
+
+//   // Function to get the flag SVG based on country name
+//   const getCountryFlag = (countryName) => {
+//     const name = countryName || "US";
+//     const country = flags.countries.find(
+//       (flag) => flag.name.toLowerCase() === name.toLowerCase()
+//     );
+//     return country ? country.svg : name;
+//   };
+
+//   // Check if homeData is null, undefined, or empty
+//   if (!homeData || !Array.isArray(homeData) || homeData.length === 0) {
+//     return <p className="text-black1">No data available</p>;
+//   }
+
+//   // Calculate current page data
+//   const startIndex = (currentPage - 1) * rowsPerPage;
+//   const endIndex = startIndex + rowsPerPage;
+//   const dataToShow = homeData.slice(startIndex, endIndex);
+
+//   // Define sortable columns
+//   const sortableColumns = ["Price", "Quantity", "Amount", "Owned"];
+
+//   return (
+//     <div className="w-full mb-10 lg:mb-0" id="uranium-table-section">
+//       <div id="uranium-compo" className="overflow-x-auto bg-white">
+//         <table className="w-full uranium-stocks-table min-w-[600px] mb-8">
+//           <thead className="bg-bg text-date/50 font-semibold border-b border-date/10">
+//             <tr>
+//               {[
+//                 "Country",
+//                 "Insider Name",
+//                 "Title",
+//                 "Trade Type",
+//                 "Price",
+//                 "Amount",
+//                 "Transaction Date",
+//               ].map((heading) => (
+//                 <th
+//                   key={heading}
+//                   className={`px-2 py-2 md:px-4 md:py-[16px] text-left text-[10px] md:text-[11px] font-semibold uppercase tracking-wider ${
+//                     sortableColumns.includes(heading)
+//                       ? "cursor-pointer hover:bg-gray-100"
+//                       : ""
+//                   }`}
+//                   onClick={() =>
+//                     sortableColumns.includes(heading) &&
+//                     onSort(heading.toLowerCase())
+//                   }
+//                 >
+//                   {heading}
+//                   {sortableColumns.includes(heading) && (
+//                     <span className="ml-2">
+//                       <span className="text-lightgray text-xs">
+//                         {sortColumn === heading.toLowerCase()
+//                           ? sortDirection === "asc"
+//                             ? "▲"
+//                             : "▼"
+//                           : "↕"}
+//                       </span>
+//                     </span>
+//                   )}
+//                 </th>
+//               ))}
+//             </tr>
+//           </thead>
+//           <tbody className="bg-bg text-black1/90">
+//             {dataToShow.map((data) => {
+//               return (
+//                 <tr
+//                   key={data.id}
+//                   className="hover:bg-green/10 py-2 border-b border-date/10 text-[13px] text-start"
+//                 >
+//                   <td
+//                     className="px-4 py-[10px] scale-90"
+//                     dangerouslySetInnerHTML={{
+//                       __html: getCountryFlag(data.country),
+//                     }}
+//                   />
+//                   <td className="px-4 py-[10px]">
+//                     {data.insider_name || "N/A"}
+//                   </td>
+//                   <td className="px-5 py-[10px] text-[14px]">
+//                     {data.title || "N/A"}
+//                   </td>
+//                   <td className="px-5 py-[10px] text-[14px]">
+//                     {data.trade_type || "N/A"}
+//                   </td>
+//                   <td className="px-4 py-[10px] text-black">
+//                     {formatLargeNumber(data.price || "0.00")}
+//                   </td>
+//                   <td className={`px-5 py-[10px] ${getColorClass(data.value)}`}>
+//                     {formatLargeNumber(data.value || "0.00")}
+//                   </td>
+//                   <td className="px-4 py-[10px]">
+//                     {data.transaction_date || "N/A"}
+//                   </td>
+//                 </tr>
+//               );
+//             })}
+//           </tbody>
+//         </table>
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default TableInsiderTransactions2;
+
+// import React, { useState } from "react";
+// import { flags } from "../flagsData";
+// import Pagination from "./InvestmentsStockListPagination"; // Adjust the path if needed
+
+// const TableInsiderTransactions2 = ({
+//   homeData,
+//   rows,
+//   sortColumn,
+//   sortDirection,
+//   onSort,
+// }) => {
+//   const [currentPage, setCurrentPage] = useState(1);
+
+//   // Number of rows per page
+//   const rowsPerPage = rows || 10;
+
+//   // Filter out Canada entries
+//   const filteredData = homeData.filter(
+//     (data) => data.country?.toLowerCase() !== "canada"
+//   );
+
+//   // Total pages
+//   const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+
+//   // Updated helper function to determine color based on value
+//   const getColorClass = (value) => {
+//     const num = parseFloat((value || "").replace(/[^\d.-]/g, ""));
+//     if (isNaN(num)) return "";
+//     return num < 0 ? "text-red-500" : "text-green";
+//   };
+
+//   const formatLargeNumber = (value) => {
+//     const valueStr = value || "";
+//     const hasDollarSign = valueStr.includes("$");
+//     const num = parseFloat(valueStr.replace(/[^\d.-]/g, ""));
+//     if (isNaN(num)) return value;
+
+//     const absNum = Math.abs(num);
+//     let result;
+//     if (absNum >= 1000000000) {
+//       result = (num / 1000000000).toFixed(2) + "B";
+//     } else if (absNum >= 1000000) {
+//       result = (num / 1000000).toFixed(2) + "M";
+//     } else if (absNum >= 1000) {
+//       result = (num / 1000).toFixed(2) + "K";
+//     } else {
+//       result = num.toFixed(2);
+//     }
+//     return hasDollarSign ? `$${result}` : result;
+//   };
+
+//   const getCountryFlag = (countryName) => {
+//     const name = countryName || "US";
+//     const country = flags.countries.find(
+//       (flag) => flag.name.toLowerCase() === name.toLowerCase()
+//     );
+//     return country ? country.svg : name;
+//   };
+
+//   if (!filteredData || filteredData.length === 0) {
+//     return <p className="text-black1">No data available</p>;
+//   }
+
+//   const startIndex = (currentPage - 1) * rowsPerPage;
+//   const endIndex = startIndex + rowsPerPage;
+//   const dataToShow = filteredData.slice(startIndex, endIndex);
+
+//   const sortableColumns = ["Price", "Quantity", "Amount", "Owned"];
+
+//   return (
+//     <div className="w-full mb-10 lg:mb-0" id="uranium-table-section">
+//       <div id="uranium-compo" className="overflow-x-auto bg-white">
+//         <table className="w-full uranium-stocks-table min-w-[600px] mb-8">
+//           <thead className="bg-bg text-date/50 font-semibold border-b border-date/10">
+//             <tr>
+//               {[
+//                 "Country",
+//                 "Insider Name",
+//                 "Title",
+//                 "Trade Type",
+//                 "Price",
+//                 "Amount",
+//                 "Transaction Date",
+//               ].map((heading) => (
+//                 <th
+//                   key={heading}
+//                   className={`px-2 py-2 md:px-4 md:py-[16px] text-left text-[10px] md:text-[11px] font-semibold uppercase tracking-wider ${
+//                     sortableColumns.includes(heading)
+//                       ? "cursor-pointer hover:bg-gray-100"
+//                       : ""
+//                   }`}
+//                   onClick={() =>
+//                     sortableColumns.includes(heading) &&
+//                     onSort(heading.toLowerCase())
+//                   }
+//                 >
+//                   {heading}
+//                   {sortableColumns.includes(heading) && (
+//                     <span className="ml-2">
+//                       <span className="text-lightgray text-xs">
+//                         {sortColumn === heading.toLowerCase()
+//                           ? sortDirection === "asc"
+//                             ? "▲"
+//                             : "▼"
+//                           : "↕"}
+//                       </span>
+//                     </span>
+//                   )}
+//                 </th>
+//               ))}
+//             </tr>
+//           </thead>
+//           <tbody className="bg-bg text-black1/90">
+//             {dataToShow.map((data) => {
+//               return (
+//                 <tr
+//                   key={data.id}
+//                   className="hover:bg-green/10 py-2 border-b border-date/10 text-[13px] text-start"
+//                 >
+//                   <td
+//                     className="px-4 py-[10px] scale-90"
+//                     dangerouslySetInnerHTML={{
+//                       __html: getCountryFlag(data.country),
+//                     }}
+//                   />
+//                   <td className="px-4 py-[10px]">
+//                     {data.insider_name || "N/A"}
+//                   </td>
+//                   <td className="px-5 py-[10px] text-[14px]">
+//                     {data.title || "N/A"}
+//                   </td>
+//                   <td className="px-5 py-[10px] text-[14px]">
+//                     {data.trade_type || "N/A"}
+//                   </td>
+//                   <td className="px-4 py-[10px] text-black">
+//                     {formatLargeNumber(data.price || "0.00")}
+//                   </td>
+//                   <td className={`px-5 py-[10px] ${getColorClass(data.value)}`}>
+//                     {formatLargeNumber(data.value || "0.00")}
+//                   </td>
+//                   <td className="px-4 py-[10px]">
+//                     {data.transaction_date || "N/A"}
+//                   </td>
+//                 </tr>
+//               );
+//             })}
+//           </tbody>
+//         </table>
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default TableInsiderTransactions2;
+
+// import React, { useState } from "react";
+// import { flags } from "../flagsData";
+// import Pagination from "./InvestmentsStockListPagination";
+
+// const TableInsiderTransactions2 = ({
+//   homeData,
+//   rows,
+//   sortColumn,
+//   sortDirection,
+//   onSort,
+// }) => {
+//   const [currentPage, setCurrentPage] = useState(1);
+//   const rowsPerPage = rows || 10;
+
+//   // Show only US entries by default
+//   const filteredData = homeData.filter(
+//     (data) => data.country?.toLowerCase() === "us"
+//   );
+
+//   const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+
+//   const getColorClass = (value) => {
+//     const num = parseFloat((value || "").replace(/[^\d.-]/g, ""));
+//     if (isNaN(num)) return "";
+//     return num < 0 ? "text-red-500" : "text-green";
+//   };
+
+//   const formatLargeNumber = (value) => {
+//     const valueStr = value || "";
+//     const hasDollarSign = valueStr.includes("$");
+//     const num = parseFloat(valueStr.replace(/[^\d.-]/g, ""));
+//     if (isNaN(num)) return value;
+
+//     const absNum = Math.abs(num);
+//     let result;
+//     if (absNum >= 1000000000) {
+//       result = (num / 1000000000).toFixed(2) + "B";
+//     } else if (absNum >= 1000000) {
+//       result = (num / 1000000).toFixed(2) + "M";
+//     } else if (absNum >= 1000) {
+//       result = (num / 1000).toFixed(2) + "K";
+//     } else {
+//       result = num.toFixed(2);
+//     }
+//     return hasDollarSign ? `$${result}` : result;
+//   };
+
+//   const getCountryFlag = (countryName) => {
+//     const name = countryName || "US";
+//     const country = flags.countries.find(
+//       (flag) => flag.name.toLowerCase() === name.toLowerCase()
+//     );
+//     return country ? country.svg : name;
+//   };
+
+//   if (!filteredData || filteredData.length === 0) {
+//     return <p className="text-black1">No US transactions available</p>;
+//   }
+
+//   const startIndex = (currentPage - 1) * rowsPerPage;
+//   const endIndex = startIndex + rowsPerPage;
+//   const dataToShow = filteredData.slice(startIndex, endIndex);
+
+//   const sortableColumns = ["Price", "Quantity", "Amount", "Owned"];
+
+//   return (
+//     <div className="w-full mb-10 lg:mb-0" id="uranium-table-section">
+//       <div id="uranium-compo" className="overflow-x-auto bg-white">
+//         <table className="w-full uranium-stocks-table min-w-[600px] mb-8">
+//           <thead className="bg-bg text-date/50 font-semibold border-b border-date/10">
+//             <tr>
+//               {[
+//                 "Country",
+//                 "Company Name",
+//                 "Ticker",
+//                 "Insider Name",
+//                 "Title",
+//                 "Trade Type",
+//                 "Price",
+//                 "Quantity",
+//                 "Amount",
+//                 "Transaction Date",
+//               ].map((heading) => (
+//                 <th
+//                   key={heading}
+//                   className={`px-2 py-2 md:px-4 md:py-[16px] text-left text-[10px] md:text-[11px] font-semibold uppercase tracking-wider ${
+//                     sortableColumns.includes(heading)
+//                       ? "cursor-pointer hover:bg-gray-100"
+//                       : ""
+//                   }`}
+//                   onClick={() =>
+//                     sortableColumns.includes(heading) &&
+//                     onSort(heading.toLowerCase())
+//                   }
+//                 >
+//                   {heading}
+//                   {sortableColumns.includes(heading) && (
+//                     <span className="ml-2">
+//                       <span className="text-lightgray text-xs">
+//                         {sortColumn === heading.toLowerCase()
+//                           ? sortDirection === "asc"
+//                             ? "▲"
+//                             : "▼"
+//                           : "↕"}
+//                       </span>
+//                     </span>
+//                   )}
+//                 </th>
+//               ))}
+//             </tr>
+//           </thead>
+//           <tbody className="bg-bg text-black1/90">
+//             {dataToShow.map((data) => (
+//               <tr
+//                 key={data.id}
+//                 className="hover:bg-green/10 py-2 border-b border-date/10 text-[13px] text-start"
+//               >
+//                 <td
+//                   className="px-4 py-[10px] scale-90"
+//                   dangerouslySetInnerHTML={{
+//                     __html: getCountryFlag(data.country),
+//                   }}
+//                 />
+//                 <td className="px-4 py-[10px] ">
+//                   {data.company_name || "N/A"}
+//                 </td>
+//                 <td className="px-4 py-[10px]">{data.ticker || "N/A"}</td>
+//                 <td className="px-4 py-[10px]">{data.insider_name || "N/A"}</td>
+
+//                 <td className="px-5 py-[10px] text-[14px]">
+//                   {data.title || "N/A"}
+//                 </td>
+//                 <td className="px-5 py-[10px] text-[14px]">
+//                   {data.trade_type || "N/A"}
+//                 </td>
+//                 <td className="px-4 py-[10px] text-black">
+//                   {formatLargeNumber(data.price || "0.00")}
+//                 </td>
+//                 <td className={`px-4 py-[10px] ${getColorClass(data.qty)}`}>
+//                   {formatLargeNumber(data.qty || "0")}
+//                 </td>
+
+//                 <td className={`px-5 py-[10px] ${getColorClass(data.value)}`}>
+//                   {formatLargeNumber(data.value || "0.00")}
+//                 </td>
+//                 <td className="px-4 py-[10px]">
+//                   {data.transaction_date || "N/A"}
+//                 </td>
+//               </tr>
+//             ))}
+//           </tbody>
+//         </table>
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default TableInsiderTransactions2;
+
 import React, { useState } from "react";
 import { flags } from "../flagsData";
-import Pagination from "./InvestmentsStockListPagination"; // Adjust the path if needed
+import Pagination from "./InvestmentsStockListPagination";
 
 const TableInsiderTransactions2 = ({
   homeData,
@@ -907,34 +1384,23 @@ const TableInsiderTransactions2 = ({
   onSort,
 }) => {
   const [currentPage, setCurrentPage] = useState(1);
-
-  // Number of rows per page
   const rowsPerPage = rows || 10;
 
-  // Total pages
   const totalPages = Math.ceil(homeData.length / rowsPerPage);
 
-  // Updated helper function to determine color based on value
   const getColorClass = (value) => {
-    const num = parseFloat((value || "").replace(/[^\d.-]/g, "")); // Provide default empty string
-    if (isNaN(num)) return ""; // If not a valid number, return no class
-
-    // Return red for negative values and green for positive values
+    const num = parseFloat((value || "").replace(/[^\d.-]/g, ""));
+    if (isNaN(num)) return "";
     return num < 0 ? "text-red-500" : "text-green";
   };
 
   const formatLargeNumber = (value) => {
-    const valueStr = value || ""; // Provide default empty string
+    const valueStr = value || "";
     const hasDollarSign = valueStr.includes("$");
-
-    // Parse the numeric value from the input
     const num = parseFloat(valueStr.replace(/[^\d.-]/g, ""));
-    if (isNaN(num)) return value; // Return the original value if invalid
+    if (isNaN(num)) return value;
 
-    // Get the absolute value for checking size
     const absNum = Math.abs(num);
-
-    // Format with suffixes and two decimal points
     let result;
     if (absNum >= 1000000000) {
       result = (num / 1000000000).toFixed(2) + "B";
@@ -943,14 +1409,11 @@ const TableInsiderTransactions2 = ({
     } else if (absNum >= 1000) {
       result = (num / 1000).toFixed(2) + "K";
     } else {
-      result = num.toFixed(2); // Ensure two decimal points for small numbers
+      result = num.toFixed(2);
     }
-
-    // Prepend the dollar sign if the original value had it
     return hasDollarSign ? `$${result}` : result;
   };
 
-  // Function to get the flag SVG based on country name
   const getCountryFlag = (countryName) => {
     const name = countryName || "US";
     const country = flags.countries.find(
@@ -959,17 +1422,14 @@ const TableInsiderTransactions2 = ({
     return country ? country.svg : name;
   };
 
-  // Check if homeData is null, undefined, or empty
-  if (!homeData || !Array.isArray(homeData) || homeData.length === 0) {
-    return <p className="text-black1">No data available</p>;
+  if (!homeData || homeData.length === 0) {
+    return <p className="text-black1">No transactions available</p>;
   }
 
-  // Calculate current page data
   const startIndex = (currentPage - 1) * rowsPerPage;
   const endIndex = startIndex + rowsPerPage;
   const dataToShow = homeData.slice(startIndex, endIndex);
 
-  // Define sortable columns
   const sortableColumns = ["Price", "Quantity", "Amount", "Owned"];
 
   return (
@@ -980,10 +1440,13 @@ const TableInsiderTransactions2 = ({
             <tr>
               {[
                 "Country",
+                "Company Name",
+                "Ticker",
                 "Insider Name",
                 "Title",
                 "Trade Type",
                 "Price",
+                "Quantity",
                 "Amount",
                 "Transaction Date",
               ].map((heading) => (
@@ -1016,39 +1479,38 @@ const TableInsiderTransactions2 = ({
             </tr>
           </thead>
           <tbody className="bg-bg text-black1/90">
-            {dataToShow.map((data) => {
-              return (
-                <tr
-                  key={data.id}
-                  className="hover:bg-green/10 py-2 border-b border-date/10 text-[13px] text-start"
-                >
-                  <td
-                    className="px-4 py-[10px] scale-90"
-                    dangerouslySetInnerHTML={{
-                      __html: getCountryFlag(data.country),
-                    }}
-                  />
-                  <td className="px-4 py-[10px]">
-                    {data.insider_name || "N/A"}
-                  </td>
-                  <td className="px-5 py-[10px] text-[14px]">
-                    {data.title || "N/A"}
-                  </td>
-                  <td className="px-5 py-[10px] text-[14px]">
-                    {data.trade_type || "N/A"}
-                  </td>
-                  <td className="px-4 py-[10px] text-black">
-                    {formatLargeNumber(data.price || "0.00")}
-                  </td>
-                  <td className={`px-5 py-[10px] ${getColorClass(data.value)}`}>
-                    {formatLargeNumber(data.value || "0.00")}
-                  </td>
-                  <td className="px-4 py-[10px]">
-                    {data.transaction_date || "N/A"}
-                  </td>
-                </tr>
-              );
-            })}
+            {dataToShow.map((data) => (
+              <tr
+                key={data.id}
+                className="hover:bg-green/10 py-2 border-b border-date/10 text-[13px] text-start"
+              >
+                <td
+                  className="px-4 py-[10px] scale-90"
+                  dangerouslySetInnerHTML={{
+                    __html: getCountryFlag(data.country),
+                  }}
+                />
+                <td className="px-4 py-[10px] ">
+                  {data.company_name || "N/A"}
+                </td>
+                <td className="px-4 py-[10px]">{data.ticker || "N/A"}</td>
+                <td className="px-4 py-[10px]">{data.insider_name || "N/A"}</td>
+                <td className="px-5 py-[10px] ">{data.title || "N/A"}</td>
+                <td className="px-5 py-[10px]">{data.trade_type || "N/A"}</td>
+                <td className="px-4 py-[10px]">
+                  {formatLargeNumber(data.price || "0.00")}
+                </td>
+                <td className={`px-4 py-[10px] ${getColorClass(data.qty)}`}>
+                  {formatLargeNumber(data.qty || "0")}
+                </td>
+                <td className={`px-5 py-[10px] ${getColorClass(data.value)}`}>
+                  {formatLargeNumber(data.value || "0.00")}
+                </td>
+                <td className="px-4 py-[10px]">
+                  {data.transaction_date || "N/A"}
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>

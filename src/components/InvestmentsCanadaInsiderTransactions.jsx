@@ -1,43 +1,233 @@
-import React, { useState, useEffect, useMemo } from "react";
+// import { useState, useEffect } from "react";
+// import CanadaInsiderTransactionsFilters from "./CanadaInsiderTransactionsFilters";
+// import Pagination from "./InvestmentsStockListPagination";
+// import TableCanadaInsiderTransactions from "./TableCanadaInsiderTransactions";
+
+// const InvestmentsCanadaInsiderTransaction = () => {
+//   const [insiderTransactionsData, setInsiderTransactionsData] = useState([]);
+//   const [loading, setLoading] = useState(true);
+//   const [error, setError] = useState(null);
+
+//   const [selectedInsiderName, setSelectedInsiderName] = useState("");
+//   const [selectedTradeType, setSelectedTradeType] = useState("");
+//   const [selectedSymbol, setSelectedSymbol] = useState("");
+//   const [selectedStartDate, setSelectedStartDate] = useState("");
+//   const [selectedEndDate, setSelectedEndDate] = useState("");
+
+//   const [currentPage, setCurrentPage] = useState(1);
+//   const itemsPerPage = 10;
+//   const refreshInterval = 2 * 60 * 1000; // 2 minutes in milliseconds
+
+//   // New sorting state
+//   const [sortColumn, setSortColumn] = useState(null);
+//   const [sortDirection, setSortDirection] = useState(null);
+
+//   useEffect(() => {
+//     const fetchData = async () => {
+//       try {
+//         const response = await fetch(
+//           "https://web-production-d96b.up.railway.app/api/canada-insider-transactions/"
+//         );
+//         if (!response.ok) throw new Error(`Error: ${response.status}`);
+//         const data = await response.json();
+
+//         // Filter to only include US data
+//         const usData = data.filter(
+//           (item) => item.country?.toLowerCase() === "canada"
+//         );
+//         setInsiderTransactionsData(usData);
+
+//         sessionStorage.setItem("insiderTransactions", JSON.stringify(usData));
+//         sessionStorage.setItem("fetchTimestamp", Date.now().toString());
+
+//         setLoading(false);
+//       } catch (err) {
+//         setError(err);
+//         setLoading(false);
+//       }
+//     };
+
+//     const checkDataAndFetchIfNeeded = () => {
+//       const storedData = sessionStorage.getItem("insiderTransactions");
+//       const fetchTimestamp = parseInt(
+//         sessionStorage.getItem("fetchTimestamp"),
+//         10
+//       );
+//       const now = Date.now();
+
+//       if (
+//         storedData &&
+//         fetchTimestamp &&
+//         now - fetchTimestamp < refreshInterval
+//       ) {
+//         const parsedData = JSON.parse(storedData);
+//         setInsiderTransactionsData(parsedData);
+//         setLoading(false);
+//       } else {
+//         fetchData();
+//       }
+//     };
+
+//     checkDataAndFetchIfNeeded();
+//   }, []);
+
+//   const handleTradeTypeChange = (e) => setSelectedTradeType(e.target.value);
+//   const handleSymbolChange = (e) => setSelectedSymbol(e.target.value);
+//   const handleStartDateChange = (e) => setSelectedStartDate(e.target.value);
+//   const handleEndDateChange = (e) => setSelectedEndDate(e.target.value);
+
+//   const handleSort = (column) => {
+//     if (sortColumn === column) {
+//       setSortDirection(sortDirection === "asc" ? "desc" : "asc");
+//     } else {
+//       setSortColumn(column);
+//       setSortDirection("asc");
+//     }
+//     setCurrentPage(1);
+//   };
+
+//   const filteredTransactions = insiderTransactionsData
+//     .filter((transaction) => {
+//       const tradeTypeMatch =
+//         selectedTradeType === "All" ||
+//         selectedTradeType === "" ||
+//         transaction.trade_type?.toLowerCase().trim() ===
+//           selectedTradeType.toLowerCase().trim();
+//       const symbolMatch =
+//         selectedSymbol === "All" ||
+//         selectedSymbol === "" ||
+//         transaction.ticker?.toLowerCase().trim() ===
+//           selectedSymbol.toLowerCase().trim();
+//       const transactionDate = new Date(transaction.transaction_date);
+//       const startDate = selectedStartDate ? new Date(selectedStartDate) : null;
+//       const endDate = selectedEndDate ? new Date(selectedEndDate) : null;
+//       const dateRangeMatch =
+//         (!startDate || transactionDate >= startDate) &&
+//         (!endDate || transactionDate <= endDate);
+
+//       return tradeTypeMatch && symbolMatch && dateRangeMatch;
+//     })
+//     .sort((a, b) => {
+//       if (!sortColumn) return 0;
+
+//       const extractValue = (value) => {
+//         return parseFloat(value.replace(/[^\d.-]/g, "")) || 0;
+//       };
+
+//       let valueA, valueB;
+//       switch (sortColumn) {
+//         case "price":
+//           valueA = extractValue(a.price || "0");
+//           valueB = extractValue(b.price || "0");
+//           break;
+//         case "quantity":
+//           valueA = extractValue(a.qty || "0");
+//           valueB = extractValue(b.qty || "0");
+//           break;
+//         case "amount":
+//           valueA = extractValue(a.value || "0");
+//           valueB = extractValue(b.value || "0");
+//           break;
+//         case "owned":
+//           valueA = extractValue(a.owned || "0");
+//           valueB = extractValue(b.owned || "0");
+//           break;
+//         default:
+//           return 0;
+//       }
+
+//       return sortDirection === "asc" ? valueA - valueB : valueB - valueA;
+//     });
+
+//   const totalPages = Math.ceil(filteredTransactions.length / itemsPerPage);
+//   const paginatedData = filteredTransactions.slice(
+//     (currentPage - 1) * itemsPerPage,
+//     currentPage * itemsPerPage
+//   );
+
+//   const handlePageChange = (pageNumber) => {
+//     if (pageNumber >= 1 && pageNumber <= totalPages) {
+//       setCurrentPage(pageNumber);
+//     }
+//   };
+
+//   if (loading) return <p>Loading...</p>;
+//   if (error) return <p>Error fetching data: {error.message}</p>;
+
+//   return (
+//     <div className="bg-green/10 p-2 py-4 md:p-8 rounded-md mb-7">
+//       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-semibold text-black1/90 capitalize">
+//         US Insider Transactions
+//       </h2>
+
+//       <CanadaInsiderTransactionsFilters
+//         selectedTradeType={selectedTradeType}
+//         selectedSymbol={selectedSymbol}
+//         selectedStartDate={selectedStartDate}
+//         selectedEndDate={selectedEndDate}
+//         handleTradeTypeChange={handleTradeTypeChange}
+//         handleSymbolChange={handleSymbolChange}
+//         handleStartDateChange={handleStartDateChange}
+//         handleEndDateChange={handleEndDateChange}
+//       />
+
+//       <TableCanadaInsiderTransactions
+//         homeData={paginatedData}
+//         rows={10}
+//         sortColumn={sortColumn}
+//         sortDirection={sortDirection}
+//         onSort={handleSort}
+//       />
+
+//       <Pagination
+//         currentPage={currentPage}
+//         totalPages={totalPages}
+//         onPageChange={handlePageChange}
+//       />
+//     </div>
+//   );
+// };
+
+// export default InvestmentsCanadaInsiderTransaction;
+
+import { useState, useEffect } from "react";
 import CanadaInsiderTransactionsFilters from "./CanadaInsiderTransactionsFilters";
 import Pagination from "./InvestmentsStockListPagination";
-import TableCanadaInsiderTransactions from "../components/TableCanadaInsiderTransactions";
+import TableCanadaInsiderTransactions from "./TableCanadaInsiderTransactions";
 
-const CanadaInsiderTransactions = () => {
-  const [transactionsData, setTransactionsData] = useState([]);
+const InvestmentsCanadaInsiderTransaction = () => {
+  const [insiderTransactionsData, setInsiderTransactionsData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const [selectedTicker, setSelectedTicker] = useState("");
-  const [selectedCompanyName, setSelectedCompanyName] = useState("");
+  const [selectedInsiderName, setSelectedInsiderName] = useState("");
+  const [selectedTradeType, setSelectedTradeType] = useState("");
+  const [selectedSymbol, setSelectedSymbol] = useState("");
   const [selectedStartDate, setSelectedStartDate] = useState("");
   const [selectedEndDate, setSelectedEndDate] = useState("");
 
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
+  const refreshInterval = 2 * 60 * 1000; // 2 minutes in milliseconds
 
   // New sorting state
   const [sortColumn, setSortColumn] = useState(null);
   const [sortDirection, setSortDirection] = useState(null);
 
-  // Change refresh interval to 20 minutes (20 * 60 * 1000 milliseconds)
-  const refreshInterval = 20 * 60 * 1000;
-  // Change refresh interval to 1 minute (1 * 60 * 1000 milliseconds)
-  //const refreshInterval = 1 * 60 * 1000;
-
   useEffect(() => {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          "https://web-production-d96b.up.railway.app/api/canada-insider-transactions/historic/list/"
+          "https://web-production-d96b.up.railway.app/api/canada-insider-transactions/"
         );
         if (!response.ok) throw new Error(`Error: ${response.status}`);
         const data = await response.json();
-
-        setTransactionsData(data);
-
-        sessionStorage.setItem("canadaTransactions", JSON.stringify(data));
-        sessionStorage.setItem("fetchTimestamp", Date.now().toString());
+        setInsiderTransactionsData(data);
+        sessionStorage.setItem(
+          "canadaInsiderTransactions",
+          JSON.stringify(data)
+        );
+        sessionStorage.setItem("canadaFetchTimestamp", Date.now().toString());
 
         setLoading(false);
       } catch (err) {
@@ -46,12 +236,10 @@ const CanadaInsiderTransactions = () => {
       }
     };
 
-    console.log(transactionsData);
-
     const checkDataAndFetchIfNeeded = () => {
-      const storedData = sessionStorage.getItem("canadaTransactions");
+      const storedData = sessionStorage.getItem("canadaInsiderTransactions");
       const fetchTimestamp = parseInt(
-        sessionStorage.getItem("fetchTimestamp"),
+        sessionStorage.getItem("canadaFetchTimestamp"),
         10
       );
       const now = Date.now();
@@ -62,7 +250,7 @@ const CanadaInsiderTransactions = () => {
         now - fetchTimestamp < refreshInterval
       ) {
         const parsedData = JSON.parse(storedData);
-        setTransactionsData(parsedData);
+        setInsiderTransactionsData(parsedData);
         setLoading(false);
       } else {
         fetchData();
@@ -72,42 +260,35 @@ const CanadaInsiderTransactions = () => {
     checkDataAndFetchIfNeeded();
   }, []);
 
-  const handleTickerChange = (e) => {
-    setSelectedTicker(e.target.value);
+  const handleTradeTypeChange = (e) => setSelectedTradeType(e.target.value);
+  const handleSymbolChange = (e) => setSelectedSymbol(e.target.value);
+  const handleStartDateChange = (e) => setSelectedStartDate(e.target.value);
+  const handleEndDateChange = (e) => setSelectedEndDate(e.target.value);
+
+  const handleSort = (column) => {
+    if (sortColumn === column) {
+      setSortDirection(sortDirection === "asc" ? "desc" : "asc");
+    } else {
+      setSortColumn(column);
+      setSortDirection("asc");
+    }
     setCurrentPage(1);
   };
 
-  const handleCompanyNameChange = (e) => {
-    setSelectedCompanyName(e.target.value);
-    setCurrentPage(1);
-  };
+  console.log(insiderTransactionsData);
 
-  const handleStartDateChange = (e) => {
-    setSelectedStartDate(e.target.value);
-    setCurrentPage(1);
-  };
-
-  const handleEndDateChange = (e) => {
-    setSelectedEndDate(e.target.value);
-    setCurrentPage(1);
-  };
-
-  // Comprehensive filtered and sorted transactions
-  const processedTransactions = useMemo(() => {
-    // First, filter the transactions
-    let result = transactionsData.filter((transaction) => {
-      const tickerMatch =
-        selectedTicker === "" ||
-        (transaction.ticker?.toLowerCase().trim() || "").includes(
-          selectedTicker.toLowerCase().trim()
-        );
-
-      const companyNameMatch =
-        selectedCompanyName === "" ||
-        (transaction.insider_name?.toLowerCase().trim() || "").includes(
-          selectedCompanyName.toLowerCase().trim()
-        );
-
+  const filteredTransactions = insiderTransactionsData
+    .filter((transaction) => {
+      const tradeTypeMatch =
+        selectedTradeType === "All" ||
+        selectedTradeType === "" ||
+        transaction.trade_type?.toLowerCase().trim() ===
+          selectedTradeType.toLowerCase().trim();
+      const symbolMatch =
+        selectedSymbol === "All" ||
+        selectedSymbol === "" ||
+        transaction.ticker?.toLowerCase().trim() ===
+          selectedSymbol.toLowerCase().trim();
       const transactionDate = new Date(transaction.transaction_date);
       const startDate = selectedStartDate ? new Date(selectedStartDate) : null;
       const endDate = selectedEndDate ? new Date(selectedEndDate) : null;
@@ -115,37 +296,42 @@ const CanadaInsiderTransactions = () => {
         (!startDate || transactionDate >= startDate) &&
         (!endDate || transactionDate <= endDate);
 
-      return tickerMatch && companyNameMatch && dateRangeMatch;
+      return tradeTypeMatch && symbolMatch && dateRangeMatch;
+    })
+    .sort((a, b) => {
+      if (!sortColumn) return 0;
+
+      const extractValue = (value) => {
+        return parseFloat(value.replace(/[^\d.-]/g, "")) || 0;
+      };
+
+      let valueA, valueB;
+      switch (sortColumn) {
+        case "price":
+          valueA = extractValue(a.price || "0");
+          valueB = extractValue(b.price || "0");
+          break;
+        case "quantity":
+          valueA = extractValue(a.qty || "0");
+          valueB = extractValue(b.qty || "0");
+          break;
+        case "amount":
+          valueA = extractValue(a.value || "0");
+          valueB = extractValue(b.value || "0");
+          break;
+        case "owned":
+          valueA = extractValue(a.owned || "0");
+          valueB = extractValue(b.owned || "0");
+          break;
+        default:
+          return 0;
+      }
+
+      return sortDirection === "asc" ? valueA - valueB : valueB - valueA;
     });
 
-    // Then, sort the filtered transactions if a sort column is selected
-    if (sortColumn) {
-      result.sort((a, b) => {
-        const valueA = parseFloat(a.value.replace(/[^\d.-]/g, "")) || 0;
-        const valueB = parseFloat(b.value.replace(/[^\d.-]/g, "")) || 0;
-
-        if (sortColumn === "amount") {
-          return sortDirection === "asc" ? valueA - valueB : valueB - valueA;
-        }
-
-        return 0;
-      });
-    }
-
-    return result;
-  }, [
-    transactionsData,
-    selectedTicker,
-    selectedCompanyName,
-    selectedStartDate,
-    selectedEndDate,
-    sortColumn,
-    sortDirection,
-  ]);
-
-  // Pagination calculations
-  const totalPages = Math.ceil(processedTransactions.length / itemsPerPage);
-  const paginatedData = processedTransactions.slice(
+  const totalPages = Math.ceil(filteredTransactions.length / itemsPerPage);
+  const paginatedData = filteredTransactions.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
@@ -156,24 +342,6 @@ const CanadaInsiderTransactions = () => {
     }
   };
 
-  // Sorting handler
-  const handleSort = (column) => {
-    if (sortColumn === column) {
-      setSortDirection(sortDirection === "asc" ? "desc" : "asc");
-    } else {
-      setSortColumn(column);
-      setSortDirection("asc");
-    }
-    setCurrentPage(1); // Reset to first page when sorting
-  };
-
-  // If no data matches filters, reset to first page
-  useEffect(() => {
-    if (processedTransactions.length > 0 && currentPage > totalPages) {
-      setCurrentPage(1);
-    }
-  }, [processedTransactions, currentPage, totalPages]);
-
   if (loading) return <p>Loading...</p>;
   if (error) return <p>Error fetching data: {error.message}</p>;
 
@@ -183,46 +351,32 @@ const CanadaInsiderTransactions = () => {
         Canada Insider Transactions
       </h2>
 
-      {transactionsData && transactionsData.length > 0 ? (
-        <>
-          <CanadaInsiderTransactionsFilters
-            selectedTicker={selectedTicker}
-            selectedCompanyName={selectedCompanyName}
-            selectedStartDate={selectedStartDate}
-            selectedEndDate={selectedEndDate}
-            handleTickerChange={handleTickerChange}
-            handleCompanyNameChange={handleCompanyNameChange}
-            handleStartDateChange={handleStartDateChange}
-            handleEndDateChange={handleEndDateChange}
-          />
+      <CanadaInsiderTransactionsFilters
+        selectedTradeType={selectedTradeType}
+        selectedSymbol={selectedSymbol}
+        selectedStartDate={selectedStartDate}
+        selectedEndDate={selectedEndDate}
+        handleTradeTypeChange={handleTradeTypeChange}
+        handleSymbolChange={handleSymbolChange}
+        handleStartDateChange={handleStartDateChange}
+        handleEndDateChange={handleEndDateChange}
+      />
 
-          {paginatedData.length > 0 ? (
-            <>
-              <TableCanadaInsiderTransactions
-                homeData={paginatedData}
-                rows={12}
-                sortColumn={sortColumn}
-                sortDirection={sortDirection}
-                onSort={handleSort}
-              />
+      <TableCanadaInsiderTransactions
+        homeData={paginatedData}
+        rows={10}
+        sortColumn={sortColumn}
+        sortDirection={sortDirection}
+        onSort={handleSort}
+      />
 
-              <Pagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                onPageChange={handlePageChange}
-              />
-            </>
-          ) : (
-            <p className="text-center text-lightgray">
-              No matching transactions found.
-            </p>
-          )}
-        </>
-      ) : (
-        <p className="text-center text-gray-300">Data not available.</p>
-      )}
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={handlePageChange}
+      />
     </div>
   );
 };
 
-export default CanadaInsiderTransactions;
+export default InvestmentsCanadaInsiderTransaction;

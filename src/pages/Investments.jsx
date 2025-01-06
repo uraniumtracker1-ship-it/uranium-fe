@@ -108,9 +108,9 @@ const Investments = () => {
               <div className="mb-16">
                 <InvestmentsAusInsiderTransactions />
               </div>
-              {/* <div className="mb-40">
+              <div className="mb-40">
                 <InvestmentsCanadaInsiderTransactions />
-              </div> */}
+              </div>
             </div>
           )}
 
