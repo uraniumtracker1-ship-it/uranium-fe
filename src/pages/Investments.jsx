@@ -21,6 +21,7 @@ import InvestmentsAusInsiderTransactions from "../components/InvestmentsAusInsid
 import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 import InvestmentsCanadaInsiderTransactions from "../components/InvestmentsCanadaInsiderTransactions";
 import InvestmentsETFIntradayReturnTickers from "../components/InvestmentsETFIntradayReturnTickers";
+import InsiderTransactionsNav from "../components/InsiderTransactionsNav";
 
 const Investments = () => {
   const { mostFollowedSrocksdata, loading, error } =
@@ -100,7 +101,7 @@ const Investments = () => {
             </div>
           )}
 
-          {activeTab === "insiderTransactions" && (
+          {/* {activeTab === "insiderTransactions" && (
             <div>
               <div className="mb-16">
                 <InvestmentsInsiderTransaction2 />
@@ -110,6 +111,25 @@ const Investments = () => {
               </div>
               <div className="mb-40">
                 <InvestmentsCanadaInsiderTransactions />
+              </div>
+            </div>
+          )} */}
+
+          {activeTab === "insiderTransactions" && (
+            <div>
+              <InsiderTransactionsNav />
+              <div className="mt-8">
+                {" "}
+                {/* Add top margin for spacing */}
+                <div id="us-transactions">
+                  <InvestmentsInsiderTransaction2 />
+                </div>
+                <div id="aus-transactions">
+                  <InvestmentsAusInsiderTransactions />
+                </div>
+                <div id="canada-transactions">
+                  <InvestmentsCanadaInsiderTransactions />
+                </div>
               </div>
             </div>
           )}
