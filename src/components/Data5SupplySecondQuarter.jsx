@@ -2,8 +2,11 @@ import React from "react";
 import { data } from "../Second-quarter";
 import Chart from "react-apexcharts";
 
-const Data5SupplySecondQuarter = ({ fontSize, legend = false,
-  height = 300, }) => {
+const Data5SupplySecondQuarter = ({
+  fontSize,
+  legend = false,
+  height = 300,
+}) => {
   // Prepare the data for the chart
   const years = data.data.map((item) => item.year);
   const firstQuarterProduction = data.data.map(
@@ -59,7 +62,7 @@ const Data5SupplySecondQuarter = ({ fontSize, legend = false,
           fontSize: fontSize || "12px", // Use the passed fontSize prop, defaulting to 12px
         },
         rotateAlways: true,
-        rotate: -45,
+        rotate: -90,
       },
       axisBorder: {
         show: false,

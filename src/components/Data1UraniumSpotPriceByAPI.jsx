@@ -5,7 +5,7 @@ import axios from "axios";
 const HomeLUraniumSpotPrice = ({
   fontSize = 10,
   legend = false,
-  height = 310,
+  height = 290,
 }) => {
   const [chartData, setChartData] = useState([]);
 
@@ -85,9 +85,12 @@ const HomeLUraniumSpotPrice = ({
 
   return (
     <div className="w-full py-3 bg-green/0 border-date/20 rounded-lg">
+      <div className="mt- w-full ">
+        <Chart options={options} series={series} type="line" height={height} />
+      </div>
       <a href="/uranium-spot-price">
-        <h1 className="font-medium text-black1/90 text-lg lg:text-xl px-4">
-          ⁠Uranium Spot Price
+        <h1 className="font-medium text-black1/90 text-lg lg:text-xl px-4 mt-4">
+          ⁠Uranium Spot Price (Daily)
         </h1>
         <p className="mt-2 font-medium text-date text-sm px-4">
           Source:{" "}
@@ -98,11 +101,12 @@ const HomeLUraniumSpotPrice = ({
           >
             markets.businessinsider.com
           </a>
+          <p className="mt-1.5 text-black1/70 text-sm">
+            The uranium spot price has seen a steady increase over the past few
+            weeks, with notable fluctuations. Starting at $92.05 on...
+          </p>
         </p>
       </a>
-      <div className="mt-4 w-full ">
-        <Chart options={options} series={series} type="line" height={height} />
-      </div>
     </div>
   );
 };

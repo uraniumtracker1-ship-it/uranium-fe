@@ -21,7 +21,7 @@ const formatDate = (dateStr) => {
   return `${months[parseInt(month) - 1]} ${year}`;
 };
 
-const Data1ForwardUranium = ({ fontSize, height = 320, legend = false }) => {
+const Data1ForwardUranium = ({ fontSize, height = 333, legend = false }) => {
   // Prepare the data for the chart
   const dates = data.data.map((item) => formatDate(item.date)); // Format dates manually
   const prices = data.data.map((item) => item.price);
@@ -110,11 +110,19 @@ const Data1ForwardUranium = ({ fontSize, height = 320, legend = false }) => {
 
   return (
     <div className="bg-green/0 border-date/20 rounded-lg">
-      <div className="pl-3">
+      <div className="mt- md:-ml-[16px] ml-0 pr-0 md:pr-2">
+        <Chart
+          options={chartOptions}
+          series={series}
+          type="line"
+          height={height}
+        />
+      </div>
+      <div className="pl-3 mt-4">
         <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-1">
           Uranium Forward Curve
         </h1>
-        <p className="mt-2 font-medium text-date text-sm">
+        <p className="mt-1 font-medium text-date text-sm">
           Source:{" "}
           <a
             target="_blank"
@@ -123,14 +131,10 @@ const Data1ForwardUranium = ({ fontSize, height = 320, legend = false }) => {
             Citigroup Inc.
           </a>
         </p>
-      </div>
-      <div className="mt-6 md:-ml-[16px] ml-0 pr-0 md:pr-2">
-        <Chart
-          options={chartOptions}
-          series={series}
-          type="line"
-          height={height}
-        />
+        <p className="mt-1.5 text-black1/70 text-sm">
+          This chart illustrates the uranium forward curve, showing the
+          projected prices for uranium at future dates based on...
+        </p>
       </div>
     </div>
   );
