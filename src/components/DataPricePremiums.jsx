@@ -28,18 +28,17 @@ const DataPricePremiums = () => {
         <div className="space-y-16">
           <div className="w-full px-2 md:px-20"></div>
 
-          <div className="mb-10 px-2 md:px-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 gap-y-4">
-            <Data1UraniumSpotPrice fontSize={10} />
-
+          <div className="mb-10 px-2 md:px-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <a href="/spot-price-uranium" className="block">
+              <Data1UraniumSpotPriceByAPI />
+            </a>
             <a href="/pjm" className="block">
               <Data1PJM2Resource fontSize={10} />
             </a>
             <a href="/forward-uranium" className="block">
               <Data1ForwardUranium fontSize={8} />
             </a>
-            <a href="/spot-price-uranium" className="block">
-              <Data1UraniumSpotPriceByAPI />
-            </a>
+            <Data1UraniumSpotPrice fontSize={10} />
           </div>
 
           <div className="w-full px-2 md:px-20 bg-green/10">

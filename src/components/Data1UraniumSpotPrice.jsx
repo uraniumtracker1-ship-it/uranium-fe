@@ -312,7 +312,7 @@ const HomeLUraniumSpotPrice = ({
 
   return (
     <div className="w-full py-3 bg-green/0 border-date/20 rounded-lg">
-      <div className="mt-5 mb-4 text-white flex gap-2 ml-4 md:ml-4">
+      <div className="mt-5 text-white flex gap-2 ml-4 md:ml-4">
         {["all", "1y", "2y", "3y", "4y", "5y"].map((range) => (
           <button
             key={range}

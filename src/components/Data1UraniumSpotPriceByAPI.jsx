@@ -5,7 +5,7 @@ import axios from "axios";
 const HomeLUraniumSpotPrice = ({
   fontSize = 10,
   legend = false,
-  height = 290,
+  height = 322,
 }) => {
   const [chartData, setChartData] = useState([]);
 
@@ -85,11 +85,11 @@ const HomeLUraniumSpotPrice = ({
 
   return (
     <div className="w-full py-3 bg-green/0 border-date/20 rounded-lg">
-      <div className="mt- w-full ">
+      <div className="mt- w-full pr-2 -mt-2.5">
         <Chart options={options} series={series} type="line" height={height} />
       </div>
       <a href="/uranium-spot-price">
-        <h1 className="font-medium text-black1/90 text-lg lg:text-xl px-4 mt-4">
+        <h1 className="font-medium text-black1/90 text-lg lg:text-xl px-4 mt-6">
           ⁠Uranium Spot Price (Daily)
         </h1>
         <p className="mt-2 font-medium text-date text-sm px-4">

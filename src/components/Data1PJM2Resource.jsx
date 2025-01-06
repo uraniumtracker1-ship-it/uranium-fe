@@ -97,7 +97,7 @@ const Data1PJM2Resource = ({ fontSize, height = 333, legend = false }) => {
           height={height}
         />
       </div>
-      <div className="pl-8 mt-4">
+      <div className="pl-6 mt-4">
         <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-2">
           ⁠Clearing Price vs U308
         </h1>
@@ -111,9 +111,9 @@ const Data1PJM2Resource = ({ fontSize, height = 333, legend = false }) => {
             Citigroup Inc
           </a>
         </p>
-        <p className="mt-1.5 text-black1/70 text-sm">
+        <p className="mt-1.5 text-black1/70 text-sm pr-4">
           This chart compares the clearing price of uranium with the spot price
-          of U3O8, offering insights into market trends and pricing...
+          of U3O8, offering insights into market trends...
         </p>
       </div>
     </div>
