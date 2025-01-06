@@ -230,7 +230,7 @@ const CanadaInsiderTransactionsFilters = ({
         </div>
 
         {/* Filter by Trade Type */}
-        {/* <div className="relative w-28 flex flex-col mb-6">
+        <div className="relative w-28 flex flex-col mb-6">
           <label
             htmlFor="tradeType"
             className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
@@ -249,7 +249,7 @@ const CanadaInsiderTransactionsFilters = ({
               </option>
             ))}
           </select>
-        </div> */}
+        </div>
 
         {/* Filter by Start Date */}
         <div className="relative w-34 flex flex-col mb-6">
