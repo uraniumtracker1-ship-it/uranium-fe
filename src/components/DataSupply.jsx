@@ -1,13 +1,9 @@
 import Data1CitiBaseTable from "./Data1CitiBaseTable";
 import Data5SupplyAvailabilityMap from "./Data5SupplyAvailabilityMap";
-import Data5SupplyAvailabilityOfUranium from "./Data5SupplyAvailabilityOfUranium";
 import Data5SupplyNuclearGenerationCountry from "./Data5SupplyNuclearGenerationCountry";
-import Data5SupplyPerformanceTable from "./Data5SupplyPerformanceTable";
 import Data5SupplyPowerplant from "./Data5SupplyPowerplant";
 import Data5SupplySecondQuarter from "./Data5SupplySecondQuarter";
 import Data5SupplyUraniumProduction from "./Data5SupplyUraniumProduction";
-import Data5SupplyUraniumProjects from "./Data5SupplyUraniumProjects";
-import { Link } from "react-router-dom";
 import ScrollToTopLink from "./ScrollToTopLink";
 
 const DataSupply = () => {
@@ -32,7 +28,7 @@ const DataSupply = () => {
 
       {/* charts */}
       <div className="grid grid-cols-1 sm:grid-cols-1 gap-7">
-        <div className=" grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-12 mt-16 px-4 md:px-16 -mb-24">
+        <div className=" grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-12 mt-16 px-4 md:px-16">
           <a
             href="/supply-sources-of-uranium-us-power-plants"
             className="block"
@@ -48,7 +44,7 @@ const DataSupply = () => {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 px-3 md:px-20 mb-28 ">
+        <div className=" grid grid-cols-1 md:grid-cols-3 gap-10 px-3 md:px-20 mb-28 mt-10">
           <ScrollToTopLink to="/table/nuclear-gen-country">
             <Data5SupplyNuclearGenerationCountry initialVisibleColumns={2} />
           </ScrollToTopLink>

@@ -17,21 +17,7 @@ const Data2ReactorTopLoadFactor = ({
 
   return (
     <div className="rounded-lg group">
-      <h1 className="font-medium group-hover:underline text-black1/90 text-start text-[15px] md:text-[20px]">
-        ⁠Top Load Factor Reactors
-      </h1>
-      <p className="mt-1 font-medium text-date text-sm">
-        Source:{" "}
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-date hover:text-green transition-all duration-200"
-          href="https://world-nuclear.org/"
-        >
-          world-nuclear.org
-        </a>
-      </p>
-      <div className="mt-4">
+      <div className="">
         {/* Scrollable container for the table */}
         <div className="w-full overflow-y-scroll bg-green/10 group-hover:bg-green/20  p-2 rounded-md">
           <table className="w-full text-[10.2px] text-left text-lightgray">
@@ -95,6 +81,26 @@ const Data2ReactorTopLoadFactor = ({
             </tbody>
           </table>
         </div>
+      </div>
+      <div className="mt-4">
+        <h1 className="font-medium group-hover:underline text-black1/90 text-start text-[15px] md:text-[20px]">
+          ⁠Top Load Factor Reactors
+        </h1>
+        <p className="mt-1 font-medium text-date text-sm">
+          Source:{" "}
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-date hover:text-green transition-all duration-200"
+            href="https://world-nuclear.org/"
+          >
+            world-nuclear.org
+          </a>
+        </p>
+        <p className="mt-1.5 text-black1/70 text-sm">
+          This chart highlights the top-performing nuclear reactors worldwide,
+          showcasing those with the highest load...
+        </p>
       </div>
     </div>
   );

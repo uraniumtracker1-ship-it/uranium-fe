@@ -93,7 +93,16 @@ const Data2ReactorUnderConstruction = ({
 
   return (
     <div className="p- bg-green/0  border-date/20 rounded-md">
-      <h1 className="font-medium text-black1/90 text-start text-[15px] md:text-[20px]">
+      {/* Responsive chart container */}
+      <div className="-ml-8 mr-6 rounded-md mt-">
+        <Chart
+          options={chartOptions}
+          series={chartData.series}
+          type="bar"
+          height={height} // Adjust height as necessary
+        />
+      </div>
+      <h1 className="font-medium text-black1/90 text-start text-[15px] md:text-[20px] mt-3">
         Reactors Under Construction
       </h1>
       <p className="mt-1 font-medium text-date text-sm">
@@ -107,15 +116,10 @@ const Data2ReactorUnderConstruction = ({
           world-nuclear.org
         </a>
       </p>
-      {/* Responsive chart container */}
-      <div className="-ml-8 mr-6 rounded-md mt-[7px]">
-        <Chart
-          options={chartOptions}
-          series={chartData.series}
-          type="bar"
-          height={height} // Adjust height as necessary
-        />
-      </div>
+      <p className="mt-1.5 text-black1/70 text-sm">
+        This chart highlights nuclear reactors currently under construction
+        around the world, offering a glimpse into the...
+      </p>
     </div>
   );
 };

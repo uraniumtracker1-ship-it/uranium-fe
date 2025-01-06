@@ -31,7 +31,7 @@ const Data6SMRMarketSizeChart = () => {
       show: false,
     },
     grid: {
-      borderColor: "#3333333e",
+      borderColor: "#6d6a6a3c",
       yaxis: {
         lines: {
           show: true,
@@ -89,26 +89,38 @@ const Data6SMRMarketSizeChart = () => {
 
   return (
     <div className="w-full mx-auto p-1 py-6 md:p-4 bg- border border-date/20 rounded-md">
-      <h1 className="font-medium text-black1/90 text-lg lg:text-xl px-4">
-        SMR Market Size
-      </h1>
-      <p className="mt-2 font-normal text-date text-sm px-4">
-        Source:{" "}
-        <a
-          target="_blank"
-          className="text-date hover:text-green transition-all duration-200"
-          href={`https://${source}`}
-        >
-          {source}
-        </a>
-      </p>
-      <div className="h-[340px] mt-4">
+      <div className="h-[340px]">
         <ReactApexChart
           options={options}
           series={series}
           type="bar"
           height="100%"
         />
+      </div>
+      <div className="mt-4">
+        <h1 className="font-medium text-black1/90 text-lg lg:text-xl px-4">
+          SMR Market Size
+        </h1>
+        <p className="mt-2 font-normal text-date text-sm px-4">
+          Source:{" "}
+          <a
+            target="_blank"
+            className="text-date hover:text-green transition-all duration-200"
+            href={`https://${source}`}
+          >
+            {source}
+          </a>
+          <p className="mt-1.5 text-black1/70 text-sm">
+            Small Modular Reactors (SMRs) represent a transformative innovation
+            in nuclear energy, designed to address the growing global demand for
+            clean, reliable, and efficient power. Unlike traditional large-scale
+            nuclear reactors, SMRs are compact and scalable, offering the
+            flexibility to power small communities, industrial facilities, or
+            large-scale grids by combining multiple units. Their modular nature
+            allows for streamlined manufacturing processes and on-site assembly,
+            significantly reducing construction times and costs...
+          </p>
+        </p>
       </div>
     </div>
   );

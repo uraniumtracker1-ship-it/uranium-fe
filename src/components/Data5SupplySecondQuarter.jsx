@@ -121,7 +121,15 @@ const Data5SupplySecondQuarter = ({
   return (
     <div className="">
       <div className="bg-zinc-800/4  border-date/20 rounded-lg">
-        <div className="pl-3">
+        <div className=" -ml-4">
+          <Chart
+            options={chartOptions}
+            series={series}
+            type="bar"
+            height={height}
+          />
+        </div>
+        <div className="pl-3 -mt-1">
           <h1 className="font-medium text-black1/90 text-lg lg:text-xl">
             ⁠Production of Uranium in US
           </h1>
@@ -135,14 +143,10 @@ const Data5SupplySecondQuarter = ({
               eia.gov
             </a>
           </p>
-        </div>
-        <div className="mt-4 -ml-4">
-          <Chart
-            options={chartOptions}
-            series={series}
-            type="bar"
-            height={height}
-          />
+          <p className="mt-1.5 text-black1/70 text-sm">
+            Uranium production in the United States has experienced significant
+            changes over the decades, with output influenced...
+          </p>
         </div>
       </div>
     </div>

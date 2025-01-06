@@ -183,20 +183,7 @@ const Data5SupplyNuclearGenerationCountry = ({
 
   return (
     <div className="rounded-lg group">
-      <h1 className="font-medium group-hover:underline text-black1/90 text-start text-[15px] md:text-[20px]">
-        Nuclear Generation By Country
-      </h1>
-      <p className="mt-1 font-medium text-date text-sm">
-        Source:{" "}
-        <a
-          target="_blank"
-          className="text-date hover:text-green2 transition-all duration-200"
-          href="https://world-nuclear.org/"
-        >
-          World Nuclear Association
-        </a>
-      </p>
-      <div className="mt-4">
+      <div className="">
         {/* Scrollable container for the table */}
         <div className="w-full overflow-y-scroll bg-green/10 group-hover:bg-green/20 border-date/20 p-2 rounded-md">
           <table className="min-w-full border-collapse text-start text-[13px]">
@@ -271,6 +258,25 @@ const Data5SupplyNuclearGenerationCountry = ({
             </tbody>
           </table>
         </div>
+      </div>
+      <div className="mt-4">
+        <h1 className="font-medium group-hover:underline text-black1/90 text-start text-[15px] md:text-[20px]">
+          Nuclear Generation By Country
+        </h1>
+        <p className="mt-1 font-medium text-date text-sm">
+          Source:{" "}
+          <a
+            target="_blank"
+            className="text-date hover:text-green transition-all duration-200"
+            href="https://world-nuclear.org/"
+          >
+            World Nuclear Association
+          </a>
+        </p>
+        <p className="mt-1.5 text-black1/70 text-sm">
+          This chart highlights the contribution of nuclear energy to
+          electricity generation across various...
+        </p>
       </div>
     </div>
   );

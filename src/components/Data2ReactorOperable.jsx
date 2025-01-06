@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Data2ReactorMostRecentGridConnection from "./Data2ReactorMostRecentGridConnection";
 import Data2ReactorCountryVoltageData from "./Data2ReactorCountryVoltageData";
 import Data2ReactorTopGeneration from "./Data2ReactorTopGeneration";
@@ -7,7 +7,6 @@ import Data2ReactorGlobalNuclearGeneration from "./Data2ReactorGlobalNuclearGene
 import Data2ReactorMostRecentConstructionStarts from "./Data2ReactorMostRecentConstructionStarts";
 import Data2ReactorTopLoadFactor from "./Data2ReactorTopLoadFactor";
 import Data2ReactorTopLifetimeGeneration from "./Data2ReactorTopLifetimeGeneration";
-import { Link } from "react-router-dom";
 import ScrollToTopLink from "./ScrollToTopLink";
 
 const Data2ReactorOperable = () => {
@@ -19,7 +18,7 @@ const Data2ReactorOperable = () => {
       try {
         const response = await fetch(
           "https://web-production-d96b.up.railway.app/reactor/operable/"
-        ); // Replace with your API endpoint
+        );
         const result = await response.json();
 
         // Validate if data is null, empty, or undefined
@@ -51,9 +50,9 @@ const Data2ReactorOperable = () => {
     <div className="mt- w-full">
       {/* Charts */}
       <div className="py-3 mt-5 grid grid-cols-1 sm:grid-cols-1 gap-6 sm:gap-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
           <a href="/reactor-country-voltage">
-            <Data2ReactorCountryVoltageData data={data} fontSize={9} />
+            <Data2ReactorCountryVoltageData fontSize={9} />
           </a>
           <a href="/reactor-under-construction">
             <Data2ReactorUnderConstruction fontSize={9} />
@@ -63,7 +62,7 @@ const Data2ReactorOperable = () => {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 gap-y-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 gap-y-12">
           <ScrollToTopLink to="/table/recent-grid-connections">
             <Data2ReactorMostRecentGridConnection
               showFullTable={false}

@@ -1,9 +1,20 @@
 import React from "react";
 
-const Data5SupplyAvailabilityMap = ({ height = "460", width = "100%" }) => {
+const Data5SupplyAvailabilityMap = ({ height = "290", width = "100%" }) => {
   return (
     <div className="w-full">
-      <div className="pl-3">
+      <div className="w-full mt-5 sm:mt-5 flex justify-center mx-auto">
+        <iframe
+          title="Uranium Availability Map"
+          src="https://datawrapper.dwcdn.net/Evbfc/1/"
+          width={width}
+          height={height}
+          frameBorder="0"
+          scrolling="no"
+          className=" w-[95%] mx-auto sm:w-full  text-black1/90"
+        ></iframe>
+      </div>
+      <div className="pl-3 ">
         <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-">
           ⁠Availability of Uranium Worldwide
         </h1>
@@ -17,18 +28,10 @@ const Data5SupplyAvailabilityMap = ({ height = "460", width = "100%" }) => {
             world-nuclear.org
           </a>
         </p>
-      </div>
-
-      <div className="w-full mt-5 sm:mt-12 flex justify-center mx-auto">
-        <iframe
-          title="Uranium Availability Map"
-          src="https://datawrapper.dwcdn.net/Evbfc/1/"
-          width={width}
-          height={height}
-          frameBorder="0"
-          scrolling="no"
-          className=" w-[95%] mx-auto sm:w-full  text-black1/90"
-        ></iframe>
+        <p className="mt-1.5 text-black1/70 text-sm">
+          This chart highlights the global distribution of uranium resources,
+          showcasing the availability of this...
+        </p>
       </div>
     </div>
   );

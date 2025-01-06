@@ -93,28 +93,34 @@ const Data2ReactorCountryVoltageData = ({
 
   return (
     <div className="p- bg-green/0 border-date/20 rounded-md">
-      <h1 className="font-medium text-black1/90 text-start text-[15px] md:text-[20px] mt-">
-        ⁠Reactor Net Capacity
-      </h1>
-      <p className="mt-1 font-medium text-date text-sm">
-        Source:{" "}
-        <a
-          target="_blank"
-          className="text-date hover:text-green transition-all duration-200"
-          href="https://world-nuclear.org/"
-          rel="noreferrer"
-        >
-          world-nuclear.org
-        </a>
-      </p>
       {/* Responsive chart container */}
-      <div className="-ml-8 mr-6 border-[#373535] rounded-md mt-2">
+      <div className="-ml-8 mr-6 border-[#373535] rounded-md mt-">
         <Chart
           options={chartOptions}
           series={chartData.series}
           type="bar"
           height={height} // Adjust height as necessary
         />
+      </div>
+      <div>
+        <h1 className="font-medium text-black1/90 text-start text-[15px] md:text-[20px] mt-4">
+          ⁠Reactor Net Capacity
+        </h1>
+        <p className="mt-1 font-medium text-date text-sm">
+          Source:{" "}
+          <a
+            target="_blank"
+            className="text-date hover:text-green transition-all duration-200"
+            href="https://world-nuclear.org/"
+            rel="noreferrer"
+          >
+            world-nuclear.org
+          </a>
+        </p>
+        <p className="mt-1.5 text-black1/70 text-sm">
+          This table showcases the uranium market forward curve, detailing
+          expected prices at future intervals based on...
+        </p>
       </div>
     </div>
   );

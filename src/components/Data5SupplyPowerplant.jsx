@@ -105,7 +105,15 @@ const Data5SupplyPowerplant = ({ fontSize, legend = false, height = 280 }) => {
   return (
     <div className="px-">
       <div className="bg-zinc-800/4 border-date/20 rounded-lg">
-        <div className="pl-3">
+        <div className=" -ml-4">
+          <Chart
+            options={chartOptions}
+            series={chartSeries}
+            type="line"
+            height={height}
+          />
+        </div>
+        <div className="pl-3 mt-4">
           <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-2">
             ⁠Sources of Uranium for US Nuclear Power Plants
           </h1>
@@ -119,14 +127,10 @@ const Data5SupplyPowerplant = ({ fontSize, legend = false, height = 280 }) => {
               eia.gov
             </a>
           </p>
-        </div>
-        <div className="mt-2 -ml-4">
-          <Chart
-            options={chartOptions}
-            series={chartSeries}
-            type="line"
-            height={height}
-          />
+          <p className="mt-1.5 text-black1/70 text-sm">
+            The United States sources uranium for its nuclear power plants from
+            both domestic production and imports...
+          </p>
         </div>
       </div>
     </div>

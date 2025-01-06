@@ -85,21 +85,7 @@ const Data2ReactorMostRecentConstructionStarts = ({
 
   return (
     <div className="rounded-lg group">
-      <h1 className="font-medium group-hover:underline text-black1/90 text-start text-[15px] md:text-[20px]">
-        Recent Construction Starts
-      </h1>
-      <p className="mt-1 font-medium text-date text-sm">
-        Source:{" "}
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-date hover:text-green transition-all duration-200"
-          href="https://world-nuclear.org/"
-        >
-          world-nuclear.org
-        </a>
-      </p>
-      <div className="mt-4">
+      <div className="">
         {/* Scrollable container for the table */}
         <div className="w-full overflow-y-scroll bg-green/10 group-hover:bg-green/20  border-date/10 p-2 rounded-md">
           <table className="w-full text-[10.2px] text-left text-date">
@@ -163,6 +149,26 @@ const Data2ReactorMostRecentConstructionStarts = ({
             </tbody>
           </table>
         </div>
+      </div>
+      <div className="mt-4">
+        <h1 className="font-medium group-hover:underline text-black1/90 text-start text-[15px] md:text-[20px]">
+          Recent Construction Starts
+        </h1>
+        <p className="mt-1 font-medium text-date text-sm">
+          Source:{" "}
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-date hover:text-green transition-all duration-200"
+            href="https://world-nuclear.org/"
+          >
+            world-nuclear.org
+          </a>
+        </p>
+        <p className="mt-1.5 text-black1/70 text-sm">
+          As of December 2024, several countries have initiated construction on
+          new nuclear power plants, reflecting...
+        </p>
       </div>
     </div>
   );

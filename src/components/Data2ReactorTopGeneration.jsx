@@ -17,20 +17,7 @@ const Data2ReactorTopGeneration = ({
 
   return (
     <div className="rounded-lg group">
-      <h1 className="font-medium group-hover:underline text-black1/90 text-start text-[15px] md:text-[20px]">
-        ⁠Top Reactor Generation
-      </h1>
-      <p className="mt-1 font-medium text-date text-sm">
-        Source:{" "}
-        <a
-          target="_blank"
-          className="text-date hover:text-lime2 transition-all duration-200"
-          href="https://world-nuclear.org/"
-        >
-          world-nuclear.org
-        </a>
-      </p>
-      <div className="mt-4">
+      <div className="">
         {/* Scrollable container for the table */}
         <div className="w-full overflow-y-scroll bg-green/10 group-hover:bg-green/20 border-date/10 p-2 rounded-md">
           <table className="w-full text-[10.2px] text-left text-lightgray">
@@ -94,6 +81,25 @@ const Data2ReactorTopGeneration = ({
             </tbody>
           </table>
         </div>
+      </div>
+      <div className="mt-4">
+        <h1 className="font-medium group-hover:underline text-black1/90 text-start text-[15px] md:text-[20px]">
+          ⁠Top Reactor Generation
+        </h1>
+        <p className="mt-1 font-medium text-date text-sm">
+          Source:{" "}
+          <a
+            target="_blank"
+            className="text-date hover:text-lime2 transition-all duration-200"
+            href="https://world-nuclear.org/"
+          >
+            world-nuclear.org
+          </a>
+        </p>
+        <p className="mt-1.5 text-black1/70 text-sm">
+          This chart showcases the top nuclear reactors by generation,
+          highlighting their significant contributions...
+        </p>
       </div>
     </div>
   );
