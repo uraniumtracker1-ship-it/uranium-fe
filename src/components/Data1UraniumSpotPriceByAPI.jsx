@@ -67,7 +67,7 @@ const HomeLUraniumSpotPrice = ({
     },
     tooltip: {
       x: {
-        format: "MMM yyyy",
+        format: "dd MMM yyyy",
       },
       y: {
         formatter: (val) => `$${val.toFixed(2)}`,
