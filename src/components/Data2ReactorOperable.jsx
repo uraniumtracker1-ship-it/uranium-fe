@@ -53,13 +53,13 @@ const Data2ReactorOperable = () => {
       <div className="py-3 mt-5 grid grid-cols-1 sm:grid-cols-1 gap-6 sm:gap-20">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           <a href="/reactor-country-voltage">
-            <Data2ReactorCountryVoltageData data={data} fontSize={1} />
+            <Data2ReactorCountryVoltageData data={data} fontSize={9} />
           </a>
           <a href="/reactor-under-construction">
-            <Data2ReactorUnderConstruction fontSize={1} />
+            <Data2ReactorUnderConstruction fontSize={9} />
           </a>
           <a href="/reactor-global-nuclear-generation">
-            <Data2ReactorGlobalNuclearGeneration fontSize={1} />
+            <Data2ReactorGlobalNuclearGeneration fontSize={9} />
           </a>
         </div>
 
