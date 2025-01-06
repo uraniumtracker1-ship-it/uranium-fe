@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Chart from "react-apexcharts";
 
-const Data1PJM2Resource = ({ fontSize, height = 330, legend = false }) => {
+const Data1PJM2Resource = ({ fontSize, height = 333, legend = false }) => {
   const [chartData] = useState({
     series: [
       {
@@ -89,11 +89,19 @@ const Data1PJM2Resource = ({ fontSize, height = 330, legend = false }) => {
 
   return (
     <div className=" bg-green/0  border-date/20  rounded-lg p-">
-      <div className="pl-8">
+      <div className="mt- w-full ">
+        <Chart
+          options={chartData.options}
+          series={chartData.series}
+          type="line"
+          height={height}
+        />
+      </div>
+      <div className="pl-8 mt-4">
         <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-2">
           ⁠Clearing Price vs U308
         </h1>
-        <p className="mt-2 font-medium text-date text-sm">
+        <p className="mt-1 font-medium text-date text-sm">
           Source:{" "}
           <a
             target="_blank"
@@ -103,14 +111,10 @@ const Data1PJM2Resource = ({ fontSize, height = 330, legend = false }) => {
             Citigroup Inc
           </a>
         </p>
-      </div>
-      <div className="mt-5 w-full ">
-        <Chart
-          options={chartData.options}
-          series={chartData.series}
-          type="line"
-          height={height}
-        />
+        <p className="mt-1.5 text-black1/70 text-sm">
+          This chart compares the clearing price of uranium with the spot price
+          of U3O8, offering insights into market trends and pricing...
+        </p>
       </div>
     </div>
   );
