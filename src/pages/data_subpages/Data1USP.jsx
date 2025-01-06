@@ -85,6 +85,9 @@ const Data1USP = () => {
                       <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
                         2024
                       </th>
+                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
+                        2025
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -136,6 +139,9 @@ const Data1USP = () => {
                       </th>
                       <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
                         2024
+                      </th>
+                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
+                        2025
                       </th>
                     </tr>
                   </thead>
