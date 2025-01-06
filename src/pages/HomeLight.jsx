@@ -110,7 +110,7 @@ const HomeLight = () => {
           <div className="w-full lg:w-[32%] py-8 p-5 rounded-lg bg-white">
             <div className="pb-2 mb-4">
               <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
-                Most Popular Uranium Stocks Intraday %
+                Most Popular Uranium ETF Intraday %
               </h2>
               <p className="my-2 w-10 rounded-md h-1 bg-green/90"></p>
             </div>
