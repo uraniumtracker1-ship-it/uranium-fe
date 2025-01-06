@@ -32,7 +32,7 @@ const Data2OtherDemandFactors = ({
         </a>
         <Data2ODFGlobalPolicy data={globalPolicyData} />
         <Data2ODFAiDataCenter data={aiDataCenterData} />
-        <Data2NuclearElectricity fontSize={1} />
+        <Data2NuclearElectricity fontSize={10} />
       
       </div>
 

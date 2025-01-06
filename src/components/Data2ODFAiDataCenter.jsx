@@ -21,7 +21,7 @@ const Data2ODFAiDataCenter = ({ data }) => {
 
       <div className="mt-14 grid grid-cols-1 sm:grid-cols-1 gap-7 ">
         <a href="/ai-datacenter-demand">
-          <Data2ODFAiChart1 data={data} fontSize={1} />
+          <Data2ODFAiChart1 data={data} fontSize={10} />
         </a>
       </div>
     </div>

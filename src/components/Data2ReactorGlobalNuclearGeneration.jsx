@@ -2,9 +2,11 @@ import React from "react";
 import Chart from "react-apexcharts";
 import { data } from "../nuclear";
 
-const Data2ReactorGlobalNuclearGeneration = ({ fontSize,
+const Data2ReactorGlobalNuclearGeneration = ({
+  fontSize,
   legend = false,
-  height = 350, }) => {
+  height = 370,
+}) => {
   // Prepare the generation data
   const generationData = data.global_nuclear_generation_by_year.map(
     (entry) => entry.generation
@@ -46,6 +48,8 @@ const Data2ReactorGlobalNuclearGeneration = ({ fontSize,
           colors: "#494949a1", // X-axis label color
           fontSize: fontSize, // Dynamic font size for labels
         },
+        rotateAlways: true,
+        rotate: -90,
       },
       axisBorder: {
         show: false,
