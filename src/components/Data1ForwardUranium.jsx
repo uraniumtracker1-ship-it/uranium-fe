@@ -20,7 +20,12 @@ const formatDate = (dateStr) => {
   return `${months[parseInt(month) - 1]} ${year}`;
 };
 
-const Data1ForwardUranium = ({ fontSize, height = 333, legend = false }) => {
+const Data1ForwardUranium = ({
+  desc,
+  fontSize,
+  height = 333,
+  legend = false,
+}) => {
   // Filter the dates to show every third month for x-axis labels
   const allDates = data.data.map((item) => formatDate(item.date));
   const visibleDates = allDates.map((date, index) =>
@@ -136,10 +141,7 @@ const Data1ForwardUranium = ({ fontSize, height = 333, legend = false }) => {
             Citigroup Inc.
           </a>
         </p>
-        <p className="mt-1.5 text-black1/70 text-sm">
-          This chart illustrates the uranium forward curve, showing the
-          projected prices for uranium at future dates based on...
-        </p>
+        <p className="mt-1.5 text-black1/70 text-sm">{desc}</p>
       </div>
     </div>
   );

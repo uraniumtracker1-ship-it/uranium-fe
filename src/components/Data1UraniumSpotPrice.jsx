@@ -161,6 +161,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import Chart from "react-apexcharts";
 
 const HomeLUraniumSpotPrice = ({
+  desc,
   fontSize = 1,
   legend = false,
   height = 265,
@@ -342,10 +343,7 @@ const HomeLUraniumSpotPrice = ({
             cameco.com
           </a>
         </p>
-        <p className="mt-1.5 text-black1/70 text-sm px-4">
-          The uranium spot price has experienced significant movement over the
-          past year, reflecting growing interest in nuclear energy...
-        </p>
+        <p className="mt-1.5 text-black1/70 text-sm px-4">{desc}</p>
       </a>
     </div>
   );

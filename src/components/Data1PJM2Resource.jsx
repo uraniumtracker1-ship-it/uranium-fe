@@ -1,7 +1,12 @@
 import { useState } from "react";
 import Chart from "react-apexcharts";
 
-const Data1PJM2Resource = ({ fontSize, height = 333, legend = false }) => {
+const Data1PJM2Resource = ({
+  desc,
+  fontSize,
+  height = 333,
+  legend = false,
+}) => {
   const [chartData] = useState({
     series: [
       {
@@ -111,10 +116,7 @@ const Data1PJM2Resource = ({ fontSize, height = 333, legend = false }) => {
             Citigroup Inc
           </a>
         </p>
-        <p className="mt-1.5 text-black1/70 text-sm pr-4">
-          This chart compares the clearing price of uranium with the spot price
-          of U3O8, offering insights into market trends...
-        </p>
+        <p className="mt-1.5 text-black1/70 text-sm pr-4">{desc}</p>
       </div>
     </div>
   );

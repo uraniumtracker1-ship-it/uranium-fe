@@ -3,6 +3,7 @@ import Chart from "react-apexcharts";
 import axios from "axios";
 
 const HomeLUraniumSpotPrice = ({
+  desc,
   fontSize = 10,
   legend = false,
   height = 322,
@@ -101,10 +102,7 @@ const HomeLUraniumSpotPrice = ({
           >
             markets.businessinsider.com
           </a>
-          <p className="mt-1.5 text-black1/70 text-sm">
-            The uranium spot price has seen a steady increase over the past few
-            weeks, with notable fluctuations. Starting at $92.05 on...
-          </p>
+          <p className="mt-1.5 text-black1/70 text-sm">{desc}</p>
         </p>
       </a>
     </div>
