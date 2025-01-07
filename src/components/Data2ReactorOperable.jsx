@@ -17,7 +17,7 @@ const Data2ReactorOperable = () => {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          "https://web-production-d96b.up.railway.app/reactor/operable/"
+          "https://web-production-d96b.up.railway.app/api/reactor-database/"
         );
         const result = await response.json();
 
@@ -65,18 +65,24 @@ const Data2ReactorOperable = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 gap-y-12">
           <ScrollToTopLink to="/table/recent-grid-connections">
             <Data2ReactorMostRecentGridConnection
+              data={data}
               showFullTable={false}
               visibleRows={3}
             />
           </ScrollToTopLink>
           <ScrollToTopLink to="/table/recent-construction-starts">
             <Data2ReactorMostRecentConstructionStarts
+              data={data}
               showFullTable={false}
               visibleRows={3}
             />
           </ScrollToTopLink>
           <ScrollToTopLink to="/table/top-load-factor">
-            <Data2ReactorTopLoadFactor showFullTable={false} visibleRows={3} />
+            <Data2ReactorTopLoadFactor
+              data={data}
+              showFullTable={false}
+              visibleRows={3}
+            />
           </ScrollToTopLink>
           <ScrollToTopLink to="/table/top-reactor-generation">
             <Data2ReactorTopGeneration
@@ -87,6 +93,7 @@ const Data2ReactorOperable = () => {
           </ScrollToTopLink>
           <ScrollToTopLink to="/table/top-lifetime-generation">
             <Data2ReactorTopLifetimeGeneration
+              data={data}
               showFullTable={false}
               visibleRows={3}
             />

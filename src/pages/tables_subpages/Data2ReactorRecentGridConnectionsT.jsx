@@ -1,10 +1,45 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 // import Navbar from "../../components/Navbar";
 import Breadcrumb from "./Breadcrumb";
 import Data2ReactorMostRecentGridConnection from "../../components/Data2ReactorMostRecentGridConnection";
 import Footer from "../../components/Footer";
 
 const Data2ReactorRecentGridConnectionsT = () => {
+  const [data, setData] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          "https://web-production-d96b.up.railway.app/api/reactor-database/"
+        );
+        const result = await response.json();
+
+        // Validate if data is null, empty, or undefined
+        if (result && Object.keys(result).length > 0) {
+          setData(result);
+        } else {
+          setData(null);
+        }
+      } catch (error) {
+        console.error("Error fetching data:", error);
+        setData(null);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (!data) {
+    return <div>No Data Available</div>;
+  }
   return (
     <div>
       <Breadcrumb
@@ -32,7 +67,10 @@ const Data2ReactorRecentGridConnectionsT = () => {
           </div>
         </div>
         <div className="">
-          <Data2ReactorMostRecentGridConnection showFullTable={true} />
+          <Data2ReactorMostRecentGridConnection
+            data={data}
+            showFullTable={true}
+          />
         </div>
       </div>
       <Footer />

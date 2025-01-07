@@ -1,146 +1,79 @@
-// import React from "react";
-// import { data } from "../nuclear";
-
-// const Data2ReactorMostRecentGridConnectionTable = () => {
-//   return (
-//     <div className="rounded-lg p- bg-green/0 borde border-date/20">
-//       <h1 className="font-medium text-black1/90 text-start text-[15px] md:text-[20px]">
-//         Recent Grid Connections
-//       </h1>
-//       <p className="mt-1 font-medium text-date text-sm">
-//         source:{" "}
-//         <a
-//           target="_blank"
-//           className="text-date hover:text-lime2 transition-all duration-200"
-//           href="https://world-nuclear.org/"
-//         >
-//           world-nuclear.org
-//         </a>
-//       </p>
-//       <div className="mt-4">
-//         {/* Scrollable container for the table */}
-//         <div className="w-full overflow-y-scroll bg-green/10 border border-date/20 p-2 rounded-md">
-//           {/* Table displaying Most Recent Grid Connections */}
-//           <table className="w-full text-[10.2px] text-left text-lightgray">
-//             <thead className="border-b border-date/10 uppercase text-[13px]">
-//               <tr>
-//                 <th className="px-4 py-2">Reactor Name</th>
-//                 <th className="px-4 py-2">Model</th>
-//                 <th className="px-4 py-2">Process</th>
-//                 <th className="px-4 py-2">Net Capacity (MWe)</th>
-//                 <th className="px-4 py-2">Grid Connection</th>
-//                 <th className="px-4 py-2">Location</th>
-//               </tr>
-//             </thead>
-//             <tbody>
-//               {data.most_recent_grid_connections.map((connection, index) => (
-//                 <tr key={index} className="border-b border-date/10">
-//                   <td className="px-4 py-2 text-[13px] text-date font-normal">
-//                     {connection.name}
-//                   </td>
-//                   <td className="px-4 py-2 text-[13px] text-date font-normal">
-//                     {connection.model}
-//                   </td>
-//                   <td className="px-4 py-2 text-[13px] text-date font-normal">
-//                     {connection.type}
-//                   </td>
-//                   <td className="px-4 py-2 text-[13px] text-date font-normal">
-//                     {connection.capacity} MWe
-//                   </td>
-//                   <td className="px-4 py-2 text-[13px] text-date font-normal">
-//                     {connection.date}
-//                   </td>
-//                   <td className="px-4 py-2 text-[13px] text-date font-normal">
-//                     {connection.country}
-//                   </td>
-//                 </tr>
-//               ))}
-//             </tbody>
-//           </table>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default Data2ReactorMostRecentGridConnectionTable;
-
 import React from "react";
-import { data } from "../nuclear";
 
 const Data2ReactorMostRecentGridConnectionTable = ({
+  data,
   showFullTable = false, // Control whether to show the full table
   visibleRows = 3, // Number of rows to display if not showing full table
 }) => {
+  // Access the actual data array
+  const gridConnections = data.tables.most_recent_grid_connections.data;
+
   // Determine which rows to display
   const rowsToDisplay = showFullTable
-    ? data.most_recent_grid_connections
-    : data.most_recent_grid_connections.slice(0, visibleRows);
+    ? gridConnections
+    : gridConnections.slice(0, visibleRows);
 
-  // Determine which columns to display
+  // Map columns to match the actual keys in your data
   const columnsToDisplay = showFullTable
-    ? ["name", "model", "type", "capacity", "date", "country"]
-    : ["name", "model", "type"];
+    ? ["Reactor Name", "Model", "Process", "Net Capacity (MWe)", "Grid Connection", "Location"]
+    : ["Reactor Name", "Model", "Process"];
 
   return (
     <div className="rounded-lg group">
       <div className="">
         {/* Scrollable container for the table */}
-        <div className="w-full overflow-y-scroll bg-green/10 group-hover:bg-green/20  border-date/20 p-2 rounded-md">
+        <div className="w-full overflow-y-scroll bg-green/10 group-hover:bg-green/20 border-date/20 p-2 rounded-md">
           <table className="w-full text-[10.2px] text-left text-lightgray">
             <thead className="border-b border-date/10 uppercase text-[13px]">
               <tr>
-                {columnsToDisplay.includes("name") && (
-                  <th className="px-4 py-2">Reactor Name</th>
-                )}
-                {columnsToDisplay.includes("model") && (
-                  <th className="px-4 py-2">Model</th>
-                )}
-                {columnsToDisplay.includes("type") && (
-                  <th className="px-4 py-2">Process</th>
-                )}
-                {columnsToDisplay.includes("capacity") && (
-                  <th className="px-4 py-2">Net Capacity (MWe)</th>
-                )}
-                {columnsToDisplay.includes("date") && (
-                  <th className="px-4 py-2">Grid Connection</th>
-                )}
-                {columnsToDisplay.includes("country") && (
-                  <th className="px-4 py-2">Location</th>
-                )}
+                {columnsToDisplay.map((column) => (
+                  <th key={column} className="px-4 py-2">
+                    {column}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody>
               {rowsToDisplay.map((connection, index) => (
                 <tr key={index} className="border-b border-date/10">
-                  {columnsToDisplay.includes("name") && (
+                  {columnsToDisplay.includes("Reactor Name") && (
                     <td className="px-4 py-2 text-[13px] text-date font-normal">
-                      {connection.name}
+                      <a
+                        href={connection["Reactor Name"].url}
+                        className="hover:underline"
+                      >
+                        {connection["Reactor Name"].text}
+                      </a>
                     </td>
                   )}
-                  {columnsToDisplay.includes("model") && (
+                  {columnsToDisplay.includes("Model") && (
                     <td className="px-4 py-2 text-[13px] text-date font-normal">
-                      {connection.model}
+                      {connection.Model}
                     </td>
                   )}
-                  {columnsToDisplay.includes("type") && (
+                  {columnsToDisplay.includes("Process") && (
                     <td className="px-4 py-2 text-[13px] text-date font-normal">
-                      {connection.type}
+                      {connection.Process}
                     </td>
                   )}
-                  {columnsToDisplay.includes("capacity") && (
+                  {columnsToDisplay.includes("Net Capacity (MWe)") && (
                     <td className="px-4 py-2 text-[13px] text-date font-normal">
-                      {connection.capacity} MWe
+                      {connection["Net Capacity (MWe)"]}
                     </td>
                   )}
-                  {columnsToDisplay.includes("date") && (
+                  {columnsToDisplay.includes("Grid Connection") && (
                     <td className="px-4 py-2 text-[13px] text-date font-normal">
-                      {connection.date}
+                      {connection["Grid Connection"]}
                     </td>
                   )}
-                  {columnsToDisplay.includes("country") && (
+                  {columnsToDisplay.includes("Location") && (
                     <td className="px-4 py-2 text-[13px] text-date font-normal">
-                      {connection.country}
+                      <a
+                        href={connection.Location.url}
+                        className="hover:underline"
+                      >
+                        {connection.Location.text}
+                      </a>
                     </td>
                   )}
                 </tr>
