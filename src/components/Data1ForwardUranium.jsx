@@ -1,7 +1,6 @@
 import { data } from "../forward-uranium";
 import Chart from "react-apexcharts";
 
-// Custom function to format YYYY-MM to 'Mon YYYY' (e.g., 'Oct 2024')
 const formatDate = (dateStr) => {
   const [year, month] = dateStr.split("-");
   const months = [
@@ -22,8 +21,11 @@ const formatDate = (dateStr) => {
 };
 
 const Data1ForwardUranium = ({ fontSize, height = 333, legend = false }) => {
-  // Prepare the data for the chart
-  const dates = data.data.map((item) => formatDate(item.date)); // Format dates manually
+  // Filter the dates to show every third month for x-axis labels
+  const allDates = data.data.map((item) => formatDate(item.date));
+  const visibleDates = allDates.map((date, index) =>
+    index % 3 === 0 ? date : ""
+  );
   const prices = data.data.map((item) => item.price);
 
   const series = [
@@ -49,19 +51,20 @@ const Data1ForwardUranium = ({ fontSize, height = 333, legend = false }) => {
       position: "top",
     },
     stroke: {
-      curve: "smooth", // Make the line smooth
-      width: 2, // Line width
+      curve: "smooth",
+      width: 2,
     },
     xaxis: {
-      categories: dates,
+      categories: visibleDates,
       labels: {
         style: {
           colors: "#494949a1",
-          fontSize: fontSize, // Dynamic fontSize
+          fontSize: fontSize,
         },
         offsetY: 10,
-        rotate: -90, // Set labels to vertical
-        hideOverlappingLabels: true, // Hide overlapping labels
+        rotate: -45,
+        trim: false,
+        hideOverlappingLabels: false,
       },
       axisBorder: {
         show: true,
@@ -71,16 +74,18 @@ const Data1ForwardUranium = ({ fontSize, height = 333, legend = false }) => {
         show: true,
         color: "#c0c0c067",
       },
+      tickAmount: undefined,
+      tickPlacement: "on",
     },
     yaxis: {
-      min: 76, // Set minimum Y-axis value to include 76
-      max: 96, // Set maximum Y-axis value to give room for higher prices
-      tickAmount: 2, // Number of ticks on the Y-axis (including 76.8696)
+      min: 76,
+      max: 96,
+      tickAmount: 2,
       labels: {
-        formatter: (val) => `${val.toFixed(0)}`, // Ensure Y-axis shows 4 decimals
+        formatter: (val) => `${val.toFixed(0)}`,
         style: {
           colors: "#494949a1",
-          fontSize: fontSize, // Dynamic fontSize
+          fontSize: fontSize,
         },
       },
       title: {
@@ -94,18 +99,18 @@ const Data1ForwardUranium = ({ fontSize, height = 333, legend = false }) => {
       theme: "light",
       x: {
         formatter: (val, { dataPointIndex }) => {
-          // Format the tooltip to show date
-          return ` ${dates[dataPointIndex]}`;
+          // Always show the full date in tooltip using allDates
+          return ` ${allDates[dataPointIndex]}`;
         },
       },
       y: {
-        formatter: (val) => `Price: $${val}`, // Format tooltip for y-axis
+        formatter: (val) => `Price: $${val}`,
       },
     },
     grid: {
       borderColor: "#3333333e",
     },
-    colors: ["#07c391"], // Color for the line
+    colors: ["#07c391"],
   };
 
   return (

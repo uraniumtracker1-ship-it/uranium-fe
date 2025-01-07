@@ -36,7 +36,7 @@ const DataPricePremiums = () => {
               <Data1PJM2Resource fontSize={10} />
             </a>
             <a href="/forward-uranium" className="block">
-              <Data1ForwardUranium fontSize={8} />
+              <Data1ForwardUranium fontSize={10} />
             </a>
             <Data1UraniumSpotPrice fontSize={10} />
           </div>
