@@ -2,7 +2,7 @@ import React from "react";
 import ReactApexChart from "react-apexcharts";
 import { smrMarketData } from "../smr_chart";
 
-const Data6SMRMarketSizeChart = () => {
+const Data6SMRMarketSizeChart = ({ desc }) => {
   const { title, source, data } = smrMarketData;
 
   const options = {
@@ -88,7 +88,7 @@ const Data6SMRMarketSizeChart = () => {
   ];
 
   return (
-    <div className="w-full mx-auto p-1 py-6 md:p-4 bg- border border-date/20 rounded-md">
+    <div className="w-full mx-auto py-6  rounded-md">
       <div className="h-[340px]">
         <ReactApexChart
           options={options}
@@ -110,16 +110,7 @@ const Data6SMRMarketSizeChart = () => {
           >
             {source}
           </a>
-          <p className="mt-1.5 text-black1/70 text-sm">
-            Small Modular Reactors (SMRs) represent a transformative innovation
-            in nuclear energy, designed to address the growing global demand for
-            clean, reliable, and efficient power. Unlike traditional large-scale
-            nuclear reactors, SMRs are compact and scalable, offering the
-            flexibility to power small communities, industrial facilities, or
-            large-scale grids by combining multiple units. Their modular nature
-            allows for streamlined manufacturing processes and on-site assembly,
-            significantly reducing construction times and costs...
-          </p>
+          <p className="mt-1.5 text-black1/70 text-sm">{desc}</p>
         </p>
       </div>
     </div>

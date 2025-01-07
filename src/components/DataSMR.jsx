@@ -35,7 +35,16 @@ const DataSMR = () => {
         <Data6SMR />
         <div className="mb-20">
           <a href="/smr-market-size-chart">
-            <Data6SMRMarketSizeChart />
+            <Data6SMRMarketSizeChart
+              desc="Small Modular Reactors (SMRs) represent a transformative innovation
+            in nuclear energy, designed to address the growing global demand for
+            clean, reliable, and efficient power. Unlike traditional large-scale
+            nuclear reactors, SMRs are compact and scalable, offering the
+            flexibility to power small communities, industrial facilities, or
+            large-scale grids by combining multiple units. Their modular nature
+            allows for streamlined manufacturing processes and on-site assembly,
+            significantly reducing construction times and costs..."
+            />
           </a>
         </div>
       </div>
