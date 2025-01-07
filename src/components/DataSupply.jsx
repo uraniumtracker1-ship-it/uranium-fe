@@ -33,23 +33,40 @@ const DataSupply = () => {
             href="/supply-sources-of-uranium-us-power-plants"
             className="block"
           >
-            <Data5SupplyPowerplant fontSize={10} />
+            <Data5SupplyPowerplant
+              fontSize={10}
+              desc="The United States sources uranium for its nuclear power plants from
+            both domestic production and imports..."
+            />
           </a>
           <a href="/supply-uranium-production">
-            <Data5SupplySecondQuarter fontSize={10} />
+            <Data5SupplySecondQuarter
+              fontSize={10}
+              desc="Uranium production in the United States has experienced significant
+            changes over the decades, with output influenced..."
+            />
           </a>
 
           <a href="/supply-availability-map">
-            <Data5SupplyAvailabilityMap />
+            <Data5SupplyAvailabilityMap
+              desc="This chart highlights the global distribution of uranium resources,
+          showcasing the availability of this..."
+            />
           </a>
         </div>
 
         <div className=" grid grid-cols-1 md:grid-cols-3 gap-10 px-3 md:px-20 mb-28 mt-10">
           <ScrollToTopLink to="/table/nuclear-gen-country">
-            <Data5SupplyNuclearGenerationCountry initialVisibleColumns={2} />
+            <Data5SupplyNuclearGenerationCountry
+              initialVisibleColumns={2}
+              desc="This chart highlights the contribution of nuclear energy to
+          electricity generation across various..."
+            />
           </ScrollToTopLink>
           <ScrollToTopLink to="/table/uranium-production">
             <Data5SupplyUraniumProduction
+              desc="This chart highlights uranium production by country, showcasing the
+          leading producers that..."
               showFullTable={false}
               visibleRows={5}
             />

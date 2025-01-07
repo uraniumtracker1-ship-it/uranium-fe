@@ -2,6 +2,7 @@ import React from "react";
 import uraniumProduction from "../uranium_production";
 
 const Data5SupplyUraniumProduction = ({
+  desc,
   showFullTable = false, // Control whether to show the full table
   visibleRows = 3, // Number of rows to display if not showing full table
   visibleColumns = 3, // Number of columns to display if not showing full table
@@ -75,10 +76,7 @@ const Data5SupplyUraniumProduction = ({
             world-nuclear.org
           </a>
         </p>
-        <p className="mt-1.5 text-black1/70 text-sm">
-          This chart highlights uranium production by country, showcasing the
-          leading producers that...
-        </p>
+        <p className="mt-1.5 text-black1/70 text-sm">{desc}</p>
       </div>
     </div>
   );

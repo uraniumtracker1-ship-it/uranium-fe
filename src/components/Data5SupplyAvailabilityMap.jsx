@@ -1,6 +1,10 @@
 import React from "react";
 
-const Data5SupplyAvailabilityMap = ({ height = "290", width = "100%" }) => {
+const Data5SupplyAvailabilityMap = ({
+  desc,
+  height = "290",
+  width = "100%",
+}) => {
   return (
     <div className="w-full">
       <div className="w-full mt-5 sm:mt-5 flex justify-center mx-auto">
@@ -28,10 +32,7 @@ const Data5SupplyAvailabilityMap = ({ height = "290", width = "100%" }) => {
             world-nuclear.org
           </a>
         </p>
-        <p className="mt-1.5 text-black1/70 text-sm">
-          This chart highlights the global distribution of uranium resources,
-          showcasing the availability of this...
-        </p>
+        <p className="mt-1.5 text-black1/70 text-sm">{desc}</p>
       </div>
     </div>
   );

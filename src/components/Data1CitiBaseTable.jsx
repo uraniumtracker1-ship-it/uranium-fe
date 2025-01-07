@@ -4,7 +4,10 @@ import CitiBaseTable from "./citiBasetable";
 const Data1CitiBaseTable = () => {
   return (
     <div className="">
-      <CitiBaseTable />
+      <CitiBaseTable
+        desc="This chart presents Citibank's Uranium Supply/Demand Model, providing
+          insights into the balance..."
+      />
     </div>
   );
 };

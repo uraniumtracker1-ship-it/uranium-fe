@@ -169,6 +169,7 @@ import React from "react";
 import { data } from "../nuclear_generation_by_country";
 
 const Data5SupplyNuclearGenerationCountry = ({
+  desc,
   showFullTable = false,
   visibleRows = 2,
 }) => {
@@ -273,10 +274,7 @@ const Data5SupplyNuclearGenerationCountry = ({
             World Nuclear Association
           </a>
         </p>
-        <p className="mt-1.5 text-black1/70 text-sm">
-          This chart highlights the contribution of nuclear energy to
-          electricity generation across various...
-        </p>
+        <p className="mt-1.5 text-black1/70 text-sm">{desc}</p>
       </div>
     </div>
   );

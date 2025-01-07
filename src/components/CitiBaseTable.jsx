@@ -2,6 +2,7 @@ import React from "react";
 import { citiBase } from "../citibase"; // Assuming this is the correct path to import the data
 
 const CitiBaseTable = ({
+  desc,
   showFullTable = false, // Control whether to show the full table
   visibleRows = 5, // Number of rows to display if not showing full table
   visibleColumns = 3, // Number of columns to display if not showing full table
@@ -93,10 +94,7 @@ const CitiBaseTable = ({
             Citi Research
           </a>
         </p>
-        <p className="mt-1.5 text-black1/70 text-sm">
-          This chart presents Citibank's Uranium Supply/Demand Model, providing
-          insights into the balance...
-        </p>
+        <p className="mt-1.5 text-black1/70 text-sm">{desc}</p>
       </div>
     </div>
   );

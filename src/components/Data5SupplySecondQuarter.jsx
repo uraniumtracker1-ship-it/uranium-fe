@@ -3,6 +3,7 @@ import { data } from "../Second-quarter";
 import Chart from "react-apexcharts";
 
 const Data5SupplySecondQuarter = ({
+  desc,
   fontSize,
   legend = false,
   height = 300,
@@ -143,10 +144,7 @@ const Data5SupplySecondQuarter = ({
               eia.gov
             </a>
           </p>
-          <p className="mt-1.5 text-black1/70 text-sm">
-            Uranium production in the United States has experienced significant
-            changes over the decades, with output influenced...
-          </p>
+          <p className="mt-1.5 text-black1/70 text-sm">{desc}</p>
         </div>
       </div>
     </div>
