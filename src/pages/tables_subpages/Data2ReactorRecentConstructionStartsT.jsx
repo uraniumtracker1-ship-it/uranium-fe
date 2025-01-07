@@ -1,10 +1,46 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 // import Navbar from "../../components/Navbar";
 import Breadcrumb from "./Breadcrumb";
 import Footer from "../../components/Footer";
 import Data2ReactorMostRecentConstructionStarts from "../../components/Data2ReactorMostRecentConstructionStarts";
 
 const Data2ReactorRecentConstructionStartsT = () => {
+  const [data, setData] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          "https://web-production-d96b.up.railway.app/api/reactor-database/"
+        );
+        const result = await response.json();
+
+        // Validate if data is null, empty, or undefined
+        if (result && Object.keys(result).length > 0) {
+          setData(result);
+        } else {
+          setData(null);
+        }
+      } catch (error) {
+        console.error("Error fetching data:", error);
+        setData(null);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  if (isLoading) {
+    return <div></div>;
+  }
+
+  if (!data) {
+    return <div>No Data Available</div>;
+  }
+
   return (
     <div>
       <Breadcrumb
@@ -28,7 +64,10 @@ const Data2ReactorRecentConstructionStartsT = () => {
           </div>
         </div>
         <div className="">
-          <Data2ReactorMostRecentConstructionStarts showFullTable={true} />
+          <Data2ReactorMostRecentConstructionStarts
+            data={data}
+            showFullTable={true}
+          />
         </div>
       </div>
       <Footer />

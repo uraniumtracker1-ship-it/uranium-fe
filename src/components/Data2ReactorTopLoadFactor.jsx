@@ -1,79 +1,74 @@
 import React from "react";
-import { data } from "../nuclear";
 
 const Data2ReactorTopLoadFactor = ({
+  data,
   showFullTable = false, // Control whether to show the full table
   visibleRows = 3, // Number of rows to display if not showing full table
 }) => {
-  // Determine which rows to display
+  // Access the correct table data
+  const tableData = data.tables["top_load_factor_(2022)"];
   const rowsToDisplay = showFullTable
-    ? data.top_load_factor_2023
-    : data.top_load_factor_2023.slice(0, visibleRows);
+    ? tableData.data
+    : tableData.data.slice(0, visibleRows);
 
   // Determine which columns to display
   const columnsToDisplay = showFullTable
-    ? ["name", "model", "type", "capacity", "load_factor", "country"]
-    : ["name", "model", "type"];
+    ? ["Reactor Name", "Model", "Process", "Net Capacity (MWe)", "Load Factor", "Location"]
+    : ["Reactor Name", "Model", "Process"];
 
   return (
     <div className="rounded-lg group">
       <div className="">
         {/* Scrollable container for the table */}
-        <div className="w-full overflow-y-scroll bg-green/10 group-hover:bg-green/20  p-2 rounded-md">
+        <div className="w-full overflow-y-scroll bg-green/10 group-hover:bg-green/20 p-2 rounded-md">
           <table className="w-full text-[10.2px] text-left text-lightgray">
             <thead className="border-b border-date/10 uppercase text-[13px]">
               <tr>
-                {columnsToDisplay.includes("name") && (
-                  <th className="px-4 py-2">Reactor Name</th>
-                )}
-                {columnsToDisplay.includes("model") && (
-                  <th className="px-4 py-2">Model</th>
-                )}
-                {columnsToDisplay.includes("type") && (
-                  <th className="px-4 py-2">Process</th>
-                )}
-                {columnsToDisplay.includes("capacity") && (
-                  <th className="px-4 py-2">Net Capacity (MWe)</th>
-                )}
-                {columnsToDisplay.includes("load_factor") && (
-                  <th className="px-4 py-2">Load Factor</th>
-                )}
-                {columnsToDisplay.includes("country") && (
-                  <th className="px-4 py-2">Location</th>
-                )}
+                {columnsToDisplay.includes("Reactor Name") && <th className="px-4 py-2">Reactor Name</th>}
+                {columnsToDisplay.includes("Model") && <th className="px-4 py-2">Model</th>}
+                {columnsToDisplay.includes("Process") && <th className="px-4 py-2">Process</th>}
+                {columnsToDisplay.includes("Net Capacity (MWe)") && <th className="px-4 py-2">Net Capacity (MWe)</th>}
+                {columnsToDisplay.includes("Load Factor") && <th className="px-4 py-2">Load Factor</th>}
+                {columnsToDisplay.includes("Location") && <th className="px-4 py-2">Location</th>}
               </tr>
             </thead>
             <tbody>
-              {rowsToDisplay.map((connection, index) => (
+              {rowsToDisplay.map((row, index) => (
                 <tr key={index} className="border-b border-date/10">
-                  {columnsToDisplay.includes("name") && (
+                  {columnsToDisplay.includes("Reactor Name") && (
                     <td className="px-4 py-2 text-[13px] text-date font-normal">
-                      {connection.name}
+                      <a
+                        href={row["Reactor Name"].url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:underline"
+                      >
+                        {row["Reactor Name"].text}
+                      </a>
                     </td>
                   )}
-                  {columnsToDisplay.includes("model") && (
-                    <td className="px-4 py-2 text-[13px] text-date font-normal">
-                      {connection.model}
-                    </td>
+                  {columnsToDisplay.includes("Model") && (
+                    <td className="px-4 py-2 text-[13px] text-date font-normal">{row.Model}</td>
                   )}
-                  {columnsToDisplay.includes("type") && (
-                    <td className="px-4 py-2 text-[13px] text-date font-normal">
-                      {connection.type}
-                    </td>
+                  {columnsToDisplay.includes("Process") && (
+                    <td className="px-4 py-2 text-[13px] text-date font-normal">{row.Process}</td>
                   )}
-                  {columnsToDisplay.includes("capacity") && (
-                    <td className="px-4 py-2 text-[13px] text-date font-normal">
-                      {connection.capacity} MWe
-                    </td>
+                  {columnsToDisplay.includes("Net Capacity (MWe)") && (
+                    <td className="px-4 py-2 text-[13px] text-date font-normal">{row["Net Capacity (MWe)"]}</td>
                   )}
-                  {columnsToDisplay.includes("load_factor") && (
-                    <td className="px-4 py-2 text-[13px] text-date font-normal">
-                      {connection.load_factor}
-                    </td>
+                  {columnsToDisplay.includes("Load Factor") && (
+                    <td className="px-4 py-2 text-[13px] text-date font-normal">{row["Load Factor"]}</td>
                   )}
-                  {columnsToDisplay.includes("country") && (
+                  {columnsToDisplay.includes("Location") && (
                     <td className="px-4 py-2 text-[13px] text-date font-normal">
-                      {connection.country}
+                      <a
+                        href={row.Location.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:underline"
+                      >
+                        {row.Location.text}
+                      </a>
                     </td>
                   )}
                 </tr>

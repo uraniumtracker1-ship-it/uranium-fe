@@ -1,14 +1,26 @@
 import React from "react";
-import { data } from "../nuclear";
 
 const Data2ReactorTopLifetimeGeneration = ({
+  data,
   showFullTable = false, // Control whether to show the full table
   visibleRows = 3, // Number of rows to display if not showing the full table
 }) => {
+  // Extract and transform data from the input
+  const topLifetimeGenerationData = data.tables[
+    "top_lifetime_generation_(up_to_2022)"
+  ].data.map((row) => ({
+    name: row["Reactor Name"].text,
+    model: row.Model,
+    type: row.Process,
+    capacity: row["Net Capacity (MWe)"],
+    lifetime_generation: row["Total Generation (to end 2022) (TWh)"],
+    country: row.Location.text,
+  }));
+
   // Determine which rows to display
   const rowsToDisplay = showFullTable
-    ? data.top_lifetime_generation
-    : data.top_lifetime_generation.slice(0, visibleRows);
+    ? topLifetimeGenerationData
+    : topLifetimeGenerationData.slice(0, visibleRows);
 
   // Determine which columns to display
   const columnsToDisplay = showFullTable
@@ -37,7 +49,7 @@ const Data2ReactorTopLifetimeGeneration = ({
                 )}
                 {columnsToDisplay.includes("lifetime_generation") && (
                   <th className="px-4 py-2">
-                    Total Generation (to end 2023) (TWh)
+                    Total Generation (to end 2022) (TWh)
                   </th>
                 )}
                 {columnsToDisplay.includes("country") && (
@@ -92,6 +104,7 @@ const Data2ReactorTopLifetimeGeneration = ({
           Source:{" "}
           <a
             target="_blank"
+            rel="noopener noreferrer"
             className="text-date hover:text-green transition-all duration-200"
             href="https://world-nuclear.org/"
           >
