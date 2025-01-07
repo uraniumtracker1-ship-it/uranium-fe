@@ -3,6 +3,7 @@ import Chart from "react-apexcharts";
 import { data } from "../nuclear"; // Adjust this path as necessary
 
 const Data2ReactorCountryVoltageData = ({
+  desc,
   fontSize,
   legend = false,
   height = 350,
@@ -117,10 +118,7 @@ const Data2ReactorCountryVoltageData = ({
             world-nuclear.org
           </a>
         </p>
-        <p className="mt-1.5 text-black1/70 text-sm">
-          This table showcases the uranium market forward curve, detailing
-          expected prices at future intervals based on...
-        </p>
+        <p className="mt-1.5 text-black1/70 text-sm">{desc}</p>
       </div>
     </div>
   );

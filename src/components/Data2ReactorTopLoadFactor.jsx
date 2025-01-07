@@ -1,6 +1,7 @@
 import React from "react";
 
 const Data2ReactorTopLoadFactor = ({
+  desc,
   data,
   showFullTable = false, // Control whether to show the full table
   visibleRows = 3, // Number of rows to display if not showing full table
@@ -13,7 +14,14 @@ const Data2ReactorTopLoadFactor = ({
 
   // Determine which columns to display
   const columnsToDisplay = showFullTable
-    ? ["Reactor Name", "Model", "Process", "Net Capacity (MWe)", "Load Factor", "Location"]
+    ? [
+        "Reactor Name",
+        "Model",
+        "Process",
+        "Net Capacity (MWe)",
+        "Load Factor",
+        "Location",
+      ]
     : ["Reactor Name", "Model", "Process"];
 
   return (
@@ -24,12 +32,24 @@ const Data2ReactorTopLoadFactor = ({
           <table className="w-full text-[10.2px] text-left text-lightgray">
             <thead className="border-b border-date/10 uppercase text-[13px]">
               <tr>
-                {columnsToDisplay.includes("Reactor Name") && <th className="px-4 py-2">Reactor Name</th>}
-                {columnsToDisplay.includes("Model") && <th className="px-4 py-2">Model</th>}
-                {columnsToDisplay.includes("Process") && <th className="px-4 py-2">Process</th>}
-                {columnsToDisplay.includes("Net Capacity (MWe)") && <th className="px-4 py-2">Net Capacity (MWe)</th>}
-                {columnsToDisplay.includes("Load Factor") && <th className="px-4 py-2">Load Factor</th>}
-                {columnsToDisplay.includes("Location") && <th className="px-4 py-2">Location</th>}
+                {columnsToDisplay.includes("Reactor Name") && (
+                  <th className="px-4 py-2">Reactor Name</th>
+                )}
+                {columnsToDisplay.includes("Model") && (
+                  <th className="px-4 py-2">Model</th>
+                )}
+                {columnsToDisplay.includes("Process") && (
+                  <th className="px-4 py-2">Process</th>
+                )}
+                {columnsToDisplay.includes("Net Capacity (MWe)") && (
+                  <th className="px-4 py-2">Net Capacity (MWe)</th>
+                )}
+                {columnsToDisplay.includes("Load Factor") && (
+                  <th className="px-4 py-2">Load Factor</th>
+                )}
+                {columnsToDisplay.includes("Location") && (
+                  <th className="px-4 py-2">Location</th>
+                )}
               </tr>
             </thead>
             <tbody>
@@ -48,16 +68,24 @@ const Data2ReactorTopLoadFactor = ({
                     </td>
                   )}
                   {columnsToDisplay.includes("Model") && (
-                    <td className="px-4 py-2 text-[13px] text-date font-normal">{row.Model}</td>
+                    <td className="px-4 py-2 text-[13px] text-date font-normal">
+                      {row.Model}
+                    </td>
                   )}
                   {columnsToDisplay.includes("Process") && (
-                    <td className="px-4 py-2 text-[13px] text-date font-normal">{row.Process}</td>
+                    <td className="px-4 py-2 text-[13px] text-date font-normal">
+                      {row.Process}
+                    </td>
                   )}
                   {columnsToDisplay.includes("Net Capacity (MWe)") && (
-                    <td className="px-4 py-2 text-[13px] text-date font-normal">{row["Net Capacity (MWe)"]}</td>
+                    <td className="px-4 py-2 text-[13px] text-date font-normal">
+                      {row["Net Capacity (MWe)"]}
+                    </td>
                   )}
                   {columnsToDisplay.includes("Load Factor") && (
-                    <td className="px-4 py-2 text-[13px] text-date font-normal">{row["Load Factor"]}</td>
+                    <td className="px-4 py-2 text-[13px] text-date font-normal">
+                      {row["Load Factor"]}
+                    </td>
                   )}
                   {columnsToDisplay.includes("Location") && (
                     <td className="px-4 py-2 text-[13px] text-date font-normal">
@@ -93,8 +121,7 @@ const Data2ReactorTopLoadFactor = ({
           </a>
         </p>
         <p className="mt-1.5 text-black1/70 text-sm">
-          This chart highlights the top-performing nuclear reactors worldwide,
-          showcasing those with the highest load...
+          {desc}
         </p>
       </div>
     </div>

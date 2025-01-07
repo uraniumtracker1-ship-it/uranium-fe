@@ -1,6 +1,7 @@
 import React from "react";
 
 const Data2ReactorMostRecentConstructionStarts = ({
+  desc,
   data,
   showFullTable = false, // Control whether to show the full table
   visibleRows = 3, // Number of rows to display if not showing full table
@@ -105,10 +106,7 @@ const Data2ReactorMostRecentConstructionStarts = ({
             world-nuclear.org
           </a>
         </p>
-        <p className="mt-1.5 text-black1/70 text-sm">
-          As of December 2024, several countries have initiated construction on
-          new nuclear power plants, reflecting...
-        </p>
+        <p className="mt-1.5 text-black1/70 text-sm">{desc}</p>
       </div>
     </div>
   );

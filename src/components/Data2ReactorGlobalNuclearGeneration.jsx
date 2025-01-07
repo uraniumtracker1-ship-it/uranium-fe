@@ -3,6 +3,7 @@ import Chart from "react-apexcharts";
 import { data } from "../nuclear";
 
 const Data2ReactorGlobalNuclearGeneration = ({
+  desc,
   fontSize,
   legend = false,
   height = 370,
@@ -116,10 +117,7 @@ const Data2ReactorGlobalNuclearGeneration = ({
           world-nuclear.org
         </a>
       </p>
-      <p className="mt-1.5 text-black1/70 text-sm">
-        This chart presents the total global nuclear energy generation over
-        time, showcasing the contribution of nuclear power to...
-      </p>
+      <p className="mt-1.5 text-black1/70 text-sm">{desc}</p>
     </div>
   );
 };

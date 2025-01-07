@@ -1,6 +1,7 @@
 import React from "react";
 
 const Data2ReactorTopGeneration = ({
+  desc,
   data,
   showFullTable = false, // Control whether to show the full table
   visibleRows = 3, // Number of rows to display if not showing full table
@@ -77,10 +78,7 @@ const Data2ReactorTopGeneration = ({
             world-nuclear.org
           </a>
         </p>
-        <p className="mt-1.5 text-black1/70 text-sm">
-          This chart showcases the top nuclear reactors by generation,
-          highlighting their significant contributions...
-        </p>
+        <p className="mt-1.5 text-black1/70 text-sm">{desc}</p>
       </div>
     </div>
   );

@@ -3,6 +3,7 @@ import Chart from "react-apexcharts"; // Assuming you're using react-apexcharts 
 import { data } from "../nuclear"; // Importing data
 
 const Data2ReactorUnderConstruction = ({
+  desc,
   fontSize,
   legend = false,
   height = 353,
@@ -116,10 +117,7 @@ const Data2ReactorUnderConstruction = ({
           world-nuclear.org
         </a>
       </p>
-      <p className="mt-1.5 text-black1/70 text-sm">
-        This chart highlights nuclear reactors currently under construction
-        around the world, offering a glimpse into the...
-      </p>
+      <p className="mt-1.5 text-black1/70 text-sm">{desc}</p>
     </div>
   );
 };

@@ -1,6 +1,7 @@
 import React from "react";
 
 const Data2ReactorMostRecentGridConnectionTable = ({
+  desc,
   data,
   showFullTable = false, // Control whether to show the full table
   visibleRows = 3, // Number of rows to display if not showing full table
@@ -15,7 +16,14 @@ const Data2ReactorMostRecentGridConnectionTable = ({
 
   // Map columns to match the actual keys in your data
   const columnsToDisplay = showFullTable
-    ? ["Reactor Name", "Model", "Process", "Net Capacity (MWe)", "Grid Connection", "Location"]
+    ? [
+        "Reactor Name",
+        "Model",
+        "Process",
+        "Net Capacity (MWe)",
+        "Grid Connection",
+        "Location",
+      ]
     : ["Reactor Name", "Model", "Process"];
 
   return (
@@ -96,10 +104,7 @@ const Data2ReactorMostRecentGridConnectionTable = ({
             world-nuclear.org
           </a>
         </p>
-        <p className="mt-1.5 text-black1/70 text-sm">
-          This table highlights recently connected nuclear reactors to the grid,
-          marking significant milestones in global...
-        </p>
+        <p className="mt-1.5 text-black1/70 text-sm">{desc}</p>
       </div>
     </div>
   );
