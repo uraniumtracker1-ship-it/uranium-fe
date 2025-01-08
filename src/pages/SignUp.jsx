@@ -12,6 +12,7 @@ const SignUp = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [isAccreditedInvestor, setIsAccreditedInvestor] = useState(false);
   const [errors, setErrors] = useState({});
   const navigate = useNavigate();
   const { auth, setAuth } = useAuth(); // Use AuthContext
@@ -46,6 +47,12 @@ const SignUp = () => {
       valid = false;
     }
 
+    if (!isAccreditedInvestor) {
+      newErrors.isAccreditedInvestor =
+        "You must confirm you are an accredited investor";
+      valid = false;
+    }
+
     setErrors(newErrors);
     return valid;
   };
@@ -59,15 +66,6 @@ const SignUp = () => {
           name,
           password,
         });
-
-        // Show success toast
-        // toast.success(
-        //   "Signup successful! Please verify your email address to complete the registration.",
-        //   {
-        //     position: "top-right",
-        //     autoClose: 3000,
-        //   }
-        // );
 
         navigate("/emailsent");
       } catch (error) {
@@ -115,7 +113,6 @@ const SignUp = () => {
             >
               <FaUser className="mr-2 mt-[2px]" /> Name
             </label>
-
             <input
               type="text"
               id="name"
@@ -133,7 +130,6 @@ const SignUp = () => {
             >
               <FaEnvelope className="mr-2 mt-[2px]" /> Email
             </label>
-
             <input
               type="email"
               id="email"
@@ -142,7 +138,6 @@ const SignUp = () => {
               className="w-full px-4 py-2 text-lightgray bg-green/10 border border-date/5 placeholder rounded focus:outline-none focus:ring-1 focus:ring-green border-gray-300"
               placeholder="Enter email"
             />
-
             {errors.email && (
               <p className="text-red-500 mt-1">{errors.email}</p>
             )}
@@ -154,7 +149,6 @@ const SignUp = () => {
             >
               <FaLock className="mr-2 mt-[2px]" /> Password
             </label>
-
             <input
               type="password"
               id="password"
@@ -174,7 +168,6 @@ const SignUp = () => {
             >
               <FaLock className="mr-2 mt-[2px]" /> Confirm Password
             </label>
-
             <input
               type="password"
               id="confirmPassword"
@@ -187,6 +180,29 @@ const SignUp = () => {
               <p className="text-red-500 mt-1">{errors.confirmPassword}</p>
             )}
           </div>
+          <div className="flex items-center gap-2 mb-2">
+            <input
+              type="checkbox"
+              name="accreditedInvestor"
+              className="h-4 w-4 text-green"
+              checked={isAccreditedInvestor}
+              onChange={(e) => setIsAccreditedInvestor(e.target.checked)}
+            />
+            <label className="text-lightgray text-sm">
+              I am an
+              <a
+                href="https://www.sec.gov/resources-small-businesses/capital-raising-building-blocks/accredited-investors"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-500 hover:underline ml-1"
+              >
+                accredited investor
+              </a>
+            </label>
+          </div>
+          {errors.isAccreditedInvestor && (
+            <p className="text-red-500 mt-1">{errors.isAccreditedInvestor}</p>
+          )}
           <button
             type="submit"
             className="bg-green text-white font-semibold px-4 py-2 rounded-sm hover:bg-green2 transition-all duration-300 w-full"
