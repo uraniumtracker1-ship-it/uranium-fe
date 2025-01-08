@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import noimg from "../assets/no-image.png";
+import alternatearticleimg from "../assets/alternatearticleimg.jpg";
 
 const NewsMoreNews = () => {
   const [newsData, setNewsData] = useState([]);
@@ -98,7 +99,7 @@ const NewsMoreNews = () => {
                   {/* Image */}
                   <div className="flex-shrink-0">
                     <img
-                      src={item.image_url || noimg}
+                      src={item.image_url || alternatearticleimg}
                       alt={item.title || "News Image"}
                       className="w-[9rem] h-[6rem] md:h-[130px] object-cover group-hover:opacity-80 transition-all duration-200 border border-date/10 rounded-md"
                       style={{ minWidth: "10rem" }}
