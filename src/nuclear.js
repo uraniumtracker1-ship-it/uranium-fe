@@ -27,7 +27,7 @@ export const data = {
     { country: "Spain", capacity: "7,123 MWe" },
   ],
   reactors_under_construction_net_capacity_top_10: [
-    { country: "China", capacity: "33,353 MWe" },
+    { country: "China", capacity: "30,827 MWe" },
     { country: "India", capacity: "5,398 MWe" },
     { country: "Turkey", capacity: "4,456 MWe" },
     { country: "South Korea", capacity: "4,400 MWe" },
