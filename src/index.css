@@ -366,3 +366,9 @@ html {
 input[type="date"]::-webkit-calendar-picker-indicator {
   filter: invert(0%) sepia(0%) saturate(0%) brightness(0) contrast(100%);
 }
+
+/* logo size in news article  */
+.logo-size {
+  transform: scale(0.5);
+  margin: 0 auto; /* Center the logo if needed */
+}
