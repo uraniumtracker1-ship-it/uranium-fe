@@ -16,7 +16,7 @@ const HomeLMostPopular = () => {
         );
         const data = await response.json();
         // Slice to get news starting from 6th item and limit to 8 items
-        setNews(data.slice(5, 13));
+        setNews(data.slice(5, 15));
       } catch (error) {
         console.error("Error fetching news:", error);
       }
