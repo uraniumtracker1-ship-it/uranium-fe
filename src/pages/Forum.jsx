@@ -583,12 +583,16 @@ const Forum = () => {
     }
 
     try {
-      const response = await axiosInstance.post("/api/forum/posts/", formData, {
-        headers: {
-          Authorization: `Bearer ${auth.accessToken}`,
-          "Content-Type": "multipart/form-data",
-        },
-      });
+      const response = await axiosInstance.post(
+        "/api/forum/posts/create/",
+        formData,
+        {
+          headers: {
+            Authorization: `Bearer ${auth.accessToken}`,
+            "Content-Type": "multipart/form-data",
+          },
+        }
+      );
 
       const newPostWithImage = {
         ...response.data,

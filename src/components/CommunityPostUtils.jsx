@@ -446,16 +446,364 @@
 
 // export default PostUtils;
 
+// import { useState } from "react";
+// import { formatDistanceToNow } from "date-fns";
+// import { toast } from "react-toastify";
+// import axiosInstance from "../api/axios";
+// import useAxiosPrivate from "../hooks/useAxiosPrivate";
+// import PostList from "./PostList2";
+// import CommunitySidebarLatestNews from "./CommunitySidebarLatestNews";
+// import { useSidebarLatestNews } from "../context/SidebarLatestNewsContext";
+// import GeneralHelpers from "../utils/general-helpers";
+// import { useCommunityPostUtils } from "../context/CommunityPostUtilsContext";
+// const PostUtils = ({
+//   auth,
+//   expandedPostComments,
+//   setExpandedPostComments,
+//   postComments,
+//   setPostComments,
+//   commentInputs,
+//   setCommentInputs,
+//   setPosts,
+// }) => {
+//   const axiosPrivate = useAxiosPrivate();
+//   const context = useSidebarLatestNews() || {};
+//   const { updateNewsData } = context;
+
+//   const postContext = useCommunityPostUtils() || {};
+//   const { updatePostCommentData } = postContext;
+
+//   const detectAndRenderContent = (text) => {
+//     const urlRegex = /(https?:\/\/[^\s]+)/g;
+//     const mentionRegex = /(@\w+)/g;
+//     const hashtagRegex = /#\w+(?=#|$|\s)/g;
+//     const cashtagRegex = /\$[A-Za-z]+/g;
+
+//     const extractTags = (text) => {
+//       const hashtags = [];
+//       const cashtags = [];
+
+//       text.replace(hashtagRegex, (match) => {
+//         hashtags.push(match.slice(1));
+//         return match;
+//       });
+
+//       text.replace(cashtagRegex, (match) => {
+//         cashtags.push(match.slice(1));
+//         return match;
+//       });
+
+//       return {
+//         hashtags: [...new Set(hashtags)],
+//         cashtags: [...new Set(cashtags)],
+//       };
+//     };
+
+//     const separateHashtags = (text) => {
+//       return text.replace(/(#\w+)(?=#)/g, "$1 ");
+//     };
+
+//     const renderUrls = (part) => {
+//       const urlMatches = part.match(urlRegex);
+//       if (urlMatches) {
+//         return urlMatches.map((url, index) => (
+//           <a
+//             key={index}
+//             href={url}
+//             target="_blank"
+//             rel="noopener noreferrer"
+//             className="text-blue-600 hover:underline break-all"
+//           >
+//             {url}
+//           </a>
+//         ));
+//       }
+//       return part;
+//     };
+
+//     const tagClick = async (tag, type) => {
+//       try {
+//         const endpoint =
+//           type === "hashtag"
+//             ? `/api/forum/posts/?hashtag=${tag}`
+//             : `/api/forum/posts/?cashtag=${tag}`;
+
+//         const response = await axiosInstance.get(endpoint, {
+//           headers: auth.accessToken
+//             ? { Authorization: `Bearer ${auth.accessToken}` }
+//             : {},
+//         });
+
+//         const postsWithImage = response.data.map((post) => ({
+//           ...post,
+//           post_image: post.post_image?.startsWith("http")
+//             ? post.post_image
+//             : post.post_image
+//             ? GeneralHelpers.getImageUrl(post.post_image)
+//             : null,
+//         }));
+
+//         setPosts(postsWithImage);
+//         if (type === "hashtag") {
+//           updateNewsData(tag);
+//         } else {
+//           updateNewsData(tag, "cashtag");
+//         }
+//       } catch (error) {
+//         console.error(`Error fetching ${type} posts:`, error);
+//         setPosts([]);
+//         toast.error(`Failed to fetch posts for this ${type}`);
+//       }
+//     };
+
+//     const lines = text.split(/\r?\n/);
+//     const { hashtags, cashtags } = extractTags(text);
+
+//     return {
+//       renderedContent: lines.map((line, lineIndex) => {
+//         const processedLine = separateHashtags(line);
+//         const parts = processedLine.split(/(\s+)/);
+
+//         const renderedParts = parts.map((part, index) => {
+//           const urlResult = renderUrls(part);
+//           if (urlResult !== part) return urlResult;
+
+//           if (mentionRegex.test(part)) {
+//             return (
+//               <span
+//                 key={`${lineIndex}-${index}`}
+//                 className="text-green-600 font-bold"
+//               >
+//                 {part}
+//               </span>
+//             );
+//           }
+
+//           if (part.startsWith("#")) {
+//             const hashtag = part.match(/#\w+/)?.[0];
+//             if (hashtag) {
+//               return (
+//                 <span
+//                   key={`${lineIndex}-${index}`}
+//                   className="text-red-800 font-semibold bg-red-50 text-sm cursor-pointer hover:underline hover:bg-red-700 hover:text-white"
+//                   onClick={() => tagClick(hashtag.slice(1), "hashtag")}
+//                 >
+//                   {hashtag}
+//                 </span>
+//               );
+//             }
+//           }
+
+//           if (part.startsWith("$")) {
+//             const cashtag = part.match(/\$[A-Za-z]+/)?.[0];
+//             if (cashtag) {
+//               return (
+//                 <span
+//                   key={`${lineIndex}-${index}`}
+//                   className="bg-purple-50 text-blue-800 font-semibold text-sm cursor-pointer hover:underline hover:bg-blue-700 hover:text-white"
+//                   onClick={() => tagClick(cashtag.slice(1), "cashtag")}
+//                 >
+//                   {cashtag}
+//                 </span>
+//               );
+//             }
+//           }
+
+//           return part;
+//         });
+
+//         return (
+//           <div key={lineIndex} className="break-words">
+//             {renderedParts}
+//           </div>
+//         );
+//       }),
+//       hashtags,
+//       cashtags,
+//     };
+//   };
+
+//   const formatPostContent = (content, limit = 100) => {
+//     const words = content.split(" ");
+//     const limitedContent =
+//       words.length > limit ? words.slice(0, limit).join(" ") + "..." : content;
+
+//     const { renderedContent } = detectAndRenderContent(limitedContent);
+//     return <div>{renderedContent}</div>;
+//   };
+
+//   const formatTimeAgo = (createdAt) => {
+//     try {
+//       return formatDistanceToNow(new Date(createdAt), { addSuffix: true });
+//     } catch (error) {
+//       console.error("Error formatting time:", error);
+//       return createdAt;
+//     }
+//   };
+
+//   const fetchComments = async (postId) => {
+//     try {
+//       const response = await axiosInstance.get(`posts/${postId}/comments/`);
+//       setPostComments((prev) => ({
+//         ...prev,
+//         [postId]: response.data,
+//       }));
+//       return response.data;
+//     } catch (error) {
+//       console.error("Error fetching comments:", error);
+//       toast.error("Failed to fetch comments");
+//       return [];
+//     }
+//   };
+
+//   const toggleComments = async (postId) => {
+//     if (!expandedPostComments[postId]) {
+//       await fetchComments(postId);
+//     }
+
+//     setExpandedPostComments((prev) => ({
+//       ...prev,
+//       [postId]: !prev[postId],
+//     }));
+//   };
+
+//   // const addComment = async (postId) => {
+//   //   const commentText = commentInputs[postId];
+
+//   //   if (!commentText || !commentText.trim()) {
+//   //     toast.error("Comment cannot be empty");
+//   //     return;
+//   //   }
+
+//   //   if (!auth.user) {
+//   //     toast.error("Please log in to comment");
+//   //     return;
+//   //   }
+
+//   //   try {
+//   //     const response = await axiosPrivate.post("/api/forum/comments/create/", {
+//   //       post_id: postId,
+//   //       post: postId,
+//   //       content: commentText,
+//   //     });
+
+//   //     await fetchComments(postId);
+
+//   //     setCommentInputs((prev) => ({
+//   //       ...prev,
+//   //       [postId]: "",
+//   //     }));
+
+//   //     setPosts((prevPosts) =>
+//   //       prevPosts.map((post) =>
+//   //         post.id === postId
+//   //           ? { ...post, comment_count: (post.comment_count || 0) + 1 }
+//   //           : post
+//   //       )
+//   //     );
+//   //     updatePostCommentData(postId);
+//   //   } catch (error) {
+//   //     console.error("Error adding comment:", error);
+//   //     toast.error("Failed to add comment");
+//   //   }
+//   // };
+//   const addComment = async (postId) => {
+//     const commentText = commentInputs[postId];
+
+//     if (!commentText || !commentText.trim()) {
+//       toast.error("Comment cannot be empty");
+//       return;
+//     }
+
+//     if (!auth || !auth.accessToken) {
+//       toast.error("Please log in to comment");
+//       return;
+//     }
+
+//     try {
+//       const response = await axiosPrivate.post(
+//         "/api/forum/comments/create/",
+//         {
+//           post_id: postId,
+//           content: commentText,
+//         },
+//         {
+//           headers: {
+//             Authorization: `Bearer ${auth.accessToken}`,
+//             "Content-Type": "multipart/form-data",
+//           },
+//         }
+//       );
+
+//       await fetchComments(postId);
+
+//       setCommentInputs((prev) => ({
+//         ...prev,
+//         [postId]: "",
+//       }));
+
+//       setPosts((prevPosts) =>
+//         prevPosts.map((post) =>
+//           post.id === postId
+//             ? { ...post, comment_count: (post.comment_count || 0) + 1 }
+//             : post
+//         )
+//       );
+//       updatePostCommentData(postId);
+//     } catch (error) {
+//       console.error("Error adding comment:", error);
+//       toast.error("Failed to add comment");
+//     }
+//   };
+
+//   const deleteComment = async (postId, commentId) => {
+//     try {
+//       await axiosPrivate.delete(`/api/forum/comments/${commentId}/`);
+//       await fetchComments(postId);
+
+//       setPosts((prevPosts) =>
+//         prevPosts.map((post) =>
+//           post.id === postId
+//             ? {
+//                 ...post,
+//                 comment_count: Math.max((post.comment_count || 0) - 1, 0),
+//               }
+//             : post
+//         )
+//       );
+//     } catch (error) {
+//       console.error("Error deleting comment:", error);
+//       toast.error("Failed to delete comment");
+//     }
+//   };
+
+//   return {
+//     formatPostContent,
+//     formatTimeAgo,
+//     fetchComments,
+//     toggleComments,
+//     addComment,
+//     deleteComment,
+//     detectAndRenderContent,
+//     extractHashtags: (text) => {
+//       const hashtagRegex = /(#\w+)/g;
+//       const hashtags = text.match(hashtagRegex) || [];
+//       return hashtags.map((tag) => tag.slice(1));
+//     },
+//   };
+// };
+
+// export default PostUtils;
+
 import { useState } from "react";
 import { formatDistanceToNow } from "date-fns";
 import { toast } from "react-toastify";
 import axiosInstance from "../api/axios";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
-import PostList from "./PostList2";
-import CommunitySidebarLatestNews from "./CommunitySidebarLatestNews";
 import { useSidebarLatestNews } from "../context/SidebarLatestNewsContext";
 import GeneralHelpers from "../utils/general-helpers";
 import { useCommunityPostUtils } from "../context/CommunityPostUtilsContext";
+
 const PostUtils = ({
   auth,
   expandedPostComments,
@@ -675,17 +1023,25 @@ const PostUtils = ({
       return;
     }
 
-    if (!auth.user) {
+    if (!auth || !auth.accessToken) {
       toast.error("Please log in to comment");
       return;
     }
 
     try {
-      const response = await axiosPrivate.post("/api/forum/comments/", {
-        post_id: postId,
-        post: postId,
-        content: commentText,
-      });
+      const response = await axiosPrivate.post(
+        "/api/forum/comments/create/",
+        {
+          post_id: postId,
+          content: commentText,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${auth.accessToken}`,
+            "Content-Type": "multipart/form-data",
+          },
+        }
+      );
 
       await fetchComments(postId);
 
@@ -729,6 +1085,57 @@ const PostUtils = ({
     }
   };
 
+  const fetchPostsByUsername = async (username) => {
+    try {
+      const response = await axiosInstance.get(
+        `/api/forum/posts/by-username/${username}/`,
+        {
+          headers: auth.accessToken
+            ? { Authorization: `Bearer ${auth.accessToken}` }
+            : {},
+        }
+      );
+      console.log(response);
+      // Check if response has data array
+      const postsData = response.data?.data || [];
+
+      if (!Array.isArray(postsData)) {
+        console.error("Received invalid data format:", response.data);
+        toast.error("Received invalid data format from server");
+        setPosts([]);
+        return;
+      }
+
+      const postsWithImage = postsData.map((post) => ({
+        ...post,
+        post_image: post.post_image?.startsWith("http")
+          ? post.post_image
+          : post.post_image
+          ? GeneralHelpers.getImageUrl(post.post_image)
+          : null,
+      }));
+
+      setPosts(postsWithImage);
+      updateNewsData(username, "user");
+
+      // Show success message using the message from API
+      if (response.data?.message) {
+        toast.success(response.data.message);
+      }
+    } catch (error) {
+      console.error("Error fetching user posts:", error);
+      setPosts([]);
+
+      if (error.response?.status === 404) {
+        toast.error(`No posts found for user ${username}`);
+      } else if (error.response?.status === 403) {
+        toast.error("You need to be logged in to view these posts");
+      } else {
+        toast.error(`Failed to fetch posts for ${username}`);
+      }
+    }
+  };
+
   return {
     formatPostContent,
     formatTimeAgo,
@@ -737,6 +1144,7 @@ const PostUtils = ({
     addComment,
     deleteComment,
     detectAndRenderContent,
+    fetchPostsByUsername,
     extractHashtags: (text) => {
       const hashtagRegex = /(#\w+)/g;
       const hashtags = text.match(hashtagRegex) || [];

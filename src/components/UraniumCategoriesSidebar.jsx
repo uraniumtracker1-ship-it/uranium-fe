@@ -30,8 +30,8 @@ const UraniumCategoriesSidebar = ({ onCategoryClick }) => {
           <button
             key={category.hashtag}
             onClick={() => onCategoryClick(category.hashtag.slice(1))}
-            className="w-full flex items-center px-2 py-1 text-left rounded-md bg-green hover:bg-green2
-                     text-white font-medium transition-colors duration-200"
+            className="w-full flex items-center px-2 py-1 text-left text-green2 rounded-md bg-green/5 hover:bg-green/20
+                     font-medium transition-colors duration-200"
           >
             <span className="mr-2 text-lg">{category.icon}</span>
             {category.name}

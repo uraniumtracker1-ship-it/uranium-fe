@@ -5,6 +5,7 @@ import StockDetailChart2 from "../components/StockDetailChart2";
 import StockDetailsTechAnalysis from "../components/StockDetailsTechAnalysis";
 import CommunitySidebarLatestNews from "../components/CommunitySidebarLatestNews";
 import HomeLAdvertis from "./HomeLAdvertis";
+import StockDetailMostFollowed from "../components/StockDetailMostFollowed";
 
 const CommunityChatInterfaceLeftSide = ({ stockDetailsData }) => {
   return (
@@ -42,6 +43,7 @@ const CommunityChatInterfaceLeftSide = ({ stockDetailsData }) => {
 
       <div className="bg-gray-0 p-4 mb-4">
         <CommunitySidebarLatestNews />
+        {/* <StockDetailMostFollowed /> */}
       </div>
       <div className="bg-gray-0 p-4 mb-4">
         <HomeLAdvertis />

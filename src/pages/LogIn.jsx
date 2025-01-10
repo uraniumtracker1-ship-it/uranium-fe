@@ -46,6 +46,53 @@ const Login = () => {
     return valid;
   };
 
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
+  //   if (validate()) {
+  //     try {
+  //       const response = await axiosInstance.post(
+  //         "auth/login/",
+  //         {
+  //           email,
+  //           password,
+  //         },
+  //         {
+  //           headers: {
+  //             "Content-Type": "application/json",
+  //           },
+  //           withCredentials: true,
+  //         }
+  //       );
+
+  //       const accessToken = response.data.access;
+  //       const user = response.data.user;
+
+  //       localStorage.setItem("auth", JSON.stringify({ accessToken, user }));
+  //       setAuth({ accessToken, user });
+
+  //       toast.success("Login successful!", {
+  //         position: "top-right",
+  //         autoClose: 3000,
+  //         style: {
+  //           top: "80px", // Adjust this value to move it further down from the top
+  //           zIndex: 10000000, // Set your desired z-index value
+  //         },
+  //       });
+
+  //       navigate(from, { replace: true });
+  //     } catch (error) {
+  //       console.log("login-error", error);
+  //       if (error.message === "Session expired. Please login again.") {
+  //         toast.error("Your session has expired. Please login again.");
+  //       } else {
+  //         setErrors({
+  //           ...errors,
+  //           apiError: error.response?.data?.detail || "Failed to log in",
+  //         });
+  //       }
+  //     }
+  //   }
+  // };
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (validate()) {
@@ -70,13 +117,15 @@ const Login = () => {
         localStorage.setItem("auth", JSON.stringify({ accessToken, user }));
         setAuth({ accessToken, user });
 
+        // Log the stored details to check what is being saved
+        console.log("Stored in localStorage:", {
+          accessToken,
+          user,
+        });
+
         toast.success("Login successful!", {
           position: "top-right",
           autoClose: 3000,
-          style: {
-            top: "80px", // Adjust this value to move it further down from the top
-            zIndex: 10000000, // Set your desired z-index value
-          },
         });
 
         navigate(from, { replace: true });
