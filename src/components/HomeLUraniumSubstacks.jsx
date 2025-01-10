@@ -44,8 +44,8 @@ const HomeLUraniumSubstacks = () => {
           <span className="ml-3 text-gray-800 font-semibold">Loading...</span>
         </div>
       ) : (
-        <div className="space-y-6">
-          {uraniumPosts.slice(0, 5).map((post) => (
+        <div className="space-y-4">
+          {uraniumPosts.slice(0, 3).map((post) => (
             <Link
               target="_blank"
               key={post.id}

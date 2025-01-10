@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import noimg from "../assets/no-image.png";
+import alternatearticleimg from "../assets/alternatearticleimg.jpg";
 
 const HomeLMostPopular = () => {
   const [news, setNews] = useState([]);
@@ -15,7 +16,7 @@ const HomeLMostPopular = () => {
         );
         const data = await response.json();
         // Slice to get news starting from 6th item and limit to 8 items
-        setNews(data.slice(5, 13));
+        setNews(data.slice(5, 15));
       } catch (error) {
         console.error("Error fetching news:", error);
       }
@@ -59,7 +60,7 @@ const HomeLMostPopular = () => {
               </h3>
               {/* Image fixed to the right */}
               <img
-                src={item.image_url || noimg}
+                src={item.image_url || alternatearticleimg}
                 alt={item.title}
                 className="w-20 h-16 object-cover group-hover:opacity-70 bg-black1 ml-4"
               />

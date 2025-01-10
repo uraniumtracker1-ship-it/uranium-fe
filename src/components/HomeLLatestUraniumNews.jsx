@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Loader from "./Loader";
 import noimg from "../assets/no-image.png";
+import alternatearticleimg from "../assets/alternatearticleimg.jpg";
 
 const HomeLatestUraniumNews = () => {
   const [newsData, setNewsData] = useState(null);
@@ -55,7 +56,7 @@ const HomeLatestUraniumNews = () => {
               <div className="overflow-hidden hover:underline">
                 <a href={`/news/${newsData[0].site_name}/${newsData[0].id}`}>
                   <img
-                    src={newsData[0].image_url || noimg}
+                    src={newsData[0].image_url || alternatearticleimg}
                     alt="Article Image"
                     className="w-full h-[300px] object-cover rounded-md"
                   />
@@ -86,7 +87,7 @@ const HomeLatestUraniumNews = () => {
                   className="flex"
                 >
                   <img
-                    src={newsItem.image_url || noimg}
+                    src={newsItem.image_url || alternatearticleimg}
                     alt={newsItem.title}
                     className="w-28 h-18 object-cover rounded-md"
                   />

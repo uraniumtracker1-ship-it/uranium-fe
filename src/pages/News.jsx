@@ -37,11 +37,6 @@ const News = () => {
     <div>
       <Navbar />
       <UraniumLiveSpotPrice />
-      {/* <NewsHero newsData={latestNewsData} /> */}
-      <div className="">
-        {/* <NewsHero2 newsData={latestNewsData} /> */}
-        {/* <NewsHeroArticle /> */}
-      </div>
 
       {/* sec 1 new  */}
 
@@ -70,52 +65,10 @@ const News = () => {
         </div>
       </div>
 
-      {/* sec 1 : 3 cols  */}
-      {/* <div className="flex bg-green/5 py-32 flex-col md:flex-row flex-wrap justify-between px-6 md:px-20"> */}
-      {/* Trending News Section */}
-      {/* <div className="w-full md:w-[28%] mb-10 md:mb-0">
-          <NewsTrending newsData={latestNewsData} />
-          <a
-            href="/news/uranium-latest-news"
-            className="text-sm md:text-[15px] hover:text-green2 w-fit text-green font-normal mt-4 block"
-          >
-            view more
-          </a>
-        </div> */}
-
-      {/* press release news  */}
-      {/* <div className="w-full md:w-[29%] mb-10 md:mb-0">
-          <NewsSecPressRelease />
-          <a
-            href="/news/uranium-companies-press-release"
-            className="text-sm md:text-[15px] hover:text-green2 w-fit text-green font-normal mt-4 block"
-          >
-            view more
-          </a>
-        </div> */}
-
-      {/* Stock news  */}
-      {/* <div className="w-full md:w-[28%] mb-10 md:mb-0">
-          <NewsSecStockNews />
-          <a
-            href="/news/uranium-stock-news"
-            className="text-sm md:text-[15px] hover:text-green2 w-fit text-green font-normal mt-4 block"
-          >
-            view more
-          </a>
-        </div> */}
-      {/* </div> */}
-
       {/* sec 2 new  */}
       <div className="flex bg-green/5">
         <NewsMoreNews />
       </div>
-
-      {/* <NewsStockNews /> */}
-      {/* <NewsFissionFresh
-        newsData={latestNewsData}
-        northernMinerData={latestNewsData} //sending isNewsDataValid as northernMinerData
-      /> */}
 
       {/* <NewsChainReaction newsData={latestNewsData} /> */}
       <div className="mt-0">
