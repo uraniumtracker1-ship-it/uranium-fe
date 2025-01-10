@@ -209,15 +209,11 @@
 // };
 
 // export default SignUp;
-
 import { useState } from "react";
 import { FaEnvelope, FaLock, FaUser } from "react-icons/fa";
 import { NavLink, useNavigate } from "react-router-dom";
-import API from "../api/auth"; // Axios instance
-import { useAuth } from "../hooks/useAuth";
 import axiosInstance from "../api/axios";
 import { toast } from "react-toastify";
-import Button from "../components/Button";
 
 const SignUp = () => {
   const [name, setName] = useState("");
@@ -228,7 +224,6 @@ const SignUp = () => {
   const [isAccreditedInvestor, setIsAccreditedInvestor] = useState(false);
   const [errors, setErrors] = useState({});
   const navigate = useNavigate();
-  const { auth, setAuth } = useAuth(); // Use AuthContext
 
   const validate = () => {
     let valid = true;
@@ -268,12 +263,6 @@ const SignUp = () => {
       valid = false;
     }
 
-    if (!isAccreditedInvestor) {
-      newErrors.isAccreditedInvestor =
-        "You must confirm you are an accredited investor";
-      valid = false;
-    }
-
     setErrors(newErrors);
     return valid;
   };
@@ -287,6 +276,7 @@ const SignUp = () => {
           name,
           username,
           password,
+          is_accredited_investor: isAccreditedInvestor, // Include accredited investor as a parameter in the payload
         });
 
         navigate("/emailsent");
@@ -294,7 +284,7 @@ const SignUp = () => {
         console.error("Error signing up:", error);
         setErrors({
           form:
-            error?.response?.data?.email[0] ??
+            error?.response?.data?.email?.[0] ??
             error?.response?.data?.username?.[0] ??
             "Failed to sign up. Please try again.",
         });
@@ -325,7 +315,7 @@ const SignUp = () => {
         {/* Right Side (Form) */}
         <form
           onSubmit={handleSubmit}
-          className="bg-black2 sm:p-6 rounded-lg  w-full max-w-md"
+          className="bg-black2 sm:p-6 rounded-lg w-full max-w-md"
         >
           <h2 className="text-2xl font-semibold text-center mb-6">Sign Up</h2>
           {errors.form && <p className="text-red-500 mb-4">{errors.form}</p>}
@@ -353,7 +343,6 @@ const SignUp = () => {
             >
               <FaUser className="mr-2 mt-[2px]" /> Username
             </label>
-
             <input
               type="text"
               id="username"
@@ -423,7 +412,7 @@ const SignUp = () => {
               <p className="text-red-500 mt-1">{errors.confirmPassword}</p>
             )}
           </div>
-          <div className="flex items-center gap-2 mb-2">
+          <div className="flex items-center gap-2 mb-4">
             <input
               type="checkbox"
               name="accreditedInvestor"
@@ -443,24 +432,12 @@ const SignUp = () => {
               </a>
             </label>
           </div>
-          {errors.isAccreditedInvestor && (
-            <p className="text-red-500 mt-1">{errors.isAccreditedInvestor}</p>
-          )}
           <button
             type="submit"
             className="bg-green text-white font-semibold px-4 py-2 rounded-sm hover:bg-green2 transition-all duration-300 w-full"
           >
             Sign Up
           </button>
-          <div className="flex md:hidden mt-2 mx-auto justify-center gap-x-2 items-center">
-            <span>Already have an account?</span>
-            <NavLink
-              to="/login"
-              className="-ml-1 w-fit mx-auto text-green rounded font-normal hover:bg-green2"
-            >
-              Login
-            </NavLink>
-          </div>
         </form>
       </div>
     </div>
