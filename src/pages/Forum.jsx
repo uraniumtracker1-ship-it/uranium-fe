@@ -559,6 +559,66 @@ const Forum = () => {
     }
   };
 
+  // const sendPost = async () => {
+  //   if (!postTitle.trim() && !newPost.trim()) {
+  //     toast.error("Please enter a title and content for your post");
+  //     return;
+  //   }
+
+  //   if (!auth.user || !auth.accessToken) {
+  //     toast.error("Please log in to create a post");
+  //     return;
+  //   }
+
+  //   const { hashtags, cashtags } = detectAndRenderContent(newPost);
+  //   const formData = new FormData();
+  //   formData.append("post_title", postTitle);
+  //   formData.append("post_content", newPost);
+  //   formData.append("author_name", auth.user.name || "Anonymous");
+  //   formData.append("hashtags", JSON.stringify(hashtags));
+  //   formData.append("cashtags", JSON.stringify(cashtags));
+
+  //   if (postImage) {
+  //     formData.append("post_image", postImage);
+  //   }
+
+  //   try {
+  //     const response = await axiosInstance.post(
+  //       "/api/forum/posts/create/",
+  //       formData,
+  //       {
+  //         headers: {
+  //           Authorization: `Bearer ${auth.accessToken}`,
+  //           "Content-Type": "multipart/form-data",
+  //         },
+  //       }
+  //     );
+
+  //     const newPostWithImage = {
+  //       ...response.data,
+  //       post_image: response.data.post_image
+  //         ? GeneralHelpers.getImageUrl(response.data.post_image)
+  //         : null,
+  //     };
+
+  //     const updatedResult = [newPostWithImage, ...originalPosts];
+  //     setOriginalPosts(updatedResult);
+  //     setPosts(updatedResult);
+  //     setPostTitle("");
+  //     setNewPost("");
+  //     setPostImage(null);
+  //     toast.success("Post created successfully!");
+  //   } catch (error) {
+  //     console.error("Error creating post:", error);
+  //     if (error.response?.status === 401) {
+  //       toast.error("Session expired. Please log in again.");
+  //       logout();
+  //       navigate("/login");
+  //     } else {
+  //       toast.error("Failed to create post. Please try again.");
+  //     }
+  //   }
+  // };
   const sendPost = async () => {
     if (!postTitle.trim() && !newPost.trim()) {
       toast.error("Please enter a title and content for your post");
@@ -583,6 +643,10 @@ const Forum = () => {
     }
 
     try {
+      // Capture current timestamp
+      const createdAt = new Date().toISOString();
+      console.log(`Post created locally at: ${createdAt}`); // Log creation time
+
       const response = await axiosInstance.post(
         "/api/forum/posts/create/",
         formData,
@@ -596,6 +660,7 @@ const Forum = () => {
 
       const newPostWithImage = {
         ...response.data,
+        created_at: createdAt, // Add local timestamp if not provided by the backend
         post_image: response.data.post_image
           ? GeneralHelpers.getImageUrl(response.data.post_image)
           : null,
@@ -607,6 +672,12 @@ const Forum = () => {
       setPostTitle("");
       setNewPost("");
       setPostImage(null);
+
+      // Log the post time from the server if available
+      if (response.data.created_at) {
+        console.log(`Post confirmed by server at: ${response.data.created_at}`);
+      }
+
       toast.success("Post created successfully!");
     } catch (error) {
       console.error("Error creating post:", error);
