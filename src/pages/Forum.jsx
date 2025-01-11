@@ -826,7 +826,7 @@ const Forum = () => {
     <div className="relative h-screen flex flex-col">
       <Navbar />
       <div className="flex flex-1 overflow-hidden px-2 lg:px-4 mt-[80px] flex-col lg:flex-row">
-        {/* <CommunityChatInterfaceLeftSide stockDetailsData={stockDetailsData} /> */}
+        <CommunityChatInterfaceLeftSide stockDetailsData={stockDetailsData} />
 
         {/* <CommunityChatInterfaceLeftSide
           stockDetailsData={stockDetailsData}
@@ -839,7 +839,7 @@ const Forum = () => {
             setIsSearchActive(true);
           }}
         /> */}
-        <CommunityChatInterfaceLeftSide
+       {/* <CommunityChatInterfaceLeftSide
           stockDetailsData={stockDetailsData}
           onStockFilter={(cashtag) => {
             const postsWithCashtag = originalPosts.filter((post) =>
@@ -848,7 +848,7 @@ const Forum = () => {
             console.log(postsWithCashtag);
             if (postsWithCashtag.length === 0) {
               // If no posts found, set an empty array but with a special flag
-              setPosts([]);
+              se tPosts([]);
               setSearchQuery(cashtag);
               setIsSearchActive(true);
             } else {
@@ -857,7 +857,7 @@ const Forum = () => {
               setIsSearchActive(true);
             }
           }}
-        />
+        /> */}
 
         <CommunityChatInterfaceRightSide
           searchQuery={searchQuery}
