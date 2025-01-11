@@ -70,7 +70,6 @@ const CommunityChatInterfaceLeftSide = ({
 }) => {
   const handleStockClick = (ticker) => {
     // Filter posts by cashtag
-    console.log(ticker);
     onStockFilter(`$${ticker}`);
   };
 
