@@ -4,7 +4,7 @@ import { RiSearchLine, RiCloseLine } from "react-icons/ri";
 import PostList from "../components/PostList2";
 import CommunitySidebar from "../components/CommunitySidebar2";
 
-const CoomunityChatInterfaceRightSide = ({
+const CommunityChatInterfaceRightSide = ({
   searchQuery,
   handleSearchChange,
   isSearchActive,
@@ -89,4 +89,4 @@ const CoomunityChatInterfaceRightSide = ({
   );
 };
 
-export default CoomunityChatInterfaceRightSide;
+export default CommunityChatInterfaceRightSide;
