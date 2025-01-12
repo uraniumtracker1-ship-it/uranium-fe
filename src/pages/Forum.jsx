@@ -839,7 +839,7 @@ const Forum = () => {
             setIsSearchActive(true);
           }}
         /> */}
-       {/* <CommunityChatInterfaceLeftSide
+        {/* <CommunityChatInterfaceLeftSide
           stockDetailsData={stockDetailsData}
           onStockFilter={(cashtag) => {
             const postsWithCashtag = originalPosts.filter((post) =>
