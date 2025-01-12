@@ -986,7 +986,8 @@ const StockDetail = () => {
                 />
               ) : country === "Canada" ? (
                 <StockDetailInsiderTransactionCanada
-                  ticker={data.stock_chart.stock_data.symbol}
+                  // ticker={data.stock_chart.stock_data.symbol}
+                  data={data.insider_transactions}
                 />
               ) : (
                 <StockDetailInsiderTransaction
