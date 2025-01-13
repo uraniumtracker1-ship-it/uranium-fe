@@ -1,4 +1,3 @@
-import React from "react";
 import logo from "../assets/logodark.png";
 import { MdEmail } from "react-icons/md";
 

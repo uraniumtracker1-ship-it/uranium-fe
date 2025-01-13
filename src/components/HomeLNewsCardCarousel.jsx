@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import NYT from "../assets/Article_Logos/NYT.png";
 import Bloomberg from "../assets/Article_Logos/Bloomberg.png";

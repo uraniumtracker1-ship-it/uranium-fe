@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Loader from "./Loader";
-import noimg from "../assets/no-image.png";
 import alternatearticleimg from "../assets/alternatearticleimg.jpg";
+import { NEW_ARTICLES } from "../api/uraniumAPI";
 
 const HomeLUraniumTrackerRecommends = () => {
   const [recommendedArticles, setRecommendedArticles] = useState([]);
@@ -19,9 +19,7 @@ const HomeLUraniumTrackerRecommends = () => {
   useEffect(() => {
     const fetchArticles = async () => {
       try {
-        const response = await fetch(
-          "https://web-production-d96b.up.railway.app/api/news-articles/?limit=30"
-        );
+        const response = await fetch(NEW_ARTICLES);
         if (!response.ok) {
           throw new Error("Failed to fetch recommended articles");
         }

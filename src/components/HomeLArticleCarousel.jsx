@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { MdArrowForward, MdArrowBack } from "react-icons/md";
 import { Link } from "react-router-dom";
 import us from "../assets/flag_images/us.png";

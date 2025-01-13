@@ -1,10 +1,5 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import { FaCrown } from "react-icons/fa";
-import { BsLightbulb } from "react-icons/bs";
 import { AiOutlineSetting } from "react-icons/ai";
-import { FaNewspaper } from "react-icons/fa6";
-import { AiOutlineTransaction } from "react-icons/ai";
 import { LuCrown } from "react-icons/lu";
 import { IoNewspaperOutline } from "react-icons/io5";
 
@@ -49,11 +44,14 @@ const HomeLUraniumTrackerDashboard = () => {
               Stay ahead with real-time uranium news, price and analysis
             </h1>
             <p className="text-sm text-gray-700 mb-8">
-              Sign up for Uranium Tracker's All Access to gain Access to Uranium
-              Tracker's full suite of research tools
+              Sign up for Uranium Tracker&#39;s All Access to gain Access to
+              Uranium Tracker&#39;s full suite of research tools
             </p>
           </div>
-          <a href="/signup" className="bg-yellow-400 hover:bg-yellow-500 text-center  font-bold py-3 px-6 rounded w-full text-sm">
+          <a
+            href="/signup"
+            className="bg-yellow-400 hover:bg-yellow-500 text-center  font-bold py-3 px-6 rounded w-full text-sm"
+          >
             SUBSCRIBE TODAY
           </a>
         </div>
