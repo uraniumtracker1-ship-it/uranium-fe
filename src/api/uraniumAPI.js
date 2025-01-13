@@ -33,3 +33,7 @@ export const CANADA_INSIDER_TRANSACTIONS = `${BASEURL}/api/canada-insider-transa
 export const ETF_DATA = `${BASEURL}/api/etfdata/`;
 
 export const PERFORMANCE_TABLE = `${BASEURL}/api/performance-table/`;
+
+//FORUM APIS
+
+export const FORUM_POSTS = `${BASEURL}/api/forum/posts/`;
