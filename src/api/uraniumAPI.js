@@ -17,3 +17,7 @@ export const STOCK_NEWS = `${BASEURL}/api/stocknews/`;
 export const INVESTMENT_MOST_FOLLOWED = `${BASEURL}/api/most-followed-stocks/`;
 
 export const STOCK_TICKER_DETAIL = `${BASEURL}/api/stock-details/`;
+
+export const FOLLOWED_STOCKS = `${BASEURL}/api/followed-stocks/`;
+
+export const INVESTMENT_URANIUM_STOCKS = `${BASEURL}/api/investment-uranium-stocks/`;
