@@ -27,3 +27,5 @@ export const FOLLOWED_STOCKS = `${BASEURL}/api/followed-stocks/`;
 export const INVESTMENT_URANIUM_STOCKS = `${BASEURL}/api/investment-uranium-stocks/`;
 
 export const URANIUM_INDEX = `${BASEURL}/api/uranium-index/`;
+
+export const US_INSIDER_TRANSACTIONS = `${BASEURL}/api/us-insider-transactions/`;
