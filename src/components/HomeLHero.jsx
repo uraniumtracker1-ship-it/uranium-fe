@@ -4,8 +4,8 @@ import herovdo from "../assets/heroo.mp4";
 import Button from "./Button";
 import HomeLHeroSpotPrice from "./HomeLHeroSpotPrice";
 
-const HomeLHero = ({ homeData }) => {
-  // Create separate refs for each element
+const HomeLHero = () => {
+  // Refs for GSAP animations
   const heroRef = useRef(null);
   const titleRef = useRef(null);
   const paragraphRef = useRef(null);
@@ -63,15 +63,6 @@ const HomeLHero = ({ homeData }) => {
     });
   }, []);
 
-  // Display 'No data' if homeData is not available
-  if (!homeData || Object.keys(homeData).length === 0) {
-    return (
-      <div className="relative overflow-hidden px-5 sm:px-8 md:px-20 lg:px-32 xl:px-40 w-full h-fit py-20 md:h-[50vh] flex items-center justify-center bg-black mb-14">
-        <h2 className="text-white text-xl">No data available</h2>
-      </div>
-    );
-  }
-
   return (
     <div
       ref={heroRef}
@@ -97,7 +88,7 @@ const HomeLHero = ({ homeData }) => {
       <div className="relative z-10 text-white w-full sm:w-[90%] md:w-[80%] lg:w-[76%] ">
         <h1
           ref={titleRef}
-          className="text-[30px] sm:text-[37px] md:text-[48px] lg:text-[56px] frank font-extrabold capitalize tracking-[-1px] leading-[36px] sm:leading-[46px] md:leading-[58px]  drop-shadow-md"
+          className="text-[30px] sm:text-[37px] md:text-[48px] lg:text-[56px] frank font-extrabold capitalize tracking-[-1px] leading-[36px] sm:leading-[46px] md:leading-[58px] drop-shadow-md"
         >
           Stay ahead with real-time{" "}
           <span className="bg-gradient-to-b from-lime2 to-lime2/90 bg-clip-text text-transparent">
@@ -105,29 +96,9 @@ const HomeLHero = ({ homeData }) => {
           </span>
         </h1>
 
-        {/* <p
-          ref={paragraphRef}
-          className="w-full md:w-[93%] mt-4 font-normal text-white/70 text-[16px] mb-7"
-        >
-          Our expert analyses and real-time insights will empower you to
-          navigate market fluctuations, identify emerging trends, and capitalize
-          on new opportunities.
-        </p> */}
         <div className="" ref={paragraphRef}>
           <HomeLHeroSpotPrice />
         </div>
-
-        {/* <div
-          ref={flexRef}
-          className="flex flex-col sm:flex-row gap-y-2 sm:gap-x-3 items-start sm:items-center mb-6 justify-start ml-1 mt-4"
-        >
-          <h1 className="text-lime1 capitalize font-semibold text-[14px] sm:text-[15px] md:text-[17px] lg:text-[19px]">
-            Spot Uranium:
-          </h1>
-          <h2 className="text-[13px] mt-[-7px] sm:mt-0 sm:text-[14px] md:text-[16px] lg:text-[17.5px] text-white/90 font-medium lato">
-            {homeData?.spot_price || "Loading..."}
-          </h2>
-        </div> */}
 
         {/* Button Wrapper for Animation */}
         <div ref={buttonWrapperRef}>

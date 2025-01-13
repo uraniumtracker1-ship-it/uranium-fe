@@ -1,8 +1,4 @@
-import React from "react";
-import { useContext } from "react";
 import Navbar from "../components/Navbar";
-import { HomeContext } from "../context/HomeContext";
-import Loader from "../components/Loader";
 import HomeLLatestUraniumNews from "../components/HomeLLatestUraniumNews";
 import HomeLPressRelease from "../components/HomeLPressRelease";
 import HomeLStockNews from "../components/HomeLStockNews";
@@ -30,20 +26,11 @@ import HomeLArticleCarousel from "../components/HomeLArticleCarousel";
 import DownloadReport from "../components/DownloadReport";
 
 const HomeLight = () => {
-  const { pricesData, loading, error } = useContext(HomeContext);
-
-  if (loading) {
-    return <Loader />;
-  }
-
-  if (error) {
-    return <div>Error: {error.message}</div>;
-  }
   return (
     <div className="bg-white text-black1">
       <Navbar />
       <Marquee />
-      <HomeLHero homeData={pricesData} />
+      <HomeLHero />
 
       {/* 2 divs  */}
       <div className="flex flex-col lg:flex-row justify-between px-3 lg:px-12 mt-24">
@@ -122,8 +109,7 @@ const HomeLight = () => {
             <h2 className="text-xl md:text-2xl w-[610px] font-bold text-black1/90 frank">
               Uranium Tracker Recommends
             </h2>
-            <div className="w-full h-[4px] rounded-lg bg-green/70"></div>{" "}
-            {/* Green Border Line with 50% width */}
+            <div className="w-full h-[4px] rounded-lg bg-green/70"></div>
           </div>
           <HomeLUraniumTrackerRecommends />
         </div>
@@ -140,7 +126,7 @@ const HomeLight = () => {
             <h2 className="text-xl md:text-2xl w-[340px] font-bold text-black1/90 frank">
               The Nuclear Revolution
             </h2>
-            <div className="w-full h-[4px] rounded-lg bg-green/70"></div>{" "}
+            <div className="w-full h-[4px] rounded-lg bg-green/70"></div>
           </div>
           <HomeLNewsCardCarousel />
         </div>
