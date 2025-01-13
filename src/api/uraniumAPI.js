@@ -16,6 +16,10 @@ export const SUBSTACKS_DATA = `${BASEURL}/api/substack-data`;
 
 export const VIDEOS = `${BASEURL}/api/videos/`;
 
+//calendar events
+
+export const CALENDAR_EVENTS = `${BASEURL}/api/calendar-events`;
+
 //Investment Page API'S
 
 export const INVESTMENT_MOST_FOLLOWED = `${BASEURL}/api/most-followed-stocks/`;

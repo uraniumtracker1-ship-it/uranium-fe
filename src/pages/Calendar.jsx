@@ -1,21 +1,43 @@
+import { useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Loader from "../components/Loader";
-import YearCalendar from "../components/YearCalendar"; // Updated YearCalendar
-import { CalendarContext } from "../context/CalendarContext";
-import { useContext, useState } from "react";
+import YearCalendar from "../components/YearCalendar";
 import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
+import axios from "axios";
+import { CALENDAR_EVENTS } from "../api/uraniumAPI";
 
 const Calendar = () => {
-  const { data, loading, error } = useContext(CalendarContext);
-  const [selectedYear, setSelectedYear] = useState(2025); // State for the year
+  const [data, setData] = useState([]); // State for calendar data
+  const [loading, setLoading] = useState(true); // Loading state
+  const [error, setError] = useState(null); // Error state
+  const [selectedYear, setSelectedYear] = useState(2025); // State for the selected year
+
+  // API endpoint to fetch calendar data (replace with your actual endpoint)
+  const API_URL = CALENDAR_EVENTS;
+
+  // Fetch data on component mount
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(API_URL);
+        setData(response.data); // Store the fetched data
+      } catch (error) {
+        setError(error); // Store error if the API call fails
+      } finally {
+        setLoading(false); // Set loading to false after fetching data
+      }
+    };
+
+    fetchData();
+  }, []); // Empty dependency array means it runs once when the component mounts
 
   if (loading) {
-    return <Loader />;
+    return <Loader />; // Show loading spinner while data is being fetched
   }
 
   if (error) {
-    return <div>Error: {error.message}</div>;
+    return <div>Error: {error.message}</div>; // Show error message if the API call fails
   }
 
   // Filter events based on the selected year
