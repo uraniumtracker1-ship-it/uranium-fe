@@ -1,19 +1,6 @@
-import { useContext } from "react";
 import DataBreadcrumb from "../../components/DataBreadcrumb";
-import Loader from "../../components/Loader";
-import { DataContext } from "../../context/DataContext";
-import Data2NuclearReactor from "../../components/Data2NuclearReactor";
 
 const Data2NReactor = () => {
-  const { nucleaReactorData, loading, error } = useContext(DataContext); // Changed homeData to data
-
-  if (loading) {
-    return <Loader />;
-  }
-
-  if (error) {
-    return <div>Error: {error.message}</div>;
-  }
   return (
     <>
       <DataBreadcrumb
@@ -24,7 +11,7 @@ const Data2NReactor = () => {
       <div className='"py-16 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8'>
         {/* chart  */}
         <div className="mt-[3.9rem]">
-          <Data2NuclearReactor data={nucleaReactorData} />
+          {/* <Data2NuclearReactor data={nucleaReactorData} /> */}
         </div>
 
         {/* detail  */}

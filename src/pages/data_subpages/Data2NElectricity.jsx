@@ -1,20 +1,8 @@
-import { useContext } from "react";
 import DataBreadcrumb from "../../components/DataBreadcrumb";
-import Loader from "../../components/Loader";
-import { DataContext } from "../../context/DataContext";
 import Data2NuclearElectricity from "../../components/Data2NuclearElectricity";
 import UraniumLiveSpotPrice from "../../components/UraniumLiveSpotPrice";
 
 const Data2NElectricity = () => {
-  const { loading, error } = useContext(DataContext); // Changed homeData to data
-
-  if (loading) {
-    return <Loader />;
-  }
-
-  if (error) {
-    return <div>Error: {error.message}</div>;
-  }
   return (
     <>
       <DataBreadcrumb

@@ -32,28 +32,22 @@ const RequireAuth = lazy(() => import("./components/RequireAuth"));
 const UserDashboard = lazy(() => import("./pages/UserDashboard"));
 
 // Context Providers
-import { NewsProvider } from "./context/NewsContext";
 import { InvestmentProvider } from "./context/InvestmentContext";
-import { DataProvider } from "./context/DataContext";
-import { CalendarProvider } from "./context/CalendarContext";
-import { GlossaryProvider } from "./context/GlossaryContext";
-import { NewsVideoProvider } from "./context/NewsVideoContext";
 import { SidebarLatestNewsProvider } from "./context/SidebarLatestNewsContext";
 import Data1USP from "./pages/data_subpages/Data1USP";
-import Data1BM from "./pages/data_subpages/Data1BM";
-import Data1PJM from "./pages/data_subpages/Data1PJM";
-import Data1SWU from "./pages/data_subpages/Data1SWU";
+// import Data1PJM from "./pages/data_subpages/Data1PJM";
+// import Data1SWU from "./pages/data_subpages/Data1SWU";
 import Data2NElectricity from "./pages/data_subpages/Data2NElectricity";
-import Data2NReactor from "./pages/data_subpages/Data2NReactor";
-import Data2GridConnections from "./pages/data_subpages/Data2GridConnections";
+// import Data2NReactor from "./pages/data_subpages/Data2NReactor";
+// import Data2GridConnections from "./pages/data_subpages/Data2GridConnections";
 import Data2CountryVoltage from "./pages/data_subpages/Data2CountryVoltage";
-import Data2TopGeneration from "./pages/data_subpages/Data2TopGeneration";
-import Data2UpcomingR from "./pages/data_subpages/Data2UpcomingR";
+// import Data2TopGeneration from "./pages/data_subpages/Data2TopGeneration";
+// import Data2UpcomingR from "./pages/data_subpages/Data2UpcomingR";
 import Data2ODFProjectedElectricity from "./pages/data_subpages/Data2ODFProjectedElectricity";
 import Data2ODFGlobalP from "./pages/data_subpages/Data2ODFGlobalP";
 import Data2ODFAiData from "./pages/data_subpages/Data2ODFAiData";
-import Data2AgeOfR from "./pages/data_subpages/Data2AgeOfR";
-import Data1EC from "./pages/data_subpages/Data1EC";
+// import Data2AgeOfR from "./pages/data_subpages/Data2AgeOfR";
+// import Data1EC from "./pages/data_subpages/Data1EC";
 import UraniumCompanyNewsPage from "./pages/news_subpage/UraniumCompanyNewsPage";
 import UraniumStockNewsPage from "./pages/news_subpage/UraniumStockNewsPage";
 import UraniumPressReleaseNewsPage from "./pages/news_subpage/UraniumPressReleaseNewsPage";
@@ -133,14 +127,7 @@ const App = () => {
         <Routes>
           <Route path="/" element={<Main />}>
             <Route index element={<HomeLight />} />
-            <Route
-              path="/news"
-              element={
-                <NewsProvider>
-                  <News />
-                </NewsProvider>
-              }
-            />
+            <Route path="/news" element={<News />} />
             <Route
               path="/news/uranium-latest-news"
               element={<UraniumCompanyNewsPage />}
@@ -183,11 +170,9 @@ const App = () => {
             <Route
               path="/investments"
               element={
-                <DataProvider>
-                  <InvestmentProvider>
-                    <Investments />
-                  </InvestmentProvider>
-                </DataProvider>
+                <InvestmentProvider>
+                  <Investments />
+                </InvestmentProvider>
               }
             />
             <Route path="/investments/sput-tracker" element={<SputTracker />} />
@@ -199,50 +184,19 @@ const App = () => {
             <Route path="/essentials/e5" element={<Efive />} />
             <Route path="/essentials/e6" element={<Esix />} />
             <Route path="/essentials/e7" element={<Eseven />} />
-            <Route
-              path="/essentials/e8"
-              element={
-                <GlossaryProvider>
-                  <Eeight />
-                </GlossaryProvider>
-              }
-            />
+            <Route path="/essentials/e8" element={<Eeight />} />
             <Route path="/essentials/e9" element={<Enine />} />
             <Route
               path="/data"
               element={
-                <DataProvider>
-                  <InvestmentProvider>
-                    <Data />
-                  </InvestmentProvider>
-                </DataProvider>
+                <InvestmentProvider>
+                  <Data />
+                </InvestmentProvider>
               }
             />
-            <Route
-              path="/uranium-spot-price"
-              element={
-                <DataProvider>
-                  <Data1USP />
-                </DataProvider>
-              }
-            />
+            <Route path="/uranium-spot-price" element={<Data1USP />} />
             <Route path="/spot-price-uranium" element={<Data1UraniumSPAPI />} />
-            <Route
-              path="/bull-market"
-              element={
-                <DataProvider>
-                  <Data1BM />
-                </DataProvider>
-              }
-            />
-            <Route
-              path="/pjm"
-              element={
-                <DataProvider>
-                  <Data1PJM />
-                </DataProvider>
-              }
-            />
+            {/* <Route path="/pjm" element={<Data1PJM />} /> */}
             <Route path="/forward-uranium" element={<Data1ForwardUrnm />} />
             <Route
               path="/supply-sources-of-uranium-us-power-plants"
@@ -261,31 +215,13 @@ const App = () => {
               element={<Data2AiDataCenter />}
             />
 
-            <Route
-              path="/swu"
-              element={
-                <DataProvider>
-                  <Data1SWU />
-                </DataProvider>
-              }
-            />
-            <Route
-              path="/enrichment-conversion"
-              element={
-                <DataProvider>
-                  <Data1EC />
-                </DataProvider>
-              }
-            />
+            {/* <Route path="/swu" element={<Data1SWU />} /> */}
+            {/* <Route path="/enrichment-conversion" element={<Data1EC />} /> */}
 
             {/* Demand database graphs  */}
             <Route
               path="/demand-nuclear-electricity"
-              element={
-                <DataProvider>
-                  <Data2NElectricity />
-                </DataProvider>
-              }
+              element={<Data2NElectricity />}
             />
             <Route
               path="/reactor-under-construction"
@@ -295,78 +231,27 @@ const App = () => {
               path="/reactor-global-nuclear-generation"
               element={<Data2ReactorGNuclearGen />}
             />
-            <Route
-              path="/demand-nuclear-reactor"
-              element={
-                <DataProvider>
-                  <Data2NReactor />
-                </DataProvider>
-              }
-            />
-            <Route
-              path="/reactor-grid-connections"
-              element={
-                <DataProvider>
-                  <Data2GridConnections />
-                </DataProvider>
-              }
-            />
+            {/* <Route path="/demand-nuclear-reactor" element={<Data2NReactor />} /> */}
+            {/* <Route  path="/reactor-grid-connections"  element={<Data2GridConnections />} /> */}
             <Route
               path="/reactor-country-voltage"
-              element={
-                <DataProvider>
-                  <Data2CountryVoltage />
-                </DataProvider>
-              }
+              element={<Data2CountryVoltage />}
             />
-            <Route
+            {/* <Route
               path="/reactor-top-generation"
-              element={
-                <DataProvider>
-                  <Data2TopGeneration />
-                </DataProvider>
-              }
-            />
-            <Route
-              path="/upcoming-reactor"
-              element={
-                <DataProvider>
-                  <Data2UpcomingR />
-                </DataProvider>
-              }
-            />
+              element={<Data2TopGeneration />}
+            /> */}
+            {/* <Route path="/upcoming-reactor" element={<Data2UpcomingR />} /> */}
             <Route
               path="/projected-electricity-demand"
-              element={
-                <DataProvider>
-                  <Data2ODFProjectedElectricity />
-                </DataProvider>
-              }
+              element={<Data2ODFProjectedElectricity />}
             />
             <Route
               path="/global-policy-initiatives"
-              element={
-                <DataProvider>
-                  <Data2ODFGlobalP />
-                </DataProvider>
-              }
+              element={<Data2ODFGlobalP />}
             />
-            <Route
-              path="/ai-data-center"
-              element={
-                <DataProvider>
-                  <Data2ODFAiData />
-                </DataProvider>
-              }
-            />
-            <Route
-              path="/age-of-reactors"
-              element={
-                <DataProvider>
-                  <Data2AgeOfR />
-                </DataProvider>
-              }
-            />
+            <Route path="/ai-data-center" element={<Data2ODFAiData />} />
+            {/* <Route path="/age-of-reactors" element={<Data2AgeOfR />} /> */}
             <Route
               path="/smr-market-size-chart"
               element={<Data6SMRMarketSize />}
@@ -377,14 +262,7 @@ const App = () => {
             />
 
             {/* calendar  */}
-            <Route
-              path="/calendar"
-              element={
-                <CalendarProvider>
-                  <Calendar />
-                </CalendarProvider>
-              }
-            />
+            <Route path="/calendar" element={<Calendar />} />
 
             <Route
               path="/stock-details/:stockTicker"
@@ -406,14 +284,7 @@ const App = () => {
               element={<VerifyEmail />}
             />
 
-            <Route
-              path="/videos"
-              element={
-                <NewsVideoProvider>
-                  <NewsVideo />
-                </NewsVideoProvider>
-              }
-            />
+            <Route path="/videos" element={<NewsVideo />} />
             <Route
               path="/forum"
               element={

@@ -1,19 +1,8 @@
-import { useContext } from "react";
 import DataBreadcrumb from "../../components/DataBreadcrumb";
-import Loader from "../../components/Loader";
-import { DataContext } from "../../context/DataContext";
+
 import Data2ReactorMostRecentGridConnection from "../../components/Data2ReactorMostRecentGridConnection";
 
 const Data2GridConnections = () => {
-  const { reactorOperableData, loading, error } = useContext(DataContext); // Changed homeData to data
-
-  if (loading) {
-    return <Loader />;
-  }
-
-  if (error) {
-    return <div>Error: {error.message}</div>;
-  }
   return (
     <>
       <DataBreadcrumb
@@ -24,13 +13,13 @@ const Data2GridConnections = () => {
       <div className='"py-16 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8'>
         {/* chart  */}
         <div className="mt-[3.9rem]">
-          <Data2ReactorMostRecentGridConnection data={reactorOperableData} />
+          <Data2ReactorMostRecentGridConnection />
         </div>
 
         {/* detail  */}
         <div className="mt-10">
           <h1 className="text-2xl font-bold text-green mb-5">
-          Most Recent Grid Connections
+            Most Recent Grid Connections
           </h1>
 
           <p className="text-lightgray font-normal">

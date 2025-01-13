@@ -1,4 +1,4 @@
-import React, { useContext, useState, useEffect } from "react";
+import { useContext, useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import InvestmentsMostFollowed from "../components/InvestmentsMostFollowed";
@@ -7,12 +7,9 @@ import Footer from "../components/Footer";
 import Loader from "../components/Loader";
 import { InvestmentContext } from "../context/InvestmentContext";
 import InvestmentTabs from "../components/InvestmentsTabs";
-import { DataContext } from "../context/DataContext";
 import Data4ETFChart from "../components/Data4ETFChart";
-import ETFCombineChart from "../components/ETFCombineChart";
 import InvestmentsInsiderTransaction2 from "../components/InvestmentsInsiderTransaction2";
 import TableETF from "../components/TableETF";
-import InvestmentsMostFollowedStockTable from "../components/InvestmentsMostFollowedStockTable";
 import UtrackerIndexesChart from "../components/UtrackerIndexesChart";
 import InvestmentsHero from "../components/InvestmentsHero";
 import SputTracker from "./investments_subpage/SputTracker";
@@ -24,9 +21,7 @@ import InvestmentsETFIntradayReturnTickers from "../components/InvestmentsETFInt
 import InsiderTransactionsNav from "../components/InsiderTransactionsNav";
 
 const Investments = () => {
-  const { mostFollowedSrocksdata, loading, error } =
-    useContext(InvestmentContext);
-  const { etfChartData } = useContext(DataContext);
+  const { loading, error } = useContext(InvestmentContext);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -122,7 +117,6 @@ const Investments = () => {
 
           {activeTab === "etf" && (
             <div className="mb-20">
-              {/* <ETFCombineChart data={etfChartData} /> */}
               <InvestmentsETFIntradayReturnTickers />
               <div className="mt-14">
                 <ETFEmbeddedChart />

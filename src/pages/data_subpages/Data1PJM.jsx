@@ -1,22 +1,9 @@
-import { useContext } from "react";
 import DataBreadcrumb from "../../components/DataBreadcrumb";
-import Loader from "../../components/Loader";
-import { DataContext } from "../../context/DataContext";
-import Data1BullMarket from "../../components/Data1BullMarket";
+
 import Data1PJM2Resource from "../../components/Data1PJM2Resource";
 import UraniumLiveSpotPrice from "../../components/UraniumLiveSpotPrice";
 
 const Data1PJM = () => {
-  const { pjmData, loading, error } = useContext(DataContext); // Changed homeData to data
-
-  if (loading) {
-    return <Loader />;
-  }
-
-  if (error) {
-    return <div>Error: {error.message}</div>;
-  }
-
   return (
     <>
       <DataBreadcrumb link={"/pjm"} title={"⁠Clearing Price vs U308"} />
@@ -39,7 +26,7 @@ const Data1PJM = () => {
         {/* Chart */}
         <div className="py-16 mt=5 md:px-20">
           <Data1PJM2Resource
-            data={pjmData}
+            // data={pjmData}
             fontSize={13}
             legend={true}
             height={380}

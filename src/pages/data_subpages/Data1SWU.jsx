@@ -1,19 +1,7 @@
-import { useContext } from "react";
 import DataBreadcrumb from "../../components/DataBreadcrumb";
-import Loader from "../../components/Loader";
-import { DataContext } from "../../context/DataContext";
 import Data1SWUOver from "../../components/Data1SWUOver";
 
 const Data1SWU = () => {
-  const { swuData, loading, error } = useContext(DataContext); // Changed homeData to data
-
-  if (loading) {
-    return <Loader />;
-  }
-
-  if (error) {
-    return <div>Error: {error.message}</div>;
-  }
   return (
     <>
       <DataBreadcrumb link={"/swu"} title={"SWU over U3O8 ratio"} />
@@ -21,7 +9,7 @@ const Data1SWU = () => {
       <div className='"py-16 px-1 md:px-20 md:pb-28 md:pt-7 grid gap-y-8'>
         {/* chart  */}
         <div className="mt-[3.9rem]">
-          <Data1SWUOver data={swuData} />
+          <Data1SWUOver />
         </div>
 
         {/* detail  */}

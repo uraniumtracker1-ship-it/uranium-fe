@@ -1,19 +1,9 @@
-import { useContext } from "react";
+
 import Data1EnrichmentConversion from "../../components/Data1EnrichmentConversion";
 import DataBreadcrumb from "../../components/DataBreadcrumb";
-import { DataContext } from "../../context/DataContext";
-import { Loader } from "lucide-react";
 
 const Data1EC = () => {
-  const { loading, error } = useContext(DataContext); // Changed homeData to data
 
-  if (loading) {
-    return <Loader />;
-  }
-
-  if (error) {
-    return <div>Error: {error.message}</div>;
-  }
   return (
     <>
       <DataBreadcrumb
