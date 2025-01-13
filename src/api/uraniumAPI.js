@@ -7,6 +7,7 @@ export const LIVE_URANIUM_PRICES = `${BASEURL}/api/live-uranium-prices/`;
 export const NEW_ARTICLES = `${BASEURL}/api/news-articles/?limit=30`;
 
 export const PRESS_RELEASE = `${BASEURL}/api/press-release/`;
+
 export const STOCK_NEWS = `${BASEURL}/api/stocknews/`;
 // export const NEW_ARTICLES = `${BASEURL}/`
 // export const NEW_ARTICLES = `${BASEURL}/`
