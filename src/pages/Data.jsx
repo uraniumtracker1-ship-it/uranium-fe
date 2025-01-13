@@ -19,18 +19,8 @@ import DataReactor from "../components/DataReactor";
 
 const Data = () => {
   const [selectedCategory, setSelectedCategory] = useState("pricepremium");
-  const {
-    reactorNuclearData,
-    reactorOperableData,
-    electricityDemandData,
-    nationsCommittingData,
-    globalPolicyData,
-    aiDataCenterData,
-    nucleaReactorData,
-    etfChartData,
-    loading,
-    error,
-  } = useContext(DataContext);
+  const { nationsCommittingData, etfChartData, loading, error } =
+    useContext(DataContext);
 
   const location = useLocation();
 
@@ -57,19 +47,7 @@ const Data = () => {
       <div className="md:pb-28 md:pt-7 grid gap-y-8">
         {/* Render components based on the selected category */}
         {selectedCategory === "pricepremium" && <DataPricePremiums />}
-
-        {selectedCategory === "demanddatabase" && (
-          <DataDemandDatabase
-            reactorNuclearData={reactorNuclearData}
-            reactorOperableData={reactorOperableData}
-            electricityDemandData={electricityDemandData}
-            nationsCommittingData={nationsCommittingData}
-            globalPolicyData={globalPolicyData}
-            aiDataCenterData={aiDataCenterData}
-            nucleaReactorData={nucleaReactorData}
-          />
-        )}
-
+        {selectedCategory === "demanddatabase" && <DataDemandDatabase />}
         {selectedCategory === "supply" && <DataSupply />}
         {selectedCategory === "country" && <DataCountry />}
         {selectedCategory === "smr" && <DataSMR />}

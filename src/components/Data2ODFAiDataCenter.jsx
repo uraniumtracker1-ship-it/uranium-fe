@@ -1,8 +1,50 @@
-import React from "react";
+import { useState, useEffect } from "react";
 import Data2ODFAiChart1 from "./Data2ODFAiChart1";
-import Data2ODFAiNewsitem from "./Data2ODFAiNewsitem";
+import axios from "axios";
+import { AI_DATA_CENTER } from "../api/uraniumAPI";
 
-const Data2ODFAiDataCenter = ({ data }) => {
+const Data2ODFAiDataCenter = () => {
+  const [data, setData] = useState(null); // State for fetched data
+  const [loading, setLoading] = useState(true); // Loading state
+  const [error, setError] = useState(null); // Error state
+
+  // Replace with your API endpoint
+  const API_URL = AI_DATA_CENTER;
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(API_URL);
+        if (response.data && Object.keys(response.data).length > 0) {
+          setData(response.data); // Set the data if valid
+        } else {
+          setData(null); // Handle empty or invalid data
+        }
+      } catch (err) {
+        setError(err); // Set error if API call fails
+      } finally {
+        setLoading(false); // End loading state
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  // Handle loading state
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  // Handle error state
+  if (error) {
+    return <div>Error: {error.message}</div>;
+  }
+
+  // Handle no data available
+  if (!data) {
+    return <div>No data available</div>;
+  }
+
   return (
     <div className="border border-date/20 rounded-lg p-7 px-7">
       <h1 className="font-bold text-black1/90 text-xl">
@@ -17,8 +59,7 @@ const Data2ODFAiDataCenter = ({ data }) => {
         consumption trend from AI and data center expansion.
       </p>
 
-      {/* chart  */}
-
+      {/* Chart */}
       <div className="mt-14 grid grid-cols-1 sm:grid-cols-1 gap-7 ">
         <a href="/ai-datacenter-demand">
           <Data2ODFAiChart1 data={data} fontSize={10} />
