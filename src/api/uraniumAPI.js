@@ -29,3 +29,7 @@ export const INVESTMENT_URANIUM_STOCKS = `${BASEURL}/api/investment-uranium-stoc
 export const URANIUM_INDEX = `${BASEURL}/api/uranium-index/`;
 
 export const US_INSIDER_TRANSACTIONS = `${BASEURL}/api/us-insider-transactions/`;
+
+export const AUS_INSIDER_TRANSACTIONS = `${BASEURL}/api/australia-insider-transactions/`;
+
+export const CANADA_INSIDER_TRANSACTIONS = `${BASEURL}/api/canada-insider-transactions/`;
