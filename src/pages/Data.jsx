@@ -1,15 +1,12 @@
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import DataNavbar from "../components/DataNavbar";
 import Navbar from "../components/Navbar";
 import DataHero from "../components/DataHero";
 import DataPricePremiums from "../components/DataPricePremiums";
-import Loader from "../components/Loader";
 import Footer from "../components/Footer";
 import DataDemandDatabase from "../components/DataDemandDatabase";
 import DataMiscelaneous from "../components/DataMiscelaneous";
-import DataETF from "../components/DataETF";
-import { DataContext } from "../context/DataContext";
 import DataSupply from "../components/DataSupply";
 import DataSMR from "../components/DataSMR";
 import DataCountry from "../components/DataCountry";
@@ -19,23 +16,12 @@ import DataReactor from "../components/DataReactor";
 
 const Data = () => {
   const [selectedCategory, setSelectedCategory] = useState("pricepremium");
-  const { nationsCommittingData, etfChartData, loading, error } =
-    useContext(DataContext);
-
   const location = useLocation();
 
   useEffect(() => {
     const currentTab = location.hash.replace("#", "") || "pricepremium";
     setSelectedCategory(currentTab);
   }, [location.hash]);
-
-  if (loading) {
-    return <Loader />;
-  }
-
-  if (error) {
-    return <div>Error: {error.message}</div>;
-  }
 
   return (
     <div>
@@ -52,10 +38,7 @@ const Data = () => {
         {selectedCategory === "country" && <DataCountry />}
         {selectedCategory === "smr" && <DataSMR />}
         {selectedCategory === "reactor" && <DataReactor />}
-        {selectedCategory === "etf" && <DataETF etfChartData={etfChartData} />}
-        {selectedCategory === "miscelaneous" && (
-          <DataMiscelaneous nationsCommittingData={nationsCommittingData} />
-        )}
+        {selectedCategory === "miscelaneous" && <DataMiscelaneous />}
         {selectedCategory === "uraniumlibrary" && <DataUraniumLibrary />}
       </div>
 

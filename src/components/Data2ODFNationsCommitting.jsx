@@ -1,9 +1,51 @@
-import React from "react";
+import { useState, useEffect } from "react";
 import Chart from "react-apexcharts";
+import axios from "axios";
 import "leaflet/dist/leaflet.css";
 import map from "../assets/map.png";
+import { NATIONS_COMMITING } from "../api/uraniumAPI";
 
-const Data2ODFNationsCommitting = ({ data }) => {
+const Data2ODFNationsCommitting = () => {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const API_URL = NATIONS_COMMITING;
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(API_URL);
+        if (response.data) {
+          setData(response.data);
+        } else {
+          setData(null); // Handle empty or null data
+        }
+      } catch (err) {
+        setError(err); // Handle API errors
+      } finally {
+        setLoading(false); // End loading state
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  // Handle loading state
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  // Handle error state
+  if (error) {
+    return <div>Error: {error.message}</div>;
+  }
+
+  // Handle no data available
+  if (!data) {
+    return <div>No data available</div>;
+  }
+
   const commitmentTypes = data.commitment_types || {
     "Net-zero Target in Law": 0,
     "Net-zero Target in Policy Document": 0,
@@ -11,15 +53,6 @@ const Data2ODFNationsCommitting = ({ data }) => {
     "No Document Submitted": 0,
   };
 
-  const geographicalInsights = data.geographical_insights || {
-    countries_with_law_targets: [],
-    countries_with_policy_targets: [],
-    countries_with_political_pledges: [],
-  };
-
-  const geoJsonData = data.geojson_data || null;
-
-  // ApexCharts pie chart data
   const pieChartData = {
     series: [
       commitmentTypes["Net-zero Target in Law"] || 0,
@@ -30,14 +63,13 @@ const Data2ODFNationsCommitting = ({ data }) => {
     options: {
       chart: {
         type: "pie",
-        background: "#",
         responsive: [
           {
-            breakpoint: 768, // Adjust for small screens
+            breakpoint: 768,
             options: {
               chart: {
-                width: "100%", // Make it responsive
-                height: 250, // Adjust height for mobile
+                width: "100%",
+                height: 250,
               },
               legend: {
                 position: "bottom",
@@ -52,29 +84,22 @@ const Data2ODFNationsCommitting = ({ data }) => {
         "Net-zero Target in Political Pledge",
         "No Document Submitted",
       ],
-      colors: ["#f9c74f", "#4361ee", "#f3722c", "#adb5bd"], // Original colors
+      colors: ["#f9c74f", "#4361ee", "#f3722c", "#adb5bd"],
       legend: {
         position: "bottom",
         labels: {
-          colors: "#494949a1", // White text for dark mode
+          colors: "#494949a1",
         },
       },
       tooltip: {
-        theme: "light", // Ensure the tooltip follows the dark theme
+        theme: "light",
       },
       dataLabels: {
         style: {
-          colors: ["#494949a1"], // White data labels for contrast
+          colors: ["#494949a1"],
         },
       },
     },
-  };
-
-  const countryStyles = {
-    yellow: { color: "#f9c74f", weight: 2 },
-    blue: { color: "#4361ee", weight: 2 },
-    orange: { color: "#f3722c", weight: 2 },
-    grey: { color: "#adb5bd", weight: 1 },
   };
 
   const percentageCovered = data.pie_chart
@@ -92,10 +117,11 @@ const Data2ODFNationsCommitting = ({ data }) => {
         <div className="mt-5 w-full flex flex-col justify-center">
           <p className="text-lightgray text-[15px] w-full my-6 flex items-center">
             <span className="text-5xl font-bold text-green mr-2">
-              {data.main_statistic.parties || 0}
+              {data.main_statistic?.parties || 0}
             </span>{" "}
-            parties, representing {data.main_statistic.countries || 0} countries
-            and {data.main_statistic.percentage_of_global_emissions || 0}% of
+            parties, representing {data.main_statistic?.countries || 0}{" "}
+            countries and{" "}
+            {data.main_statistic?.percentage_of_global_emissions || 0}% of
             global greenhouse gas emissions (GHGs), have communicated a net-zero
             target.
           </p>
@@ -110,8 +136,8 @@ const Data2ODFNationsCommitting = ({ data }) => {
             className="mx-auto"
             style={{
               width: "100%",
-              maxWidth: "370px", // Limit maximum size on large screens
-              marginBottom: "30px", // Add margin to prevent overlap on small screens
+              maxWidth: "370px",
+              marginBottom: "30px",
             }}
           >
             <Chart
@@ -119,7 +145,7 @@ const Data2ODFNationsCommitting = ({ data }) => {
               series={pieChartData.series}
               type="pie"
               height={370}
-              width="100%" // Keep it responsive
+              width="100%"
             />
           </div>
           <p className="text-white/50 mt-4 text-center">
