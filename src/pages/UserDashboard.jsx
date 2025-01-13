@@ -4,6 +4,7 @@ import DashboardStocksScreenerTable from "../components/DashboardStocksScreenerT
 import WishlistTable from "../components/WishlistTable";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import DashboardWatchListNews from "../components/DashboardWatchListNews";
+import { FOLLOWED_STOCKS } from "../api/uraniumAPI";
 
 const UserDashboard = () => {
   const axiosPrivate = useAxiosPrivate();
@@ -11,8 +12,7 @@ const UserDashboard = () => {
   const [followedStocks, setFollowedStocks] = useState([]);
   const [wishlistLoading, setWishlistLoading] = useState(true);
 
-  const followApiUrl =
-    "https://web-production-d96b.up.railway.app/api/followed-stocks/";
+  const followApiUrl = FOLLOWED_STOCKS;
 
   // Fetch followed stocks
   const fetchFollowedStocks = async () => {
@@ -25,32 +25,6 @@ const UserDashboard = () => {
       setWishlistLoading(false);
     }
   };
-
-  console.log(followedStocks);
-
-  // Handle follow/unfollow
-  // const handleFollowToggle = async (stockTicker) => {
-  //   try {
-  //     if (followedStocks.some((stock) => stock.stock_ticker === stockTicker)) {
-  //       // Unfollow
-  //       const stockToUnfollow = followedStocks.find(
-  //         (stock) => stock.stock_ticker === stockTicker
-  //       );
-  //       await axiosPrivate.delete(`${followApiUrl}${stockToUnfollow.id}/`);
-  //       setFollowedStocks((prev) =>
-  //         prev.filter((stock) => stock.stock_ticker !== stockTicker)
-  //       );
-  //     } else {
-  //       // Follow
-  //       const response = await axiosPrivate.post(followApiUrl, {
-  //         stock_ticker: stockTicker,
-  //       });
-  //       setFollowedStocks((prev) => [...prev, response.data]);
-  //     }
-  //   } catch (err) {
-  //     console.error("Error toggling follow status:", err);
-  //   }
-  // };
 
   const handleFollowToggle = async (stockTicker) => {
     try {

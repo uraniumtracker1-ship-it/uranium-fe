@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { NEAREST_STOCK_NEWS } from "../api/uraniumAPI";
 
 const RelatedArticles = ({ newsId }) => {
   const [relatedArticles, setRelatedArticles] = useState([]);
@@ -10,9 +11,7 @@ const RelatedArticles = ({ newsId }) => {
   useEffect(() => {
     const fetchRelatedArticles = async () => {
       try {
-        const response = await fetch(
-          `https://web-production-d96b.up.railway.app/api/nearest-stock-news/${newsId}/`
-        );
+        const response = await fetch(`${NEAREST_STOCK_NEWS}${newsId}/`);
         if (!response.ok) {
           throw new Error("Failed to fetch related articles data");
         }
@@ -55,7 +54,7 @@ const RelatedArticles = ({ newsId }) => {
 
   return (
     <div className="w-full h-full mb-28 overflow-x-hidden px-6 md:px-0">
-       <h2 className="flex frank items-center text-xl md:text-2xl font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
+      <h2 className="flex frank items-center text-xl md:text-2xl font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
         Read More
       </h2>
 
@@ -87,7 +86,7 @@ const RelatedArticles = ({ newsId }) => {
                   rel="noopener noreferrer"
                 >
                   <h3 className="text-base md:text-lg font-medium text-black1/90 mt-2 tracking-[0.4px] hover:underline transition-all duration-200">
-                  {article.title.substring(0,80)+"..." || "Untitled"}
+                    {article.title.substring(0, 80) + "..." || "Untitled"}
                   </h3>
                 </a>
               </div>

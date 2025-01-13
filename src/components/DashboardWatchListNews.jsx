@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
+import { URANIUM_STOCKS_NEWS } from "../api/uraniumAPI";
 
 const DashboardWatchListNews = ({ followedStocks }) => {
   const axiosPrivate = useAxiosPrivate();
@@ -18,10 +19,9 @@ const DashboardWatchListNews = ({ followedStocks }) => {
       try {
         setNewsLoading(true);
         const stockTickers = followedStocks.map((stock) => stock.stock_ticker);
-        const response = await axiosPrivate.post(
-          "https://web-production-d96b.up.railway.app/api/uranium-stocks-news/",
-          { stocks: stockTickers }
-        );
+        const response = await axiosPrivate.post(URANIUM_STOCKS_NEWS, {
+          stocks: stockTickers,
+        });
 
         const aggregatedNews = response.data.flatMap((stock) =>
           stock.news.map((newsItem) => ({

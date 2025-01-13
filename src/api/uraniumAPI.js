@@ -8,6 +8,12 @@ export const NEW_ARTICLES = `${BASEURL}/api/news-articles/?limit=60`;
 
 export const NEWS_BY_SITENAME = `${BASEURL}/api/news-articles/?site_name=`;
 
+export const NEAREST_ARTICLES = `${BASEURL}/api/nearest-articles/`;
+
+export const NEAREST_STOCK_NEWS = `${BASEURL}/api/nearest-stock-news/`;
+
+export const NEAREST_PRESS_RELEASE_NEWS = `${BASEURL}/api/nearest-press-release/`;
+
 export const PRESS_RELEASE = `${BASEURL}/api/press-release/`;
 
 export const STOCK_NEWS = `${BASEURL}/api/stocknews/`;
@@ -50,6 +56,18 @@ export const PERFORMANCE_TABLE = `${BASEURL}/api/performance-table/`;
 
 export const FORUM_POSTS = `${BASEURL}/api/forum/posts/`;
 
+// FORUM ENDPOINTS
+// api/forum/posts/
+// api/forum/posts/create/
+// api/forum/posts/<uuid:post_id>/
+// api/forum/comments/
+// api/forum/comments/create/
+// api/forum/comments/<uuid:comment_id>/
+// api/forum/posts/by-username/<str:username>/
+// posts/<uuid:post_id>/comments/
+// api/forum/posts/<uuid:post_id>/like/
+// posts/<uuid:post_id>/comments/</uuid:post_id>
+
 // DATA Page
 
 export const URANIUM_PRICE_CHART = `${BASEURL}/api/uranium-price-chart/`;
@@ -75,3 +93,21 @@ export const COUNTRY_TAB_DATA = `${BASEURL}/api/country-tab-data`;
 // Uranium 101
 
 export const GLOSSARY = `${BASEURL}/api/glossary`;
+
+//Profile page
+
+export const URANIUM_STOCKS_LATEST = `${BASEURL}/api/uranium-stocks/latest/`;
+
+export const URANIUM_STOCKS_NEWS = `${BASEURL}/api/uranium-stocks-news/`;
+
+//AUTH API'S
+
+// auth/ signup/
+// auth/ verify-email/<uidb64>/<token>/
+// auth/ login/
+// auth/ token/refresh/
+// auth/ logout/
+// auth/ forgot-password/
+// auth/ reset-password/
+// auth/ profile/
+// api/token/

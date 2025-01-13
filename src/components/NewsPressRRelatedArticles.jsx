@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { NEAREST_PRESS_RELEASE_NEWS } from "../api/uraniumAPI";
 
 const RelatedArticles = ({ newsId }) => {
   const [relatedArticles, setRelatedArticles] = useState([]);
@@ -9,9 +10,7 @@ const RelatedArticles = ({ newsId }) => {
   useEffect(() => {
     const fetchRelatedArticles = async () => {
       try {
-        const response = await fetch(
-          `https://web-production-d96b.up.railway.app/api/nearest-press-release/${newsId}/`
-        );
+        const response = await fetch(`${NEAREST_PRESS_RELEASE_NEWS}${newsId}/`);
         if (!response.ok) {
           throw new Error("Failed to fetch related articles data");
         }
