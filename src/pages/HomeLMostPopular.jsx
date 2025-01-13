@@ -1,8 +1,7 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import noimg from "../assets/no-image.png";
 import alternatearticleimg from "../assets/alternatearticleimg.jpg";
+import { NEW_ARTICLES } from "../api/uraniumAPI";
 
 const HomeLMostPopular = () => {
   const [news, setNews] = useState([]);
@@ -11,9 +10,7 @@ const HomeLMostPopular = () => {
     // Fetching news articles from the API
     const fetchNews = async () => {
       try {
-        const response = await fetch(
-          "https://web-production-d96b.up.railway.app/api/news-articles/?limit=30"
-        );
+        const response = await fetch(NEW_ARTICLES);
         const data = await response.json();
         // Slice to get news starting from 6th item and limit to 8 items
         setNews(data.slice(5, 15));
