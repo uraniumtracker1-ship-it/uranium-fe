@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Loader from "./Loader";
-import noimg from "../assets/no-image.png";
 import alternatearticleimg from "../assets/alternatearticleimg.jpg";
+import { NEW_ARTICLES } from "../api/uraniumAPI";
 
 const HomeLatestUraniumNews = () => {
   const [newsData, setNewsData] = useState(null);
@@ -9,9 +9,7 @@ const HomeLatestUraniumNews = () => {
   useEffect(() => {
     const fetchNewsData = async () => {
       try {
-        const response = await fetch(
-          "https://web-production-d96b.up.railway.app/api/news-articles/?limit=30"
-        );
+        const response = await fetch(NEW_ARTICLES);
         const data = await response.json();
         setNewsData(data);
       } catch (error) {

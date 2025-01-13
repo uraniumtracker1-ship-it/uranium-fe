@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
 import Loader from "./Loader";
-import noimg from "../assets/no-image.png";
 import alternatearticleimg from "../assets/alternatearticleimg.jpg";
 import ScrollToTopLink from "./ScrollToTopLink";
+import { STOCK_NEWS } from "../api/uraniumAPI";
 
 const NewsStockNews = () => {
   const [newsData, setNewsData] = useState([]);
@@ -20,9 +19,7 @@ const NewsStockNews = () => {
   useEffect(() => {
     const fetchNewsData = async () => {
       try {
-        const response = await fetch(
-          "https://web-production-d96b.up.railway.app/api/stocknews/"
-        );
+        const response = await fetch(STOCK_NEWS);
         if (!response.ok) {
           throw new Error("Failed to fetch news data");
         }

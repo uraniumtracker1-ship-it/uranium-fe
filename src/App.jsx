@@ -1,6 +1,5 @@
 import { Suspense, lazy, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
-import Home from "./pages/Home"; // Home is excluded from lazy loading
 import Loader from "./components/Loader";
 import { AuthProvider } from "./context/AuthContext"; // Ensure this is imported
 
@@ -33,7 +32,6 @@ const RequireAuth = lazy(() => import("./components/RequireAuth"));
 const UserDashboard = lazy(() => import("./pages/UserDashboard"));
 
 // Context Providers
-import { HomeProvider } from "./context/HomeContext";
 import { NewsProvider } from "./context/NewsContext";
 import { InvestmentProvider } from "./context/InvestmentContext";
 import { DataProvider } from "./context/DataContext";
@@ -45,7 +43,6 @@ import Data1USP from "./pages/data_subpages/Data1USP";
 import Data1BM from "./pages/data_subpages/Data1BM";
 import Data1PJM from "./pages/data_subpages/Data1PJM";
 import Data1SWU from "./pages/data_subpages/Data1SWU";
-import Data1NE from "./pages/data_subpages/Data1NE";
 import Data2NElectricity from "./pages/data_subpages/Data2NElectricity";
 import Data2NReactor from "./pages/data_subpages/Data2NReactor";
 import Data2GridConnections from "./pages/data_subpages/Data2GridConnections";
@@ -57,7 +54,6 @@ import Data2ODFGlobalP from "./pages/data_subpages/Data2ODFGlobalP";
 import Data2ODFAiData from "./pages/data_subpages/Data2ODFAiData";
 import Data2AgeOfR from "./pages/data_subpages/Data2AgeOfR";
 import Data1EC from "./pages/data_subpages/Data1EC";
-// import StockNewsPage from "./pages/StockNewsPage";
 import UraniumCompanyNewsPage from "./pages/news_subpage/UraniumCompanyNewsPage";
 import UraniumStockNewsPage from "./pages/news_subpage/UraniumStockNewsPage";
 import UraniumPressReleaseNewsPage from "./pages/news_subpage/UraniumPressReleaseNewsPage";
@@ -116,7 +112,7 @@ const App = () => {
       Eeight.preload();
       Enine.preload();
       Data.preload();
-      Calender.preload();
+      Calendar.preload();
       SignUp.preload();
       LogIn.preload();
       ForgotPassword.preload();
@@ -136,14 +132,7 @@ const App = () => {
       <Suspense fallback={<Loader />}>
         <Routes>
           <Route path="/" element={<Main />}>
-            <Route
-              index
-              element={
-                <HomeProvider>
-                  <HomeLight />
-                </HomeProvider>
-              }
-            />
+            <Route index element={<HomeLight />} />
             <Route
               path="/news"
               element={
@@ -165,12 +154,8 @@ const App = () => {
               element={<UraniumPressReleaseNewsPage />}
             />
 
-            {/* <Route path="/news/:siteName/:id" element={<NewsPage />} /> */}
             <Route path="/news/:siteName/:id" element={<NewsPageWithAds />} />
-            {/* <Route
-            path="/news/related-news/:siteName/:id"
-            element={<NewsPage />}
-          /> */}
+
             <Route
               path="/news/related-news/:siteName/:id"
               element={<NewsPageWithAds />}
@@ -194,13 +179,7 @@ const App = () => {
             />
 
             <Route path="/substacks/:id" element={<SubstackPage />} />
-            {/* <Route
-            path="/investments"
-            element={
-              <InvestmentProvider>
-                <Investments />
-              </InvestmentProvider>
-            } */}
+
             <Route
               path="/investments"
               element={
@@ -417,16 +396,16 @@ const App = () => {
             <Route path="/thankyou" element={<ThankYou />} />
             <Route path="/login" element={<LogIn />} />
             <Route path="/forgetpassword" element={<ForgotPassword />} />
-            <Route path="/reset-password/:uid/:token" element={<NewPassword />} />
-
-            {/* <Route path="/stock-detail" element={<StockDetail />} /> */}
+            <Route
+              path="/reset-password/:uid/:token"
+              element={<NewPassword />}
+            />
 
             <Route
               path="/verify-email/:uidb64/:token"
               element={<VerifyEmail />}
             />
-            {/* <Route path="/profile" element={<Profile />} /> */}
-            {/* <Route path="/profile" element={<UserDashboard />} /> */}
+
             <Route
               path="/videos"
               element={
