@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import gsap from "gsap";
-import { NavLink, useNavigate, useLocation } from "react-router-dom"; // Import useLocation
+import { NavLink, useLocation } from "react-router-dom"; // Import useLocation
 import { useAuth } from "../hooks/useAuth";
-import useLogout from "../hooks/useLogout";
 import { FaUserCircle } from "react-icons/fa";
 import logo from "../assets/logo.png";
 import { jwtDecode } from "jwt-decode";
@@ -15,8 +14,6 @@ const Navbar = () => {
   const menuRef = useRef(null);
   const menuToggleRef = useRef(null);
   const { auth, setAuth } = useAuth();
-  const logout = useLogout();
-  const navigate = useNavigate();
   const location = useLocation(); // Get the current location
 
   const checkTokenExpiration = useCallback(() => {
@@ -104,26 +101,6 @@ const Navbar = () => {
       window.removeEventListener("resize", handleResize);
     };
   }, [isMenuOpen]);
-  // useEffect(() => {
-  //   const handleResize = () => {
-  //     const menu = menuRef.current;
-  //     if (window.innerWidth >= 1024) {
-  //       // If screen is large, show the menu
-  //       menu.classList.remove("hidden");
-  //     } else if (!isMenuOpen) {
-  //       // Otherwise, hide the menu if it's not open
-  //       menu.classList.add("hidden");
-  //     }
-  //   };
-
-  //   // Call handleResize once on component mount to set initial state
-  //   handleResize();
-
-  //   window.addEventListener("resize", handleResize);
-  //   return () => {
-  //     window.removeEventListener("resize", handleResize);
-  //   };
-  // }, [isMenuOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -136,11 +113,6 @@ const Navbar = () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
-
-  const handleLogout = () => {
-    logout();
-    setIsTokenValid(false);
-  };
 
   return (
     <nav
@@ -183,7 +155,6 @@ const Navbar = () => {
           >
             News
           </NavLink>
-          {/* Add other NavLinks here */}
           <NavLink
             to="/investments"
             className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"
