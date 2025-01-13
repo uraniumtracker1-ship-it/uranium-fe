@@ -2,6 +2,15 @@ export const BASEURL = "https://web-production-d96b.up.railway.app";
 
 export const URANIUM_STOCKS_LINE = `${BASEURL}/api/uranium-stocks/line/`;
 
+export const LIVE_URANIUM_PRICES = `${BASEURL}/api/live-uranium-prices/`;
+
+export const NEW_ARTICLES = `${BASEURL}/api/news-articles/?limit=30`;
+
+export const PRESS_RELEASE = `${BASEURL}/api/press-release/`;
+export const STOCK_NEWS = `${BASEURL}/api/stocknews/`;
+// export const NEW_ARTICLES = `${BASEURL}/`
+// export const NEW_ARTICLES = `${BASEURL}/`
+
 //Investment Page API'S
 
 export const INVESTMENT_MOST_FOLLOWED = `${BASEURL}/api/most-followed-stocks/`;
