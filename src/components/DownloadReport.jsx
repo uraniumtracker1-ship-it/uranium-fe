@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import Modal from "react-modal";
 import uraniumInvest from "../assets/uranium_invest.png";
 import uraniumInvestModal from "../assets/uranium_invest_modal.png";
@@ -39,13 +39,6 @@ const DownloadReport = () => {
 
   return (
     <div className="flex flex-col items-center justify-center h-fit">
-      {/* Download Button */}
-      {/* <button
-        onClick={openModal}
-        className="bg-green hover:bg-green2 text-white px-6 py-3 rounded-lg text-lg font-semibold"
-      >
-        How To Invest in Uranium
-      </button> */}
       <div
         onClick={openModal}
         className="relative w-full h-60 rounded-lg overflow-hidden cursor-pointer mx-auto shadow-lg group"
@@ -89,11 +82,6 @@ const DownloadReport = () => {
         <div className="flex flex-col md:flex-row">
           {/* Left Section: Image */}
           <div className="w-full md:w-1/2 hidden md:block">
-            {/* <img
-              src="https://img.freepik.com/free-photo/person-working-nuclear-power-plant_23-2150957719.jpg?ga=GA1.1.1715057406.1723727821&semt=ais_hybrid"
-              alt="Uranium Report"
-              className="h-[450px] w-[450px] object-cover rounded-l-lg"
-            /> */}
             <img
               src={uraniumInvestModal}
               alt="Uranium Report"
