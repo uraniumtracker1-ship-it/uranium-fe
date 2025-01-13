@@ -1,15 +1,21 @@
-import { useState, useContext } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import NewsVideoMainSec from "../components/NewsVideoMainSec";
 import Footer from "../components/Footer";
-import { NewsVideoContext } from "../context/NewsVideoContext";
 import Loader from "../components/Loader";
-import NewsVideoTabs from "../components/NewsVideoTabs"; // Import the new Tabs component
+import NewsVideoTabs from "../components/NewsVideoTabs";
 import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
+import axios from "axios"; // Import Axios for API requests
+import { VIDEOS } from "../api/uraniumAPI";
 
 const NewsVideo = () => {
-  const { data, loading, error } = useContext(NewsVideoContext);
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [activeTab, setActiveTab] = useState("all");
+
+  // api
+  const API_URL = VIDEOS;
 
   const tabs = [
     { id: "all", label: "All" },
@@ -18,6 +24,21 @@ const NewsVideo = () => {
     { id: "podcasts", label: "Podcasts" },
     { id: "education", label: "Education" },
   ];
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(API_URL);
+        setData(response.data); // Set the data from the API
+      } catch (error) {
+        setError(error); // Handle error
+      } finally {
+        setLoading(false); // Set loading to false after data is fetched
+      }
+    };
+
+    fetchData();
+  }, []); // Empty dependency array to run the effect only once
 
   if (loading) {
     return <Loader />;
