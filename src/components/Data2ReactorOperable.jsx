@@ -8,6 +8,7 @@ import Data2ReactorMostRecentConstructionStarts from "./Data2ReactorMostRecentCo
 import Data2ReactorTopLoadFactor from "./Data2ReactorTopLoadFactor";
 import Data2ReactorTopLifetimeGeneration from "./Data2ReactorTopLifetimeGeneration";
 import ScrollToTopLink from "./ScrollToTopLink";
+import { REACTOR_DATABASE } from "../api/uraniumAPI";
 
 const Data2ReactorOperable = () => {
   const [data, setData] = useState(null);
@@ -16,9 +17,7 @@ const Data2ReactorOperable = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(
-          "https://web-production-d96b.up.railway.app/api/reactor-database/"
-        );
+        const response = await fetch(REACTOR_DATABASE);
         const result = await response.json();
 
         // Validate if data is null, empty, or undefined

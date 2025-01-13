@@ -1,4 +1,3 @@
-import React from "react";
 import Chart from "react-apexcharts";
 
 const Data3DrivingForcesClean = () => {
@@ -67,7 +66,7 @@ const Data3DrivingForcesClean = () => {
   const chartSeries = [
     {
       name: "CO2 Emissions (gCO2/kWh)",
-      data: [6,11, 53, 24, 78, 440, 720, 970],
+      data: [6, 11, 53, 24, 78, 440, 720, 970],
     },
   ];
 

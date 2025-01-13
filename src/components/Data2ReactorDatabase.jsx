@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { PiNuclearPlantFill } from "react-icons/pi";
 import { MdElectricBolt } from "react-icons/md";
 import { GiReactor } from "react-icons/gi";
+import { REACTOR_DATABASE } from "../api/uraniumAPI";
 
 const Data2ReactorDatabase = () => {
   const [data, setData] = useState(null);
@@ -11,9 +12,7 @@ const Data2ReactorDatabase = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(
-          "https://web-production-d96b.up.railway.app/api/reactor-database/"
-        );
+        const response = await fetch(REACTOR_DATABASE);
         if (!response.ok) {
           throw new Error("Failed to fetch data");
         }

@@ -1,4 +1,3 @@
-import React from "react";
 import { citiBase } from "../citibase"; // Assuming this is the correct path to import the data
 
 const CitiBaseTable = ({

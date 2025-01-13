@@ -58,10 +58,16 @@ export const SPOT_PRICE_INNER_CHART = `${BASEURL}/api/spot-price-inner-chart/`;
 
 export const URANIUM_MARKET_TABLE = `${BASEURL}/api/uranium-market/`;
 
-// export const URANIUM_MARKET_TABLE = `${BASEURL}/api/uranium-market/`;
+export const FUTURE_ESTIMATED_ELECTRICITY = `${BASEURL}/other-demand/future-estimated-electricity/`;
 
-// export const URANIUM_MARKET_TABLE = `${BASEURL}/api/uranium-market/`;
+export const GLOBAL_POLICY = `${BASEURL}/other-demand/global-policy/`;
 
-// export const URANIUM_MARKET_TABLE = `${BASEURL}/api/uranium-market/`;
+export const AI_DATA_CENTER = `${BASEURL}/other-demand/ai-data-center/`;
 
-// export const URANIUM_MARKET_TABLE = `${BASEURL}/api/uranium-market/`;
+export const NUCLEAR_REACTOR = `${BASEURL}/other-demand/nuclear-reactor/`;
+
+export const NATIONS_COMMITING = `${BASEURL}/other-demand/nations-committing/`;
+
+export const REACTOR_DATABASE = `${BASEURL}/api/reactor-database/`;
+
+export const COUNTRY_TAB_DATA = `${BASEURL}/api/country-tab-data`;

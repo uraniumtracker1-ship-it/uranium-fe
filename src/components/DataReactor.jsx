@@ -1,38 +1,8 @@
-import React, { useEffect, useState } from "react";
-import Data2AgeOfReactors from "./Data2AgeOfReactors";
 import Data2NuclearReactor from "./Data2NuclearReactor";
 import Data2ReactorOperable from "./Data2ReactorOperable";
 import Data2ReactorDatabase from "./Data2ReactorDatabase";
 
 const DataReactor = () => {
-  const [nucleaReactorData, setNucleaReactorData] = useState(null);
-  const [nucleaReactorError, setNucleaReactorError] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchReactorData = async () => {
-      try {
-        setIsLoading(true);
-        const response = await fetch(
-          "https://web-production-d96b.up.railway.app/other-demand/nuclear-reactor/"
-        );
-        if (!response.ok) {
-          throw new Error("Failed to fetch data");
-        }
-        const data = await response.json();
-        setNucleaReactorData(data);
-        setNucleaReactorError(null); // Clear any previous errors
-      } catch (error) {
-        setNucleaReactorError(error.message);
-        setNucleaReactorData(null); // Clear any previous data
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchReactorData();
-  }, []);
-
   return (
     <div>
       <div
@@ -63,14 +33,7 @@ const DataReactor = () => {
       </div>
 
       <div className="mt-[5rem]  pb-10 grid grid-cols-1 md:grid-cols-1 px-3 md:px-20 space-x-12">
-        {isLoading ? (
-          <div>Loading...</div>
-        ) : nucleaReactorError ? (
-          <div className="text-red-500">Error: {nucleaReactorError}</div>
-        ) : (
-          <Data2NuclearReactor data={nucleaReactorData} />
-        )}
-        {/* <Data2AgeOfReactors /> */}
+        <Data2NuclearReactor />
       </div>
     </div>
   );

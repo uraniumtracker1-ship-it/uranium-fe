@@ -1,4 +1,3 @@
-import React from "react";
 import uraniumProduction from "../uranium_production";
 
 const Data5SupplyUraniumProduction = ({

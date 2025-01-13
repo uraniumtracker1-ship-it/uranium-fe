@@ -1,4 +1,3 @@
-import React from "react";
 import Data6SMR from "./Data6SMR";
 import Data6SMRMarketSizeChart from "./Data6SMRMarketSizeChart";
 import Data3SmallModularReactor from "./Data3SmallModularReactor";
