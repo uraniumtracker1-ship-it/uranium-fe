@@ -65,3 +65,5 @@ export const AI_DATA_CENTER = `${BASEURL}/other-demand/ai-data-center/`;
 export const NUCLEAR_REACTOR = `${BASEURL}/other-demand/nuclear-reactor/`;
 
 export const REACTOR_DATABASE = `${BASEURL}/api/reactor-database/`;
+
+export const COUNTRY_TAB_DATA = `${BASEURL}/api/country-tab-data`;
