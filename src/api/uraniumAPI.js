@@ -69,3 +69,7 @@ export const NATIONS_COMMITING = `${BASEURL}/other-demand/nations-committing/`;
 export const REACTOR_DATABASE = `${BASEURL}/api/reactor-database/`;
 
 export const COUNTRY_TAB_DATA = `${BASEURL}/api/country-tab-data`;
+
+// Uranium 101
+
+export const GLOSSARY = `${BASEURL}/api/glossary`;

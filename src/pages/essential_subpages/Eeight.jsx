@@ -1,26 +1,53 @@
+import { useState, useEffect } from "react";
 import Breadcrumb from "../../components/essential_components/Breadcrumb";
 import EssentialSubHero from "../../components/essential_components/EssentialSubHero";
 import Footer from "../../components/Footer";
 import AccordionItemLeft from "../../components/essential_components/E8AccordionLeft";
 import AccordionItemRight from "../../components/essential_components/E8AccordionRight";
-import { GlossaryContext } from "../../context/GlossaryContext";
 import Loader from "../../components/Loader";
-import { useContext } from "react";
+import { GLOSSARY } from "../../api/uraniumAPI";
 
 const Eeight = () => {
-  const { data, loading, error } = useContext(GlossaryContext); // Changed homeData to data
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchGlossaryData = async () => {
+      try {
+        const response = await fetch(GLOSSARY);
+        if (!response.ok) {
+          throw new Error("Failed to fetch data");
+        }
+        const result = await response.json();
+        if (!result || Object.keys(result).length === 0) {
+          setData(null); // Handle empty data
+        } else {
+          setData(result);
+        }
+      } catch (err) {
+        setError(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchGlossaryData();
+  }, []);
+
   if (loading) {
     return <Loader />;
   }
+
   if (error) {
     return <div>Error: {error.message}</div>;
   }
-  document.querySelectorAll(".accordion").forEach((accordion) => {
-    accordion.addEventListener("click", function () {
-      this.querySelector("svg").classList.toggle("rotate-180");
-      this.nextElementSibling.classList.toggle("hidden");
-    });
-  });
+
+  if (!data) {
+    return (
+      <div className="text-center text-gray-500 py-10">No data available</div>
+    );
+  }
 
   return (
     <div>
@@ -32,20 +59,20 @@ const Eeight = () => {
         }
       />
 
-      <div className="w-full  sec-1">
+      <div className="w-full sec-1">
         <div className="px-6 md:px-20 py-10 md:py-20 mt-10">
           <div
             id="cardContainer"
             className="mt-8 flex flex-wrap justify-between gap-y-8"
           >
-            {/*  left  */}
+            {/* Left Section */}
             <div className="w-full md:w-[47%] px-5">
               <div className="max-w-2xl mx-auto space-y-4 md:pb-10 pt-4">
                 <AccordionItemLeft glossaryData={data} />
               </div>
             </div>
 
-            {/* right  */}
+            {/* Right Section */}
             <div className="w-full md:w-[47%] px-5">
               <div className="max-w-2xl mx-auto space-y-4 md:pb-10 pt-4">
                 <AccordionItemRight glossaryData={data} />
@@ -54,7 +81,7 @@ const Eeight = () => {
           </div>
         </div>
       </div>
-      {/* accordion  */}
+
       <Footer />
     </div>
   );
