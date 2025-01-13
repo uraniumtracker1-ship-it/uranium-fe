@@ -1,12 +1,11 @@
-import React from "react";
 import { Link } from "react-router-dom";
 
 const HomeLAdvertis = () => {
   return (
     <div className="bg-gradient-to-br from-green2 to-green rounded-lg p-6 mt-4">
       <h2 className="text-white text-3xl font-semibold frank text-center">
-        Receive our <span className="text-yellow-300">Free Daily Newsletter</span>{" "}
-        
+        Receive our{" "}
+        <span className="text-yellow-300">Free Daily Newsletter</span>{" "}
       </h2>
 
       <div className="mt-6 flex">

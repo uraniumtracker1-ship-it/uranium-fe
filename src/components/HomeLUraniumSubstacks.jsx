@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import noimg from "../assets/no-image.png";
+import { SUBSTACKS_DATA } from "../api/uraniumAPI";
 
 const HomeLUraniumSubstacks = () => {
   const [uraniumPosts, setUraniumPosts] = useState([]);
@@ -8,7 +9,7 @@ const HomeLUraniumSubstacks = () => {
 
   useEffect(() => {
     // Fetch data from the API
-    fetch("https://web-production-d96b.up.railway.app/api/substack-data")
+    fetch(SUBSTACKS_DATA)
       .then((response) => response.json())
       .then((data) => {
         const formattedPosts = data.map((post) => ({
@@ -18,9 +19,7 @@ const HomeLUraniumSubstacks = () => {
           author: post.author || "",
           readTime: post.readTime || "",
           date: post.date || "",
-          image: post.image_srcset
-            ? post.image_srcset
-            : post.image || "https://via.placeholder.com/150",
+          image: post.image_srcset ? post.image_srcset : post.image || noimg,
           url: post.url || "/", // Include the URL from the API response
         }));
 
@@ -49,7 +48,6 @@ const HomeLUraniumSubstacks = () => {
             <Link
               target="_blank"
               key={post.id}
-              // to={`/substacks/${post.id}`}
               to={post.url}
               className="flex items-start justify-between space-x-4 pb-4 cursor-pointer"
             >

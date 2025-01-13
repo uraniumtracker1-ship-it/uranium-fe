@@ -1,98 +1,10 @@
-// import React, { useEffect, useState } from "react";
-// import axios from "axios";
-// import { useNavigate } from "react-router-dom";
-
-// const HomeLMostPopularIntradayReturn = () => {
-//   const [stockData, setStockData] = useState([]); // State to store stock data
-//   const navigate = useNavigate(); // React Router's navigation hook
-
-//   // Fetch data from the API
-//   useEffect(() => {
-//     const fetchData = async () => {
-//       try {
-//         const response = await axios.get(
-//           "https://web-production-d96b.up.railway.app/api/most-followed-stocks/",
-//           {
-//             params: { stock_type: "most_popular" }, // Send stock_type parameter
-//           }
-//         );
-//         setStockData(response.data); // Update state with API response
-//       } catch (error) {
-//         console.error("Error fetching data:", error);
-//       }
-//     };
-
-//     fetchData();
-//   }, []);
-
-//   // Handle row click to navigate to stock details
-//   const handleRowClick = (stockTicker) => {
-//     console.log(`Navigating to /stock-details/${stockTicker}`);
-//     navigate(`/stock-details/${stockTicker}`); // Redirect to stock details page
-//   };
-
-//   return (
-//     <div className="w-full">
-//       <table className="w-full text-left text-sm font-sans">
-//         <thead>
-//           <tr>
-//             <th className="pb-2 text-xs font-medium text-black1/60">COMPANY</th>
-//             <th className="pb-2 text-xs font-medium text-black1/60 text-right">
-//               PRICE
-//             </th>
-//           </tr>
-//         </thead>
-//         <tbody>
-//           {stockData.slice(0, 10).map((stock) => (
-//             <tr
-//               key={stock.ticker}
-//               onClick={() => handleRowClick(stock.ticker)}
-//               className="border-b border-gray-200 cursor-pointer hover:bg-gray-100"
-//             >
-//               <td className="py-2">
-//                 <div>
-//                   <strong className="text-green">{stock.ticker}</strong>
-//                 </div>
-//                 <div className="text-black1/70">{stock.name || "N/A"}</div>
-//               </td>
-//               <td className="py-2 text-right">
-//                 <div>
-//                   $
-//                   {typeof stock.current_price === "number" &&
-//                   !isNaN(stock.current_price)
-//                     ? stock.current_price.toFixed(2)
-//                     : "N/A"}
-//                 </div>
-//                 <div
-//                   className={`${
-//                     typeof stock.intraday_change === "number" &&
-//                     stock.intraday_change < 0
-//                       ? "text-red-600"
-//                       : "text-green"
-//                   }`}
-//                 >
-//                   {typeof stock.intraday_change === "number" &&
-//                   !isNaN(stock.intraday_change)
-//                     ? stock.intraday_change.toFixed(2)
-//                     : "N/A"}
-//                   %
-//                 </div>
-//               </td>
-//             </tr>
-//           ))}
-//         </tbody>
-//       </table>
-//     </div>
-//   );
-// };
-
-// export default HomeLMostPopularIntradayReturn;
-
-// ============ error handled for unavailable stocks ============================================
-
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import {
+  INVESTMENT_MOST_FOLLOWED,
+  STOCK_TICKER_DETAIL,
+} from "../api/uraniumAPI";
 
 const HomeLMostPopularIntradayReturn = () => {
   const [stockData, setStockData] = useState([]); // State to store stock data
@@ -104,12 +16,9 @@ const HomeLMostPopularIntradayReturn = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get(
-          "https://web-production-d96b.up.railway.app/api/most-followed-stocks/",
-          {
-            params: { stock_type: "most_popular" }, // API parameter for stock type
-          }
-        );
+        const response = await axios.get(INVESTMENT_MOST_FOLLOWED, {
+          params: { stock_type: "most_popular" }, // API parameter for stock type
+        });
         setStockData(response.data); // Set state with fetched data
       } catch (error) {
         console.error("Error fetching data:", error);
@@ -122,9 +31,7 @@ const HomeLMostPopularIntradayReturn = () => {
   // Check if the stock subpage exists
   const checkSubpageExists = async (stockTicker) => {
     try {
-      const response = await axios.get(
-        `https://web-production-d96b.up.railway.app/api/stock-details/${stockTicker}`
-      );
+      const response = await axios.get(STOCK_TICKER_DETAIL / `${stockTicker}`);
       return response.data.exists ?? true; // Default to true if `exists` field is absent
     } catch (error) {
       console.error("Error checking subpage existence:", error);
