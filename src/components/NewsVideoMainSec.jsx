@@ -4,19 +4,6 @@ import NewsVideoFeatured from "./NewsVideoFeatured";
 import NewsVideoPodcasts from "./NewsVideoPodcasts";
 
 const NewsVideoMainSec = ({ filters, newsVideoData }) => {
-  // Filter the videos based on their category
-  // const featuredVideos = newsVideoData.filter(
-  //   (video) => video.video_category === "featured"
-  // );
-  // const companyVideos = newsVideoData.filter(
-  //   (video) => video.video_category === "Company videos"
-  // );
-  // const podcastVideos = newsVideoData.filter(
-  //   (video) => video.video_category === "Podcasts"
-  // );
-  // const educationVideos = newsVideoData.filter(
-  //   (video) => video.video_category === "Education"
-  // );
   const featuredVideos = newsVideoData.filter(
     (video) => video.video_category?.toLowerCase() === "featured"
   );
