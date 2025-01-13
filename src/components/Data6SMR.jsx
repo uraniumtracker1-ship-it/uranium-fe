@@ -1,4 +1,4 @@
-import React from "react";
+
 import Data6SMRCards from "../components/Data6SMRCards";
 import Data6SMRMap from "../components/Data6SMRMap";
 
