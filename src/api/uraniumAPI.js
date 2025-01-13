@@ -14,11 +14,11 @@ export const SUBSTACKS_DATA = `${BASEURL}/api/substack-data`;
 
 export const INSIDER_TRANSACTIONS = `${BASEURL}/api/insider-transactions/`;
 
-// video
+// Video Page
 
 export const VIDEOS = `${BASEURL}/api/videos/`;
 
-//calendar events
+//Calendar Page
 
 export const CALENDAR_EVENTS = `${BASEURL}/api/calendar-events`;
 
@@ -47,3 +47,20 @@ export const PERFORMANCE_TABLE = `${BASEURL}/api/performance-table/`;
 //Community APIS
 
 export const FORUM_POSTS = `${BASEURL}/api/forum/posts/`;
+
+// DATA Page
+
+export const URANIUM_PRICE_CHART = `${BASEURL}/api/uranium-price-chart/`;
+
+export const SPOT_PRICE_INNER_CHART = `${BASEURL}/api/spot-price-inner-chart/`;
+
+export const URANIUM_MARKET_TABLE = `${BASEURL}/api/uranium-market/`;
+
+// export const URANIUM_MARKET_TABLE = `${BASEURL}/api/uranium-market/`;
+
+// export const URANIUM_MARKET_TABLE = `${BASEURL}/api/uranium-market/`;
+
+// export const URANIUM_MARKET_TABLE = `${BASEURL}/api/uranium-market/`;
+
+// export const URANIUM_MARKET_TABLE = `${BASEURL}/api/uranium-market/`;
+
