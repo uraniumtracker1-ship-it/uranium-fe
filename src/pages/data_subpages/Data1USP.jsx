@@ -1,11 +1,32 @@
-import { useContext } from "react";
+import { useState, useEffect } from "react";
 import DataBreadcrumb from "../../components/DataBreadcrumb";
 import Data1UraniumSpotPrice from "../../components/Data1UraniumSpotPrice";
 import Loader from "../../components/Loader";
-import { DataContext } from "../../context/DataContext";
+import { SPOT_PRICE_INNER_CHART } from "../../api/uraniumAPI";
 
 const Data1USP = () => {
-  const { spotPriceData, loading, error } = useContext(DataContext);
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchSpotPriceData = async () => {
+      try {
+        const response = await fetch(SPOT_PRICE_INNER_CHART); // Replace with your API endpoint
+        if (!response.ok) {
+          throw new Error("Failed to fetch data");
+        }
+        const result = await response.json();
+        setData(result);
+      } catch (err) {
+        setError(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchSpotPriceData();
+  }, []);
 
   if (loading) {
     return <Loader />;
@@ -15,8 +36,11 @@ const Data1USP = () => {
     return <div>Error: {error.message}</div>;
   }
 
-  const data = spotPriceData[0] || {};
-  const { spot_price, long_term_price } = data;
+  if (!data || data.length === 0) {
+    return <div>No data available</div>;
+  }
+
+  const { spot_price, long_term_price } = data[0] || {};
 
   return (
     <>
@@ -34,24 +58,13 @@ const Data1USP = () => {
           <p className="text-lightgray font-normal mt-5">
             The uranium spot price has experienced significant movement over the
             past year, reflecting growing interest in nuclear energy as a
-            reliable and clean power source. After reaching a multi-year high in
-            February 2024, driven by supply constraints and increasing demand,
-            prices have shown fluctuations influenced by geopolitical events and
-            evolving energy policies. Despite these variations, the long-term
-            outlook for uranium remains strong, with many countries reinvesting
-            in nuclear energy to meet their climate goals and ensure energy
-            security.
+            reliable and clean power source...
           </p>
         </div>
 
         {/* Chart */}
         <div className="md:mt-[3.9rem] md:px-20">
-          <Data1UraniumSpotPrice
-            data={spotPriceData}
-            fontSize={13}
-            legend={true}
-            height={350}
-          />
+          <Data1UraniumSpotPrice fontSize={13} legend={true} height={350} />
         </div>
 
         {/* Detail */}
@@ -70,44 +83,35 @@ const Data1USP = () => {
                       <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
                         Month
                       </th>
-                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
-                        2020
-                      </th>
-                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
-                        2021
-                      </th>
-                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
-                        2022
-                      </th>
-                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
-                        2023
-                      </th>
-                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
-                        2024
-                      </th>
-                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
-                        2025
-                      </th>
+                      {[2020, 2021, 2022, 2023, 2024, 2025].map((year) => (
+                        <th
+                          key={year}
+                          className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]"
+                        >
+                          {year}
+                        </th>
+                      ))}
                     </tr>
                   </thead>
                   <tbody>
-                    {Object.keys(spot_price || {}).map((month) => (
-                      <tr key={month}>
-                        <td className="text-start border-b border-date/10 px-4 py-2 text-[13px] text-lightgray font-normal">
-                          {month}
-                        </td>
-                        {Object.values(spot_price[month]).map(
-                          (price, index) => (
-                            <td
-                              key={index}
-                              className="text-start border-b border-date/10 px-4 py-2 text-[13px] text-lightgray font-normal"
-                            >
-                              {price}
-                            </td>
-                          )
-                        )}
-                      </tr>
-                    ))}
+                    {spot_price &&
+                      Object.keys(spot_price).map((month) => (
+                        <tr key={month}>
+                          <td className="text-start border-b border-date/10 px-4 py-2 text-[13px] text-lightgray font-normal">
+                            {month}
+                          </td>
+                          {Object.values(spot_price[month]).map(
+                            (price, index) => (
+                              <td
+                                key={index}
+                                className="text-start border-b border-date/10 px-4 py-2 text-[13px] text-lightgray font-normal"
+                              >
+                                {price || "N/A"}
+                              </td>
+                            )
+                          )}
+                        </tr>
+                      ))}
                   </tbody>
                 </table>
               </div>
@@ -125,44 +129,35 @@ const Data1USP = () => {
                       <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
                         Month
                       </th>
-                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
-                        2020
-                      </th>
-                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
-                        2021
-                      </th>
-                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
-                        2022
-                      </th>
-                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
-                        2023
-                      </th>
-                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
-                        2024
-                      </th>
-                      <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
-                        2025
-                      </th>
+                      {[2020, 2021, 2022, 2023, 2024, 2025].map((year) => (
+                        <th
+                          key={year}
+                          className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]"
+                        >
+                          {year}
+                        </th>
+                      ))}
                     </tr>
                   </thead>
                   <tbody>
-                    {Object.keys(long_term_price || {}).map((month) => (
-                      <tr key={month}>
-                        <td className="text-start border-b border-date/10 px-4 py-2 text-[13px] text-date font-light">
-                          {month}
-                        </td>
-                        {Object.values(long_term_price[month]).map(
-                          (price, index) => (
-                            <td
-                              key={index}
-                              className="text-start border-b border-date/10 px-4 py-2 text-[13px] text-date font-light"
-                            >
-                              {price}
-                            </td>
-                          )
-                        )}
-                      </tr>
-                    ))}
+                    {long_term_price &&
+                      Object.keys(long_term_price).map((month) => (
+                        <tr key={month}>
+                          <td className="text-start border-b border-date/10 px-4 py-2 text-[13px] text-date font-light">
+                            {month}
+                          </td>
+                          {Object.values(long_term_price[month]).map(
+                            (price, index) => (
+                              <td
+                                key={index}
+                                className="text-start border-b border-date/10 px-4 py-2 text-[13px] text-date font-light"
+                              >
+                                {price || "N/A"}
+                              </td>
+                            )
+                          )}
+                        </tr>
+                      ))}
                   </tbody>
                 </table>
               </div>
