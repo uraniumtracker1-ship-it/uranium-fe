@@ -1,26 +1,3 @@
-// import React from "react";
-// import HomeLAdBSD1 from "../components/HomeLAdBSD1";
-// import HomeLAdUraniumTracker from "../components/HomeLAdUraniumTracker";
-// import NewsPage from "./NewsPage";
-
-// const NewsPageWithAds = () => {
-//   return (
-//     <div className="flex flex-col md:flex-row justify-between px-3 md:px-12 mt-24">
-//       {/* Left Section */}
-//       <div className="w-full md:w-[65%]">
-//         <NewsPage />
-//       </div>
-
-//       {/* Right Section */}
-//       <div className="w-full md:w-[28%] flex flex-col gap-y-6">
-//         <HomeLAdBSD1 />
-//         <HomeLAdUraniumTracker />
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default NewsPageWithAds;
 import React, { useState } from "react";
 import HomeLAdBSD1 from "../components/HomeLAdBSD1";
 import HomeLAdUraniumTracker from "../components/HomeLAdUraniumTracker";
