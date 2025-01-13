@@ -33,3 +33,7 @@ export const US_INSIDER_TRANSACTIONS = `${BASEURL}/api/us-insider-transactions/`
 export const AUS_INSIDER_TRANSACTIONS = `${BASEURL}/api/australia-insider-transactions/`;
 
 export const CANADA_INSIDER_TRANSACTIONS = `${BASEURL}/api/canada-insider-transactions/`;
+
+export const ETF_DATA = `${BASEURL}/api/etfdata/`;
+
+export const PERFORMANCE_TABLE = `${BASEURL}/api/performance-table/`;

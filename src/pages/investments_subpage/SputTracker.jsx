@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import PerformanceTableSPUT from "../../components/PerformanceTableSPUT";
 import Loader from "../../components/Loader";
+import { PERFORMANCE_TABLE } from "../../api/uraniumAPI";
 
 const SputTracker = () => {
   const [performanceTableData, setPerformanceTableData] = useState([]);
@@ -11,9 +12,7 @@ const SputTracker = () => {
   useEffect(() => {
     const fetchPerformanceTableData = async () => {
       try {
-        const response = await fetch(
-          "https://web-production-d96b.up.railway.app/api/performance-table/"
-        ); // Replace with the actual API endpoint
+        const response = await fetch(PERFORMANCE_TABLE);
         if (!response.ok) {
           throw new Error("Failed to fetch performance table data");
         }
@@ -56,27 +55,6 @@ const SputTracker = () => {
   }
   return (
     <div id="sput" className="">
-      {/* breadcrumb */}
-      {/* <div>
-        <div className="bg-black1 shadow-lg px-6 md:px-20 py-5 fixed top-0 left-0 w-full z-50">
-          <ul className="flex gap-x-1 md:gap-x-2 text-[12px] md:text-sm text-white/40 lato tracking-[0.3px]">
-            <a
-              className="hover:text-lime2 font-medium transition-all duration-200"
-              href="/investments"
-            >
-              Investments
-            </a>
-            <span> &gt; </span>
-            <a
-              className="hover:text-lime2 font-medium transition-all duration-200"
-              href="/investments/sput-tracker"
-            >
-              Sprott Physical Uranium Trust
-            </a>
-          </ul>
-        </div>
-      </div> */}
-
       {/* table  */}
       <div className="">
         <PerformanceTableSPUT performanceTableData={performanceTableData} />

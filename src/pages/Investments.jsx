@@ -101,20 +101,6 @@ const Investments = () => {
             </div>
           )}
 
-          {/* {activeTab === "insiderTransactions" && (
-            <div>
-              <div className="mb-16">
-                <InvestmentsInsiderTransaction2 />
-              </div>
-              <div className="mb-16">
-                <InvestmentsAusInsiderTransactions />
-              </div>
-              <div className="mb-40">
-                <InvestmentsCanadaInsiderTransactions />
-              </div>
-            </div>
-          )} */}
-
           {activeTab === "insiderTransactions" && (
             <div>
               <InsiderTransactionsNav />
