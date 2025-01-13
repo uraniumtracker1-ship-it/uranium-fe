@@ -1,6 +1,10 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import {
+  INVESTMENT_MOST_FOLLOWED,
+  STOCK_TICKER_DETAIL,
+} from "../api/uraniumAPI";
 
 const HomeLASXIntradayReturn = () => {
   const [stockData, setStockData] = useState([]); // State to store stock data
@@ -12,12 +16,9 @@ const HomeLASXIntradayReturn = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get(
-          "https://web-production-d96b.up.railway.app/api/most-followed-stocks/",
-          {
-            params: { stock_type: "asx_stocks" }, // Send stock_type parameter
-          }
-        );
+        const response = await axios.get(INVESTMENT_MOST_FOLLOWED, {
+          params: { stock_type: "asx_stocks" }, // Send stock_type parameter
+        });
         setStockData(response.data); // Update state with API response
       } catch (error) {
         console.error("Error fetching data:", error);
@@ -29,9 +30,7 @@ const HomeLASXIntradayReturn = () => {
   // Check if the stock subpage exists
   const checkSubpageExists = async (stockTicker) => {
     try {
-      const response = await axios.get(
-        `https://web-production-d96b.up.railway.app/api/stock-details/${stockTicker}`
-      );
+      const response = await axios.get(STOCK_TICKER_DETAIL / `${stockTicker}`);
       return response.data.exists ?? true; // Default to true if `exists` field is absent
     } catch (error) {
       console.error("Error checking subpage existence:", error);

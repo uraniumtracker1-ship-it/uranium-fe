@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { INVESTMENT_MOST_FOLLOWED } from "../api/uraniumAPI";
+import {
+  INVESTMENT_MOST_FOLLOWED,
+  STOCK_TICKER_DETAIL,
+} from "../api/uraniumAPI";
 
 const HomeLMostPopularIntradayReturn = () => {
   const [stockData, setStockData] = useState([]); // State to store stock data
@@ -28,9 +31,7 @@ const HomeLMostPopularIntradayReturn = () => {
   // Check if the stock subpage exists
   const checkSubpageExists = async (stockTicker) => {
     try {
-      const response = await axios.get(
-        `https://web-production-d96b.up.railway.app/api/stock-details/${stockTicker}`
-      );
+      const response = await axios.get(STOCK_TICKER_DETAIL / `${stockTicker}`);
       return response.data.exists ?? true; // Default to true if `exists` field is absent
     } catch (error) {
       console.error("Error checking subpage existence:", error);
