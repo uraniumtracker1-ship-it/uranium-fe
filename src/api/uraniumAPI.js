@@ -21,3 +21,4 @@ export const STOCK_TICKER_DETAIL = `${BASEURL}/api/stock-details/`;
 export const FOLLOWED_STOCKS = `${BASEURL}/api/followed-stocks/`;
 
 export const INVESTMENT_URANIUM_STOCKS = `${BASEURL}/api/investment-uranium-stocks/`;
+export const URANIUM_INDEX = `${BASEURL}/api/uranium-index/`;
