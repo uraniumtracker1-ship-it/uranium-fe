@@ -42,7 +42,7 @@ const InvestmentsInsiderTransaction2 = () => {
       }
     };
 
-    console.log(insiderTransactionsData);
+    // console.log(insiderTransactionsData);
 
     const checkDataAndFetchIfNeeded = () => {
       const storedData = sessionStorage.getItem("usInsiderTransactions");
