@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Chart from "react-apexcharts";
 import axios from "axios";
+import { URANIUM_PRICE_CHART } from "../api/uraniumAPI";
 
 const HomeLUraniumSpotPrice = ({
   desc,
@@ -14,9 +15,7 @@ const HomeLUraniumSpotPrice = ({
     // Fetch data from the API
     const fetchData = async () => {
       try {
-        const response = await axios.get(
-          "https://web-production-d96b.up.railway.app/api/uranium-price-chart/"
-        );
+        const response = await axios.get(URANIUM_PRICE_CHART);
         const formattedData = response.data.map((point) => ({
           x: new Date(point.date).getTime(),
           y: point.price,
