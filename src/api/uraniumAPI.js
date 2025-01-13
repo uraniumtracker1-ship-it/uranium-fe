@@ -12,6 +12,8 @@ export const STOCK_NEWS = `${BASEURL}/api/stocknews/`;
 
 export const SUBSTACKS_DATA = `${BASEURL}/api/substack-data`;
 
+export const INSIDER_TRANSACTIONS = `${BASEURL}/api/insider-transactions/`;
+
 // video
 
 export const VIDEOS = `${BASEURL}/api/videos/`;
