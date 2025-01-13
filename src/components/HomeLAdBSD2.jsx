@@ -1,5 +1,3 @@
-import React from "react";
-
 const HomeLAdBSD2 = () => {
   return (
     <div className="md:-mt-10 flex flex-col md:flex-row justify-between gap-4 w-full rounded-lg p-3 py-4 border-[3px] border-[#0D3E6F] bg-[#0D3E6F]/15">

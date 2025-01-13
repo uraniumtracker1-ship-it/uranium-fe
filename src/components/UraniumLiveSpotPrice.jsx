@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Loader from "./Loader";
+import { LIVE_URANIUM_PRICES } from "../api/uraniumAPI";
 
 const UraniumLiveSpotPrice = () => {
   const [uraniumPrice, setUraniumPrice] = useState(null);
@@ -10,9 +11,7 @@ const UraniumLiveSpotPrice = () => {
     const fetchUraniumPrice = async () => {
       try {
         setLoading(true);
-        const response = await fetch(
-          "https://web-production-d96b.up.railway.app/api/live-uranium-prices/"
-        );
+        const response = await fetch(LIVE_URANIUM_PRICES);
         if (!response.ok) {
           throw new Error(`HTTP error! Status: ${response.status}`);
         }

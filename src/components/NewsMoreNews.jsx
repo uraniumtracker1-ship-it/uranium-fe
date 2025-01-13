@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
-import noimg from "../assets/no-image.png";
 import alternatearticleimg from "../assets/alternatearticleimg.jpg";
+import { NEW_ARTICLES } from "../api/uraniumAPI";
 
 const NewsMoreNews = () => {
   const [newsData, setNewsData] = useState([]);
@@ -20,9 +20,7 @@ const NewsMoreNews = () => {
   const fetchNewsData = useCallback(async () => {
     try {
       setLoading(true);
-      const response = await fetch(
-        "https://web-production-d96b.up.railway.app/api/news-articles/?limit=60"
-      );
+      const response = await fetch(NEW_ARTICLES);
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }

@@ -1,6 +1,10 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import {
+  INVESTMENT_MOST_FOLLOWED,
+  STOCK_TICKER_DETAIL,
+} from "../api/uraniumAPI";
 
 // Utility function to format volume
 const formatVolume = (volume) => {
@@ -24,9 +28,7 @@ const HomeLMostActiveByDollarVolume = () => {
   useEffect(() => {
     const fetchStocks = async () => {
       try {
-        const response = await axios.get(
-          "https://web-production-d96b.up.railway.app/api/most-followed-stocks/"
-        );
+        const response = await axios.get(INVESTMENT_MOST_FOLLOWED);
 
         // Filter, sort by volume in descending order, and select the top 10 stocks
         const stockData = response.data
@@ -53,9 +55,7 @@ const HomeLMostActiveByDollarVolume = () => {
   // Check if the stock details page exists
   const checkStockExists = async (stockTicker) => {
     try {
-      const response = await axios.get(
-        `https://web-production-d96b.up.railway.app/api/stock-details/${stockTicker}`
-      );
+      const response = await axios.get(STOCK_TICKER_DETAIL / `${stockTicker}`);
       return response.data.exists ?? true;
     } catch (err) {
       console.error("Error checking stock existence:", err);
