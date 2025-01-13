@@ -1,133 +1,10 @@
-// import React, { useEffect, useState } from "react";
-// import { useParams } from "react-router-dom";
-// import axios from "axios";
-// import Navbar from "../components/Navbar";
-// import Loader from "../components/Loader";
-
-// const StockDetailNewsPage = () => {
-//   const { stockTicker, slug } = useParams(); // Extract stockTicker and slug from the URL
-//   const [newsItem, setNewsItem] = useState(null);
-//   const [loading, setLoading] = useState(true);
-
-//   useEffect(() => {
-//     const fetchNewsItem = async () => {
-//       try {
-//         const response = await axios.get(
-//           `https://web-production-d96b.up.railway.app/api/stock-details/${stockTicker}/`
-//         );
-//         setNewsItem(response.data);
-//       } catch (error) {
-//         console.error("Error fetching news item:", error);
-//       } finally {
-//         setLoading(false);
-//       }
-//     };
-
-//     fetchNewsItem();
-//   }, [stockTicker, slug]);
-
-//   if (loading) {
-//     return <Loader />;
-//   }
-
-//   if (!newsItem) {
-//     return <div className="p-4 text-center">No news details found.</div>;
-//   }
-
-//   console.log(newsItem.stock_news[0].news);
-
-//   return (
-//     <div>
-//       <Navbar />
-//       <div className="container mx-auto p-4">
-//         <h1 className="text-2xl font-bold mb-4">{newsItem.title}</h1>
-//         <p className="text-gray-600 mb-2">
-//           Published by {newsItem.publisher || "Unknown"} on{" "}
-//           {new Date(newsItem.publish_time).toLocaleDateString()}
-//         </p>
-//         <div className="text-gray-800">{newsItem.content}</div>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default StockDetailNewsPage;
-
-// import React, { useEffect, useState } from "react";
-// import { useParams } from "react-router-dom";
-// import axios from "axios";
-// import Navbar from "../components/Navbar";
-// import Loader from "../components/Loader";
-
-// const StockDetailNewsPage = () => {
-//   const { stockTicker, slug, newsIndex } = useParams();
-//   const [newsItem, setNewsItem] = useState(null);
-//   const [loading, setLoading] = useState(true);
-
-//   useEffect(() => {
-//     const fetchNewsItem = async () => {
-//       try {
-//         const response = await axios.get(
-//           `https://web-production-d96b.up.railway.app/api/stock-details/${stockTicker}/`
-//         );
-
-//         // Use the index to get the specific news item
-//         const specificNewsItem =
-//           response.data.stock_news[0].news[parseInt(newsIndex)];
-//         setNewsItem(specificNewsItem);
-//       } catch (error) {
-//         console.error("Error fetching news item:", error);
-//       } finally {
-//         setLoading(false);
-//       }
-//     };
-
-//     fetchNewsItem();
-//   }, [stockTicker, newsIndex]);
-
-//   if (loading) {
-//     return <Loader />;
-//   }
-
-//   if (!newsItem) {
-//     return <div className="p-4 text-center">No news details found.</div>;
-//   }
-
-//   return (
-//     <div>
-//       <Navbar />
-//       <div className="container mx-auto p-4 mt-24">
-//         <h1 className="text-2xl font-bold mb-4">{newsItem.title}</h1>
-//         <p className="text-gray-600 mb-2">
-//           Published by {newsItem.publisher || "Unknown"} on{" "}
-//           {new Date(newsItem.publish_time).toLocaleDateString()}
-//         </p>
-//         <div className="text-gray-800">{newsItem.article_content}</div>
-//         {newsItem.link && (
-//           <div className="mt-4">
-//             <a
-//               href={newsItem.link}
-//               target="_blank"
-//               rel="noopener noreferrer"
-//               className="text-blue-600 hover:underline"
-//             >
-//               Read full article
-//             </a>
-//           </div>
-//         )}
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default StockDetailNewsPage;
-
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Loader from "../components/Loader";
+import { STOCK_TICKER_DETAIL } from "../api/uraniumAPI";
 
 const StockDetailNewsPage = () => {
   const { stockTicker, slug, newsIndex } = useParams();
@@ -141,7 +18,7 @@ const StockDetailNewsPage = () => {
     const fetchNewsItems = async () => {
       try {
         const response = await axios.get(
-          `https://web-production-d96b.up.railway.app/api/stock-details/${stockTicker}/`
+          `${STOCK_TICKER_DETAIL}${stockTicker}`
         );
 
         const newsData = response.data.stock_news[0].news;
