@@ -215,18 +215,7 @@ const TableETF = () => {
               <th className="px-2 py-2 md:px-4 md:py-[12px] text-left text-[10px] md:text-[11px] font-semibold uppercase tracking-wider">
                 Main Mine Location
               </th>
-              {/* <th className="px-2 py-2 md:px-4 md:py-[12px] text-left text-[10px] md:text-[11px] font-semibold uppercase tracking-wider">
-                URNM
-              </th>
-              <th className="px-2 py-2 md:px-4 md:py-[12px] text-left text-[10px] md:text-[11px] font-semibold uppercase tracking-wider">
-                URNJ
-              </th>
-              <th className="px-2 py-2 md:px-4 md:py-[12px] text-left text-[10px] md:text-[11px] font-semibold uppercase tracking-wider">
-                URA
-              </th>
-              <th className="px-2 py-2 md:px-4 md:py-[12px] text-left text-[10px] md:text-[11px] font-semibold uppercase tracking-wider">
-                GEIGER
-              </th> */}
+
               <th className="px-2 py-2 md:px-4 md:py-[12px] text-left text-[10px] md:text-[11px] font-semibold uppercase tracking-wider">
                 Utracker Proprietary Index
               </th>
@@ -269,10 +258,7 @@ const TableETF = () => {
                   <td className="px-4 py-[10px]">
                     {row["Main Mine Location"]}
                   </td>
-                  {/* <td className="px-4 py-[25px]">{row.URNM}</td>
-                  <td className="px-4 py-[25px]">{row.URNJ}</td>
-                  <td className="px-4 py-[25px]">{row.URA}</td>
-                  <td className="px-4 py-[25px]">{row.GEIGER}</td> */}
+
                   <td className="px-4 py-[10px]">
                     {convertToYN(row["Utracker Proprietary Index"])}
                   </td>
