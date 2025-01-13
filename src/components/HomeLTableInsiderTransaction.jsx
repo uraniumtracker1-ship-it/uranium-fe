@@ -1,6 +1,7 @@
 import React from "react";
 import { useState, useEffect } from "react";
 import TableInsiderTransactions2 from "./TableInsiderTransactions2";
+import { INSIDER_TRANSACTIONS } from "../api/uraniumAPI";
 
 const HomeLTableInsiderTransaction = () => {
   const [insiderTransactionsData, setInsiderTransactionsData] = useState([]);
@@ -11,10 +12,7 @@ const HomeLTableInsiderTransaction = () => {
   useEffect(() => {
     const fetchInsiderTransactions = async () => {
       try {
-        const response = await fetch(
-          // "https://web-production-d96b.up.railway.app/api/insider-transactions/"
-          "https://web-production-d96b.up.railway.app/api/insider-transactions/"
-        ); // Replace with your API endpoint
+        const response = await fetch(INSIDER_TRANSACTIONS);
         if (!response.ok) {
           throw new Error("Failed to fetch data");
         }
@@ -46,9 +44,9 @@ const HomeLTableInsiderTransaction = () => {
 
         <a
           href="/investments?tab=insiderTransactions"
-          className="text-green hover:text-green2 text-sm font-bold frank"
+          className="text-green hover:text-green2 text-sm font-bold"
         >
-          view more &nbsp; >
+          view more &gt;
         </a>
       </div>
 
