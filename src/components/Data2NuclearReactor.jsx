@@ -1,9 +1,6 @@
-import React from "react";
 import map from "../assets/DataPage_Img/Nuclear-reactor-transparent.png";
 
-const Data2NuclearReactorTable = ({ data }) => {
-  const regions = Object.keys(data.regional_breakdown);
-
+const Data2NuclearReactorTable = () => {
   return (
     <div className="bg-zinc-800/2  border-date/20 rounded-lg">
       <div>
@@ -11,7 +8,8 @@ const Data2NuclearReactorTable = ({ data }) => {
           Nuclear Reactor by Region
         </h1>
         <p className="text-lightgray text-sm lg:text-[15px] mt-2 font-normal">
-          {data.title}. <br /> The table below shows the number of operational,
+          Reactor Database – Nuclear Reactors in the World Today.
+          <br /> The table below shows the number of operational,
           under-construction, and planned nuclear reactors across various
           regions.
         </p>

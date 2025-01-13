@@ -1,8 +1,12 @@
-import React from "react";
 import { data } from "../powerplant";
 import Chart from "react-apexcharts";
 
-const Data5SupplyPowerplant = ({ desc,fontSize, legend = false, height = 280 }) => {
+const Data5SupplyPowerplant = ({
+  desc,
+  fontSize,
+  legend = false,
+  height = 280,
+}) => {
   // Prepare the data for the chart
   const years = data.data.map((item) => item.year);
   const domesticConcentrateProduction = data.data.map(
@@ -127,9 +131,7 @@ const Data5SupplyPowerplant = ({ desc,fontSize, legend = false, height = 280 }) 
               eia.gov
             </a>
           </p>
-          <p className="mt-1.5 text-black1/70 text-sm">
-            {desc}
-          </p>
+          <p className="mt-1.5 text-black1/70 text-sm">{desc}</p>
         </div>
       </div>
     </div>
