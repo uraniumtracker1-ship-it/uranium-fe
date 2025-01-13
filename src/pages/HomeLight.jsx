@@ -3,7 +3,6 @@ import { useContext } from "react";
 import Navbar from "../components/Navbar";
 import { HomeContext } from "../context/HomeContext";
 import Loader from "../components/Loader";
-import HomeHero from "../components/HomeHero";
 import HomeLLatestUraniumNews from "../components/HomeLLatestUraniumNews";
 import HomeLPressRelease from "../components/HomeLPressRelease";
 import HomeLStockNews from "../components/HomeLStockNews";
@@ -20,24 +19,18 @@ import HomeLUraniumTrackerDashboard from "../components/HomeLUraniumTrackerDashb
 import HomeLNewsCardCarousel from "../components/HomeLNewsCardCarousel";
 import HomeLUraniumTrackerRecommends from "../components/HomeLUraniumTrackerRecommends";
 import HomeLTableInsiderTransaction from "../components/HomeLTableInsiderTransaction";
-import HomeInsiderTransactions from "../components/HomeInsiderTransactions";
 import HomeLAdBSD1 from "../components/HomeLAdBSD1";
 import HomeLMostActiveByDollarVolume from "../components/HomeLMostActiveByDollarVolume";
 import HomeLMostPopular from "./HomeLMostPopular";
 import HomeLUraniumSubstacks from "../components/HomeLUraniumSubstacks";
-import HomeLAdUraniumTracker from "../components/HomeLAdUraniumTracker";
 import HomeLAdBSD2 from "../components/HomeLAdBSD2";
 import HomeLUraniumChart from "../components/HomeLUraniumChart";
 import HomeLiveUraniumPrice from "../components/HomeLiveUraniumPrice";
-import HomeLUraniumPriceChart from "../components/HomeLUraniumPriceChart";
-import Data1UraniumSpotPrice from "../components/Data1UraniumSpotPrice";
-import HomeLUraniumSpotPrice from "../components/HomeLUraniumSpotPrice";
 import HomeLArticleCarousel from "../components/HomeLArticleCarousel";
 import DownloadReport from "../components/DownloadReport";
 
 const HomeLight = () => {
-  const { pricesData, uraniumStocksLatestData, loading, error } =
-    useContext(HomeContext);
+  const { pricesData, loading, error } = useContext(HomeContext);
 
   if (loading) {
     return <Loader />;
@@ -49,25 +42,8 @@ const HomeLight = () => {
   return (
     <div className="bg-white text-black1">
       <Navbar />
-      <Marquee homeData={uraniumStocksLatestData} />
+      <Marquee />
       <HomeLHero homeData={pricesData} />
-
-      {/* 2 charts  */}
-      {/* <div className="px-3 lg:px-12 h-full grid grid-cols-1 lg:grid-cols-2 gap-x-12">
-        <div>
-          <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
-            Uranium Price Chart
-          </h2>
-          <HomeLUraniumSpotPrice />
-        </div>
-
-        <div>
-          <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
-            UXC Uranium U308 Futures
-          </h2>
-          <HomeLUraniumChart />
-        </div>
-      </div> */}
 
       {/* 2 divs  */}
       <div className="flex flex-col lg:flex-row justify-between px-3 lg:px-12 mt-24">
@@ -97,9 +73,7 @@ const HomeLight = () => {
           <HomeLAdBSD1 />
           <HomeLMoreInvestingTools />
           <HomeLAdvertis />
-          {/* <div className="w-full h-[3px] bg-green rounded-md -mb-3"></div> */}
           <HomeLUraniumSubstacks />
-          {/* <HomeLAdUraniumTracker /> */}
         </div>
       </div>
 
@@ -167,7 +141,6 @@ const HomeLight = () => {
               The Nuclear Revolution
             </h2>
             <div className="w-full h-[4px] rounded-lg bg-green/70"></div>{" "}
-            {/* Green Border Line with 50% width */}
           </div>
           <HomeLNewsCardCarousel />
         </div>
