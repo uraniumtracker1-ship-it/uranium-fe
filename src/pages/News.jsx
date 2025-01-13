@@ -1,13 +1,5 @@
 import Navbar from "../components/Navbar";
-// import NewsHero from "../components/NewsHero";
-import NewsTrending from "../components/NewsTrending";
-import NewsFissionFresh from "../components/NewsFissionFresh";
 import Footer from "../components/Footer";
-import { NewsContext } from "../context/NewsContext";
-import Loader from "../components/Loader";
-import { useContext } from "react";
-import NewsSecStockNews from "../components/NewsSecStockNews";
-import NewsSecPressRelease from "../components/NewsSecPressRelease";
 import HomeLLatestUraniumNews from "../components/HomeLLatestUraniumNews";
 import HomeLPressRelease from "../components/HomeLPressRelease";
 import HomeLAdBSD2 from "../components/HomeLAdBSD2";
@@ -22,17 +14,6 @@ import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 import DownloadReport from "../components/DownloadReport";
 
 const News = () => {
-  const { latestNewsData, newsHero2Data, loading, error } =
-    useContext(NewsContext); // Correct context usage
-
-  if (loading) {
-    return <Loader />;
-  }
-
-  if (error) {
-    return <div>Error: {error.message}</div>;
-  }
-
   return (
     <div>
       <Navbar />

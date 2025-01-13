@@ -1,7 +1,10 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import ScrollToTopLink from "./ScrollToTopLink";
+import {
+  INVESTMENT_MOST_FOLLOWED,
+  STOCK_TICKER_DETAIL,
+} from "../api/uraniumAPI";
 
 const MostFollowed = () => {
   const [stocks, setStocks] = useState([]);
@@ -13,9 +16,7 @@ const MostFollowed = () => {
   useEffect(() => {
     const fetchStocks = async () => {
       try {
-        const response = await axios.get(
-          "https://web-production-d96b.up.railway.app/api/most-followed-stocks/"
-        );
+        const response = await axios.get(INVESTMENT_MOST_FOLLOWED);
         setStocks(response.data);
       } catch (error) {
         console.error("Error fetching most followed stocks:", error);
@@ -29,9 +30,7 @@ const MostFollowed = () => {
 
   const checkSubpageExists = async (stockTicker) => {
     try {
-      const response = await axios.get(
-        `https://web-production-d96b.up.railway.app/api/stock-details/${stockTicker}`
-      );
+      const response = await axios.get(STOCK_TICKER_DETAIL / `${stockTicker}`);
       return response.data.exists ?? true; // Default to true if `exists` is not defined
     } catch (error) {
       console.error("Error checking stock details page existence:", error);
@@ -39,17 +38,6 @@ const MostFollowed = () => {
     }
   };
 
-  // const handleStockClick = async (stockTicker) => {
-  //   setErrorMessage("");
-  //   const exists = await checkSubpageExists(stockTicker);
-
-  //   if (exists) {
-  //     navigate(`/stock-details/${stockTicker}`);
-  //   } else {
-  //     setErrorMessage(`Details for ${stockTicker} are not available.`);
-  //     setIsModalOpen(true);
-  //   }
-  // };
   const handleStockClick = async (stockTicker) => {
     setErrorMessage("");
     const exists = await checkSubpageExists(stockTicker);
