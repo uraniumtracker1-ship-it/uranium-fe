@@ -5,22 +5,21 @@ import {
   FaCalendarAlt,
   FaGlobe,
 } from "react-icons/fa";
+import { HiOutlineBuildingOffice2 } from "react-icons/hi2";
 
 const UraniumCategoriesSidebar = ({ onCategoryClick, setNewPost, newPost }) => {
   const [selectedCategory, setSelectedCategory] = useState(null);
 
   const categories = [
-    { name: "Latest News", hashtag: "#latestnews", icon: <FaRegNewspaper /> },
-    { name: "Uranium Price", hashtag: "#uraniumprice", icon: <FaDollarSign /> },
     {
-      name: "Uranium Industry Events",
-      hashtag: "#uraniumindustryevents",
-      icon: <FaCalendarAlt />,
+      name: "Uranium Shit Posts",
+      hashtag: "#uraniumshitposts",
+      icon: <FaRegNewspaper />,
     },
     {
-      name: "Geopolitical News",
-      hashtag: "#geopoliticalnews",
-      icon: <FaGlobe />,
+      name: "Uranium Companies",
+      hashtag: "#uraniumcompanies",
+      icon: <HiOutlineBuildingOffice2 />,
     },
   ];
 
