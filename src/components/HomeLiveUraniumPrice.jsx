@@ -110,9 +110,9 @@ const HomeLiveUraniumPrice = () => {
         <a
           target="_blank"
           className="text-date hover:text-green transition-all duration-200"
-          href="https://markets.businessinsider.com/commodities/realtime-chart/uranium-price"
+          href="https://www.yellowcakeplc.com/api/spotUraniumPrice.php"
         >
-          markets.businessinsider.com
+          www.yellowcakeplc.com
         </a>
       </p>
     </div>
