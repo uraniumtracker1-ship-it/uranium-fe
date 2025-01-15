@@ -3,16 +3,6 @@ import Data1ForwardUranium from "../../components/Data1ForwardUranium";
 import UraniumLiveSpotPrice from "../../components/UraniumLiveSpotPrice";
 
 const Data1ForwardUrnm = () => {
-  //   const { pjmData, loading, error } = useContext(DataContext); // Changed homeData to data
-
-  //   if (loading) {
-  //     return <Loader />;
-  //   }
-
-  //   if (error) {
-  //     return <div>Error: {error.message}</div>;
-  //   }
-
   return (
     <>
       <DataBreadcrumb

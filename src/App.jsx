@@ -35,19 +35,15 @@ const UserDashboard = lazy(() => import("./pages/UserDashboard"));
 import { InvestmentProvider } from "./context/InvestmentContext";
 import { SidebarLatestNewsProvider } from "./context/SidebarLatestNewsContext";
 import Data1USP from "./pages/data_subpages/Data1USP";
-// import Data1PJM from "./pages/data_subpages/Data1PJM";
-// import Data1SWU from "./pages/data_subpages/Data1SWU";
+import Data1PJM from "./pages/data_subpages/Data1PJM";
 import Data2NElectricity from "./pages/data_subpages/Data2NElectricity";
 // import Data2NReactor from "./pages/data_subpages/Data2NReactor";
 // import Data2GridConnections from "./pages/data_subpages/Data2GridConnections";
 import Data2CountryVoltage from "./pages/data_subpages/Data2CountryVoltage";
 // import Data2TopGeneration from "./pages/data_subpages/Data2TopGeneration";
-// import Data2UpcomingR from "./pages/data_subpages/Data2UpcomingR";
 import Data2ODFProjectedElectricity from "./pages/data_subpages/Data2ODFProjectedElectricity";
 import Data2ODFGlobalP from "./pages/data_subpages/Data2ODFGlobalP";
 import Data2ODFAiData from "./pages/data_subpages/Data2ODFAiData";
-// import Data2AgeOfR from "./pages/data_subpages/Data2AgeOfR";
-// import Data1EC from "./pages/data_subpages/Data1EC";
 import UraniumCompanyNewsPage from "./pages/news_subpage/UraniumCompanyNewsPage";
 import UraniumStockNewsPage from "./pages/news_subpage/UraniumStockNewsPage";
 import UraniumPressReleaseNewsPage from "./pages/news_subpage/UraniumPressReleaseNewsPage";
@@ -196,7 +192,7 @@ const App = () => {
             />
             <Route path="/uranium-spot-price" element={<Data1USP />} />
             <Route path="/spot-price-uranium" element={<Data1UraniumSPAPI />} />
-            {/* <Route path="/pjm" element={<Data1PJM />} /> */}
+            <Route path="/pjm" element={<Data1PJM />} />
             <Route path="/forward-uranium" element={<Data1ForwardUrnm />} />
             <Route
               path="/supply-sources-of-uranium-us-power-plants"
@@ -214,9 +210,6 @@ const App = () => {
               path="/ai-datacenter-demand"
               element={<Data2AiDataCenter />}
             />
-
-            {/* <Route path="/swu" element={<Data1SWU />} /> */}
-            {/* <Route path="/enrichment-conversion" element={<Data1EC />} /> */}
 
             {/* Demand database graphs  */}
             <Route
@@ -241,7 +234,6 @@ const App = () => {
               path="/reactor-top-generation"
               element={<Data2TopGeneration />}
             /> */}
-            {/* <Route path="/upcoming-reactor" element={<Data2UpcomingR />} /> */}
             <Route
               path="/projected-electricity-demand"
               element={<Data2ODFProjectedElectricity />}
@@ -251,7 +243,6 @@ const App = () => {
               element={<Data2ODFGlobalP />}
             />
             <Route path="/ai-data-center" element={<Data2ODFAiData />} />
-            {/* <Route path="/age-of-reactors" element={<Data2AgeOfR />} /> */}
             <Route
               path="/smr-market-size-chart"
               element={<Data6SMRMarketSize />}

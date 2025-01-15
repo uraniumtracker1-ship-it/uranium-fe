@@ -1,13 +1,7 @@
-// import { useContext } from "react";
 import DataBreadcrumb from "../../components/DataBreadcrumb";
-// import Data1UraniumSpotPrice from "../../components/Data1UraniumSpotPrice";
-import Loader from "../../components/Loader";
-// import { DataContext } from "../../context/DataContext";
 import Data1UraniumSpotPriceAPI from "../../components/Data1UraniumSpotPriceByAPI";
 
 const Data1UraniumSPAPI = () => {
-  //   const { spotPriceData, loading, error } = useContext(DataContext);
-
   return (
     <>
       <DataBreadcrumb
