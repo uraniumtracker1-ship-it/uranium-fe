@@ -30,6 +30,7 @@ import goviex from "../assets/UTrackerIntraReturn_Img/goviex-black.png";
 import atomicMineralsCorp from "../assets/UTrackerIntraReturn_Img/atomic_minerals_logo.png";
 import bannermanEnergy from "../assets/UTrackerIntraReturn_Img/Bannerman-Energy-Ltd.png";
 import deepYellow from "../assets/UTrackerIntraReturn_Img/Deep-Yellow-Limited.png";
+import VanEck from "../assets/UTrackerIntraReturn_Img/VanEck.png";
 
 const logos = [
   { name: "Baselode Energy Corp.", image: baseload },
@@ -59,6 +60,7 @@ const logos = [
   { name: "Atomic Minerals Corp.", image: atomicMineralsCorp },
   { name: "Bannerman Energy Ltd", image: bannermanEnergy },
   { name: "Deep Yellow Limited", image: deepYellow },
+  { name: "VanEck Uranium and Nuclear ETF", image: VanEck },
 ];
 
 const InvestmentsTopPerformers = () => {
@@ -198,6 +200,11 @@ const InvestmentsTopPerformers = () => {
                         ${
                           stock.name === "Bannerman Energy Ltd"
                             ? "h-6 scale-75"
+                            : "h-8"
+                        }
+                        ${
+                          stock.name === "VanEck Uranium and Nuclear ETF"
+                            ? "h-8 scale-125"
                             : "h-8"
                         }
                         ${
