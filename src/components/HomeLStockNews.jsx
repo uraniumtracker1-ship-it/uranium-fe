@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import Loader from "./Loader";
 import alternatearticleimg from "../assets/alternatearticleimg.jpg";
-import ScrollToTopLink from "./ScrollToTopLink";
 import { STOCK_NEWS } from "../api/uraniumAPI";
 
 const NewsStockNews = () => {
@@ -77,7 +76,9 @@ const NewsStockNews = () => {
         <div className="col-span-4">
           {newsData[0] && (
             <div className="overflow-hidden group">
-              <ScrollToTopLink to={`/news/stocknews/${newsData[0].id}`}>
+                <a  href={newsData[0].news_link} 
+                  target="_blank" 
+                  rel="noopener noreferrer">
                 <img
                   src={newsData[0].image_url || alternatearticleimg}
                   alt={newsData[0].title}
@@ -97,7 +98,7 @@ const NewsStockNews = () => {
                     <span>{newsData[0].publisher}</span>
                   </div>
                 </div>
-              </ScrollToTopLink>
+                </a>
             </div>
           )}
         </div>
@@ -109,10 +110,9 @@ const NewsStockNews = () => {
               key={newsItem.id}
               className="flex items-center overflow-hidden group "
             >
-              <ScrollToTopLink
-                to={`/news/stocknews/${newsItem.id}`}
-                className="flex"
-              >
+             <a href={newsItem.news_link} 
+                  target="_blank" 
+                  rel="noopener noreferrer">
                 <div>
                   <p className="w-fit bg-green text-[11px] rounded-sm text-white px-2 py-1 mb-2">
                     {newsItem.ticker}
@@ -127,7 +127,7 @@ const NewsStockNews = () => {
                     <div className="border-b border-gray-300 pt-4"></div>
                   </div>
                 </div>
-              </ScrollToTopLink>
+</a>
             </div>
           ))}
         </div>
