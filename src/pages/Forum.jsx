@@ -363,6 +363,16 @@ const Forum = () => {
           setPostImage={setPostImage}
           sendPost={sendPost}
         />
+        {/* <UraniumCategoriesSidebar
+          onCategoryClick={(hashtag) => {
+            const postsWithHashtag = originalPosts.filter((post) =>
+              post.hashtags?.includes(hashtag.toLowerCase())
+            );
+            setPosts(postsWithHashtag);
+            setSearchQuery(`#${hashtag}`);
+            setIsSearchActive(true);
+          }}
+        /> */}
         <UraniumCategoriesSidebar
           onCategoryClick={(hashtag) => {
             const postsWithHashtag = originalPosts.filter((post) =>
@@ -372,6 +382,8 @@ const Forum = () => {
             setSearchQuery(`#${hashtag}`);
             setIsSearchActive(true);
           }}
+          setNewPost={setNewPost} // Add this prop
+          newPost={newPost} // Add this prop
         />
       </div>
       <ImageModal
