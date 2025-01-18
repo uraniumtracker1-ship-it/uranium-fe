@@ -32,7 +32,7 @@ const NewsStockNews = () => {
       }
     };
 
-    fetchNewsData();
+    fetchNewsData(); 
   }, []);
 
   if (error) {
