@@ -125,7 +125,8 @@ const UraniumCompanyNewsPage = () => {
               {filteredNews.length > 0 ? (
                 filteredNews.map((item) => (
                   <Link
-                    to={`/news/${item.site_name}/${item.id}`}
+                    to={item.news_link}
+                    target="_blank"
                     key={item.id}
                     className="flex group flex-col sm:flex-row py-7 border-b border-date/10 news-card"
                   >
