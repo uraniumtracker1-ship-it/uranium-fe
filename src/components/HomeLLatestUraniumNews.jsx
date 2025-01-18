@@ -52,7 +52,11 @@ const HomeLatestUraniumNews = () => {
           <div className="col-span-4">
             {newsData[0] && (
               <div className="overflow-hidden hover:underline">
-                <a href={`/news/${newsData[0].site_name}/${newsData[0].id}`}>
+                <a 
+                  href={newsData[0].news_link} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                >
                   <img
                     src={newsData[0].image_url || alternatearticleimg}
                     alt="Article Image"
@@ -81,7 +85,9 @@ const HomeLatestUraniumNews = () => {
                 className="flex items-center overflow-hidden hover:underline"
               >
                 <a
-                  href={`/news/${newsItem.site_name}/${newsItem.id}`}
+                  href={newsItem.news_link}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex"
                 >
                   <img
