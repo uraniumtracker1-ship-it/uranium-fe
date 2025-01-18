@@ -140,7 +140,7 @@ export const FullUraniumMarketsTable = () => {
                             <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px] whitespace-nowrap w-[150px]">
                               {entry["X.4"]
                                 ? Number(
-                                    entry["X.4"].replace(/,/g, "")
+                                    String(entry["X.4"]).replace(/,/g, "")
                                   ).toLocaleString()
                                 : "-"}
                             </td>
@@ -302,10 +302,11 @@ export const HalfUraniumMarketsTable = ({
                             <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px] whitespace-nowrap w-[150px]">
                               {entry["X.4"]
                                 ? Number(
-                                    entry["X.4"].replace(/,/g, "")
+                                    String(entry["X.4"]).replace(/,/g, "")
                                   ).toLocaleString()
                                 : "-"}
                             </td>
+
                             <td className="text-start border-b border-date/10 px-2 md:px-4 py-3 text-[11px] md:text-[13px]  whitespace-nowrap w-[150px]">
                               {entry["X.5"]}
                             </td>
