@@ -102,9 +102,9 @@ const HomeLight = () => {
         </div>
       </div>
 
-      <div className="flex flex-col lg:flex-row justify-between px-3 md:px-12 mt-24">
+      <div className="flex flex-col lg:flex-row justify-between px-3 md:px-12 mt-24 md:gap-y-5">
         {/* news sec */}
-        <div className="w-full lg:w-[63%] flex flex-col">
+        <div className="w-full lg:w-[63%] flex flex-col mt-10">
           <div className="flex items-center space-x-4">
             <h2 className="text-xl md:text-2xl w-[610px] font-bold text-black1/90 frank">
               Uranium Tracker Recommends
@@ -114,7 +114,7 @@ const HomeLight = () => {
           <HomeLUraniumTrackerRecommends />
         </div>
 
-        <div className="w-full lg:w-[28%] flex flex-col gap-y-10">
+        <div className="w-full lg:w-[28%] flex flex-col gap-y-10 md:mt-5">
           <HomeLAdBSD2 />
           <HomeLMostActiveByDollarVolume />
         </div>
