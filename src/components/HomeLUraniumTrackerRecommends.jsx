@@ -66,7 +66,8 @@ const HomeLUraniumTrackerRecommends = () => {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {recommendedArticles.map((article) => (
           <Link
-            to={`/news/${article.site_name}/${article.id}`}
+            to={article.news_link}
+            target="_blank" 
             key={article.id}
             className="rounded overflow-hidden flex flex-col items-start"
           >

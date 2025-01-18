@@ -69,7 +69,9 @@ const NewsMoreNews = () => {
             <div className="mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-14">
               {newsData.slice(6).map((item) => (
                 <Link
-                  to={`/news/${item.site_name}/${item.id}`}
+                  // to={`/news/${item.site_name}/${item.id}`}
+                  to={item.news_link}
+                  target="_blank"
                   key={item.id}
                   className="flex group flex-col sm:flex-row py-4 border-b border-date/10 news-card"
                 >
