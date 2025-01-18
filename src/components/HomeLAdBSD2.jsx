@@ -40,5 +40,4 @@ const HomeLAdBSD2 = () => {
     </div>
   );
 };
-
 export default HomeLAdBSD2;
