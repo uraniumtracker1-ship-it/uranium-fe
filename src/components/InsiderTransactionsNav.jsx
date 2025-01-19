@@ -16,22 +16,22 @@ const InsiderTransactionsNav = () => {
   };
 
   return (
-    <div className="flex flex-wrap gap-4 mb-8">
+    <div className="flex flex-wrap gap-4 mb-8 justify-center">
       <button
         onClick={() => scrollToTable("us-transactions")}
-        className="px-6 py-2 bg-green/10 text-black1 rounded-full hover:bg-green/20  transition-colors"
+        className="px-6 py-2 bg-green/40 text-black1 rounded-full hover:bg-green/20  transition-colors"
       >
         US Transactions
       </button>
       <button
         onClick={() => scrollToTable("aus-transactions")}
-        className="px-6 py-2 bg-green/10 text-black1 rounded-full hover:bg-green/20  transition-colors"
+        className="px-6 py-2 bg-green/40 text-black1 rounded-full hover:bg-green/20  transition-colors"
       >
         Australia Transactions
       </button>
       <button
         onClick={() => scrollToTable("canada-transactions")}
-        className="px-6 py-2 bg-green/10 text-black1 rounded-full hover:bg-green/20   transition-colors"
+        className="px-6 py-2 bg-green/40 text-black1 rounded-full hover:bg-green/20   transition-colors"
       >
         Canada Transactions
       </button>
