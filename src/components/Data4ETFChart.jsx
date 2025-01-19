@@ -84,7 +84,8 @@ const Data4ETFChart = () => {
               <div className="overflow-x-auto bg-zinc-800/2 p-6 rounded-md border border-date/20">
                 <h2 className="text-md font-semibold mb-4">Top 10 Holdings</h2>
                 {topHoldings.length > 0 ? (
-                  <table className="w-full border-collapse text-start border-b border-date/10 mt-2">
+                 <div className="w-full">
+                   <table className="min-w-full border-collapse text-start border-b border-date/10 mt-2">
                     <thead>
                       <tr>
                         <th className="text-start border-b border-date/10 px-4 py-2 uppercase text-[13px]">
@@ -117,6 +118,7 @@ const Data4ETFChart = () => {
                       ))}
                     </tbody>
                   </table>
+                  </div>
                 ) : (
                   <p className="text-date/100">
                     No Top 10 Holdings Data Available
