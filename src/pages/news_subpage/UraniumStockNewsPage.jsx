@@ -162,7 +162,8 @@ const UraniumStockNewsPage = () => {
             {filteredNews.length > 0 ? (
               filteredNews.map((item) => (
                 <Link
-                  to={`/news/stocknews/${item.id}`}
+                  to={item.news_link}
+                  target="_blank"
                   key={item.id}
                   className="flex group flex-col sm:flex-row py-7 border-b border-white/10 news-card"
                 >
@@ -191,9 +192,14 @@ const UraniumStockNewsPage = () => {
                       <h2 className="text-lg md:text-[1.35rem] font-semibold text-black1/90 mt-2 tracking-[0.5px] group-hover:underline transition-all duration-200">
                         {item.title || "Untitled"}
                       </h2>
-                      <p className="text-sm text-lightgray mt-2">
+                      {/* <p className="text-sm text-lightgray mt-2">
                         {item.content[0].substring(0, 200)}
                         ...
+                      </p> */}
+                      <p className="text-sm text-lightgray mt-2">
+                        {Array.isArray(item.content) && item.content[0]
+                          ? item.content[0].substring(0, 200) + "..."
+                          : "Content not available"}
                       </p>
                     </div>
                     <p className="text-xs mt-2 md:mb-[11px] md:text-[12px] font-medium text-date">
