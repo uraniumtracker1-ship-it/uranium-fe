@@ -1,3 +1,4 @@
+import React from 'react';
 const ETFFilters = ({
   selectedETFTypes,
   selectedStockExchanges,
@@ -24,7 +25,6 @@ const ETFFilters = ({
   selectedJrMinersIndex,
   handleJrMinersIndexChange,
 }) => {
-  // Sample dropdown values for ETF Filters (adjust as per your data)
   const etfTypes = [
     "All",
     "Primary Producers",
@@ -53,16 +53,16 @@ const ETFFilters = ({
   const etfStockExchange = [
     "All",
     "NASDAQ",
-    "ASX", // Australian Securities Exchange
-    "TSE", // Toronto Stock Exchange
-    "NYSE", // New York Stock Exchange
-    "London", // London Stock Exchange
-    "OTCMKTS", // Over-the-Counter Markets
-    "TSXV", // TSX Venture Exchange
-    "CSE", // Canadian Securities Exchange
-    "AIM", // Alternative Investment Market
-    "Hong Kong", // Hong Kong Stock Exchange
-    "LSE", // London Stock Exchange
+    "ASX",
+    "TSE",
+    "NYSE",
+    "London",
+    "OTCMKTS",
+    "TSXV",
+    "CSE",
+    "AIM",
+    "Hong Kong",
+    "LSE",
   ];
 
   const etfMainLocation = [
@@ -87,187 +87,57 @@ const ETFFilters = ({
 
   const indexOptions = ["All", "Y", "N"];
 
+  const filters = [
+    { id: 'etfType', label: 'Type', options: etfTypes, value: selectedETFTypes, onChange: handleETFTypeChange },
+    { id: 'country', label: 'Country', options: etfCountries, value: selectedCountry, onChange: handleCountryChange },
+    { id: 'exchange', label: 'Stock Exchange', options: etfStockExchange, value: selectedStockExchanges, onChange: handleStockExchangeChange },
+    { id: 'mainMineLocation', label: 'Main Mine Location', options: etfMainLocation, value: selectedMainLocation, onChange: handleMainLocationChange },
+    { id: 'proprietaryIndex', label: 'Proprietary Index', options: indexOptions, value: selectedProprietaryIndex, onChange: handleProprietaryIndexChange },
+    { id: 'producerIndex', label: 'Producer Index', options: indexOptions, value: selectedProducerIndex, onChange: handleProducerIndexChange },
+    { id: 'plannedProducersIndex', label: 'Planned Producers Index', options: indexOptions, value: selectedPlannedProducersIndex, onChange: handlePlannedProducersIndexChange },
+    { id: 'jrMinersIndex', label: 'Jr Miners Index', options: indexOptions, value: selectedJrMinersIndex, onChange: handleJrMinersIndexChange },
+  ];
+
   return (
-    <div className="overflow-x-auto pb-2">
-      {/* Flex container with nowrap to ensure everything stays in one line */}
-      <div className="flex gap-x-4 flex-nowrap mt-3">
-        {/* Filter by ETF Type */}
-        <div className="relative w-28 flex flex-col mb-6">
+<div className="overflow-x-auto pb-2">
+  <div className="flex gap-x-4 flex-nowrap mt-3">
+    <div className="flex gap-2 sm:gap-3 md:gap-4 min-w-min px-2 sm:px-4">
+      {filters.map((filter) => (
+        <div
+          key={filter.id}
+          className="relative w-36 flex flex-col mb-6"
+        >
           <label
-            htmlFor="etfType"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
+            htmlFor={filter.id}
+            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg whitespace-nowrap "
           >
-            Type
+            {filter.label}
           </label>
           <select
-            id="etfType"
-            value={selectedETFTypes}
-            onChange={handleETFTypeChange}
-            className="p-2 bg-white text-black1/90 rounded border border-date/10 focus:outline-none"
+            id={filter.id}
+            value={filter.value}
+            onChange={filter.onChange}
+            className="p-2 bg-white text-black1 rounded border border-date/10 focus:outline-none"
           >
-            {etfTypes.map((type) => (
-              <option key={type} value={type}>
-                {type}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Filter by Country */}
-        <div className="relative w-28 flex flex-col mb-6">
-          <label
-            htmlFor="country"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
-          >
-            Country
-          </label>
-          <select
-            id="country"
-            value={selectedCountry}
-            onChange={handleCountryChange}
-            className="p-2 bg-white text-black1/90 rounded border border-date/10 focus:outline-none"
-          >
-            {etfCountries.map((country) => (
-              <option key={country} value={country}>
-                {country}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Filter by Exchange */}
-        <div className="relative w-28 flex flex-col mb-6">
-          <label
-            htmlFor="exchange"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
-          >
-            Stock Exchange
-          </label>
-          <select
-            id="exchange"
-            value={selectedStockExchanges}
-            onChange={handleStockExchangeChange}
-            className="p-2 bg-white text-black1/90 rounded border border-date/10 focus:outline-none"
-          >
-            {etfStockExchange.map((exchange) => (
-              <option key={exchange} value={exchange}>
-                {exchange}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Filter by Main Mine Location */}
-        <div className="relative w-38 flex flex-col mb-6">
-          <label
-            htmlFor="mainMineLocation"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
-          >
-            Main Mine Location
-          </label>
-          <select
-            id="mainMineLocation"
-            value={selectedMainLocation}
-            onChange={handleMainLocationChange}
-            className="p-2 bg-white text-black1/90 rounded border border-date/10 focus:outline-none"
-          >
-            {etfMainLocation.map((location) => (
-              <option key={location} value={location}>
-                {location}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Filter by Utracker Proprietary Index */}
-        <div className="relative w-28 flex flex-col mb-6">
-          <label
-            htmlFor="proprietaryIndex"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
-          >
-            Proprietary Index
-          </label>
-          <select
-            id="proprietaryIndex"
-            value={selectedProprietaryIndex}
-            onChange={handleProprietaryIndexChange}
-            className="p-2 bg-white text-black1/90 rounded border border-date/10 focus:outline-none"
-          >
-            {indexOptions.map((option) => (
+            {filter.options.map((option) => (
               <option key={option} value={option}>
                 {option}
               </option>
             ))}
           </select>
         </div>
+      ))}
+    </div>
+  </div>
+</div>
 
-        {/* Filter by Utracker Producer Index */}
-        <div className="relative w-28 flex flex-col mb-6">
-          <label
-            htmlFor="producerIndex"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
-          >
-            Producer Index
-          </label>
-          <select
-            id="producerIndex"
-            value={selectedProducerIndex}
-            onChange={handleProducerIndexChange}
-            className="p-2 bg-white text-black1/90 rounded border border-date/10 focus:outline-none"
-          >
-            {indexOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
+  );
+};
 
-        {/* Filter by Utracker Planned Producers Index */}
-        <div className="relative w-36 flex flex-col mb-6">
-          <label
-            htmlFor="plannedProducersIndex"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
-          >
-            Planned Producers Index
-          </label>
-          <select
-            id="plannedProducersIndex"
-            value={selectedPlannedProducersIndex}
-            onChange={handlePlannedProducersIndexChange}
-            className="p-2 bg-white text-black1/90 rounded border border-date/10 focus:outline-none"
-          >
-            {indexOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
+export default ETFFilters;
 
-        {/* Filter by Utracker Jr Miners Index */}
-        <div className="relative w-28 flex flex-col mb-6">
-          <label
-            htmlFor="jrMinersIndex"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
-          >
-            Jr Miners Index
-          </label>
-          <select
-            id="jrMinersIndex"
-            value={selectedJrMinersIndex}
-            onChange={handleJrMinersIndexChange}
-            className="p-2 bg-white text-black1/90 rounded border border-date/10 focus:outline-none"
-          >
-            {indexOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
 
-        {/* URNM Checkbox */}
+{/* URNM Checkbox */}
         {/* <div className="flex items-center">
           <input
             type="checkbox"
@@ -314,9 +184,3 @@ const ETFFilters = ({
           />
           <label htmlFor="geiger">GEIGER</label>
         </div> */}
-      </div>
-    </div>
-  );
-};
-
-export default ETFFilters;
