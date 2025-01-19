@@ -110,7 +110,7 @@ const Data1PJM2Resource = ({
           Source:{" "}
           <a
             target="_blank"
-            className="text-date hover:text-lime2 transition-all duration-200"
+            className="text-date hover:text-green2 transition-all duration-200"
             // href="#"
           >
             Citigroup Inc

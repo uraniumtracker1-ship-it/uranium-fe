@@ -136,7 +136,7 @@ const Data1ForwardUranium = ({
           Source:{" "}
           <a
             target="_blank"
-            className="text-date hover:text-lime2 transition-all duration-200"
+            className="text-date hover:text-green2 transition-all duration-200"
           >
             Citigroup Inc.
           </a>
