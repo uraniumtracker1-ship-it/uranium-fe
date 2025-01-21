@@ -23,17 +23,18 @@ const InsiderTransactionsNav = () => {
       >
         US Transactions
       </button>
-      <button
-        onClick={() => scrollToTable("aus-transactions")}
-        className="px-6 py-2 bg-green/40 text-black1 rounded-full hover:bg-green/20  transition-colors"
-      >
-        Australia Transactions
-      </button>
+
       <button
         onClick={() => scrollToTable("canada-transactions")}
         className="px-6 py-2 bg-green/40 text-black1 rounded-full hover:bg-green/20   transition-colors"
       >
         Canada Transactions
+      </button>
+      <button
+        onClick={() => scrollToTable("aus-transactions")}
+        className="px-6 py-2 bg-green/40 text-black1 rounded-full hover:bg-green/20  transition-colors"
+      >
+        Australia Transactions
       </button>
     </div>
   );
