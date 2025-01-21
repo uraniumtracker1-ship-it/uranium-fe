@@ -9,6 +9,7 @@ const NewsMoreNews = () => {
   const [error, setError] = useState(null);
 
   const formatDate = (dateString) => {
+    if (!dateString) return "Unknown Date";
     const date = new Date(dateString);
     return date.toLocaleDateString("en-US", {
       year: "numeric",
@@ -26,10 +27,11 @@ const NewsMoreNews = () => {
       }
       const data = await response.json();
       console.log("Fetched news data:", data);
-      setNewsData(data);
+      setNewsData(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error("Error fetching news data:", err);
       setError(`Unable to load news data: ${err.message}`);
+      setNewsData([]);
     } finally {
       setLoading(false);
     }
@@ -55,6 +57,16 @@ const NewsMoreNews = () => {
     );
   }
 
+  if (newsData.length === 0) {
+    return (
+      <div className="py-16 md:py-28 w-full h-full mb-10 featured-news overflow-x-hidden text-center text-black1/80">
+        <h2 className="text-lg font-semibold">
+          No news articles available at the moment.
+        </h2>
+      </div>
+    );
+  }
+
   return (
     <div>
       {/* Main content wrapper */}
@@ -69,8 +81,7 @@ const NewsMoreNews = () => {
             <div className="mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-14">
               {newsData.slice(6).map((item) => (
                 <Link
-                  // to={`/news/${item.site_name}/${item.id}`}
-                  to={item.news_link}
+                  to={item.news_link || "#"}
                   target="_blank"
                   key={item.id}
                   className="flex group flex-col sm:flex-row py-4 border-b border-date/10 news-card"
@@ -82,15 +93,17 @@ const NewsMoreNews = () => {
                         {item.title || "Untitled"}
                       </h2>
                       <p className="text-sm text-lightgray mt-2 line-clamp-3">
-                        {item.inner_content_paragraphs[0]?.substring(0, 100) ||
+                        {(item.inner_content_paragraphs &&
+                          item.inner_content_paragraphs[0]?.substring(
+                            0,
+                            100
+                          )) ||
                           "No content available."}
                         ...
                       </p>
                     </div>
                     <p className="text-xs mt-2 md:mb-[11px] md:text-[12px] font-medium text-date">
-                      <span>
-                        {formatDate(item.publish_date) || "Unknown Date"}
-                      </span>
+                      <span>{formatDate(item.publish_date)}</span>
                       &nbsp; | &nbsp;
                       <span>{item.publisher || "Unknown"}</span>
                     </p>
