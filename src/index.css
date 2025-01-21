@@ -372,3 +372,13 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   transform: scale(0.5);
   margin: 0 auto; /* Center the logo if needed */
 }
+
+.scroll-hidden {
+  overflow-x: auto; /* Allows horizontal scrolling */
+  scrollbar-width: none; /* Hides scrollbar in Firefox */
+  -ms-overflow-style: none; /* Hides scrollbar in IE/Edge */
+}
+
+.scroll-hidden::-webkit-scrollbar {
+  display: none; /* Hides scrollbar in WebKit-based browsers */
+}
