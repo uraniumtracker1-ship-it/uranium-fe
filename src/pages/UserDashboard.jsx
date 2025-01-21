@@ -26,6 +26,8 @@ const UserDashboard = () => {
     }
   };
 
+  // console.log(followedStocks);
+
   const handleFollowToggle = async (stockTicker) => {
     try {
       // Determine if the stock is currently followed
