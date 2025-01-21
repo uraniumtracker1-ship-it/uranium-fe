@@ -60,7 +60,10 @@ const TableInsiderTransactions2 = ({
 
   return (
     <div className="w-full mb-10 lg:mb-0" id="uranium-table-section">
-      <div id="uranium-compo" className="overflow-x-auto bg-white">
+      <div
+        id="uranium-compo"
+        className="overflow-x-auto bg-white scroll-hidden"
+      >
         <table className="w-full uranium-stocks-table min-w-[600px] mb-8">
           <thead className="bg-bg text-date/50 font-semibold border-b border-date/10">
             <tr>
