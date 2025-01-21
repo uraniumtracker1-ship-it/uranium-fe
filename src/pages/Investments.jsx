@@ -105,11 +105,11 @@ const Investments = () => {
                 <div id="us-transactions">
                   <InvestmentsInsiderTransaction2 />
                 </div>
-                <div id="aus-transactions">
-                  <InvestmentsAusInsiderTransactions />
-                </div>
                 <div id="canada-transactions">
                   <InvestmentsCanadaInsiderTransactions />
+                </div>
+                <div id="aus-transactions">
+                  <InvestmentsAusInsiderTransactions />
                 </div>
               </div>
             </div>
