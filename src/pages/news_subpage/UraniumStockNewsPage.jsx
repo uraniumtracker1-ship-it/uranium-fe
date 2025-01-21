@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import Footer from "../../components/Footer";
 import NewsChainReaction from "../../components/NewsChainReaction";
 import noimg from "../../assets/no-image.png";
+import Loader from "../../components/Loader";
+import { STOCK_NEWS } from "../../api/uraniumAPI";
 
 const UraniumStockNewsPage = () => {
   const [newsData, setNewsData] = useState([]);
@@ -64,9 +66,7 @@ const UraniumStockNewsPage = () => {
   useEffect(() => {
     const fetchNewsData = async () => {
       try {
-        const response = await fetch(
-          "https://web-production-d96b.up.railway.app/api/stocknews/"
-        );
+        const response = await fetch(STOCK_NEWS);
         if (!response.ok) {
           throw new Error("Failed to fetch news data");
         }
@@ -100,8 +100,8 @@ const UraniumStockNewsPage = () => {
 
   if (loading) {
     return (
-      <div className="py-16 md:py-28 w-full h-full mb-10 featured-news overflow-x-hidden text-center text-black1/90">
-        <h2 className="text-lg font-semibold">Loading...</h2>
+      <div>
+        <Loader />
       </div>
     );
   }
