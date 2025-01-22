@@ -334,7 +334,12 @@ const Forum = () => {
     <div className="relative h-screen flex flex-col">
       <Navbar />
       <div className="flex flex-1 overflow-hidden px-2 lg:px-4 mt-[80px] flex-col lg:flex-row">
-        <CommunityChatInterfaceLeftSide stockDetailsData={stockDetailsData} />
+        {/* <CommunityChatInterfaceLeftSide stockDetailsData={stockDetailsData} /> */}
+        <CommunityChatInterfaceLeftSide
+          stockDetailsData={stockDetailsData}
+          setSearchQuery={setSearchQuery}
+          filterPosts={filterPosts}
+        />
 
         <CommunityChatInterfaceRightSide
           searchQuery={searchQuery}
