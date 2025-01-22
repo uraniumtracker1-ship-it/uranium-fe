@@ -214,15 +214,22 @@ const PostUtils = ({
   //   const { renderedContent } = detectAndRenderContent(limitedContent);
   //   return <div>{renderedContent}</div>;
   // };
-  const formatPostContent = (content, postId) => {
-    const words = content.split(" ");
+  const formatPostContent = (content = "", postId) => {
+    // Ensure content is a string to avoid errors
+    const sanitizedContent = typeof content === "string" ? content : "";
+
+    const words = sanitizedContent.split(" ");
     const isLong = words.length > 100;
-    const isExpanded = expandedPosts[postId];
+    const isExpanded = expandedPosts?.[postId] || false;
 
     const limitedContent =
-      isLong && !isExpanded ? words.slice(0, 100).join(" ") : content;
+      isLong && !isExpanded ? words.slice(0, 100).join(" ") : sanitizedContent;
 
-    const { renderedContent } = detectAndRenderContent(limitedContent);
+    // Ensure detectAndRenderContent is callable and returns an expected object
+    const { renderedContent = limitedContent } =
+      typeof detectAndRenderContent === "function"
+        ? detectAndRenderContent(limitedContent)
+        : {};
 
     return (
       <div>
@@ -233,7 +240,7 @@ const PostUtils = ({
               e.preventDefault();
               setExpandedPosts((prev) => ({
                 ...prev,
-                [postId]: !prev[postId],
+                [postId]: !prev?.[postId],
               }));
             }}
             className="text-green hover:text-green2 text-sm font-medium"
