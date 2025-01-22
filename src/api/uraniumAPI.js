@@ -56,6 +56,8 @@ export const PERFORMANCE_TABLE = `${BASEURL}/api/performance-table/`;
 
 export const FORUM_POSTS = `${BASEURL}/api/forum/posts/`;
 
+export const FORUM_CATEGORIES = `${BASEURL}/api/categories/`;
+
 // FORUM ENDPOINTS
 // api/forum/posts/
 // api/forum/posts/create/
