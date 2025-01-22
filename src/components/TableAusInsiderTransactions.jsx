@@ -56,7 +56,6 @@ const AusInsiderTransactions = ({
                 "Trade Type",
                 "Amount",
                 "Transaction Date",
-                "Direction",
               ].map((heading) => (
                 <th
                   key={heading}
@@ -117,15 +116,6 @@ const AusInsiderTransactions = ({
                   {formatLargeNumber(data.value || "0.00")}
                 </td>
                 <td className="px-4 py-[10px]">{data.date || "N/A"}</td>
-                <td className="px-4 py-[10px]">
-                  {data.direction === "Up" ? (
-                    <span className="text-green">▲</span>
-                  ) : data.direction === "Down" ? (
-                    <span className="text-red-500">▼</span>
-                  ) : (
-                    "N/A"
-                  )}
-                </td>
               </tr>
             ))}
           </tbody>
