@@ -72,7 +72,7 @@ const PostList = ({
                     className="py-1 text-purple-900 cursor-pointer hover:underline"
                     onClick={() => handleUsernameClick(post.author_name)}
                   >
-                    @{post.author_name || "Anonymous"}
+                    @{post.author_name || "UraniumTracker"}
                   </span>{" "}
                   {post.post_title}
                 </h3>
