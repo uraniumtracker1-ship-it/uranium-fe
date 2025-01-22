@@ -16,6 +16,8 @@ const PostUtils = ({
   commentInputs,
   setCommentInputs,
   setPosts,
+  expandedPosts, // Add these
+  setExpandedPosts, // Add these
 }) => {
   const axiosPrivate = useAxiosPrivate();
   const context = useSidebarLatestNews() || {};
@@ -204,13 +206,43 @@ const PostUtils = ({
     };
   };
 
-  const formatPostContent = (content, limit = 100) => {
+  // const formatPostContent = (content, limit = 100) => {
+  //   const words = content.split(" ");
+  //   const limitedContent =
+  //     words.length > limit ? words.slice(0, limit).join(" ") + "..." : content;
+
+  //   const { renderedContent } = detectAndRenderContent(limitedContent);
+  //   return <div>{renderedContent}</div>;
+  // };
+  const formatPostContent = (content, postId) => {
     const words = content.split(" ");
+    const isLong = words.length > 100;
+    const isExpanded = expandedPosts[postId];
+
     const limitedContent =
-      words.length > limit ? words.slice(0, limit).join(" ") + "..." : content;
+      isLong && !isExpanded ? words.slice(0, 100).join(" ") : content;
 
     const { renderedContent } = detectAndRenderContent(limitedContent);
-    return <div>{renderedContent}</div>;
+
+    return (
+      <div>
+        {renderedContent}
+        {isLong && (
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              setExpandedPosts((prev) => ({
+                ...prev,
+                [postId]: !prev[postId],
+              }));
+            }}
+            className="text-green hover:text-green2 text-sm font-medium"
+          >
+            {isExpanded ? "Read Less" : "Read More"}
+          </button>
+        )}
+      </div>
+    );
   };
 
   const formatTimeAgo = (createdAt) => {
@@ -374,6 +406,7 @@ const PostUtils = ({
     detectAndRenderContent,
     fetchPostsByUsername,
     formatImageUrl,
+    formatPostContent,
     extractHashtags: (text) => {
       const hashtagRegex = /(#\w+)/g;
       const hashtags = text.match(hashtagRegex) || [];
