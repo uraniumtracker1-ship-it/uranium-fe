@@ -6,20 +6,32 @@ import {
   FaGlobe,
 } from "react-icons/fa";
 import { HiOutlineBuildingOffice2 } from "react-icons/hi2";
+import { CiShoppingTag } from "react-icons/ci";
+import { HiOutlineHashtag } from "react-icons/hi";
 
 const UraniumCategoriesSidebar = ({ onCategoryClick, setNewPost, newPost }) => {
   const [selectedCategory, setSelectedCategory] = useState(null);
 
   const categories = [
     {
-      name: "Uranium Shit Posts",
-      hashtag: "#uraniumshitposts",
-      icon: <FaRegNewspaper />,
+      name: "Stock News",
+      hashtag: "#stocknews",
+      icon: <HiOutlineHashtag />,
     },
     {
-      name: "Uranium Companies",
-      hashtag: "#uraniumcompanies",
-      icon: <HiOutlineBuildingOffice2 />,
+      name: "Uranium News",
+      hashtag: "#uraniumnews",
+      icon: <HiOutlineHashtag />,
+    },
+    {
+      name: "Press Release",
+      hashtag: "#pressrelease",
+      icon: <HiOutlineHashtag />,
+    },
+    {
+      name: "Uranium Spot Price",
+      hashtag: "#uraniumspotprice",
+      icon: <HiOutlineHashtag />,
     },
   ];
 
