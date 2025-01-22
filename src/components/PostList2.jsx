@@ -16,6 +16,7 @@ const PostList = ({
   const [expandedPostComments, setExpandedPostComments] = useState({});
   const [postComments, setPostComments] = useState({});
   const [commentInputs, setCommentInputs] = useState({});
+  const [expandedPosts, setExpandedPosts] = useState({});
 
   const {
     formatPostContent,
@@ -35,6 +36,8 @@ const PostList = ({
     commentInputs,
     setCommentInputs,
     setPosts,
+    expandedPosts,
+    setExpandedPosts,
   });
 
   const handleUsernameClick = (username) => {
@@ -84,8 +87,11 @@ const PostList = ({
                 )}
               </div>
 
-              <p className="text-base text-gray-700 mb-3">
+              {/* <p className="text-base text-gray-700 mb-3">
                 {formatPostContent(post.post_content)}
+              </p> */}
+              <p className="text-base text-gray-700 mb-3">
+                {formatPostContent(post.post_content, post.id)}
               </p>
 
               {formattedImageUrl && (
