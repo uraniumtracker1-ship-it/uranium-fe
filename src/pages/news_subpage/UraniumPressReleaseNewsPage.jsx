@@ -199,8 +199,7 @@ const UraniumPressReleaseNewsPage = () => {
                         {item.inner_content_paragraphs?.[0]?.substring(
                           0,
                           160
-                        ) || "No content available"}
-                        ...
+                        ) || ""}
                       </p>
                     </div>
                     <p className="text-xs mt-2 md:mb-[11px] md:text-[12px] font-medium text-date">
