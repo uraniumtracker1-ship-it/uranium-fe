@@ -98,8 +98,7 @@ const NewsMoreNews = () => {
                             0,
                             100
                           )) ||
-                          "No content available."}
-                        ...
+                          ""}
                       </p>
                     </div>
                     <p className="text-xs mt-2 md:mb-[11px] md:text-[12px] font-medium text-date">
