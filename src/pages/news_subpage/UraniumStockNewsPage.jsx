@@ -199,7 +199,7 @@ const UraniumStockNewsPage = () => {
                       <p className="text-sm text-lightgray mt-2">
                         {Array.isArray(item.content) && item.content[0]
                           ? item.content[0].substring(0, 200) + "..."
-                          : "Content not available"}
+                          : ""}
                       </p>
                     </div>
                     <p className="text-xs mt-2 md:mb-[11px] md:text-[12px] font-medium text-date">
