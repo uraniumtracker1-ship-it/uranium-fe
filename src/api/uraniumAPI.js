@@ -102,7 +102,7 @@ export const URANIUM_STOCKS_LATEST = `${BASEURL}/api/uranium-stocks/latest/`;
 
 export const URANIUM_STOCKS_NEWS = `${BASEURL}/api/uranium-stocks-news/`;
 
-export const URANIUM_PRESS_RELEASE_NEWS = `${BASEURL}/api/uranium-stocks-press-releases/`;
+export const URANIUM_PRESS_RELEASE_NEWS = `${BASEURL}/uranium-stocks-press-releases/`;
 
 //AUTH API'S
 
