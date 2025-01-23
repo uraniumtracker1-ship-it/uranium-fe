@@ -130,7 +130,7 @@ const TableInsiderTransactions2 = ({
                   {formatLargeNumber(data.price || "0.00")}
                 </td>
                 <td className={`px-4 py-[10px] ${getColorClass(data.qty)}`}>
-                  {formatLargeNumber(data.qty || "0")}
+                  {formatLargeNumber(data.qty || "0.00")}
                 </td>
                 <td className={`px-5 py-[10px] ${getColorClass(data.value)}`}>
                   {formatLargeNumber(data.value || "0.00")}
