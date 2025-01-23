@@ -52,9 +52,9 @@ const HomeLatestUraniumNews = () => {
           <div className="col-span-4">
             {newsData[0] && (
               <div className="overflow-hidden hover:underline">
-                <a 
-                  href={newsData[0].news_link} 
-                  target="_blank" 
+                <a
+                  href={newsData[0].news_link}
+                  target="_blank"
                   rel="noopener noreferrer"
                 >
                   <img
@@ -97,13 +97,13 @@ const HomeLatestUraniumNews = () => {
                   />
                   <div className="pl-5">
                     <div className="">
-                      <h3 className="text-[15px] leading-tight mb-1 frank font-medium">
+                      <h3 className="text-[15px] leading-tight mb-1  font-medium">
                         {newsItem.title.length > 90
                           ? `${newsItem.title.slice(0, 90)}...`
                           : newsItem.title}
                       </h3>
                     </div>
-                    <div className="text-[12px] text-date frank">
+                    <div className="text-[12px] text-date">
                       {formatDate(newsItem.publish_date)}
                     </div>
                   </div>
