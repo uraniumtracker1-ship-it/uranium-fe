@@ -1,6 +1,7 @@
 import React from "react";
 import { useState, useEffect } from "react";
-import TableInsiderTransactions2 from "./TableInsiderTransactions2";
+// import TableInsiderTransactions2 from "./TableInsiderTransactions2";
+import TableHomeInsiderTransactions from "./TableHomeInsiderTransactions";
 import { INSIDER_TRANSACTIONS } from "../api/uraniumAPI";
 
 const HomeLTableInsiderTransaction = () => {
@@ -39,7 +40,7 @@ const HomeLTableInsiderTransaction = () => {
     <div>
       <div className="flex justify-between border-b border-black1/20 pb-2 mb-4">
         <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
-          Recent Uranium Company Insider Transactions
+          Recent Canadian Company Insider Transactions
         </h2>
 
         <a
@@ -57,7 +58,11 @@ const HomeLTableInsiderTransaction = () => {
         <div className="text-red-500">{error}</div>
       ) : isDataAvailable ? (
         <>
-          <TableInsiderTransactions2
+          {/* <TableInsiderTransactions2
+            homeData={insiderTransactionsData}
+            rows={10}
+          /> */}
+          <TableHomeInsiderTransactions
             homeData={insiderTransactionsData}
             rows={10}
           />
