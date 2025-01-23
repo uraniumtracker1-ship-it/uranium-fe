@@ -102,13 +102,9 @@ const UraniumCategoriesSidebar = ({ onCategoryClick, setNewPost, newPost }) => {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const response = await fetch(FORUM_CATEGORIES, {
-          headers: {
-            Authorization: `Bearer ${auth.accessToken}`,
-          },
-        });
+        const response = await fetch(FORUM_CATEGORIES);
 
-        if (!response.ok) throw new Error("Failed to fetch categories");
+        if (!response.ok) throw new Error("Failed to fetch");
 
         const data = await response.json();
         setCategories(
