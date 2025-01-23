@@ -83,7 +83,7 @@ const Profile = () => {
                 <MdEmail /> {profile?.email || "user@example.com"}
               </p>
               <p className="text-lightgray mt-2">
-                {profile?.username || "@username"}
+                @{profile?.username || "@username"}
               </p>
               {/* Logout Button */}
               <Link
