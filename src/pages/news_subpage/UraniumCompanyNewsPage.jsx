@@ -145,8 +145,7 @@ const UraniumCompanyNewsPage = () => {
                           {Array.isArray(item.inner_content_paragraphs) &&
                           item.inner_content_paragraphs[0]
                             ? item.inner_content_paragraphs[0].substring(0, 200)
-                            : "Content not available"}
-                          ...
+                            : ""}
                         </p>
                       </div>
                       <p className="text-xs mt-2 md:mb-[11px] md:text-[12px] font-medium text-date">
