@@ -4,6 +4,7 @@ import DashboardStocksScreenerTable from "../components/DashboardStocksScreenerT
 import WishlistTable from "../components/WishlistTable";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import DashboardWatchListNews from "../components/DashboardWatchListNews";
+import DashboardWatchListPressReleaseNews from "../components/DashboardWatchListPressReleaseNews";
 import { FOLLOWED_STOCKS } from "../api/uraniumAPI";
 
 const UserDashboard = () => {
@@ -80,7 +81,7 @@ const UserDashboard = () => {
 
       <div className="px-3 md:px-20 pt-10 pb-20 bg-green/10 space-y-12">
         <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-xl md:text-2xl font-bold mb-4">Watch List</h2>
+          <h2 className="text-lg md:text-xl font-bold mb-4">Watch List</h2>
 
           <WishlistTable
             followedStocks={followedStocks}
@@ -91,15 +92,21 @@ const UserDashboard = () => {
         </div>
         {/* New section for Followed Stocks News */}
         <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-xl md:text-2xl font-bold mb-4">
-            Watch List News
-          </h2>
+          <h2 className="text-lg md:text-xl font-bold mb-4">Watch List News</h2>
 
           <DashboardWatchListNews followedStocks={followedStocks} />
         </div>
+        {/* Watchlist press release news */}
+        <div className="bg-white rounded-lg shadow p-6">
+          <h2 className="text-lg md:text-xl font-bold mb-4">
+            Watch List Press Release News
+          </h2>
+
+          <DashboardWatchListPressReleaseNews followedStocks={followedStocks} />
+        </div>
         <div>
           <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-xl md:text-2xl font-bold mb-4">
+            <h2 className="text-lg md:text-xl font-bold mb-4">
               Stocks Screener
             </h2>
             <DashboardStocksScreenerTable
