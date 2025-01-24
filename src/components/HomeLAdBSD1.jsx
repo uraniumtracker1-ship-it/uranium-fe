@@ -5,7 +5,7 @@ const HomeLAdBSD1 = () => {
     <div className="bg-gradient-to-br from-[#0D3E6F] to-[#0D3E6F] border border-[#0D3E6F]/20 rounded-lg p-3 pb-4 max-w-md mx-auto text-center">
       <div className="flex flex-col md:flex-row gap-4 md:gap-x-5">
         {/* Logo Section */}
-        <div className="text-center md:text-left">
+        <div className="text-center md:text-left mt-3">
           <div className="text-5xl md:text-7xl font-extrabold text-[#ffffff] frank">
             BSD
           </div>
@@ -39,3 +39,5 @@ const HomeLAdBSD1 = () => {
 };
 
 export default HomeLAdBSD1;
+
+
