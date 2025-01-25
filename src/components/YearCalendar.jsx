@@ -79,7 +79,7 @@ const YearCalendar = ({ calendarData, selectedYear, setSelectedYear }) => {
         >
           <ChevronLeft size={24} />
         </button>
-        <h2 className="text-3xl font-bold text-center text-black1/90 frank">
+        <h2 className=" text-2xl md:text-3xl font-bold text-center text-black1/90 frank">
           {selectedYear} Yearly Calendar
         </h2>
         <button
@@ -90,7 +90,7 @@ const YearCalendar = ({ calendarData, selectedYear, setSelectedYear }) => {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2">
         {Array.from({ length: 12 }).map((_, month) => (
           <div
             key={month}
@@ -146,8 +146,8 @@ const YearCalendar = ({ calendarData, selectedYear, setSelectedYear }) => {
                         </div>
 
                         {/* Tooltip for larger screens */}
-                        <div className="absolute z-50 left-full ml-1 top-1/2 transform -translate-y-1/2 whitespace-nowrap hidden lg:block">
-                          <div className="bg-yellow-300 text-black text-sm rounded-md px-3 py-2 shadow-lg">
+                        <div className="absolute z-50 left-full ml-1 top-1/2 transform -translate-y-1/2 whitespace-wrap hidden lg:block">
+                          <div className="bg-yellow-300 text-black1 text-sm rounded-md px-3 py-2 shadow-lg">
                             {events.map((event, index) => (
                               <div
                                 key={index}
@@ -220,7 +220,8 @@ const YearCalendar = ({ calendarData, selectedYear, setSelectedYear }) => {
                 <div className="mt-4">
                   <a
                     href={event.link}
-                    className="inline-flex items-center py-1 text-green hover:text-green2 text-[11px] md:text-[14px]"
+                    target="_blank"
+                    className="inline-flex items-center py-1 text-green hover:text-green2 text-[13px] md:text-[14px]"
                   >
                     View More
                     <i className="ri-arrow-right-s-line ml-1 text-lg"></i>
