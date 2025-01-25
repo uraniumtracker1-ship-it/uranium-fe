@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { gsap } from "gsap";
 import e1 from "../assets/e1.jpg";
 import e2 from "../assets/e2.jpg";
@@ -76,6 +76,21 @@ const cardData = [
 ];
 
 const EssentialsCards = () => {
+  const [isSmallScreen, setIsSmallScreen] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsSmallScreen(window.innerWidth <= 768); // Adjust screen size breakpoint if needed
+    };
+
+    handleResize(); // Check screen size on initial load
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
   useEffect(() => {
     gsap.from(".card", {
       opacity: 0,
@@ -86,10 +101,13 @@ const EssentialsCards = () => {
     });
   }, []);
 
+  const truncateText = (text, length) =>
+    text.length > length ? `${text.slice(0, length)}...` : text;
+
   return (
     <div className="px-2 pb-20 mt-16 lg:mt-16 lg:w-[90%] mx-auto w-[90%] lg:px-[1rem]">
       <div className="mt-[3rem] lg:mt-28">
-        <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2  lg:grid-cols-2 xl:grid-cols-3 gap-11">
+        <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-11">
           {cardData.map((card, index) => (
             <a
               key={index}
@@ -106,7 +124,7 @@ const EssentialsCards = () => {
                     {card.title}
                   </h2>
                   <p className="text-sm text-left text-lightgray group-hover:text-lightgray transition-colors duration-500">
-                    {card.description}
+                    {truncateText(card.description, isSmallScreen ? 50 : 200)}
                   </p>
                 </div>
               </div>
