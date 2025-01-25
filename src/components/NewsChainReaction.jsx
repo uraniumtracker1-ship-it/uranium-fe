@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import Loader from "./Loader"; // Import your loader component
 import { Link } from "react-router-dom";
 import noimg from "../assets/no-image.png";
+import { NEW_ARTICLES } from "../api/uraniumAPI";
 
 // Function to format the date from API
 const formatDate = (dateString) => {
@@ -22,9 +23,7 @@ const NewsChainReaction = () => {
   useEffect(() => {
     const fetchNewsData = async () => {
       try {
-        const response = await fetch(
-          "https://web-production-d96b.up.railway.app/api/news-articles/?limit=12"
-        ); // Replace with actual API URL
+        const response = await fetch(NEW_ARTICLES); // Replace with actual API URL
         if (!response.ok) {
           throw new Error("Failed to fetch news data");
         }
@@ -73,19 +72,26 @@ const NewsChainReaction = () => {
             className="trending-block mb-10 w-full sm:w-[48%] lg:w-[22%] group"
           >
             <div className="w-full h-[150px] overflow-hidden rounded-md">
-              <Link to={`/news/${newsItem.site_name}/${newsItem.id}`}>
+              <a
+                href={newsItem.news_link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <img
                   className="w-full h-full object-cover group-hover:opacity-80 transition-all duration-300 rounded-md"
-                  src={
-                    newsItem.image_url || noimg
-                  }
+                  src={newsItem.image_url || noimg}
                   alt={newsItem.title}
                 />
-              </Link>
+              </a>
             </div>
 
             <div className="py-2">
-              <Link to={`/news/${newsItem.site_name}/${newsItem.id}`}>
+              <a
+                href={newsItem.news_link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group"
+              >
                 <h1
                   style={{ lineHeight: "1.4" }}
                   className="text-[15px] md:text-lg capitalize text-black1/90 font-[600] lato tracking-[0.4px] group-hover:underline"
@@ -99,7 +105,7 @@ const NewsChainReaction = () => {
                   <span>{formatDate(newsItem.publish_date)}</span>
                   &nbsp; | &nbsp; <span>{newsItem.publisher}</span>
                 </span>
-              </Link>
+              </a>
             </div>
           </div>
         ))}
