@@ -188,12 +188,18 @@ const InvestmentsStocksTable = ({
                 </td>
 
                 <td className="px-4 py-[10px] whitespace-nowrap truncate">
-                  {stock.company_name}
+                  {stock.company_name || "N/A"}
                 </td>
-                <td className="px-4 py-[10px] font-semibold">{stock.ticker}</td>
-                <td className="px-4 py-[10px]">{stock.stock_exchange}</td>
-                <td className="px-4 py-[10px]">{stock.domiciled}</td>
-                <td className="px-4 py-[10px]">{stock.mine_location}</td>
+                <td className="px-4 py-[10px] font-semibold">
+                  {stock.ticker || "N/A"}
+                </td>
+                <td className="px-4 py-[10px]">
+                  {stock.stock_exchange || "N/A"}
+                </td>
+                <td className="px-4 py-[10px]">{stock.domiciled || "N/A"}</td>
+                <td className="px-4 py-[10px]">
+                  {stock.mine_location || "N/A"}
+                </td>
                 <td className="px-4 py-[10px]">
                   {formatMarketCap(stock.marketcap)}
                 </td>
