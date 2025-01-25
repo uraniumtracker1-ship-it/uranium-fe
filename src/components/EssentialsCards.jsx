@@ -26,7 +26,7 @@ const cardData = [
       "https://g.foolcdn.com/editorial/images/459568/ranger-uranium-mine-in-australia.jpg",
     title: "Global Distribution of uranium Resources",
     description:
-      "The global distribution of Uranium resources is highly uneven, with significant deposits concentrated in a...",
+      "The global distribution of Uranium resources is highly uneven, with significant ...",
   },
   {
     href: "/essentials/e4",
@@ -89,7 +89,7 @@ const EssentialsCards = () => {
   return (
     <div className="px-2 pb-20 mt-16 lg:mt-16 lg:w-[90%] mx-auto w-[90%] lg:px-[1rem]">
       <div className="mt-[3rem] lg:mt-28">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-11">
+        <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2  lg:grid-cols-2 xl:grid-cols-3 gap-11">
           {cardData.map((card, index) => (
             <a
               key={index}
