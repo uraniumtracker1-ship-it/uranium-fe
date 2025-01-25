@@ -13,13 +13,13 @@ const E1EarlyUrUses = () => {
             />
             {/* <!-- Absolute Positioned Text Div --> */}
             <div className="absolute top-4 left-4 text-white font-bold text-[18px] frank">
-              <p className="text-4xl md:text-6xl font-extrabold tracking-wide frank shadow-lg text-black1 mb-2">
+              <p className="text-5xl md:text-6xl font-extrabold tracking-wide frank  text-black1 mb-2">
                 EARLY
               </p>
-              <p className="text-4xl md:text-6xl font-extrabold tracking-wide frank shadow-lg mb-2 text-green2">
+              <p className="text-5xl md:text-6xl font-extrabold tracking-wide frank  mb-2 text-green2">
                 URANIUM
               </p>
-              <p className="text-4xl md:text-6xl font-extrabold tracking-wide frank shadow-lg text-black1 mb-2">
+              <p className="text-5xl md:text-6xl font-extrabold tracking-wide frank  text-black1 mb-2">
                 USES
               </p>
             </div>
