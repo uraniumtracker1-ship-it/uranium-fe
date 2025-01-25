@@ -121,11 +121,11 @@ const TableCanadaInsiderTransactions = ({
                 <td className="px-4 py-[10px]">{data.insider_name || "N/A"}</td>
                 <td className="px-5 py-[10px]">{data.title || "N/A"}</td>
                 <td className="px-5 py-[10px]">{data.trade_type || "N/A"}</td>
-                <td className="px-4 py-[10px] text-black">
+                <td className="px-4 py-[10px]">
                   {formatLargeNumber(data.price || "0.00")}
                 </td>
                 <td className={`px-4 py-[10px] ${getColorClass(data.qty)}`}>
-                  {formatLargeNumber(data.qty || "0")}
+                  {formatLargeNumber(data.qty || "0.00")}
                 </td>
                 <td className={`px-5 py-[10px] ${getColorClass(data.value)}`}>
                   {formatLargeNumber(data.value || "0.00")}
