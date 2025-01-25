@@ -69,30 +69,27 @@ const NewsMoreNews = () => {
 
   return (
     <div>
-      {/* Main content wrapper */}
       <div className="pt-20 px-2 md:px-14">
-        {/* News Content */}
         <div className="py-6 h-full mb-10 featured-news overflow-x-hidden">
           <h2 className="flex frank items-center text-[1rem] md:text-[1.3rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
             More News
           </h2>
 
           <div className="text-black1/90 w-full">
-            <div className="mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-14">
+            <div className="mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-6">
               {newsData.slice(6).map((item) => (
                 <Link
                   to={item.news_link || "#"}
                   target="_blank"
                   key={item.id}
-                  className="flex group flex-col sm:flex-row py-4 border-b border-date/10 news-card"
+                  className="flex group items-stretch py-4 border-b border-date/10 news-card"
                 >
-                  {/* Content Container */}
-                  <div className="flex-1 mt-4 sm:-mt-1 sm:mr-2 flex flex-col justify-between">
+                  <div className="flex-1 pr-4 flex flex-col justify-between">
                     <div>
-                      <h2 className="text-lg md:text-[1.25rem] font-semibold text-black1/90 mt-2 tracking-[0.5px] group-hover:underline transition-all duration-200">
+                      <h2 className="text-base md:text-[1.15rem] font-semibold text-black1/90 tracking-[0.5px] group-hover:underline transition-all duration-200">
                         {item.title || "Untitled"}
                       </h2>
-                      <p className="text-sm text-lightgray mt-2 line-clamp-3">
+                      <p className="text-xs md:text-sm text-lightgray mt-2 line-clamp-3">
                         {(item.inner_content_paragraphs &&
                           item.inner_content_paragraphs[0]?.substring(
                             0,
@@ -101,20 +98,18 @@ const NewsMoreNews = () => {
                           ""}
                       </p>
                     </div>
-                    <p className="text-xs mt-2 md:mb-[11px] md:text-[12px] font-medium text-date">
+                    <p className="text-[10px] md:text-[12px] mt-2 font-medium text-date">
                       <span>{formatDate(item.publish_date)}</span>
                       &nbsp; | &nbsp;
                       <span>{item.publisher || "Unknown"}</span>
                     </p>
                   </div>
 
-                  {/* Image */}
-                  <div className="flex-shrink-0">
+                  <div className="flex-shrink-0 w-[30%] sm:w-[25%] md:w-[25%]">
                     <img
                       src={item.image_url || alternatearticleimg}
-                      alt={item.title || "News Image"}
-                      className="w-[9rem] h-[6rem] md:h-[130px] object-cover group-hover:opacity-80 transition-all duration-200 border border-date/10 rounded-md"
-                      style={{ minWidth: "10rem" }}
+                      alt={"News Image"}
+                      className="w-full h-[95px] md:h-full object-cover group-hover:opacity-80 transition-all duration-200 border border-date/10 rounded-md"
                     />
                   </div>
                 </Link>
