@@ -240,10 +240,10 @@ const TableETF = () => {
                   <td className="px-4 py-[10px] whitespace-nowrap truncate">
                     {row.Type === "Junior/Exploration Companies"
                       ? "Jr Explo"
-                      : row.Type}
+                      : row.Type || "N/A"}
                   </td>
                   <td className="px-4 py-[10px] whitespace-nowrap truncate">
-                    {row.Name}
+                    {row.Name || "N/A"}
                   </td>
                   <td
                     className="px-4 py-[15px] scale-90"
@@ -253,10 +253,12 @@ const TableETF = () => {
                   >
                     {/* {row.Country} */}
                   </td>
-                  <td className="px-4 py-[10px]">{row.Ticker}</td>
-                  <td className="px-4 py-[10px]">{row["Stock exchange"]}</td>
+                  <td className="px-4 py-[10px]">{row.Ticker || "N/A"}</td>
                   <td className="px-4 py-[10px]">
-                    {row["Main Mine Location"]}
+                    {row["Stock exchange"] || "N/A"}
+                  </td>
+                  <td className="px-4 py-[10px]">
+                    {row["Main Mine Location"] || "N/A"}
                   </td>
 
                   <td className="px-4 py-[10px]">
