@@ -119,7 +119,7 @@ const StockFilters = ({
   ];
 
   return (
-    <div className="overflow-x-auto pb-2">
+    <div className="overflow-x-auto pb-2 scroll-hidden">
       {/* Flex container with nowrap to ensure everything stays in one line */}
       <div className="flex gap-x-4 flex-nowrap mt-3">
         {/* Filter by Stock Type */}
