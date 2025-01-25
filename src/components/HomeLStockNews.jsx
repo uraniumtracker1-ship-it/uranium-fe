@@ -59,12 +59,12 @@ const NewsStockNews = () => {
     <div>
       {/* Heading */}
       <div className="flex justify-between border-b border-black/20 pb-2 mb-6 lg:mb-6">
-        <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
+        <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
           Uranium Stock News
         </h2>
         <a
           href="/news/uranium-stock-news"
-          className="text-green hover:text-green2 text-sm font-bold frank"
+          className="text-green hover:text-green2 text-sm font-bold"
         >
           view all &nbsp; &gt;
         </a>
@@ -91,10 +91,10 @@ const NewsStockNews = () => {
                     {newsData[0]?.ticker || ""}
                   </p>
 
-                  <h3 className="text-[18px] font-medium leading-tight mb-2 frank group-hover:underline">
+                  <h3 className="text-[18px] font-medium leading-tight mb-2  group-hover:underline">
                     {newsData[0]?.title || "No Title"}
                   </h3>
-                  <div className="text-[14px] text-black1/60 space-x-2 frank">
+                  <div className="text-[14px] text-black1/60 space-x-2">
                     <span>{formatDate(newsData[0]?.publish_date) || ""}</span>
                     <span>|</span>
                     <span>{newsData[0]?.publisher || ""}</span>
@@ -121,7 +121,7 @@ const NewsStockNews = () => {
                   <p className="w-fit bg-green text-[11px] rounded-sm text-white px-2 py-1 mb-2">
                     {newsItem?.ticker || ""}
                   </p>
-                  <h3 className="text-[15px] leading-tight mb-1 frank font-medium group-hover:underline">
+                  <h3 className="text-[15px] leading-tight mb-1 font-medium group-hover:underline">
                     {newsItem?.title.length > 90
                       ? `${newsItem.title.slice(0, 90)}...`
                       : newsItem?.title || "No Title"}

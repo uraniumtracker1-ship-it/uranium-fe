@@ -81,12 +81,12 @@ const FeaturedVideos = () => {
     <div className="overflow-x-hidden">
       <div className=" py-4 lg:py-10 trending-section">
         <div className="flex justify-between border-b border-black/20 pb-2 mb-6 lg:mb-6">
-          <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
+          <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
             Featured Videos
           </h2>
           <a
             href="/videos"
-            className="text-green hover:text-green2 text-sm font-bold frank"
+            className="text-green hover:text-green2 text-sm font-bold "
           >
             view all &nbsp; &gt;
           </a>
@@ -110,10 +110,10 @@ const FeaturedVideos = () => {
                 </button>
               </div>
               <div className="mt-4">
-                <h3 className="text-[18px] font-medium leading-tight frank hover:underline">
+                <h3 className="text-[18px] font-medium leading-tight hover:underline">
                   {mainVideo.title}
                 </h3>
-                <div className="text-[14px] text-black1/60 space-x-2 frank mt-2">
+                <div className="text-[14px] text-black1/60 space-x-2  mt-2">
                   <span>{mainVideo.channel_name}</span>
                 </div>
               </div>
@@ -143,12 +143,12 @@ const FeaturedVideos = () => {
                   </button>
                 </div>
                 <div className="flex-grow">
-                  <h3 className="text-[15px] leading-tight mb-1 frank font-medium group-hover:text-lime1 transition-colors duration-300">
+                  <h3 className="text-[15px] leading-tight mb-1  font-medium group-hover:text-lime1 transition-colors duration-300">
                     {video.title.length > 90
                       ? `${video.title.slice(0, 90)}...`
                       : video.title}
                   </h3>
-                  <div className="text-[12px] text-black1/60 frank">
+                  <div className="text-[12px] text-black1/60 ">
                     {video.channel_name}
                   </div>
                 </div>

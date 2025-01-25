@@ -86,7 +86,7 @@ const HomeLPressRelease = () => {
   return (
     <div>
       <div className="flex justify-between border-b border-black/20 pb-2 mb-6 lg:mb-6">
-        <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
+        <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
           Uranium Company Press Release
         </h2>
         <Link

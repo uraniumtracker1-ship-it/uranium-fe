@@ -34,7 +34,7 @@ const HomeLUraniumSubstacks = () => {
 
   return (
     <div className="">
-      <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-gray-800 capitalize border-b border-gray-300 pb-2 mb-4">
+      <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-gray-800 capitalize border-b border-gray-300 pb-2 mb-4 frank">
         Uranium Substacks
       </h2>
       {loading ? (
