@@ -33,7 +33,7 @@ const NewsVideoTabs = React.forwardRef(
           <NavigationMenuPrimitives.List
             className={cx(
               "flex items-center justify-start whitespace-nowrap",
-              "overflow-x-auto scrollbar-hide",
+              "overflow-x-auto scroll-hidden",
               "mb-4",
               className
             )}
@@ -48,9 +48,9 @@ const NewsVideoTabs = React.forwardRef(
                   }}
                   className={cx(
                     "group relative flex shrink-0 select-none items-center justify-center",
-                    "px-4 py-3 cursor-pointer",
+                    "px-4 py-3  cursor-pointer",
                     // Adjusted font size and underline shadow
-                    "frank text-xs md:text-sm font-semibold",
+                    "frank text-sm md:text-sm font-semibold",
                     activeTab === tab.id
                       ? "text-green border-b-2 border-green"
                       : "text-lightgray",
