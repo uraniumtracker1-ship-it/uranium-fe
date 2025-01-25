@@ -32,7 +32,7 @@ const NewsStockNews = () => {
       }
     };
 
-    fetchNewsData(); 
+    fetchNewsData();
   }, []);
 
   if (error) {
@@ -76,29 +76,31 @@ const NewsStockNews = () => {
         <div className="col-span-4">
           {newsData[0] && (
             <div className="overflow-hidden group">
-                <a  href={newsData[0].news_link} 
-                  target="_blank" 
-                  rel="noopener noreferrer">
+              <a
+                href={newsData[0]?.news_link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <img
-                  src={newsData[0].image_url || alternatearticleimg}
-                  alt={newsData[0].title}
+                  src={newsData[0]?.image_url || alternatearticleimg}
+                  alt={newsData[0]?.title || "Uranium Stock News Image"}
                   className="w-full h-[300px] object-cover rounded-md"
                 />
                 <div className="pt-4">
                   <p className="w-fit bg-green text-[11px] rounded-sm text-white px-2 py-1 mb-2">
-                    {newsData[0].ticker}
+                    {newsData[0]?.ticker || ""}
                   </p>
 
                   <h3 className="text-[18px] font-medium leading-tight mb-2 frank group-hover:underline">
-                    {newsData[0].title}
+                    {newsData[0]?.title || "No Title"}
                   </h3>
                   <div className="text-[14px] text-black1/60 space-x-2 frank">
-                    <span>{formatDate(newsData[0].publish_date)}</span>
+                    <span>{formatDate(newsData[0]?.publish_date) || ""}</span>
                     <span>|</span>
-                    <span>{newsData[0].publisher}</span>
+                    <span>{newsData[0]?.publisher || ""}</span>
                   </div>
                 </div>
-                </a>
+              </a>
             </div>
           )}
         </div>
@@ -107,27 +109,29 @@ const NewsStockNews = () => {
         <div className="col-span-4 space-y-3">
           {newsData.slice(1, 5).map((newsItem) => (
             <div
-              key={newsItem.id}
+              key={newsItem?.id}
               className="flex items-center overflow-hidden group "
             >
-             <a href={newsItem.news_link} 
-                  target="_blank" 
-                  rel="noopener noreferrer">
+              <a
+                href={newsItem?.news_link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <div>
                   <p className="w-fit bg-green text-[11px] rounded-sm text-white px-2 py-1 mb-2">
-                    {newsItem.ticker}
+                    {newsItem?.ticker || ""}
                   </p>
                   <h3 className="text-[15px] leading-tight mb-1 frank font-medium group-hover:underline">
-                    {newsItem.title.length > 90
+                    {newsItem?.title.length > 90
                       ? `${newsItem.title.slice(0, 90)}...`
-                      : newsItem.title}
+                      : newsItem?.title || "No Title"}
                   </h3>
                   <div className="text-[12px] text-black1/60 frank">
-                    {formatDate(newsItem.publish_date)}
+                    {formatDate(newsItem?.publish_date) || ""}
                     <div className="border-b border-gray-300 pt-4"></div>
                   </div>
                 </div>
-</a>
+              </a>
             </div>
           ))}
         </div>

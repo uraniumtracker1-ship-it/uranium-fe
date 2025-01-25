@@ -124,16 +124,16 @@ const HomeLMostActiveByDollarVolume = () => {
         {stocks.map((stock) => (
           <div
             onClick={() => handleRowClick(stock.symbol)}
-            key={stock.symbol}
+            key={stock?.symbol}
             className="flex items-center justify-between px-2 py-1.5 
               border border-gray-200 rounded
               border-l-[3px] border-l-blue-500 cursor-pointer"
           >
             <span className="text-[13px] font-bold text-gray-900">
-              {stock.symbol}
+              {stock?.symbol || ""}
             </span>
             <span className="text-[13px] text-gray-700">
-              {formatVolume(stock.volume)}
+              {formatVolume(stock?.volume || "")}
             </span>
           </div>
         ))}

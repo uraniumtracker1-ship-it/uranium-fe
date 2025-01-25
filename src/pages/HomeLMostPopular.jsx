@@ -54,12 +54,12 @@ const HomeLMostPopular = () => {
                   WebkitBoxOrient: "vertical",
                 }}
               >
-                {item.title}
+                {item?.title || "No title available."}
               </h3>
               {/* Image fixed to the right */}
               <img
-                src={item.image_url || alternatearticleimg}
-                alt={item.title}
+                src={item?.image_url || alternatearticleimg}
+                alt={item?.title || "No title available."}
                 className="w-20 h-16 object-cover group-hover:opacity-70 bg-black1 ml-4"
               />
             </div>

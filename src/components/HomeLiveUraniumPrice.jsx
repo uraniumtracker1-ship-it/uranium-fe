@@ -82,21 +82,21 @@ const HomeLiveUraniumPrice = () => {
           <ul className="flex items-center gap-x-5 text-xs md:text-sm font-semibold text-green">
             <li className="w-[33%]">
               {uraniumPrice && uraniumPrice.length > 0 ? (
-                <p>${uraniumPrice[0].last_price}</p>
+                <p>${uraniumPrice[0]?.last_price}</p>
               ) : (
                 <p>No Data</p>
               )}
             </li>
             <li className="w-[33%]">
               {uraniumPrice && uraniumPrice.length > 0 ? (
-                <p>{uraniumPrice[0].price_change}</p>
+                <p>{uraniumPrice[0]?.price_change}</p>
               ) : (
                 <p>No Data</p>
               )}
             </li>
             <li className="w-[33%]">
               {uraniumPrice && uraniumPrice.length > 0 ? (
-                <p>{uraniumPrice[0].percentage_change}</p>
+                <p>{uraniumPrice[0]?.percentage_change}</p>
               ) : (
                 <p>No Data</p>
               )}

@@ -47,36 +47,44 @@ const HomeLUraniumSubstacks = () => {
           {uraniumPosts.slice(0, 3).map((post) => (
             <Link
               target="_blank"
-              key={post.id}
-              to={post.url}
+              key={post?.id}
+              to={post?.url}
               className="flex items-start justify-between space-x-4 pb-4 cursor-pointer"
             >
               <div className="flex flex-col flex-grow">
                 {post.category && (
                   <p className="text-xs font-semibold text-gray-600">
-                    {post.category}
+                    {post?.category || "Uncategorized"}
                   </p>
                 )}
                 {post.title && (
                   <h3 className="text-md font-bold text-gray-800 mt-1">
-                    {post.title.substring(0, 70)}...
+                    {post?.title && post.title.length > 70
+                      ? `${post.title.substring(0, 100)}...`
+                      : post?.title || "No title"}
                   </h3>
                 )}
                 {post.author && (
-                  <p className="text-sm text-gray-500 mt-1">{post.author}</p>
+                  <p className="text-sm text-gray-500 mt-1">
+                    {post?.author || "Unknown"}
+                  </p>
                 )}
                 {post.readTime && (
-                  <p className="text-xs text-gray-500 mt-2">{post.readTime}</p>
+                  <p className="text-xs text-gray-500 mt-2">
+                    {post?.readTime || "Unknown"}
+                  </p>
                 )}
               </div>
               <div className="flex flex-col items-end space-y-2">
-                {post.date && (
-                  <span className="text-xs text-gray-500">{post.date}</span>
-                )}
+                {/* {post.date && (
+                  <span className="text-xs text-gray-500">
+                    {post?.date || "Unknown"}
+                  </span>
+                )} */}
                 <div className="w-[80px] h-[75px] overflow-hidden rounded-md">
                   <img
-                    src={post.image || noimg}
-                    alt={post.title ? post.title.substring(0, 10) + "..." : ""}
+                    src={post?.image || noimg}
+                    alt={post?.title || "No image"}
                     className="object-cover w-full h-full"
                   />
                 </div>

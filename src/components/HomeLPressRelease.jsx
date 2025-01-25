@@ -63,21 +63,21 @@ const HomeLPressRelease = () => {
       >
         <div className="mb-2">
           <div className="flex gap-x-3">
-            {release.tickers && release.tickers.length > 0 && (
+            {release?.tickers && release?.tickers.length > 0 && (
               <span className="bg-green text-[11px] rounded-sm text-white px-2 py-1">
-                {release.tickers[0].ticker}
+                {release?.tickers[0].ticker || "N/A"}
               </span>
             )}
           </div>
         </div>
 
         <h3 className="text-[15px] leading-tight  font-medium group-hover:underline line-clamp-2">
-          {release.title || "Press Release"}
+          {release?.title || "Press Release"}
         </h3>
         <div className="text-[12px] text-date space-x-2 mt-2">
-          <span>{formatDate(release.date)}</span>
+          <span>{formatDate(release?.date)}</span>
           <span>|</span>
-          <span>{release.publisher || "Unknown Publisher"}</span>
+          <span>{release?.publisher || "Unknown Publisher"}</span>
         </div>
       </Link>
     </div>

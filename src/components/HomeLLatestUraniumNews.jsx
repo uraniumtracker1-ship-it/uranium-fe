@@ -58,18 +58,24 @@ const HomeLatestUraniumNews = () => {
                   rel="noopener noreferrer"
                 >
                   <img
-                    src={newsData[0].image_url || alternatearticleimg}
+                    src={
+                      newsData[0]?.image_url
+                        ? newsData[0].image_url
+                        : alternatearticleimg
+                    }
                     alt="Article Image"
                     className="w-full h-[300px] object-cover rounded-md"
                   />
                   <div className="pt-4">
                     <h3 className="text-[18px] font-medium leading-tight mb-2 frank hover:underline">
-                      {newsData[0].title}
+                      {newsData[0].title || "No Title Available"}
                     </h3>
                     <div className="text-[14px] text-date space-x-2 frank">
-                      <span>{formatDate(newsData[0].publish_date)}</span>
+                      <span>
+                        {formatDate(newsData[0]?.publish_date) || " No Date"}
+                      </span>
                       <span>|</span>
-                      <span>{newsData[0].publisher}</span>
+                      <span>{newsData[0]?.publisher || "No Publisher"}</span>
                     </div>
                   </div>
                 </a>
@@ -91,20 +97,20 @@ const HomeLatestUraniumNews = () => {
                   className="flex"
                 >
                   <img
-                    src={newsItem.image_url || alternatearticleimg}
-                    alt={newsItem.title}
+                    src={newsItem?.image_url || alternatearticleimg}
+                    alt={newsItem?.title || "Article Image"}
                     className="w-28 h-18 object-cover rounded-md"
                   />
                   <div className="pl-5">
                     <div className="">
                       <h3 className="text-[15px] leading-tight mb-1  font-medium">
-                        {newsItem.title.length > 90
-                          ? `${newsItem.title.slice(0, 90)}...`
-                          : newsItem.title}
+                        {newsItem?.title.length > 90
+                          ? `${newsItem?.title.slice(0, 90)}...`
+                          : newsItem?.title || "No Title Available"}
                       </h3>
                     </div>
                     <div className="text-[12px] text-date">
-                      {formatDate(newsItem.publish_date)}
+                      {formatDate(newsItem?.publish_date) || "No Date"}
                     </div>
                   </div>
                 </a>

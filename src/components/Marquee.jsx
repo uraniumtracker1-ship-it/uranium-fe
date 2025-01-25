@@ -6,13 +6,18 @@ const StockMarquee = () => {
   const [homeData, setHomeData] = useState(null); // State to store fetched data
   const [gradientWidth, setGradientWidth] = useState(300);
   const [loading, setLoading] = useState(true); // State to handle loading status
+  const [error, setError] = useState(null); // State to handle error
 
   // Fetch data from the API
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true); // Set loading state to true before fetching
+      setError(null); // Reset any previous error
       try {
-        const response = await fetch(URANIUM_STOCKS_LINE); // Replace with your API endpoint
+        const response = await fetch(URANIUM_STOCKS_LINE);
+        if (!response.ok) {
+          throw new Error("Failed to fetch data");
+        }
         const data = await response.json();
         if (data && Array.isArray(data)) {
           setHomeData(data);
@@ -21,6 +26,7 @@ const StockMarquee = () => {
         }
       } catch (error) {
         console.error("Error fetching data:", error);
+        setError(error.message); // Set error message in case of an error
         setHomeData([]); // Set an empty array in case of an error
       } finally {
         setLoading(false); // Set loading state to false after fetching
@@ -46,6 +52,15 @@ const StockMarquee = () => {
     return (
       <div className="my-0 py-14 sm:py-10 pb-20 lato w-full h-[20px] mt-20 flex justify-center items-center text-black">
         Loading data...
+      </div>
+    );
+  }
+
+  // Display error message if there's an error
+  if (error) {
+    return (
+      <div className="my-0 py-14 sm:py-10 pb-20 lato w-full h-[35px] mt-20 flex justify-center items-center text-red-600">
+        Error: {error}
       </div>
     );
   }

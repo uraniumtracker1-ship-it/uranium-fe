@@ -104,7 +104,7 @@ const HomeLNorthAmericanIntradayReturn = () => {
               >
                 <td className="py-2">
                   <div>
-                    <strong className="text-green">{stock.ticker}</strong>
+                    <strong className="text-green">{stock?.ticker}</strong>
                   </div>
                   <div className="text-black1/70">{stock.name || "N/A"}</div>
                 </td>

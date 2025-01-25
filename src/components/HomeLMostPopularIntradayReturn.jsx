@@ -104,29 +104,29 @@ const HomeLMostPopularIntradayReturn = () => {
               >
                 <td className="py-2">
                   <div>
-                    <strong className="text-green">{stock.ticker}</strong>
+                    <strong className="text-green">{stock?.ticker}</strong>
                   </div>
-                  <div className="text-black1/70">{stock.name || "N/A"}</div>
+                  <div className="text-black1/70">{stock?.name || "N/A"}</div>
                 </td>
                 <td className="py-2 text-right">
                   <div>
                     $
                     {typeof stock.current_price === "number" &&
-                    !isNaN(stock.current_price)
-                      ? stock.current_price.toFixed(2)
+                    !isNaN(stock?.current_price)
+                      ? stock?.current_price.toFixed(2)
                       : "0.00"}
                   </div>
                   <div
                     className={`${
                       typeof stock.intraday_percentage === "number" &&
-                      stock.intraday_percentage < 0
+                      stock?.intraday_percentage < 0
                         ? "text-red-600"
                         : "text-green"
                     }`}
                   >
                     {typeof stock.intraday_percentage === "number" &&
                     !isNaN(stock.intraday_percentage)
-                      ? stock.intraday_percentage.toFixed(2)
+                      ? stock?.intraday_percentage.toFixed(2)
                       : "0.00"}
                     %
                   </div>

@@ -66,30 +66,30 @@ const HomeLUraniumTrackerRecommends = () => {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {recommendedArticles.map((article) => (
           <Link
-            to={article.news_link}
-            target="_blank" 
-            key={article.id}
+            to={article?.news_link}
+            target="_blank"
+            key={article?.id}
             className="rounded overflow-hidden flex flex-col items-start"
           >
             {/* Image Section */}
             <div className="w-full">
               <img
-                src={article.image_url || alternatearticleimg}
-                alt={article.title || "No Image"}
+                src={article?.image_url || alternatearticleimg}
+                alt={article?.title || "No Image"}
                 className="w-full h-40 object-cover rounded-md"
               />
             </div>
             {/* Content Section */}
             <div className="pt-3 w-full">
               <h3 className="text-base font-semibold text-black1/90 mb-2 hover:underline line-clamp-3">
-                {article.title}
+                {article?.title || "No Title"}
               </h3>
               <div className="text-sm text-date mb-1 line-clamp-3">
-                {article.description}
+                {article?.description || "No Description"}
               </div>
               <div className="text-xs text-date">
-                <span>{article.publisher}</span> |{" "}
-                <span>{formatDate(article.publish_date)}</span>
+                <span>{article?.publisher || ""}</span> |{" "}
+                <span>{formatDate(article?.publish_date) || ""}</span>
               </div>
             </div>
           </Link>
