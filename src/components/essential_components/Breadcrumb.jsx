@@ -7,7 +7,7 @@ const Breadcrumb = ({ link, title }) => {
             class="hover:text-green2 font-medium transition-all duration-200"
             href="/essentials"
           >
-            Uranium Essentials
+            Uranium 101
           </a>
           <span> &gt; </span>
           <a
