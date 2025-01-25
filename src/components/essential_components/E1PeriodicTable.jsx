@@ -1178,7 +1178,7 @@ const E1PeriodicTable = () => {
   }, []);
 
   return (
-    <div className="px-6 md:px-20 py-10 md:pb-20 mt-[-5rem] hidden md:block bg-green/5">
+    <div className="px-6 md:px-20 py-10 md:pb-20 mt-[-5rem] hidden lg:block bg-green/5">
       <section className="periodic-table-container flex flex-col items-center">
         {/* Uranium Info */}
         <div id="uranium-all-info" className="flex flex-col items-center mb-8">
