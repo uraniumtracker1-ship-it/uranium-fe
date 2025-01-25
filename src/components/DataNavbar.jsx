@@ -45,15 +45,16 @@ const DataNavbar = ({ onSelectCategory }) => {
         <NavigationMenuPrimitives.List
           className={cx(
             "flex items-center justify-start whitespace-nowrap",
-            "overflow-x-auto scrollbar-hide",
+            "overflow-x-auto [&::-webkit-scrollbar]:hidden",
+            "[-ms-overflow-style:none] [scrollbar-width:none]",
             "mb-6"
           )}
         >
           {tabs.map((tab) => (
             <NavigationMenuPrimitives.Item key={tab.id} className="flex">
               <Link
-                to={`#${tab.id}`} // This updates the URL with the correct tab
-                onClick={() => handleTabClick(tab.category)} // Update the active tab
+                to={`#${tab.id}`}
+                onClick={() => handleTabClick(tab.category)}
                 className={cx(
                   "group relative flex shrink-0 select-none items-center justify-center",
                   "px-4 py-3 cursor-pointer frank text-xs md:text-sm font-semibold",
