@@ -149,7 +149,7 @@ const InvestmentsTopPerformers = () => {
       {error ? (
         <p className="text-red-500">{error}</p>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-6 gap-2 md:gap-3 mt-4">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 md:gap-3 mt-4">
           {stocksData.length > 0 ? (
             stocksData.map((stock, index) => (
               <div
