@@ -38,7 +38,7 @@ const HomeLatestUraniumNews = () => {
         </h2>
         <a
           href="/news/uranium-latest-news"
-          className="text-green hover:text-green2 text-sm font-bold frank"
+          className="text-green hover:text-green2 text-sm font-bold"
         >
           view all &nbsp; &gt;
         </a>
@@ -67,7 +67,7 @@ const HomeLatestUraniumNews = () => {
                     className="w-full h-[300px] object-cover rounded-md"
                   />
                   <div className="pt-4">
-                    <h3 className="text-[18px] font-medium leading-tight mb-2 frank hover:underline">
+                    <h3 className="text-[18px] font-medium leading-tight mb-2  hover:underline">
                       {newsData[0].title || "No Title Available"}
                     </h3>
                     <div className="text-[14px] text-date space-x-2 frank">
