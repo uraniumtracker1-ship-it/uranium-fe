@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
-import Loader from "./Loader"; // Import your loader component
+import Loader from "./Loader";
 import { Link } from "react-router-dom";
 import noimg from "../assets/no-image.png";
 import { NEW_ARTICLES } from "../api/uraniumAPI";
 
-// Function to format the date from API
 const formatDate = (dateString) => {
+  if (!dateString) return "Unknown Date";
   const date = new Date(dateString);
   return date.toLocaleDateString("en-US", {
     year: "numeric",
@@ -19,16 +19,28 @@ const NewsChainReaction = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Fetch data from API
   useEffect(() => {
     const fetchNewsData = async () => {
       try {
-        const response = await fetch(NEW_ARTICLES); // Replace with actual API URL
-        if (!response.ok) {
-          throw new Error("Failed to fetch news data");
-        }
-        const data = await response.json();
-        setNewsData(data);
+        const response = await fetch(NEW_ARTICLES);
+        const data = response.ok ? await response.json() : null;
+
+        // Enhanced data validation and sanitization
+        const validatedData =
+          data && Array.isArray(data)
+            ? data.filter(
+                (item) =>
+                  item &&
+                  item.id &&
+                  item.title &&
+                  (item.news_link || item.image_url) &&
+                  item.publish_date &&
+                  item.publisher
+              )
+            : [];
+
+        setNewsData(validatedData);
+        setError(validatedData.length === 0 ? "No news data available" : null);
       } catch (err) {
         console.error("Error fetching news data:", err);
         setError("Unable to load news data. Please try again later.");
@@ -40,12 +52,10 @@ const NewsChainReaction = () => {
     fetchNewsData();
   }, []);
 
-  // Show the loader while loading is true
   if (loading) {
     return <Loader />;
   }
 
-  // Show error message if there's an error
   if (error) {
     return (
       <div className="flex justify-center items-center h-64 text-black1">
@@ -54,7 +64,6 @@ const NewsChainReaction = () => {
     );
   }
 
-  // Check if newsData is empty
   if (newsData.length === 0) {
     return (
       <div className="flex justify-center items-center h-64 text-black1">
@@ -71,7 +80,7 @@ const NewsChainReaction = () => {
             key={newsItem.id}
             className="trending-block mb-10 w-full sm:w-[48%] lg:w-[22%] group"
           >
-            <div className="w-full h-[150px] overflow-hidden rounded-md">
+            <div className="w-full h-[150px]  rounded-md">
               <a
                 href={newsItem.news_link}
                 target="_blank"
@@ -80,11 +89,10 @@ const NewsChainReaction = () => {
                 <img
                   className="w-full h-full object-cover group-hover:opacity-80 transition-all duration-300 rounded-md"
                   src={newsItem.image_url || noimg}
-                  alt={newsItem.title}
+                  alt={"News Image"}
                 />
               </a>
             </div>
-
             <div className="py-2">
               <a
                 href={newsItem.news_link}
