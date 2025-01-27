@@ -114,7 +114,9 @@ const TableHomeInsiderTransactions = ({
                 <td className="px-5 py-[10px] whitespace-nowrap">
                   {data.title || "N/A"}
                 </td>
-                <td className="px-5 py-[10px] ">{data.trade_type || "N/A"}</td>
+                <td className="px-5 py-[10px] whitespace-nowrap">
+                  {data.trade_type || "N/A"}
+                </td>
                 <td className="px-4 py-[10px]">
                   {formatLargeNumber(data.price || "0.00")}
                 </td>
