@@ -64,15 +64,17 @@ const UraniumLiveSpotPrice = () => {
             <div className="flex flex-wrap items-center justify-center gap-x-4 sm:space-y-0">
               <div className="flex gap-x-2 items-center px-2 rounded-md">
                 <span className="text-gray-600">Last:</span>
-                <p className="text-gray-800">${uraniumPrice[0].last_price}</p>
+                <p className="text-gray-800">
+                  ${uraniumPrice[0]?.last_price || ""}
+                </p>
               </div>
               <div
-                className={`flex gap-x-2 items-center px-2 rounded-md ${getColorClass(
-                  uraniumPrice[0].percentage_change
-                )}`}
+                className={`flex gap-x-2 items-center px-2 rounded-md ${
+                  getColorClass(uraniumPrice[0]?.percentage_change) || ""
+                }`}
               >
                 <span className="text-gray-600">% Change:</span>
-                <p>{uraniumPrice[0].percentage_change}</p>
+                <p>{uraniumPrice[0]?.percentage_change || ""}</p>
               </div>
             </div>
           ) : (
