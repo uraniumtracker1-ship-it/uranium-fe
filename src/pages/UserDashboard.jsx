@@ -75,6 +75,8 @@ const UserDashboard = () => {
     fetchFollowedStocks();
   }, []);
 
+  console.log(displayedData);
+
   return (
     <div className="">
       <Profile />

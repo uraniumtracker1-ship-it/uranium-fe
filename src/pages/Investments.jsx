@@ -42,7 +42,7 @@ const Investments = () => {
   const tabs = [
     { id: "performers", label: "Snapshot" },
     { id: "investment", label: "Stocks Screener" },
-    { id: "uraniumTrackerIndexes", label: "UTracker Indexes" },
+    // { id: "uraniumTrackerIndexes", label: "UTracker Indexes" },
     { id: "insiderTransactions", label: "Insider Transactions" },
     { id: "etf", label: "ETF/Trust Holdings" },
     { id: "sput", label: "SPUT Tracker" },
@@ -87,14 +87,14 @@ const Investments = () => {
             </div>
           )}
 
-          {activeTab === "uraniumTrackerIndexes" && (
+          {/* {activeTab === "uraniumTrackerIndexes" && (
             <div className="mb-40">
               <div className="mb-20">
                 <UtrackerIndexesChart />
               </div>
               <TableETF />
             </div>
-          )}
+          )} */}
 
           {activeTab === "insiderTransactions" && (
             <div>

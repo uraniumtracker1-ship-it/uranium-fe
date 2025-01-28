@@ -47,6 +47,12 @@ const DashboardStocksScreenerTable = ({
     }
     return "N/A";
   };
+  const getChangeColor = (change) => {
+    const numericChange = parseFloat(change);
+    if (isNaN(numericChange)) return "text-lightgray"; // Default color for invalid values
+    return numericChange < 0 ? "text-red-500" : "text-green2";
+  };
+
   // Utility function to format volume
   const formatVolume = (volume) => {
     if (volume >= 1_000_000_000) {
@@ -183,6 +189,9 @@ const DashboardStocksScreenerTable = ({
                   onChange={setSelectedMarketCap}
                 />
               </th>
+              <th className="px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider">
+                1D RETURN
+              </th>
               <th className=" px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider">
                 ACTION
               </th>
@@ -215,6 +224,13 @@ const DashboardStocksScreenerTable = ({
 
                   <td className="px-4 py-[18px]">
                     {formatMarketCap(stock.marketcap)}
+                  </td>
+                  <td
+                    className={`px-4 py-[18px]  ${getChangeColor(
+                      stock.change_1d
+                    )}`}
+                  >
+                    {stock.change_1d || "0.00"}
                   </td>
                   <td className="px-4 py-[18px]">
                     <button
