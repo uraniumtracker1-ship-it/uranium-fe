@@ -49,7 +49,7 @@ const HomeLatestUraniumNews = () => {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-8 gap-6">
           {/* Featured News on the left, spanning 4 columns */}
-          <div className="col-span-4">
+          <div className="col-span-3 lg:col-span-4">
             {newsData[0] && (
               <div className="overflow-hidden hover:underline">
                 <a
@@ -84,7 +84,7 @@ const HomeLatestUraniumNews = () => {
           </div>
 
           {/* Vertical List of Smaller News on the right, spanning 4 columns */}
-          <div className="col-span-4 space-y-6">
+          <div className="col-span-5 lg:col-span-4 space-y-6">
             {newsData.slice(1, 5).map((newsItem) => (
               <div
                 key={newsItem.id}
