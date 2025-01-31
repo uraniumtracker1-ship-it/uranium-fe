@@ -61,9 +61,9 @@ const HomeLUraniumTrackerRecommends = () => {
   }
 
   return (
-    <div className="mx-auto py-8">
+    <div className="mx-auto md:py-8">
       {/* Recommended Articles Layout */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {recommendedArticles.map((article) => (
           <Link
             to={article?.news_link}
