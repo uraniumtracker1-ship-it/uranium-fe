@@ -284,7 +284,10 @@ const WishlistTable = ({
               MARKET CAP
             </th>
             <th className="bg-green/0 px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider">
-              1D RETURN
+              DAILY RETURN
+            </th>
+            <th className="bg-green/0 px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider">
+              YTD %
             </th>
 
             <th className="bg-green/0 px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider">
@@ -338,6 +341,13 @@ const WishlistTable = ({
                     )}`}
                   >
                     {stockData.change_1d || "0.00"}
+                  </td>
+                  <td
+                    className={`px-4 py-[18px] ${getChangeColor(
+                      stockData.change_1y
+                    )}`}
+                  >
+                    {stockData.change_1y || "0.00"}%
                   </td>
 
                   <td className="px-4 py-[18px]">

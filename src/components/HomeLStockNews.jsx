@@ -145,6 +145,7 @@
 import { useState, useEffect } from "react";
 import Loader from "./Loader";
 import { STOCK_NEWS } from "../api/uraniumAPI";
+import alternatearticleimg from "../assets/alternatearticleimg.jpg";
 
 const NewsStockNews = () => {
   const [newsData, setNewsData] = useState([]);
@@ -160,9 +161,9 @@ const NewsStockNews = () => {
   // Function to get the appropriate image URL based on publisher
   const getImageUrl = (newsItem) => {
     if (newsItem?.publisher === "CNW Group") {
-      return "/src/assets/alternatearticleimg.jpg"; // Using image from public folder
+      return alternatearticleimg; // Using image from public folder
     }
-    return newsItem?.image_url || "/src/assets/alternatearticleimg.jpg";
+    return newsItem?.image_url || alternatearticleimg;
   };
 
   // Fetch data from API

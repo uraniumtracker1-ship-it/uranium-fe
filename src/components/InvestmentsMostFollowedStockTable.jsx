@@ -69,7 +69,7 @@ import { flags } from "../flagsData";
 const InvestmentsMostFollowedStockTable = ({ stocksData }) => {
   const getColorClass = (value) => {
     const num = parseFloat(value);
-    return isNaN(num) ? "" : num < 0 ? "text-red-500" : "text-lime1";
+    return isNaN(num) ? "" : num < 0 ? "text-red-500" : "text-green2";
   };
 
   // Function to get the flag SVG based on country name
