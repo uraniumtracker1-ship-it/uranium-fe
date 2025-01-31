@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import gsap from "gsap";
-import { NavLink, useLocation } from "react-router-dom"; // Import useLocation
+import { Link, NavLink, useLocation } from "react-router-dom"; // Import useLocation
 import { useAuth } from "../hooks/useAuth";
 import { FaUserCircle } from "react-icons/fa";
 import logo from "../assets/logo.png";
@@ -195,12 +195,12 @@ const Navbar = () => {
 
         {isTokenValid ? (
           <div className="flex items-center gap-x-4 ml-14 md:ml-0">
-            <NavLink
+            <Link
               to="/profile"
               className="text-black1 text-2xl hover:text-green2 transition-all duration-300"
             >
               <FaUserCircle />
-            </NavLink>
+            </Link>
           </div>
         ) : (
           <div className="flex items-center gap-x-1 ml-14 md:ml-0">
