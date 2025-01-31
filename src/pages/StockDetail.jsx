@@ -1,7 +1,6 @@
-import React, { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
-import StockDetailNewsSec from "../components/StockDetailNewsSec";
 import StockDetailNewsVideoSec from "../components/StockDetailNewsVideoSec";
 import Footer from "../components/Footer";
 import StockDetailChart2 from "../components/StockDetailChart2";
@@ -211,7 +210,7 @@ const StockDetail = () => {
       <Navbar />
       <UraniumLiveSpotPrice />
       <div className="flex flex-col md:flex-row justify-between px-2 md:px-12 my-10 pb-20 mt-[1.2rem]">
-        <div className="w-full md:w-[75%] flex flex-col gap-y-8 border border-gray-200 rounded-md p-6">
+        <div className="w-full md:w-[68%] lg:w-[75%] flex flex-col gap-y-8 border border-gray-200 rounded-md p-6">
           <div className="flex flex-col gap-y-2">
             <p className="text-[12.5px] text-date">
               {data.stock_detail.stock_exchange} ·{" "}
@@ -285,7 +284,7 @@ const StockDetail = () => {
           </div>
         </div>
 
-        <div className="w-full md:w-[23%] flex flex-col gap-y-[2rem]">
+        <div className="w-full md:w-[31%] lg:w-[23%] flex flex-col gap-y-[2rem]">
           <div className="-mt-4">
             <HomeLAdvertis />
           </div>
