@@ -3,7 +3,7 @@ import React from "react";
 const HomeLAdBSD1 = () => {
   return (
     <div className="bg-gradient-to-br from-[#0D3E6F] to-[#0D3E6F] border border-[#0D3E6F]/20 rounded-lg p-3 pb-4 max-w-md mx-auto text-center">
-      <div className="flex flex-col md:flex-row gap-4 md:gap-x-5">
+      <div className="flex flex-col lg:flex-row gap-4 md:gap-x-5">
         {/* Logo Section */}
         <div className="text-center md:text-left mt-3">
           <div className="text-5xl md:text-7xl font-extrabold text-[#ffffff] frank">
@@ -25,7 +25,7 @@ const HomeLAdBSD1 = () => {
           <br />
           {/* Button Section */}
           <a
-            href="https://www.buysidedigest.com/bsd/"
+            href="https://www.buysidedigest.com"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 bg- border border-white transition-all duration-200 hover:bg-white hover:text-[#0D3E6F] text-white px-4 py-[6px] font-normal text-sm rounded"
@@ -39,5 +39,3 @@ const HomeLAdBSD1 = () => {
 };
 
 export default HomeLAdBSD1;
-
-

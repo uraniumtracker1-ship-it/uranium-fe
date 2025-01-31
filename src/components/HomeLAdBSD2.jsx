@@ -29,7 +29,7 @@ const HomeLAdBSD2 = () => {
         </p>
 
         <a
-          href="https://www.buysidedigest.com/bsd/"
+          href="https://www.buysidedigest.com"
           target="_blank"
           rel="noopener noreferrer"
           className="bg-[#9C5600] hover:bg-[#0D3E6F] px-4 py-2 text-white font-semibold text-[12px] xl:text-[13px] rounded-md"
