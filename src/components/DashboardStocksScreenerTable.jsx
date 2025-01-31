@@ -47,21 +47,10 @@ const DashboardStocksScreenerTable = ({
     }
     return "N/A";
   };
-  const getChangeColor = (changeValue) => {
-    // Convert to number, handling string inputs
-    const numericChange = parseFloat(changeValue);
-
-    // Check if the value is a valid number
-    if (!isNaN(numericChange)) {
-      if (numericChange > 0) {
-        return "text-green";
-      } else if (numericChange < 0) {
-        return "text-red-500";
-      }
-    }
-
-    // Default to neutral color if not a valid number
-    return "text-gray-500";
+  const getChangeColor = (change) => {
+    const numericChange = parseFloat(change);
+    if (isNaN(numericChange)) return "text-lightgray"; // Default color for invalid values
+    return numericChange < 0 ? "text-red-500" : "text-green2";
   };
   // Utility function to format volume
   const formatVolume = (volume) => {
@@ -247,7 +236,7 @@ const DashboardStocksScreenerTable = ({
                   </td>
                   <td
                     className={`px-4 py-[18px]  ${getChangeColor(
-                      stock.change_1d
+                      stock.change_1y
                     )}`}
                   >
                     {stock.change_1y || "0.00"}%
