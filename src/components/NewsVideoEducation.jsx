@@ -49,7 +49,7 @@ const NewsVideoEducation = ({ videos }) => {
         Education
       </h2>
 
-      <div className="mt-7 flex flex-wrap gap-x-6 gap-y-8">
+      <div className="mt-7 flex justify-center sm:justify-between flex-wrap gap-x-6 gap-y-8">
         {videos && videos.length > 0 ? (
           videos.map((item) => (
             <div
