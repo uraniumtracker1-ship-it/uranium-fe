@@ -56,7 +56,7 @@ const DashboardStocksScreenerTableFilters = ({
     <div className="relative inline-block text-left">
       {/* Label as button */}
       <button
-        className="flex items-center justify-between text-sm text-date/50 font-medium hover:text-gray-900"
+        className="flex items-center px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider"
         onClick={toggleDropdown}
       >
         {label}

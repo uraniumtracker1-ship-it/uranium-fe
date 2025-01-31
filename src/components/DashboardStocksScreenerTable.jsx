@@ -165,7 +165,7 @@ const DashboardStocksScreenerTable = ({
               </th>
               <th className="px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider relative">
                 <DashboardStocksScreenerTableFilters
-                  label="Country"
+                  label="COUNTRY"
                   options={countryOptions}
                   selectedValue={selectedCountry}
                   onChange={setSelectedCountry}
@@ -182,7 +182,7 @@ const DashboardStocksScreenerTable = ({
               </th>
               <th className=" px-4 py-[15px] text-left text-[11px] font-semibold uppercase tracking-wider relative">
                 <DashboardStocksScreenerTableFilters
-                  label="Market Cap"
+                  label="MARKET CAP"
                   options={marketCapOptions}
                   selectedValue={selectedMarketCap}
                   onChange={setSelectedMarketCap}
