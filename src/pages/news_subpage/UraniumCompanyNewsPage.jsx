@@ -99,7 +99,7 @@ const UraniumCompanyNewsPage = () => {
       </div>
 
       {/* Main content wrapper */}
-      <div className="pt-20 px-6 md:px-20 w-full md:w-[76%] mx-auto">
+      <div className="pt-20 px-6 lg:px-20 w-full lg:w-[76%] mx-auto">
         {/* Search Bar */}
         <div className="mb-8">
           <input

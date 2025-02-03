@@ -6,7 +6,7 @@ const options = [
   },
   { label: "Uranium ETF Holdings", link: "/investments?tab=etf" },
   { label: "SPUT Tracker", link: "/investments?tab=sput" },
-  { label: "UTracker Indexes", link: "/investments?tab=uraniumTrackerIndexes" },
+  // { label: "UTracker Indexes", link: "/investments?tab=uraniumTrackerIndexes" },
   { label: "Event Calender", link: "/calendar" },
   { label: "Uranium Reactors", link: "/data" },
   { label: "Uranium 101", link: "/essentials" },
@@ -20,9 +20,9 @@ const HomeLMoreInvestingTools = () => {
           More Investing Tools
         </h2>
 
-        <a href="#" className="text-green hover:text-green2 text-sm font-bold ">
+        {/* <a href="#" className="text-green hover:text-green2 text-sm font-bold ">
           calendar and tools &nbsp; {">"}
-        </a>
+        </a> */}
       </div>
 
       {/* tabs */}

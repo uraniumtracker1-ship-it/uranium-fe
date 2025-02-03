@@ -81,7 +81,7 @@ const UserDashboard = () => {
     <div className="">
       <Profile />
 
-      <div className="px-3 md:px-20 pt-10 pb-20 bg-green/10 space-y-12">
+      <div className="px-3 md:px-10 lg:px-20 pt-10 pb-20 bg-green/10 space-y-12">
         <div className="bg-white rounded-lg shadow p-6">
           <h2 className="text-lg md:text-xl font-bold mb-4">Watch List</h2>
 

@@ -158,7 +158,7 @@ const UraniumPressReleaseNewsPage = () => {
         />
       </div>
 
-      <div className="w-full md:w-[76%] mx-auto px-6 md:px-20 mt-5 py-10 md:py-10 h-full mb-10 featured-news overflow-x-hidden">
+      <div className="w-full lg:w-[76%] mx-auto px-6 lg:px-20 mt-5 py-10 lg:py-10 h-full mb-10 featured-news overflow-x-hidden">
         <h2 className="flex frank items-center text-[1rem] md:text-[1.3rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
           Uranium Companies Press Release
         </h2>

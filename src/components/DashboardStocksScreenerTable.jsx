@@ -153,7 +153,7 @@ const DashboardStocksScreenerTable = ({
         />
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto scroll-hidden">
         <table className="w-full min-w-[600px] bg-white border rounded-md">
           <thead className="text-date/50 font-bold border-b border-date/10">
             <tr>
@@ -283,14 +283,14 @@ const DashboardStocksScreenerTable = ({
             )}
           </tbody>
         </table>
-        {pageData.length > 0 && (
-          <Pagination
-            currentPage={currentPage}
-            totalPages={totalPages}
-            onPageChange={setCurrentPage}
-          />
-        )}
       </div>
+      {pageData.length > 0 && (
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={setCurrentPage}
+        />
+      )}
     </div>
   );
 };

@@ -17,14 +17,14 @@ const PressReleaseDetailPageWithAds = () => {
     <div className="flex flex-col min-h-screen">
       <UraniumLiveSpotPrice />
       {/* Main Section */}
-      <div className="flex flex-col md:flex-row justify-between px-3 md:px-12 mt-8 relative">
+      <div className="flex flex-col lg:flex-row justify-between px-3 md:px-12 mt-8 relative">
         {/* Left Section */}
-        <div className="w-full md:w-[65%] flex flex-col gap-y-12">
+        <div className="w-full lg:w-[65%] flex flex-col gap-y-12">
           <PressReleasePage onIdAvailable={handleIdAvailable} />
         </div>
 
         {/* Right Section - Advertisement */}
-        <div className="w-full md:w-[28%] md:sticky md:top-24 h-fit">
+        <div className="w-full lg:w-[28%] lg:sticky lg:top-24 h-fit">
           <div className="flex flex-col gap-y-12">
             <HomeLAdBSD1 />
             <HomeLAdUraniumTracker />
@@ -32,7 +32,7 @@ const PressReleaseDetailPageWithAds = () => {
         </div>
       </div>
       {/* Related Articles Section */}
-      <div className="mt-12 px-3 md:px-12">
+      <div className="mt-12 px-3 lg:px-12">
         {currentNewsId && <NewsPressRRelatedArticles newsId={currentNewsId} />}
       </div>
 
