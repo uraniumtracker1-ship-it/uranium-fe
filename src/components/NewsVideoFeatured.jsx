@@ -72,15 +72,13 @@ const NewsVideoFeatured = ({ videos }) => {
               </div>
               <div className="flex gap-x-2 items-center -mt-1">
                 <p className="text-[12px] text-date">
-                  {item.channel_name || "Unknown Channel"}
+                  {item.channel_name || ""}
                 </p>
                 <span className="mt-[-6px] text-date"> | </span>
-                <p className="text-[12px] text-date">
-                  {item.date || "Unknown Date"}
-                </p>
+                <p className="text-[12px] text-date">{item.date || ""}</p>
               </div>
               <h1 className="mt-[3px] text-[15px] leading-[24px] font-medium text-black1/90">
-                {item.title || "No Title Available"}
+                {item.title || ""}
               </h1>
             </div>
           ))
@@ -116,7 +114,7 @@ const NewsVideoFeatured = ({ videos }) => {
                   ? document.exitFullscreen()
                   : modalRef.current.requestFullscreen()
               }
-              className="absolute top-2 left-2 text-black text-xl font-bold"
+              className="absolute top-2 left-2 text-black1 text-xl font-bold"
             >
               ⛶
             </button>

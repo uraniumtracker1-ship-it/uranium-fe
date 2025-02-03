@@ -51,7 +51,7 @@ const DataCountryCards = () => {
     });
 
   return (
-    <div className="px-4 sm:px-6 md:px-20 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-6">
+    <div className="px-4 sm:px-6 md:px-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {filteredData.map((item) => {
         const countryName = item.title.split(" - ")[0];
         const flagData = flags.countries.find(

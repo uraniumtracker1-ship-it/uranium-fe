@@ -21,9 +21,9 @@ const News = () => {
 
       {/* sec 1 new  */}
 
-      <div className="flex flex-col md:flex-row justify-between px-3 md:px-12 my-10">
+      <div className="flex flex-col lg:flex-row justify-between px-3 md:px-12 my-10">
         {/* left sec */}
-        <div className="w-full md:w-[53%] lg:w-[65%]  flex flex-col gap-y-24">
+        <div className="w-full  lg:w-[65%]  flex flex-col gap-y-24">
           <HomeLLatestUraniumNews />
           <HomeLPressRelease />
           <HomeLStockNews />
@@ -31,7 +31,7 @@ const News = () => {
         </div>
 
         {/* right sec  */}
-        <div className="w-full md:w-[40%] lg:w-[28%] flex flex-col gap-y-[3.8rem]">
+        <div className="w-full  lg:w-[28%] flex flex-col gap-y-[3.8rem]">
           <HomeLAdUraniumTracker />
           <DownloadReport />
           <HomeLUraniumSubstacks />

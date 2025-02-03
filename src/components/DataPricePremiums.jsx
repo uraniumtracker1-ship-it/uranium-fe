@@ -18,7 +18,7 @@ const DataPricePremiums = () => {
         </div>
         <p className="text-lightgray px-6 md:px-20 text-[15px] md:text-[16.5px] leading-7 mt-4 font-normal mb-3 md:mb-16">
           The Price and Premiums section offers insights into key uranium market
-          trends through five charts. Together, these charts provide a snapshot
+          trends through four charts. Together, these charts provide a snapshot
           of uranium pricing, market momentum, cost dynamics, and nuclear power
           trends, helping stakeholders understand the industry's current state
           and future potential.
@@ -28,7 +28,7 @@ const DataPricePremiums = () => {
         <div className="space-y-16">
           <div className="w-full px-2 md:px-20"></div>
 
-          <div className="mb-10 px-2 md:px-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-16">
+          <div className="mb-10 px-2 md:px-16 grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 gap-16">
             <a href="/spot-price-uranium" className="block">
               <Data1UraniumSpotPriceByAPI
                 desc="The uranium spot price has seen a steady increase over the past few

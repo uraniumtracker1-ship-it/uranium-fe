@@ -57,7 +57,7 @@ const DataNavbar = ({ onSelectCategory }) => {
                 onClick={() => handleTabClick(tab.category)}
                 className={cx(
                   "group relative flex shrink-0 select-none items-center justify-center",
-                  "px-4 py-3 cursor-pointer frank text-xs md:text-sm font-semibold",
+                  "px-4 py-3 cursor-pointer frank text-sm font-semibold",
                   activeTab === tab.id
                     ? "text-green border-b-2 border-green"
                     : "text-lightgray",

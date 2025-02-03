@@ -49,7 +49,7 @@ const Data2ReactorOperable = () => {
     <div className="mt- w-full">
       {/* Charts */}
       <div className="py-3 mt-5 grid grid-cols-1 sm:grid-cols-1 gap-6 sm:gap-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1  md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-5 md:gap-8 lg:gap-10">
           <a href="/reactor-country-voltage">
             <Data2ReactorCountryVoltageData
               fontSize={9}
@@ -73,7 +73,7 @@ const Data2ReactorOperable = () => {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 gap-y-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-10 gap-y-12">
           <ScrollToTopLink to="/table/recent-grid-connections">
             <Data2ReactorMostRecentGridConnection
               desc="This table highlights recently connected nuclear reactors to the grid,

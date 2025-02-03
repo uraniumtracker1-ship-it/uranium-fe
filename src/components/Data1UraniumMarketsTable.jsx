@@ -53,7 +53,7 @@ export const FullUraniumMarketsTable = () => {
         <p className="mt-2 font-normal text-date text-sm">
           Source:{" "}
           <a
-            className="text-date hover:text-lime2 transition-all duration-200"
+            className="text-date hover:text-green2 transition-all duration-200"
             href="#"
           >
             Uranium Markets LLC
@@ -219,7 +219,7 @@ export const HalfUraniumMarketsTable = ({
         <p className="mt-2 font-normal text-date text-sm">
           Source:{" "}
           <a
-            className="text-date hover:text-lime2 transition-all duration-200"
+            className="text-date hover:text-green2 transition-all duration-200"
             href="#"
           >
             Uranium Markets LLC

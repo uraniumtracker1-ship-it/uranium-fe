@@ -100,7 +100,7 @@ const Data2ReactorMostRecentConstructionStarts = ({
           <a
             target="_blank"
             rel="noopener noreferrer"
-            className="text-date hover:text-green transition-all duration-200"
+            className="text-date hover:text-green2 transition-all duration-200"
             href="https://world-nuclear.org/"
           >
             world-nuclear.org

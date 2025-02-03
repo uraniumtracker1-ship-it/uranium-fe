@@ -19,7 +19,7 @@ const Data2OtherDemandFactors = () => {
         nuclear power's pivotal role in meeting future energy needs.
       </p>
 
-      <div className="grid grid-col-1 sm:grid-cols-2 gap-4 sm:gap-10">
+      <div className="grid grid-col-1 lg:grid-cols-2 gap-4 sm:gap-10">
         <a href="/projected-electricity-demand">
           <Data2ODFElectricityDemand />
         </a>
