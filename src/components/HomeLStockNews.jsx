@@ -276,9 +276,9 @@ const NewsStockNews = () => {
                   <h3 className="text-[15px] leading-tight mb-1 font-medium group-hover:underline">
                     {newsItem?.title.length > 90
                       ? `${newsItem.title.slice(0, 90)}...`
-                      : newsItem?.title || "No Title"}
+                      : newsItem?.title || ""}
                   </h3>
-                  <div className="text-[12px] text-black1/60 frank">
+                  <div className="text-[12px] text-black1/60 ">
                     {formatDate(newsItem?.publish_date) || ""}
                     <div className="border-b border-gray-300 pt-4"></div>
                   </div>

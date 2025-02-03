@@ -16,14 +16,11 @@ const HomeLMoreInvestingTools = () => {
   return (
     <div>
       <div className="flex justify-between border-b border-black1/20 pb-2 mb-4">
-        <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
+        <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize frank">
           More Investing Tools
         </h2>
 
-        <a
-          href="#"
-          className="text-green hover:text-green2 text-sm font-bold frank"
-        >
+        <a href="#" className="text-green hover:text-green2 text-sm font-bold ">
           calendar and tools &nbsp; {">"}
         </a>
       </div>

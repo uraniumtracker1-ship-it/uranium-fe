@@ -35,12 +35,12 @@ const HomeLUraniumTrackerDashboard = () => {
   ];
 
   return (
-    <div className="bg-gradient-to-b from-green/10 to-green/5 p-8">
-      <div className="flex flex-col md:flex-row gap-8 min-h-[250px] frank">
+    <div className="bg-gradient-to-b from-green/10 to-green/5 p-4 md:p-8">
+      <div className="flex flex-col md:flex-row gap-8 min-h-[250px] ">
         {/* Left Section - Subscription */}
         <div className="md:w-2/6 bg-green/25 p-8 rounded-lg flex flex-col justify-between">
           <div>
-            <h1 className="text-2xl font-bold mb-6">
+            <h1 className="text-2xl font-bold mb-6 frank">
               Stay ahead with real-time uranium news, price and analysis
             </h1>
             <p className="text-sm text-gray-700 mb-8">
@@ -69,7 +69,7 @@ const HomeLUraniumTrackerDashboard = () => {
                   <div className="flex justify-center mb-4 bg-green/25 rounded-full w-14 h-14 mx-auto items-center group-hover:bg-green-50 transition-colors">
                     {feature.icon}
                   </div>
-                  <h3 className="text-lg font-bold mb-4 text-center group-hover:text-green-600 transition-colors">
+                  <h3 className="text-lg font-bold mb-4 text-center group-hover:text-green-600 transition-colors frank">
                     {feature.title}
                   </h3>
                   <ul className="space-y-3">

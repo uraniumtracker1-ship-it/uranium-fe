@@ -85,7 +85,7 @@ const HomeLUraniumTrackerRecommends = () => {
                 {article?.title || "No Title"}
               </h3>
               <div className="text-sm text-date mb-1 line-clamp-3">
-                {article?.description || "No Description"}
+                {article?.description || ""}
               </div>
               <div className="text-xs text-date">
                 <span>{article?.publisher || ""}</span> |{" "}

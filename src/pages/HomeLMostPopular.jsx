@@ -24,7 +24,7 @@ const HomeLMostPopular = () => {
 
   return (
     <div className="mb-14 md:mb-10">
-      <h2 className="text-xl font-bold text-black1/80 border-b border-gray-300 pb-2 mb-4">
+      <h2 className="text-xl font-bold text-black1/80 border-b border-gray-300 pb-2 mb-4 frank">
         Most Popular
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -37,7 +37,7 @@ const HomeLMostPopular = () => {
           >
             {/* Number vertically aligned */}
             <div className="flex flex-col items-center justify-start mr-4">
-              <span className="text-3xl font-bold text-black1/30 group-hover:text-green/80">
+              <span className=" text-2xl md:text-3xl font-bold text-black1/30 group-hover:text-green/80">
                 {index + 1}
               </span>
             </div>
@@ -45,7 +45,7 @@ const HomeLMostPopular = () => {
             <div className="flex-1 flex">
               {/* Title with consistent width */}
               <h3
-                className="text-[14.5px] group-hover:underline transition-all duration-200 font-medium  flex-1"
+                className="text-[15px]  group-hover:underline transition-all duration-200 font-medium  flex-1"
                 style={{
                   overflow: "hidden",
                   textOverflow: "ellipsis",
@@ -54,12 +54,12 @@ const HomeLMostPopular = () => {
                   WebkitBoxOrient: "vertical",
                 }}
               >
-                {item?.title || "No title available."}
+                {item?.title || ""}
               </h3>
               {/* Image fixed to the right */}
               <img
                 src={item?.image_url || alternatearticleimg}
-                alt={item?.title || "No title available."}
+                alt={item?.title || ""}
                 className="w-20 h-16 object-cover group-hover:opacity-70 bg-black1 ml-4"
               />
             </div>

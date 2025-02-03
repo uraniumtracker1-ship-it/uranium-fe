@@ -49,7 +49,7 @@ const HomeLatestUraniumNews = () => {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-8 gap-6">
           {/* Featured News on the left, spanning 4 columns */}
-          <div className="col-span-3 lg:col-span-4">
+          <div className="col-span-5 md:col-span-3 lg:col-span-4">
             {newsData[0] && (
               <div className="overflow-hidden hover:underline">
                 <a
@@ -70,7 +70,7 @@ const HomeLatestUraniumNews = () => {
                     <h3 className="text-[18px] font-medium leading-tight mb-2  hover:underline">
                       {newsData[0].title || "No Title Available"}
                     </h3>
-                    <div className="text-[14px] text-date space-x-2 frank">
+                    <div className="text-[14px] text-date space-x-2">
                       <span>
                         {formatDate(newsData[0]?.publish_date) || " No Date"}
                       </span>

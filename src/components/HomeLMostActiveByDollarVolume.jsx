@@ -112,7 +112,7 @@ const HomeLMostActiveByDollarVolume = () => {
       )}
 
       <div className="border-l-4 border-yellow-500 pl-2 mb-3">
-        <div className="font-bold text-gray-800">
+        <div className="font-bold text-gray-800 frank">
           Top 10 Most Active Stocks by Volume
         </div>
         <div className="text-[12px] text-lightgray mt-0.5">
