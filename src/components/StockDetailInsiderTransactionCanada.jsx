@@ -20,30 +20,51 @@ const StockDetailInsiderTransactionCanada = ({ data }) => {
     return num < 0 ? "text-red-500" : "text-green";
   };
 
+  // const formatLargeNumber = (value) => {
+  //   // Check if the value contains a dollar sign
+  //   const hasDollarSign = value?.includes("$");
+
+  //   // Parse the numeric value from the input
+  //   const num = parseFloat((value || "").replace(/[^\d.-]/g, ""));
+  //   if (isNaN(num)) return value; // Return the original value if invalid
+
+  //   // Get the absolute value for checking size
+  //   const absNum = Math.abs(num);
+
+  //   // Format with suffixes and two decimal points
+  //   let result;
+  //   if (absNum >= 1000000000) {
+  //     result = (num / 1000000000).toFixed(2) + "B";
+  //   } else if (absNum >= 1000000) {
+  //     result = (num / 1000000).toFixed(2) + "M";
+  //   } else if (absNum >= 1000) {
+  //     result = (num / 1000).toFixed(2) + "K";
+  //   } else {
+  //     result = num.toFixed(2); // Ensure two decimal points for small numbers
+  //   }
+
+  //   // Prepend the dollar sign if the original value had it
+  //   return hasDollarSign ? `$${result}` : result;
+  // };
+
   const formatLargeNumber = (value) => {
-    // Check if the value contains a dollar sign
-    const hasDollarSign = value?.includes("$");
+    const valueStr = value || "";
+    const hasDollarSign = valueStr.includes("$");
+    const num = parseFloat(valueStr.replace(/[^\d.-]/g, ""));
+    if (isNaN(num)) return value;
 
-    // Parse the numeric value from the input
-    const num = parseFloat((value || "").replace(/[^\d.-]/g, ""));
-    if (isNaN(num)) return value; // Return the original value if invalid
-
-    // Get the absolute value for checking size
     const absNum = Math.abs(num);
-
-    // Format with suffixes and two decimal points
     let result;
     if (absNum >= 1000000000) {
-      result = (num / 1000000000).toFixed(2) + "B";
+      result = (num / 1000000000).toFixed(2) + "B"; // Keep 'B' abbreviation
     } else if (absNum >= 1000000) {
-      result = (num / 1000000).toFixed(2) + "M";
+      result = (num / 1000000).toFixed(2) + "M"; // Keep 'M' abbreviation
     } else if (absNum >= 1000) {
-      result = (num / 1000).toFixed(2) + "K";
+      result = num.toLocaleString(); // Convert 'K' values to full numbers (e.g., 200K → 200,000)
     } else {
-      result = num.toFixed(2); // Ensure two decimal points for small numbers
+      result = num.toFixed(2); // Keep normal numbers unchanged
     }
 
-    // Prepend the dollar sign if the original value had it
     return hasDollarSign ? `$${result}` : result;
   };
 
