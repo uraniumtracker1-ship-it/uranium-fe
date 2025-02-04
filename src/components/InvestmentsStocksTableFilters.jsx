@@ -333,7 +333,7 @@ const StockFilters = ({
         </div>
 
         {/* Geiger Filter */}
-        <div className="relative flex flex-col mb-6 w-28">
+        {/* <div className="relative flex flex-col mb-6 w-28">
           <label
             htmlFor="geiger"
             className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
@@ -350,7 +350,7 @@ const StockFilters = ({
             <option value="Y">Y</option>
             <option value="N">N</option>
           </select>
-        </div>
+        </div> */}
       </div>
     </div>
   );
