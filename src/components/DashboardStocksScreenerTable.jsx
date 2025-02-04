@@ -35,33 +35,54 @@ const DashboardStocksScreenerTable = ({
     { label: "Australia", value: "Australia" },
   ];
 
-  const formatMarketCap = (value) => {
-    const numericValue = parseFloat(value);
-    if (!isNaN(numericValue)) {
-      if (numericValue >= 1e9) return `${(numericValue / 1e9).toFixed(2)}B`;
-      if (numericValue >= 1e6) return `${(numericValue / 1e6).toFixed(2)}M`;
-      if (numericValue >= 5e5) return `${(numericValue / 1e6).toFixed(2)}M`;
-      return numericValue.toLocaleString(undefined, {
-        maximumFractionDigits: 0,
-      });
-    }
-    return "N/A";
-  };
+  // const formatMarketCap = (value) => {
+  //   const numericValue = parseFloat(value);
+  //   if (!isNaN(numericValue)) {
+  //     if (numericValue >= 1e9) return `${(numericValue / 1e9).toFixed(2)}B`;
+  //     if (numericValue >= 1e6) return `${(numericValue / 1e6).toFixed(2)}M`;
+  //     if (numericValue >= 5e5) return `${(numericValue / 1e6).toFixed(2)}M`;
+  //     return numericValue.toLocaleString(undefined, {
+  //       maximumFractionDigits: 0,
+  //     });
+  //   }
+  //   return "N/A";
+  // };
   const getChangeColor = (change) => {
     const numericChange = parseFloat(change);
     if (isNaN(numericChange)) return "text-lightgray"; // Default color for invalid values
     return numericChange < 0 ? "text-red-500" : "text-green2";
   };
   // Utility function to format volume
-  const formatVolume = (volume) => {
-    if (volume >= 1_000_000_000) {
-      return `${(volume / 1_000_000_000).toFixed(1)}B`;
-    } else if (volume >= 1_000_000) {
-      return `${(volume / 1_000_000).toFixed(1)}M`;
-    } else if (volume >= 1_000) {
-      return `${(volume / 1_000).toFixed(1)}K`;
+  // const formatVolume = (volume) => {
+  //   if (volume >= 1_000_000_000) {
+  //     return `${(volume / 1_000_000_000).toFixed(1)}B`;
+  //   } else if (volume >= 1_000_000) {
+  //     return `${(volume / 1_000_000).toFixed(1)}M`;
+  //   } else if (volume >= 1_000) {
+  //     return `${(volume / 1_000).toFixed(1)}K`;
+  //   }
+  //   return volume.toString();
+  // };
+
+  const formatLargeNumber = (value) => {
+    const valueStr = value || "";
+    const hasDollarSign = valueStr.includes("$");
+    const num = parseFloat(valueStr.replace(/[^\d.-]/g, ""));
+    if (isNaN(num)) return value;
+
+    const absNum = Math.abs(num);
+    let result;
+    if (absNum >= 1000000000) {
+      result = (num / 1000000000).toFixed(2) + "B"; // Keep 'B' abbreviation
+    } else if (absNum >= 1000000) {
+      result = (num / 1000000).toFixed(2) + "M"; // Keep 'M' abbreviation
+    } else if (absNum >= 1000) {
+      result = num.toLocaleString(); // Convert 'K' values to full numbers (e.g., 200K → 200,000)
+    } else {
+      result = num.toFixed(2); // Keep normal numbers unchanged
     }
-    return volume.toString();
+
+    return hasDollarSign ? `$${result}` : result;
   };
 
   // Fetch main stock data
@@ -221,11 +242,11 @@ const DashboardStocksScreenerTable = ({
                     {stock.last_price || "N/A"}
                   </td>
                   <td className="px-4 py-[18px]">
-                    {stock.volume ? formatVolume(stock.volume) : "N/A"}
+                    {stock.volume ? formatLargeNumber(stock.volume) : "N/A"}
                   </td>
 
                   <td className="px-4 py-[18px]">
-                    {formatMarketCap(stock.marketcap)}
+                    {formatLargeNumber(stock.marketcap) || "N/A"}
                   </td>
                   <td
                     className={`px-4 py-[18px]  ${getChangeColor(
