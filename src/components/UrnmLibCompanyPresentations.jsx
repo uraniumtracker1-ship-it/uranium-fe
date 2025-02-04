@@ -5,9 +5,9 @@ const UrnmLibCompanyPresentations = () => {
   // PDF data array
   const pdfs = [
     {
-      id: "1z7_3oqVEYp3BnoWlShWjpauLgF1TbAx6", // Actual Google Drive file ID
-      title: "Yellow Cake Investor Presentation Nov 2024",
-      link: "https://drive.google.com/file/d/1z7_3oqVEYp3BnoWlShWjpauLgF1TbAx6/view?usp=drive_link",
+      id: "1YAFLjdEFbNOSOsejMhWSVR_IQQY-v3GN", // Actual Google Drive file ID
+      title: "Yellow Cake Investor Presentation Dec 2024",
+      link: "https://drive.google.com/file/d/1YAFLjdEFbNOSOsejMhWSVR_IQQY-v3GN/view?usp=drive_link",
     },
     {
       id: "1kiI1CjCJQJoRCMnTtn3plsQcWg0R2TE9",
