@@ -140,9 +140,40 @@ const Forum = () => {
     });
 
     setSearchResults(filteredPosts);
-    setPosts(filteredPosts);
+    setPosts(filteredPosts); // This will be overridden by displayPosts logic
     setIsSearchActive(true);
   };
+
+  // const filterPosts = (query) => {
+  //   const cleanedQuery = query.toLowerCase().trim();
+
+  //   if (!cleanedQuery) {
+  //     setSearchResults([]);
+  //     setPosts(originalPosts);
+  //     setIsSearchActive(false);
+  //     return;
+  //   }
+
+  //   const filteredPosts = originalPosts.filter((post) => {
+  //     const content = post.post_content?.toLowerCase() || "";
+  //     const title = post.post_title?.toLowerCase() || "";
+  //     const hashtags = (post.hashtags || []).map((tag) => tag.toLowerCase());
+  //     const cashtags = (post.cashtags || []).map((tag) => tag.toLowerCase());
+  //     const authorName = post.author_name?.toLowerCase() || "";
+
+  //     return (
+  //       content.includes(cleanedQuery) ||
+  //       title.includes(cleanedQuery) ||
+  //       hashtags.some((tag) => tag.includes(cleanedQuery)) ||
+  //       cashtags.some((tag) => tag.includes(cleanedQuery)) ||
+  //       authorName.includes(cleanedQuery)
+  //     );
+  //   });
+
+  //   setSearchResults(filteredPosts);
+  //   setPosts(filteredPosts);
+  //   setIsSearchActive(true);
+  // };
 
   const handleSearchChange = (e) => {
     const query = e.target.value;

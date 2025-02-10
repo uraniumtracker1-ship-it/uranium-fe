@@ -1,11 +1,5 @@
-import React, { useState, useEffect } from "react";
-import {
-  RiAddLine,
-  RiSendPlaneFill,
-  RiImageAddLine,
-  RiCloseLine,
-  RiSearchLine,
-} from "react-icons/ri";
+import { useState, useEffect } from "react";
+import { RiSendPlaneFill, RiImageAddLine, RiCloseLine } from "react-icons/ri";
 
 import axiosInstance from "../api/axios";
 import GeneralHelpers from "../utils/general-helpers";
