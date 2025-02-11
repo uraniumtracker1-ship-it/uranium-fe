@@ -16,26 +16,6 @@ const AusInsiderTransactions = ({
     return country ? country.svg : "Australia";
   };
 
-  // Helper function to format large numbers
-  // const formatLargeNumber = (value) => {
-  //   const hasDollarSign = value.includes("$");
-  //   const num = parseFloat(value.replace(/[^\d.-]/g, ""));
-  //   if (isNaN(num)) return value;
-
-  //   let result;
-  //   const absNum = Math.abs(num);
-  //   if (absNum >= 1000000000) {
-  //     result = (num / 1000000000).toFixed(2) + "B";
-  //   } else if (absNum >= 1000000) {
-  //     result = (num / 1000000).toFixed(2) + "M";
-  //   } else if (absNum >= 1000) {
-  //     result = (num / 1000).toFixed(2) + "K";
-  //   } else {
-  //     result = num.toFixed(2);
-  //   }
-
-  //   return hasDollarSign ? `$${result}` : result;
-  // };
 
   const formatLargeNumber = (value) => {
     const valueStr = value || "";
