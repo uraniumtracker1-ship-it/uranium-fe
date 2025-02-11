@@ -55,8 +55,8 @@ const InvestmentsStocksList = () => {
   const fetchStocksData = async () => {
     setLoading(true);
     try {
-      const response = await axios.get(INVESTMENT_URANIUM_STOCKS); // Replace with your API URL
-      setStocksInvestmentsTable(response.data); // Assuming the data is in the correct format
+      const response = await axios.get(INVESTMENT_URANIUM_STOCKS);
+      setStocksInvestmentsTable(response.data);
     } catch (err) {
       setError(err);
       console.error(
@@ -190,7 +190,7 @@ const InvestmentsStocksList = () => {
         <p className="text-black1/90">No investment stocks available.</p>
       ) : (
         <>
-          <StockFilters
+          {/* <StockFilters
             selectedTypes={selectedTypes}
             selectedExchanges={selectedExchanges}
             selectedCountries={selectedCountries}
@@ -211,8 +211,28 @@ const InvestmentsStocksList = () => {
             handleUrnjFilterChange={handleUrnjFilterChange}
             handleUraFilterChange={handleUraFilterChange}
             handleGeigerFilterChange={handleGeigerFilterChange}
+          /> */}
+          <StockFilters
+            stocksData={stocksInvestmentsTable} // Add this new prop
+            selectedTypes={selectedTypes}
+            selectedExchanges={selectedExchanges}
+            selectedCountries={selectedCountries}
+            selectedMineCountries={selectedMineCountries}
+            selectedMarketCap={selectedMarketCap}
+            selectedYTD={selectedYTD}
+            urnmFilter={urnmFilter}
+            urnjFilter={urnjFilter}
+            uraFilter={uraFilter}
+            handleTypeChange={handleTypeChange}
+            handleExchangeChange={handleExchangeChange}
+            handleCountryChange={handleCountryChange}
+            handleMineLocationChange={handleMineLocationChange}
+            handleMarketCapChange={handleMarketCapChange}
+            handleYTDChange={handleYTDChange}
+            handleUrnmFilterChange={handleUrnmFilterChange}
+            handleUrnjFilterChange={handleUrnjFilterChange}
+            handleUraFilterChange={handleUraFilterChange}
           />
-
           <InvestmentsStocksTable
             displayedData={displayedData}
             getColorClass={getColorClass}
