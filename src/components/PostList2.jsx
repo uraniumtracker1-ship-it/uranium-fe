@@ -218,7 +218,6 @@ const PostList = ({
   posts,
   auth,
   deletePost,
-
   likePost,
   openModal,
   setPosts,
