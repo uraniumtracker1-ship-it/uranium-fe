@@ -52,7 +52,7 @@ const Calendar = () => {
         title="Uranium Events Calendar | Stay Updated on Key Industry Events"
         description="Track upcoming uranium industry events, conferences, and key market dates. Stay informed with the latest nuclear and uranium-related events."
         keywords="Uranium events, Nuclear conferences, Industry calendar, Uranium market events, Webinars, Investor meetings, Nuclear energy summits"
-        url="https://uranium-light.netlify.app/calendar"
+        path="/calendar"
       />
 
       <Navbar />

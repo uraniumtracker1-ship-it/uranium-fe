@@ -69,7 +69,7 @@ const Investments = () => {
         title="Uranium Investments | Stay ahead with real-time uranium news, price And analysis"
         description="Get the stock updates, and investment tools on Uranium Tracker. Stay ahead with expert insights."
         keywords="Uranium investment, Uranium stocks, snapshots,Most followed stocks,ETF,holdings,Stock screener,Transactions, Uranium investment"
-        url="https://uranium-light.netlify.app/investments"
+        path="/investments"
       />
       <Navbar />
       <UraniumLiveSpotPrice />

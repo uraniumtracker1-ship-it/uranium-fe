@@ -1683,7 +1683,7 @@ const Forum = () => {
         title="Uranium Community | Connect & Discuss Real-Time Uranium News and Insights"
         description="Join the Uranium Community to discuss stock updates, investment strategies, and the latest uranium market trends. Stay ahead with expert insights."
         keywords="Uranium community, Uranium discussion, Uranium stocks, Investment forum, ETF holdings, Stock screener, Market analysis, Transactions"
-        url="https://uranium-light.netlify.app/forum"
+        path="/forum"
       />
 
       <Navbar />

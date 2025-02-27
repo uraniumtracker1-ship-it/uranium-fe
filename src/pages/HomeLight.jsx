@@ -33,7 +33,7 @@ const HomeLight = () => {
         title="Uranium Tracker | Stay ahead with real-time uranium news, price And analysis"
         description="Get the latest uranium market news, stock updates, and investment tools on Uranium Tracker. Stay ahead with expert insights."
         keywords="Uranium news, Uranium stocks, Nuclear energy, Uranium investment"
-        url="https://uranium-light.netlify.app/"
+        path="https://uranium-light.netlify.app/"
       />
       <Navbar />
       <Marquee />

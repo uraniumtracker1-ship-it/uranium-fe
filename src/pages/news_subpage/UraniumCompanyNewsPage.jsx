@@ -4,6 +4,7 @@ import Footer from "../../components/Footer";
 import noimg from "../../assets/no-image.png";
 import Loader from "../../components/Loader";
 import { NEW_ARTICLES } from "../../api/uraniumAPI";
+import SEO from "../../components/SEO";
 
 const UraniumCompanyNewsPage = () => {
   const [newsData, setNewsData] = useState([]);
@@ -79,6 +80,13 @@ const UraniumCompanyNewsPage = () => {
 
   return (
     <div>
+      <SEO
+        title="Uranium Latest News | Breaking Updates & Industry Insights"
+        description="Get the latest uranium news, breaking updates, and expert analysis on market trends, supply, demand, and investment opportunities in the uranium sector."
+        keywords="Uranium news, Breaking uranium updates, Uranium industry trends, Nuclear energy developments, Uranium market analysis, Uranium investment news"
+        path="/news/uranium-latest-news"
+      />
+
       {/* Breadcrumb */}
       <div className="bg-white shadow-md px-6 md:px-20 py-5 fixed top-0 left-0 w-full z-50">
         <ul className="flex gap-x-1 md:gap-x-2 text-[12px] md:text-sm text-lightgray lato tracking-[0.3px]">

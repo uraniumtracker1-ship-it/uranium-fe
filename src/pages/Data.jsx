@@ -30,7 +30,7 @@ const Data = () => {
         title="Uranium Data | Prices, Production, Demand & Market Insights"
         description="Explore uranium market data, including prices, supply-demand trends, country statistics, SMRs, reactors, and key market drivers."
         keywords="Uranium prices, Uranium production, Supply and demand, Market trends, Reactors, SMR, Uranium database, Country statistics, Uranium library"
-        url="https://uranium-light.netlify.app/data"
+        path="/data"
       />
 
       <Navbar />
