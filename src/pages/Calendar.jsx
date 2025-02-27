@@ -6,6 +6,7 @@ import YearCalendar from "../components/YearCalendar";
 import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 import axios from "axios";
 import { CALENDAR_EVENTS } from "../api/uraniumAPI";
+import SEO from "../components/SEO";
 
 const Calendar = () => {
   const [data, setData] = useState([]); // State for calendar data
@@ -47,6 +48,13 @@ const Calendar = () => {
 
   return (
     <>
+      <SEO
+        title="Uranium Events Calendar | Stay Updated on Key Industry Events"
+        description="Track upcoming uranium industry events, conferences, and key market dates. Stay informed with the latest nuclear and uranium-related events."
+        keywords="Uranium events, Nuclear conferences, Industry calendar, Uranium market events, Webinars, Investor meetings, Nuclear energy summits"
+        url="https://uranium-light.netlify.app/calendar"
+      />
+
       <Navbar />
       <UraniumLiveSpotPrice />
       <div className="px-6 md:px-20 ">

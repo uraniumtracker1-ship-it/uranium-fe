@@ -7,6 +7,7 @@ import NewsVideoTabs from "../components/NewsVideoTabs";
 import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 import axios from "axios"; // Import Axios for API requests
 import { VIDEOS } from "../api/uraniumAPI";
+import SEO from "../components/SEO";
 
 const NewsVideo = () => {
   const [data, setData] = useState([]);
@@ -50,6 +51,13 @@ const NewsVideo = () => {
 
   return (
     <div>
+      <SEO
+        title="Uranium Videos | Featured Companies, Podcasts & Educational Content"
+        description="Watch expert discussions, company insights, and educational videos on uranium investments, market trends, and nuclear energy developments."
+        keywords="Uranium videos, Featured companies, Uranium podcasts, Educational content, Nuclear energy, Market insights, Investment strategies"
+        url="https://uranium-light.netlify.app/videos"
+      />
+
       <Navbar />
       <UraniumLiveSpotPrice />
       <div className="w-full mx-auto px-6 md:px-20">

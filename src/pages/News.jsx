@@ -1,3 +1,4 @@
+import SEO from "../components/SEO";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import HomeLLatestUraniumNews from "../components/HomeLLatestUraniumNews";
@@ -16,6 +17,12 @@ import DownloadReport from "../components/DownloadReport";
 const News = () => {
   return (
     <div>
+      <SEO
+        title="Uranium News | Stay ahead with real-time uranium news, price And analysis"
+        description="Get the latest uranium market news, stock updates, and investment tools on Uranium Tracker. Stay ahead with expert insights."
+        keywords="Uranium news, Uranium stocks, Nuclear energy, Uranium investment,Press releases ,Stock news,Latest news"
+        url="https://uranium-light.netlify.app/news"
+      />
       <Navbar />
       <UraniumLiveSpotPrice />
 

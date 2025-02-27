@@ -1,3 +1,4 @@
+import SEO from "../components/SEO";
 import Navbar from "../components/Navbar";
 import HomeLLatestUraniumNews from "../components/HomeLLatestUraniumNews";
 import HomeLPressRelease from "../components/HomeLPressRelease";
@@ -28,6 +29,12 @@ import DownloadReport from "../components/DownloadReport";
 const HomeLight = () => {
   return (
     <div className="bg-white text-black1">
+      <SEO
+        title="Uranium Tracker | Stay ahead with real-time uranium news, price And analysis"
+        description="Get the latest uranium market news, stock updates, and investment tools on Uranium Tracker. Stay ahead with expert insights."
+        keywords="Uranium news, Uranium stocks, Nuclear energy, Uranium investment"
+        url="https://uranium-light.netlify.app/"
+      />
       <Navbar />
       <Marquee />
       <HomeLHero />

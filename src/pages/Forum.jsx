@@ -1285,6 +1285,7 @@
 // export default Forum;
 
 import { useEffect, useState, useRef, useCallback } from "react";
+import SEO from "../components/SEO";
 import Navbar from "../components/Navbar";
 import GeneralHelpers from "../utils/general-helpers";
 import Loader from "../components/Loader";
@@ -1678,6 +1679,13 @@ const Forum = () => {
 
   return (
     <div className="relative h-screen flex flex-col">
+      <SEO
+        title="Uranium Community | Connect & Discuss Real-Time Uranium News and Insights"
+        description="Join the Uranium Community to discuss stock updates, investment strategies, and the latest uranium market trends. Stay ahead with expert insights."
+        keywords="Uranium community, Uranium discussion, Uranium stocks, Investment forum, ETF holdings, Stock screener, Market analysis, Transactions"
+        url="https://uranium-light.netlify.app/forum"
+      />
+
       <Navbar />
       <div className="flex flex-1 overflow-hidden px-2 lg:px-4 mt-[80px] flex-col lg:flex-row">
         <CommunityChatInterfaceLeftSide
