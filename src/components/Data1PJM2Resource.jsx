@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Chart from "react-apexcharts";
+import SEO from "./SEO";
 
 const Data1PJM2Resource = ({
   desc,
@@ -94,6 +95,13 @@ const Data1PJM2Resource = ({
 
   return (
     <div className=" bg-green/0  border-date/20  rounded-lg p-">
+      <SEO
+        title="Clearing Price vs U3O8 | Uranium Market Pricing & Trends"
+        description="Compare uranium clearing prices with U3O8 spot prices to understand market trends, pricing dynamics, and long-term uranium contract rates."
+        keywords="Uranium clearing price, U3O8 spot price, Uranium market trends, Uranium pricing dynamics, Long-term uranium contracts, Uranium price comparison"
+        path="/pjm"
+      />
+
       <div className="mt- w-full ">
         <Chart
           options={chartData.options}

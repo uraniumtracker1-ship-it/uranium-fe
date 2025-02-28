@@ -194,7 +194,7 @@
 import { useState, useEffect, useMemo } from "react";
 import Chart from "react-apexcharts";
 import { SPOT_PRICE_INNER_CHART } from "../api/uraniumAPI";
-
+import SEO from "./SEO";
 const HomeLUraniumSpotPrice = ({
   desc,
   fontSize = 1,
@@ -442,6 +442,13 @@ const HomeLUraniumSpotPrice = ({
 
   return (
     <div className="w-full py-3 bg-green/0 border-date/20 rounded-lg">
+      <SEO
+        title="U3O8 3-Year Spot Price Overview | Uranium Market Trends & Analysis"
+        description="Explore the 3-year uranium (U3O8) spot price trends, market fluctuations, and factors driving uranium pricing. Stay informed on long-term uranium market movements."
+        keywords="U3O8 spot price, Uranium 3-year price trends, Uranium market analysis, Long-term uranium pricing, Nuclear energy investment, Uranium market fluctuations"
+        path="/uranium-spot-price"
+      />
+
       <div className="mt-5 text-white flex gap-2 ml-4 md:ml-4">
         {["all", "1y", "2y", "3y", "4y", "5y"].map((range) => (
           <button
