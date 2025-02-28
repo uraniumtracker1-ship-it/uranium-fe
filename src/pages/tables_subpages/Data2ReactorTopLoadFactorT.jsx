@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import Breadcrumb from "./Breadcrumb";
 import Footer from "../../components/Footer";
 import Data2ReactorTopLoadFactor from "../../components/Data2ReactorTopLoadFactor";
+import SEO from "../../components/SEO";
 
 const Data2ReactorTopLoadFactorT = () => {
   const [data, setData] = useState(null);
@@ -41,10 +42,17 @@ const Data2ReactorTopLoadFactorT = () => {
   }
   return (
     <div>
+      <SEO
+        title="Top Load Factor Reactors | Most Efficient Nuclear Plants"
+        description="Discover the world's top-performing nuclear reactors with the highest load factors, a key indicator of operational efficiency and reliability in electricity generation."
+        keywords="Top nuclear reactors, Load factor efficiency, Nuclear power performance, Reliable nuclear plants, Highest load factor reactors, Nuclear electricity generation"
+        path="/table/top-load-factor"
+      />
+
       <Breadcrumb
         link="/table/top-load-factor"
-        tabName="Demand Database"
-        tabhref="/data#demanddatabase"
+        tabName="Reactors"
+        tabhref="/data#reactor"
         title="⁠Top Load Factor Reactor"
       />
       <div className="py-32 mt-5 px-2 md:px-16">

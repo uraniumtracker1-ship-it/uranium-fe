@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import Breadcrumb from "./Breadcrumb";
 import Footer from "../../components/Footer";
 import Data2ReactorTopLifetimeGeneration from "../../components/Data2ReactorTopLifetimeGeneration";
+import SEO from "../../components/SEO";
 
 const Data2ReactorTopLifetimeGenerationT = () => {
   const [data, setData] = useState(null);
@@ -41,10 +42,17 @@ const Data2ReactorTopLifetimeGenerationT = () => {
   }
   return (
     <div>
+      <SEO
+        title="Top Lifetime Reactor Generation | Most Productive Nuclear Reactors"
+        description="Discover the top lifetime nuclear reactor generators, highlighting major contributors to global electricity production, including reactors from Germany and the United States."
+        keywords="Top lifetime reactors, High-output nuclear plants, Nuclear power generation, Historic reactor performance, Global energy leaders, Pressurized Water Reactor, Boiling Water Reactor"
+        path="/table/top-lifetime-generation"
+      />
+
       <Breadcrumb
         link="/table/top-lifetime-generation"
-        tabName="Demand Database"
-        tabhref="/data#demanddatabase"
+        tabName="Reactors"
+        tabhref="/data#reactor"
         title="Top Lifetime Reactor Generation"
       />
       <div className="py-32 mt-5 px-2 md:px-16">

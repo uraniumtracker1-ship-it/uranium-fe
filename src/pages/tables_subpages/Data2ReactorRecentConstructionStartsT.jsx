@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import Breadcrumb from "./Breadcrumb";
 import Footer from "../../components/Footer";
 import Data2ReactorMostRecentConstructionStarts from "../../components/Data2ReactorMostRecentConstructionStarts";
+import SEO from "../../components/SEO";
 
 const Data2ReactorRecentConstructionStartsT = () => {
   const [data, setData] = useState(null);
@@ -43,10 +44,17 @@ const Data2ReactorRecentConstructionStartsT = () => {
 
   return (
     <div>
+      <SEO
+        title="Recent Nuclear Construction Starts | Global Reactor Expansion"
+        description="Explore the latest nuclear power plant construction starts as of December 2024, highlighting global efforts to expand nuclear energy capacity and meet rising electricity demands."
+        keywords="Nuclear construction starts, New reactor projects, Global nuclear expansion, Nuclear energy capacity, Power plant development, Future nuclear reactors"
+        path="/table/recent-construction-starts"
+      />
+
       <Breadcrumb
         link="/table/recent-construction-starts"
-        tabName="Demand Database"
-        tabhref="/data#demanddatabase"
+        tabName="Reactors"
+        tabhref="/data#reactor"
         title="Recent Construction Starts"
       />
       <div className="py-32 mt-5 px-2 md:px-16">

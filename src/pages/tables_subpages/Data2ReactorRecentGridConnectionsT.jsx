@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import Breadcrumb from "./Breadcrumb";
 import Data2ReactorMostRecentGridConnection from "../../components/Data2ReactorMostRecentGridConnection";
 import Footer from "../../components/Footer";
+import SEO from "../../components/SEO";
 
 const Data2ReactorRecentGridConnectionsT = () => {
   const [data, setData] = useState(null);
@@ -42,10 +43,17 @@ const Data2ReactorRecentGridConnectionsT = () => {
   }
   return (
     <div>
+      <SEO
+        title="Recent Grid Connections | New Nuclear Reactors & Energy Expansion"
+        description="Explore recently connected nuclear reactors contributing to electricity production. Track global nuclear energy expansion, infrastructure growth, and milestones in low-carbon power generation."
+        keywords="Recent nuclear grid connections, New nuclear reactors, Nuclear energy expansion, Electricity production, Low-carbon power, Nuclear infrastructure, Global reactor updates"
+        path="/table/recent-grid-connections"
+      />
+
       <Breadcrumb
         link="/table/recent-grid-connections"
-        tabName="Demand Database"
-        tabhref="/data#demanddatabase"
+        tabName="Reactors"
+        tabhref="/data#reactor"
         title="Recent Grid Connections"
       />
       <div className="py-32 mt-5 px-2 md:px-16">
