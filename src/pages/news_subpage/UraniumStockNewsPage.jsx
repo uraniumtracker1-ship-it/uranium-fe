@@ -5,6 +5,7 @@ import NewsChainReaction from "../../components/NewsChainReaction";
 import noimg from "../../assets/no-image.png";
 import Loader from "../../components/Loader";
 import { STOCK_NEWS } from "../../api/uraniumAPI";
+import SEO from "../../components/SEO";
 
 const UraniumStockNewsPage = () => {
   const [newsData, setNewsData] = useState([]);
@@ -124,6 +125,13 @@ const UraniumStockNewsPage = () => {
 
   return (
     <div>
+      <SEO
+        title="Uranium Stock News | Market Trends & Investment Insights"
+        description="Get the latest uranium stock news, market trends, price movements, and expert analysis on uranium investments and publicly traded companies in the sector."
+        keywords="Uranium stock news, Uranium market trends, Uranium investment insights, Nuclear energy stocks, Uranium price updates, Uranium trading analysis"
+        path="/news/uranium-stock-news"
+      />
+
       <div className="bg-white shadow-md px-6 md:px-20 py-5 fixed top-0 left-0 w-full z-50">
         <ul className="flex gap-x-1 md:gap-x-2 text-[12px] md:text-sm text-lightgray lato tracking-[0.3px]">
           <Link

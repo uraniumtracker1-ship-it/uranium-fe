@@ -3,6 +3,7 @@ import { FaEnvelope, FaLock, FaUser } from "react-icons/fa";
 import { NavLink, useNavigate } from "react-router-dom";
 import axiosInstance from "../api/axios";
 import { toast } from "react-toastify";
+import SEO from "../components/SEO";
 
 const SignUp = () => {
   const [name, setName] = useState("");
@@ -83,6 +84,13 @@ const SignUp = () => {
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-green/20">
+      <SEO
+        title="Sign Up | Create Your Account"
+        description="Sign up to create your account and gain access to exclusive uranium industry insights, financial reports, and company announcements."
+        keywords="Sign up, Create account, Register, New user, Secure signup, Member registration, Uranium news access"
+        path="/signup"
+      />
+
       <div className="bg-white border border-date/10 w-full max-w-[90%] md:max-w-[60%] rounded-lg p-8 md:flex">
         {/* Left Side */}
         <div className="hidden md:flex flex-col justify-center w-full md:w-1/2 bg-green rounded-l-lg p-8 text-black1/90">

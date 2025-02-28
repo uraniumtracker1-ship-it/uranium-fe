@@ -1,10 +1,18 @@
 import Breadcrumb from "../../components/essential_components/Breadcrumb";
 import EssentialSubHero from "../../components/essential_components/EssentialSubHero";
 import Footer from "../../components/Footer";
+import SEO from "../../components/SEO";
 
 const Esix = () => {
   return (
     <div>
+      <SEO
+        title="Environmental Impact of Uranium | Mining, Processing & Sustainability"
+        description="Explore the environmental impact of uranium, including mining effects, radiation risks, nuclear waste management, and the sustainability of nuclear power."
+        keywords="Environmental impact of uranium, Uranium mining effects, Radiation risks, Nuclear waste management, Uranium sustainability, Uranium contamination"
+        path="/essentials/e6"
+      />
+
       <Breadcrumb
         link={"/essentials/e6"}
         title={"Environmental impact of uranium"}

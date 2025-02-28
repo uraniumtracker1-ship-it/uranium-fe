@@ -1,4 +1,5 @@
 import Data3DrivingForces from "./Data3DrivingForces";
+import SEO from "./SEO";
 
 const DataMiscelaneous = () => {
   return (
@@ -6,6 +7,13 @@ const DataMiscelaneous = () => {
       id="miscelaneous"
       className="border- border-white/10 pb-24 pt-8 rounded-md"
     >
+      <SEO
+        title="Uranium Trend Drivers | Sustainability, Efficiency & Global Demand"
+        description="Explore key uranium trend drivers, including its role in sustainable energy, low CO2 emissions, nuclear power expansion, and efficiency compared to renewable alternatives."
+        keywords="Uranium trend drivers, Sustainable energy, Nuclear power growth, Low CO2 emissions, Net-zero commitments, Uranium efficiency, Renewable energy alternatives, Global decarbonization"
+        path="/data#miscelaneous"
+      />
+
       <div className="flex md:flex-row flex-col items-center md:space-x-4 px-6 md:px-20">
         <h2 className="text-xl text-center md:text-start md:text-2xl w-auto md:w-[340px] font-bold text-black1/90 frank">
           Uranium Trend Drivers

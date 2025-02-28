@@ -1,12 +1,18 @@
 import Data2OtherDemandFactors from "./Data2OtherDemandFactors";
 import Data2PrimaryEnergyConsumption from "./Data2PrimaryEnergyConsumption";
-
+import SEO from "./SEO";
 const DataDemandDatabase = () => {
   return (
     <div
       id="demanddatabase"
       className="border- border-white/10  py-8 rounded-md"
     >
+      <SEO
+        title="Uranium Demand Database | Global Consumption, Reactors & Market Trends"
+        description="Access comprehensive uranium demand data, including reactor fuel requirements, consumption by country, SMRs, long-term market projections, and key industry drivers."
+        keywords="Uranium demand, Reactor fuel consumption, SMR market, Global uranium usage, Nuclear energy demand, Uranium consumption trends, Long-term uranium outlook, Market drivers"
+        path="/data#demanddatabase"
+      />
       <div className="flex md:flex-row flex-col items-center md:space-x-4 px-6 md:px-20">
         <h2 className="text-xl text-center md:text-start md:text-2xl w-auto md:w-[280px] font-bold text-black1/90 frank">
           Demand Database

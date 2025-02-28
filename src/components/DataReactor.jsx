@@ -1,6 +1,7 @@
 import Data2NuclearReactor from "./Data2NuclearReactor";
 import Data2ReactorOperable from "./Data2ReactorOperable";
 import Data2ReactorDatabase from "./Data2ReactorDatabase";
+import SEO from "./SEO";
 
 const DataReactor = () => {
   return (
@@ -9,6 +10,13 @@ const DataReactor = () => {
         id="reactor"
         className="border- border-white/10 pt-8 rounded-md md:-mb-28"
       >
+        <SEO
+          title="Uranium Reactors Data | Global Nuclear Power & SMR Insights"
+          description="Explore comprehensive data on nuclear reactors, including operational and planned reactors, SMRs, global capacity, fuel requirements, and market impact."
+          keywords="Nuclear reactors, Uranium reactors, SMR data, Global nuclear power, Reactor fuel demand, Nuclear energy market, Reactor capacity, Uranium fuel cycle"
+          path="/data#reactor"
+        />
+
         <div className="flex md:flex-row flex-col items-center md:space-x-4 px-6 md:px-20">
           <h2 className="text-xl text-center md:text-start md:text-2xl w-auto md:w-[100px] font-bold text-black1/90 frank">
             Reactors

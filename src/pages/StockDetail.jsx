@@ -18,6 +18,7 @@ import StockDetailsTechAnalysis from "../components/StockDetailsTechAnalysis";
 import StockDetailsNewsTV from "../components/StockDetailsNewsTV";
 import StockDetailInsiderTransactionCanada from "../components/StockDetailInsiderTransactionCanada";
 import { FOLLOWED_STOCKS, STOCK_TICKER_DETAIL } from "../api/uraniumAPI";
+import SEO from "../components/SEO";
 
 const formatNumber = (value) => {
   if (value >= 1e9) {
@@ -207,6 +208,13 @@ const StockDetail = () => {
 
   return (
     <div>
+      <SEO
+        title={`Stock Details - ${data.stock_chart.stock_data.symbol} (${data.stock_chart.stock_data.company_info.name})`}
+        description={`Get the latest details on ${data.stock_chart.stock_data.symbol}, including market trends, price movements, and expert analysis on uranium investments.`}
+        keywords={`Uranium stock news, ${data.stock_chart.stock_data.symbol} analysis, Uranium market trends, Uranium investment insights, Nuclear energy stocks, Uranium price updates, Uranium trading analysis`}
+        path={`/stock-details/${data.stock_chart.stock_data.symbol}`}
+      />
+
       <Navbar />
       <UraniumLiveSpotPrice />
       <div className="flex flex-col lg:flex-row justify-between px-2 lg:px-12 my-10 pb-20 mt-[1.2rem]">

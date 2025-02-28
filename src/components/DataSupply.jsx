@@ -5,6 +5,7 @@ import Data5SupplyPowerplant from "./Data5SupplyPowerplant";
 import Data5SupplySecondQuarter from "./Data5SupplySecondQuarter";
 import Data5SupplyUraniumProduction from "./Data5SupplyUraniumProduction";
 import ScrollToTopLink from "./ScrollToTopLink";
+import SEO from "./SEO";
 
 const DataSupply = () => {
   return (
@@ -12,6 +13,13 @@ const DataSupply = () => {
       id="supply"
       className="border- border-white/10  pt-8 rounded-md md:-mb-28"
     >
+      <SEO
+        title="Uranium Supply Data | Production, Reserves & Global Availability"
+        description="Get insights into uranium supply, including global production, reserves, mining operations, country-specific supply data, and market availability trends."
+        keywords="Uranium supply, Uranium production, Uranium reserves, Global uranium availability, Uranium mining, Country supply data, Uranium resource distribution"
+        path="/data#supply"
+      />
+
       <div className="flex md:flex-row flex-col items-center md:space-x-4 px-6 md:px-20">
         <h2 className="text-xl text-center md:text-start md:text-2xl w-auto md:w-[80px] font-bold text-black1/90 frank">
           Supply

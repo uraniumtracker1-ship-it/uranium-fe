@@ -1,10 +1,18 @@
 import Breadcrumb from "../../components/essential_components/Breadcrumb";
 import EssentialSubHero from "../../components/essential_components/EssentialSubHero";
 import Footer from "../../components/Footer";
+import SEO from "../../components/SEO";
 
 const Efive = () => {
   return (
     <div>
+      <SEO
+        title="The History of Uranium | Discovery, Uses & Impact Over Time"
+        description="Explore the history of uranium, from its discovery and early uses to its role in energy production, scientific advancements, and global geopolitics."
+        keywords="History of uranium, Uranium discovery, Early uranium uses, Uranium in nuclear energy, Uranium historical impact, Uranium development timeline"
+        path="/essentials/e5"
+      />
+
       <Breadcrumb link={"/essentials/e5"} title={"The History Of Uranium"} />
       <EssentialSubHero
         heading={"The History Of Uranium"}

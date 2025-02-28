@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import SEO from "./SEO";
 import axios from "axios";
 import { INVESTMENT_MOST_FOLLOWED } from "../api/uraniumAPI";
 import { STOCK_TICKER_DETAIL } from "../api/uraniumAPI";
@@ -121,6 +122,13 @@ const InvestmentsTopPerformers = () => {
       id="performers"
       className="bg-green/10 border border-date/20 p-2 py-4 md:p-8 rounded-lg mb-7"
     >
+      <SEO
+        title="Most Followed Stocks Snapshot | Live Prices & Intraday Changes"
+        description="Track the most followed stocks in real-time with live price updates, intraday changes, and percentage movements. Stay informed with the latest stock market trends."
+        keywords="Most followed stocks, Stock market trends, Live stock prices, Intraday stock changes, Top trending stocks, Market insights, Stock percentage change"
+        path="/investments?tab=performers"
+      />
+
       {isModalOpen && (
         <div
           className="fixed inset-0 flex items-center justify-center bg-black1/50 z-50 transition-colors"

@@ -7,6 +7,7 @@ import StockFilters from "./InvestmentsStocksTableFilters";
 import InvestmentsStocksTable from "./InvestmentsStocksTable";
 import useStockFilterHandlers from "./StockFilterHandlers";
 import useAxiosPrivate from "../hooks/useAxiosPrivate"; // Import useAxiosPrivate
+import SEO from "./SEO";
 const PAGE_SIZE = 20;
 
 const followApiUrl = FOLLOWED_STOCKS;
@@ -182,6 +183,13 @@ const InvestmentsStocksList = () => {
       id="investment"
       className="w-full bg-green/10 border border-date/20 p-2 py-4 md:p-8 rounded-lg mb-24"
     >
+      <SEO
+        title="Stock Screener | Track & Follow Stocks with Detailed Insights"
+        description="Use our advanced stock screener to explore and follow stocks with comprehensive details, including stock type, company name, ticker, exchange, market cap, intraday change, volume, and more."
+        keywords="Stock screener, Follow stocks, Stock market analysis, Market cap, Intraday percentage, Stock volume, Ticker search, Exchange data, Investment insights"
+        path="/investments?tab=investment"
+      />
+
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-semibold text-black1/90 capitalize">
         Uranium Stock Universe
       </h2>

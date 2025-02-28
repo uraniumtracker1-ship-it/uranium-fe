@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import SEO from "./SEO";
 
 const InvestmentsETFIntradayReturnTickers = () => {
   const widgetRef = useRef(null);
@@ -41,6 +42,13 @@ const InvestmentsETFIntradayReturnTickers = () => {
 
   return (
     <div className="tradingview-widget-container">
+      <SEO
+        title="ETF & Trust Holdings | URNM, URA, URNJ, HURA, NLR, NUKZ Holdings Data"
+        description="Explore detailed holdings data for top uranium ETFs and trusts, including URNM, URA, URNJ, HURA, NLR, and NUKZ. Stay informed on fund compositions, market movements, and investment trends."
+        keywords="Uranium ETF holdings, Trust holdings, URNM ETF, URA holdings, URNJ fund, HURA investments, NLR ETF, NUKZ trust, Uranium market, Investment trends"
+        path="/investments?tab=etf"
+      />
+
       <div
         ref={widgetRef}
         className="tradingview-widget-container__widget"

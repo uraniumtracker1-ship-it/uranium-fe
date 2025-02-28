@@ -4,6 +4,7 @@ import Footer from "../../components/Footer";
 import noimg from "../../assets/no-image.png";
 import Loader from "../../components/Loader";
 import { PRESS_RELEASE } from "../../api/uraniumAPI";
+import SEO from "../../components/SEO";
 
 const UraniumPressReleaseNewsPage = () => {
   const [newsData, setNewsData] = useState([]);
@@ -130,6 +131,13 @@ const UraniumPressReleaseNewsPage = () => {
 
   return (
     <div className="">
+      <SEO
+        title="Uranium Companies Press Releases | Official Announcements & Updates"
+        description="Stay updated with the latest press releases from uranium companies, including corporate announcements, financial reports, regulatory updates, and industry developments."
+        keywords="Uranium companies press releases, Corporate uranium news, Uranium industry announcements, Financial reports, Nuclear energy updates, Uranium market insights"
+        path="/news/uranium-companies-press-releases"
+      />
+
       <div className="bg-white shadow-md px-6 md:px-20 py-5 fixed top-0 left-0 w-full z-50">
         <ul className="flex gap-x-1 md:gap-x-2 text-[12px] md:text-sm text-lightgray lato tracking-[0.3px]">
           <Link

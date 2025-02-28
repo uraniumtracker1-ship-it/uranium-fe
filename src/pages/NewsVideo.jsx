@@ -52,7 +52,7 @@ const NewsVideo = () => {
   return (
     <div>
       <SEO
-        title="Uranium Videos | Featured Companies, Podcasts & Educational Content"
+        title="Uranium Videos | Featured, Companies, Podcasts & Educational Content"
         description="Watch expert discussions, company insights, and educational videos on uranium investments, market trends, and nuclear energy developments."
         keywords="Uranium videos, Featured companies, Uranium podcasts, Educational content, Nuclear energy, Market insights, Investment strategies"
         path="/videos"

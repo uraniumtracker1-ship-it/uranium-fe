@@ -6,6 +6,7 @@ import AccordionItemLeft from "../../components/essential_components/E8Accordion
 import AccordionItemRight from "../../components/essential_components/E8AccordionRight";
 import Loader from "../../components/Loader";
 import { GLOSSARY } from "../../api/uraniumAPI";
+import SEO from "../../components/SEO";
 
 const Eeight = () => {
   const [data, setData] = useState(null);
@@ -51,6 +52,13 @@ const Eeight = () => {
 
   return (
     <div>
+      <SEO
+        title="Uranium Glossary | Key Terms & Definitions in the Uranium Industry"
+        description="Find definitions for key uranium industry terms, including mining, enrichment, nuclear energy, radiation safety, and regulatory terminology."
+        keywords="Uranium glossary, Uranium definitions, Nuclear energy terms, Uranium mining terminology, Radiation safety glossary, Uranium industry terms"
+        path="/essentials/e8"
+      />
+
       <Breadcrumb link={"/essentials/e8"} title={"Uranium Glossary"} />
       <EssentialSubHero
         heading={"Uranium Glossary"}

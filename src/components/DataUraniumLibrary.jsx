@@ -3,10 +3,18 @@ import UrnmLibCompanyPresentations from "./UrnmLibCompanyPresentations";
 import UrnmLibIndustryReports from "./UrnmLibIndustryReports";
 import UrnmLibInfographics from "./UrnmLibInfographics";
 import UrnmLibResearchReports from "./UrnmLibResearchReports";
+import SEO from "./SEO";
 
 const DataUraniumLibrary = () => {
   return (
     <div id="uraniumlibrary" className="w-full overflow-hidden -mb-0 md:-mb-28">
+      <SEO
+        title="Uranium Library | Industry Reports, Research & Market Insights"
+        description="Access a curated collection of uranium industry resources, including company presentations, reports, infographics, and research papers. Stay informed with the latest trends and data."
+        keywords="Uranium library, Industry reports, Research papers, Uranium market insights, Company presentations, Uranium sector data, Nuclear energy resources, Infographics"
+        path="/data#uraniumlibrary"
+      />
+
       <div className="border- border-white/10  py-8 rounded-md">
         <div className="flex md:flex-row flex-col items-center md:space-x-4 px-6 md:px-20">
           <h2 className="text-xl text-center md:text-start md:text-2xl w-auto md:w-[280px] font-bold text-black1/90 frank">

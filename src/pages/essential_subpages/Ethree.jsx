@@ -2,6 +2,7 @@ import Breadcrumb from "../../components/essential_components/Breadcrumb";
 import EssentialSubHero from "../../components/essential_components/EssentialSubHero";
 import Footer from "../../components/Footer";
 import { FaShieldAlt, FaChartBar, FaGlobe, FaLeaf } from "react-icons/fa";
+import SEO from "../../components/SEO";
 
 const Ethree = () => {
   const heading = "Global Distribution Of Uranium Resources";
@@ -36,6 +37,13 @@ const Ethree = () => {
 
   return (
     <div>
+      <SEO
+        title="Global Distribution of Uranium Resources | Top Producing Countries & Geopolitical Impact"
+        description="Discover the global distribution of uranium resources, major uranium-producing countries, and the geopolitical and economic implications of uranium supply worldwide."
+        keywords="Global uranium resources, Uranium-producing countries, Uranium distribution, Uranium supply chain, Geopolitical uranium impact, Economic implications of uranium"
+        path="/essentials/e3"
+      />
+
       <Breadcrumb
         link={"/essentials/e3"}
         title={"Global Distribution Of Uranium Resources"}

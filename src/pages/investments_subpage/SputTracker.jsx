@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import PerformanceTableSPUT from "../../components/PerformanceTableSPUT";
 import Loader from "../../components/Loader";
 import { PERFORMANCE_TABLE } from "../../api/uraniumAPI";
+import SEO from "../../components/SEO";
 
 const SputTracker = () => {
   const [performanceTableData, setPerformanceTableData] = useState([]);
@@ -55,6 +56,13 @@ const SputTracker = () => {
   }
   return (
     <div id="sput" className="">
+      <SEO
+        title="SPUT Tracker | Sprott Physical Uranium Trust Updates"
+        description="Track the latest holdings, transactions, and updates for the Sprott Physical Uranium Trust (SPUT). Get real-time data on uranium purchases, NAV, and market performance."
+        keywords="SPUT tracker, Sprott Physical Uranium Trust, SPUT holdings, Uranium trust data, SPUT market updates, Sprott uranium purchases, SPUT NAV, Uranium investment"
+        path="/investments?tab=sput"
+      />
+
       {/* table  */}
       <div className="">
         <PerformanceTableSPUT performanceTableData={performanceTableData} />

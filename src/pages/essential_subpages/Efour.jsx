@@ -1,10 +1,18 @@
 import Breadcrumb from "../../components/essential_components/Breadcrumb";
 import EssentialSubHero from "../../components/essential_components/EssentialSubHero";
 import Footer from "../../components/Footer";
+import SEO from "../../components/SEO";
 
 const Efour = () => {
   return (
     <div>
+      <SEO
+        title="Where Can Uranium Be Found? | Geological Deposits & Rock Types"
+        description="Learn about the natural occurrence of uranium in igneous rocks, sedimentary deposits, breccia complexes, surficial deposits, and volcanic formations."
+        keywords="Where is uranium found, Uranium in igneous rocks, Sedimentary uranium deposits, Uranium in breccia complexes, Volcanic uranium deposits, Surficial uranium deposits"
+        path="/essentials/e4"
+      />
+
       <Breadcrumb
         link={"/essentials/e4"}
         title={"Where can uranium be found ?"}

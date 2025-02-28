@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useAuth } from "../hooks/useAuth";
 import axiosInstance from "../api/axios";
+import SEO from "../components/SEO";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -119,6 +120,13 @@ const Login = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 bg-green/20">
+      <SEO
+        title="Login | Access Your Account"
+        description="Log in to your account to stay updated with the latest uranium industry insights, financial reports, and company announcements."
+        keywords="Login, User login, Access account, Secure login, Member login, Uranium industry news"
+        path="/login"
+      />
+
       <div className="bg-white border border-date/10 w-full max-w-[90%] md:max-w-[60%] rounded-lg p-8 md:flex">
         {/* Left Side */}
         <div className="hidden md:flex flex-col justify-center w-full md:w-1/2 bg-green rounded-l-lg p-8 text-black1/90">

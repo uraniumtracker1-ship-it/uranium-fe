@@ -1,10 +1,18 @@
 import Breadcrumb from "../../components/essential_components/Breadcrumb";
 import EssentialSubHero from "../../components/essential_components/EssentialSubHero";
 import Footer from "../../components/Footer";
+import SEO from "../../components/SEO";
 
 const Etwo = () => {
   return (
     <div>
+      <SEO
+        title="Natural Occurrence of Uranium | Minerals & Geological Deposits"
+        description="Explore the natural occurrence of uranium, including primary and secondary uranium minerals, and the geological formations that host uranium deposits worldwide."
+        keywords="Natural uranium occurrence, Primary uranium minerals, Secondary uranium minerals, Uranium geological deposits, Uranium-rich formations, Uranium-bearing rocks"
+        path="/essentials/e2"
+      />
+
       <Breadcrumb
         link={"/essentials/e2"}
         title={"Natural Occurence of Uranium"}

@@ -1,4 +1,5 @@
 import DataCountryCards from "./DataCountryCards";
+import SEO from "./SEO";
 
 const DataCountry = () => {
   return (
@@ -6,6 +7,12 @@ const DataCountry = () => {
       id="country"
       className="border- border-white/10  pt-8 rounded-md md:-mb-28"
     >
+      <SEO
+        title="Country Results | Reactor Operations & New Entrants"
+        description="Discover country-specific summaries of nuclear energy developments, including operational reactor performance and updates on new entrant countries constructing their first nuclear reactors."
+        keywords="Nuclear energy by country, Reactor operations, New nuclear reactors, Country-wise nuclear data, Global nuclear power, Nuclear industry updates, Uranium market insights"
+        path="/data#country"
+      />
       <div className="flex md:flex-row flex-col items-center md:space-x-4 px-6 md:px-20">
         <h2 className="text-xl text-center md:text-start md:text-2xl w-auto md:w-[240px] font-bold text-black1/90 frank">
           Country Results
@@ -21,7 +28,7 @@ const DataCountry = () => {
       </p>
 
       <div className="mt-16 mb-20">
-        <DataCountryCards/>
+        <DataCountryCards />
       </div>
     </div>
   );

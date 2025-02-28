@@ -1,10 +1,18 @@
 import Breadcrumb from "../../components/essential_components/Breadcrumb";
 import EssentialSubHero from "../../components/essential_components/EssentialSubHero";
 import Footer from "../../components/Footer";
+import SEO from "../../components/SEO";
 
 const Eseven = () => {
   return (
     <div>
+      <SEO
+        title="Uranium Processing | Key Steps & Industrial Methods"
+        description="Learn about the key steps in uranium processing, from ore extraction and refining to enrichment and preparation for nuclear fuel production."
+        keywords="Uranium processing, Uranium enrichment, Uranium refining, Uranium fuel production, Uranium extraction, Uranium industrial methods"
+        path="/essentials/e7"
+      />
+
       <Breadcrumb link={"/essentials/e7"} title={"Uranium Processing"} />
       <EssentialSubHero
         heading={"Uranium Processing"}

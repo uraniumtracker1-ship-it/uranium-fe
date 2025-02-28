@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 import NewsPressRRelatedArticles from "../components/NewsPressRRelatedArticles";
 import PressReleasePage from "./PressReleasePage";
 import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
+import SEO from "../components/SEO";
 
 const PressReleaseDetailPageWithAds = () => {
   const [currentNewsId, setCurrentNewsId] = useState(null);
@@ -15,6 +16,13 @@ const PressReleaseDetailPageWithAds = () => {
 
   return (
     <div className="flex flex-col min-h-screen">
+      <SEO
+        title=" Press Releases | Official Announcements & Updates"
+        description="Stay updated with the latest press releases from uranium companies, including corporate announcements, financial reports, regulatory updates, and industry developments."
+        keywords="Uranium companies press releases, Corporate uranium news, Uranium industry announcements, Financial reports, Nuclear energy updates, Uranium market insights"
+        path="/news/uranium-companies-press-releases"
+      />
+
       <UraniumLiveSpotPrice />
       {/* Main Section */}
       <div className="flex flex-col lg:flex-row justify-between px-3 md:px-12 mt-8 relative">

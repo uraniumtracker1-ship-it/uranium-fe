@@ -192,6 +192,7 @@ import InsiderTransactionsFilters from "./InsiderTransactionsFilters";
 import Pagination from "./InvestmentsStockListPagination";
 import TableInsiderTransactions2 from "./TableInsiderTransactions2";
 import { US_INSIDER_TRANSACTIONS } from "../api/uraniumAPI";
+import SEO from "./SEO";
 
 const InvestmentsInsiderTransaction2 = () => {
   const [insiderTransactionsData, setInsiderTransactionsData] = useState([]);
@@ -366,6 +367,13 @@ const InvestmentsInsiderTransaction2 = () => {
 
   return (
     <div className="bg-green/10 p-2 py-4 md:p-8 rounded-md mb-7">
+      <SEO
+        title="Insider Transactions | Canada, US & Australia Insider Trades"
+        description="Track insider transactions across Canada, the US, and Australia. View company names, tickers, insider details, trade types, prices, quantities, and transaction dates to analyze market trends."
+        keywords="Canada insider transactions, US insider trades, Australia stock trades, Insider trading, Stock transactions, Market insights, Company insider activity, Trade type, Investment analysis"
+        path="/investments?tab=insiderTransactions"
+      />
+
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-semibold text-black1/90 capitalize">
         US Insider Transactions
       </h2>

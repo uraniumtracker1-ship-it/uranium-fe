@@ -5,10 +5,18 @@ import E1PeriodicTable from "../../components/essential_components/E1PeriodicTab
 import E1UraniumProp from "../../components/essential_components/E1UraniumProp";
 import EssentialSubHero from "../../components/essential_components/EssentialSubHero";
 import Footer from "../../components/Footer";
+import SEO from "../../components/SEO";
 
 const Eone = () => {
   return (
     <div>
+      <SEO
+        title="What Is Uranium? | Properties, Uses & Fuel Cycle Explained"
+        description="Learn about uranium, its place in the periodic table, physical and chemical properties, common uses, and its role in the nuclear fuel cycle."
+        keywords="What is uranium, Uranium properties, Uranium periodic table, Uses of uranium, Uranium fuel cycle, Nuclear energy, Uranium mining"
+        path="/essentials/e1"
+      />
+
       <Breadcrumb link={"/essentials/e1"} title={"What Is Uranium?"} />
 
       <EssentialSubHero

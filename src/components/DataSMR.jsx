@@ -1,13 +1,20 @@
 import Data6SMR from "./Data6SMR";
 import Data6SMRMarketSizeChart from "./Data6SMRMarketSizeChart";
 import Data3SmallModularReactor from "./Data3SmallModularReactor";
-
+import SEO from "./SEO";
 const DataSMR = () => {
   return (
     <div
       id="smr"
       className="border- border-white/10  pt-8 rounded-md md:-mb-28"
     >
+      <SEO
+        title="Small Modular Reactors (SMRs) | Future of Nuclear Energy & Uranium Demand"
+        description="Discover insights into Small Modular Reactors (SMRs), their role in the future of nuclear energy, uranium demand, technological advancements, and global adoption trends."
+        keywords="Small Modular Reactors, SMRs, Advanced nuclear technology, Next-generation reactors, Uranium demand, Nuclear energy future, Modular reactor benefits, SMR deployment"
+        path="/data#smr"
+      />
+
       <div className="flex md:flex-row flex-col items-center md:space-x-4 px-6 md:px-20">
         <h2 className="text-xl text-center md:text-start md:text-2xl w-auto md:w-[495px] font-bold text-black1/90 frank">
           Small Modular Reactors (SMRs)

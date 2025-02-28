@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { FaPlay } from "react-icons/fa6";
+import SEO from "./SEO";
 
 const NewsVideoFeatured = ({ videos }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -45,6 +46,13 @@ const NewsVideoFeatured = ({ videos }) => {
 
   return (
     <div className="bg-green2/10 p-8 rounded-md mb-7">
+      {/* <SEO
+        title="Featured Uranium Videos | Expert Insights & Market Analysis"
+        description="Watch featured uranium videos covering expert insights, industry analysis, and exclusive market updates from top professionals in the nuclear sector."
+        keywords="Featured uranium videos, Uranium market analysis, Nuclear industry insights, Expert discussions, Uranium investment, Market trends"
+        path="/videos/featured"
+      /> */}
+
       <h2 className="text-[1rem] md:text-[1.25rem] lg:mb-6 font-semibold tracking-tight text-black1/90">
         Featured
       </h2>
