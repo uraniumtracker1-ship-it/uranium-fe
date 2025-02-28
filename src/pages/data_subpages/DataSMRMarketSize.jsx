@@ -2,10 +2,18 @@ import React from "react";
 import UraniumLiveSpotPrice from "../../components/UraniumLiveSpotPrice";
 import Data6SMRMarketSizeChart from "../../components/Data6SMRMarketSizeChart";
 import DataBreadcrumb from "../../components/DataBreadcrumb";
+import SEO from "../../components/SEO";
 
 const Data6SMRMarketSize = () => {
   return (
     <>
+      <SEO
+        title="Small Modular Reactors (SMRs): The Future of Nuclear Energy"
+        description="Discover how Small Modular Reactors (SMRs) are revolutionizing nuclear energy with compact, scalable, and cost-effective solutions for clean and reliable power generation."
+        keywords="Small Modular Reactors, SMRs, Future of nuclear energy, Modular nuclear reactors, Clean energy solutions, Advanced nuclear technology, Nuclear power innovation"
+        path="/smr-market-size-chart"
+      />
+
       <DataBreadcrumb
         link={"/smr-market-size-chart"}
         title={"SMR Market Size"}

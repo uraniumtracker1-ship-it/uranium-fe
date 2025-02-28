@@ -2,10 +2,18 @@ import React from "react";
 import UraniumLiveSpotPrice from "../../components/UraniumLiveSpotPrice";
 import Data3DrivingForcesClean from "../../components/Data3DrivingForcesClean";
 import DataBreadcrumb from "../../components/DataBreadcrumb";
+import SEO from "../../components/SEO";
 
 const DataUTrendDrivers = () => {
   return (
     <>
+      <SEO
+        title="Clean Energy: Reducing CO2 Emissions with Nuclear Power"
+        description="Explore how nuclear energy leads the transition to clean energy by producing the lowest CO2 emissions per unit of energy, making it the cleanest major energy source."
+        keywords="Clean energy, Low-carbon energy, Nuclear power CO2 emissions, Climate change solutions, Renewable energy alternatives, Greenhouse gas reduction"
+        path="/uranium-trend-drivers-clean-energy"
+      />
+
       <DataBreadcrumb
         link={"/uranium-trend-drivers-clean-energy"}
         title={"Clean Energy"}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 // import { useParams } from "react-router-dom";
 import logo from "../assets/logo.png";
+import SEO from "../components/SEO";
 
 const EmailSent = () => {
   //   const { uidb64, token } = useParams();
@@ -15,6 +16,13 @@ const EmailSent = () => {
 
   return (
     <div className="flex flex-col justify-center items-center min-h-screen bg-white">
+      <SEO
+        title="Check Your Inbox | Email Verification Link Sent"
+        description="We have sent a verification link to your email. Please check your inbox and confirm your email address to complete the verification process."
+        keywords="Check email inbox, Email verification link, Confirm email, Verify account, Email confirmation, Secure login"
+        path="/emailsent"
+      />
+
       <div className="w-auto h-[90px] my-6 mx-auto -mt-4">
         <img src={logo} alt="Logo" className="w-full h-full object-contain" />
       </div>

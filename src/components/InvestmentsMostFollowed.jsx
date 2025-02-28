@@ -123,7 +123,7 @@ const InvestmentsTopPerformers = () => {
       className="bg-green/10 border border-date/20 p-2 py-4 md:p-8 rounded-lg mb-7"
     >
       <SEO
-        title="Most Followed Stocks Snapshot | Live Prices & Intraday Changes"
+        title="Snapshot | Live Prices & Intraday Changes"
         description="Track the most followed stocks in real-time with live price updates, intraday changes, and percentage movements. Stay informed with the latest stock market trends."
         keywords="Most followed stocks, Stock market trends, Live stock prices, Intraday stock changes, Top trending stocks, Market insights, Stock percentage change"
         path="/investments?tab=performers"

@@ -6,6 +6,7 @@ import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import DashboardWatchListNews from "../components/DashboardWatchListNews";
 import DashboardWatchListPressReleaseNews from "../components/DashboardWatchListPressReleaseNews";
 import { FOLLOWED_STOCKS } from "../api/uraniumAPI";
+import SEO from "../components/SEO";
 
 const UserDashboard = () => {
   const axiosPrivate = useAxiosPrivate();
@@ -79,6 +80,13 @@ const UserDashboard = () => {
 
   return (
     <div className="">
+      <SEO
+        title="Dashboard | Stock Screener, Watchlist, News & Press Releases"
+        description="Access your personalized dashboard with a powerful stock screener, real-time watchlist, latest market news, and press releases. Stay informed and make smarter investment decisions."
+        keywords="Stock screener, Watchlist, Market news, Press releases, Investment dashboard, Financial insights, Stock market updates"
+        path="/profile"
+      />
+
       <Profile />
 
       <div className="px-3 md:px-10 lg:px-20 pt-10 pb-20 bg-green/10 space-y-12">

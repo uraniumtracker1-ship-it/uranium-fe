@@ -72,6 +72,7 @@ import { toast, ToastContainer } from "react-toastify";
 import { useNavigate, useParams } from "react-router-dom";
 import logo from "../assets/logo.png";
 import "react-toastify/dist/ReactToastify.css"; // Ensure this is imported somewhere
+import SEO from "../components/SEO";
 
 const VerifyEmail = () => {
   const { uidb64, token } = useParams();
@@ -119,6 +120,11 @@ const VerifyEmail = () => {
 
   return (
     <div className="flex flex-col justify-center items-center min-h-screen bg-white">
+      <SEO
+        title="Verify Your Email | Complete Your Registration"
+        description="Confirm your email address to complete your registration and access all features of your account. Click the button below to verify your email."
+        keywords="Email verification, Verify email, Account activation, Confirm email, Registration verification, Secure account"
+      />
       <ToastContainer /> {/* Add ToastContainer to display toasts properly */}
       <div className="w-auto h-[90px] my-6 mx-auto -mt-4">
         <img src={logo} alt="" className="w-full h-full object-contain" />

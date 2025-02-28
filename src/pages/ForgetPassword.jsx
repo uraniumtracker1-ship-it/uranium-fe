@@ -85,6 +85,7 @@ import { FaEnvelope } from "react-icons/fa";
 import axiosInstance from "../api/axios";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import SEO from "../components/SEO";
 
 const ForgotPassword = () => {
   const navigate = useNavigate();
@@ -120,7 +121,7 @@ const ForgotPassword = () => {
         if (response.data.message) {
           toast.success(response.data.message, {
             position: "top-right",
-            autoClose: 3000
+            autoClose: 3000,
           });
           navigate("/login");
         } else {
@@ -164,6 +165,13 @@ const ForgotPassword = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center ">
+      <SEO
+        title="Reset Your Password | Secure Account Recovery"
+        description="Forgot your password? Easily reset it and regain access to your account with our secure password recovery process."
+        keywords="Forgot password, Reset password, Account recovery, Secure login, Password assistance, Recover account"
+        path="/forgetpassword"
+      />
+
       <div className="bg-green/10 border border-date/20 rounded-lg p-8 flex">
         {/* Left Side */}
         <div className="hidden md:flex flex-col justify-center w-1/2 bg-green-400 rounded-l-lg p-8 text-black1/90">

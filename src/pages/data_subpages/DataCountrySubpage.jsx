@@ -5,6 +5,7 @@ import { flags } from "../../datacountryimages"; // Import the flags data
 import Footer from "../../components/Footer";
 import pdf from "../../../public/data_country_results/World Nuclear Performance Report 2024 - World Nuclear Association.pdf";
 import Navbar from "../../components/Navbar";
+import SEO from "../../components/SEO";
 
 const countryPageMapping = {
   Argentina: 12,
@@ -103,6 +104,12 @@ const DataCountrySubpage = () => {
 
   return (
     <>
+      <SEO
+        title={`${data.title}`}
+        description={`Explore detailed nuclear energy statistics and insights for ${countryName}, including power generation, capacity, and operational efficiency.`}
+        keywords={`Nuclear energy ${countryName}, ${countryName} nuclear power, Nuclear electricity in ${countryName}, ${countryName} energy statistics, ${countryName} reactor data`}
+        path={`/country/${id}`}
+      />
       <Navbar />
       <div className="p-6">
         {/* Breadcrumb */}

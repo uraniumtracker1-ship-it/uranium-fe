@@ -1,11 +1,18 @@
 import React from "react";
 import { BsEmojiFrown } from "react-icons/bs";
 import { useNavigate } from "react-router-dom";
+import SEO from "../components/SEO";
 
 const NotFoundPage = () => {
   const navigate = useNavigate();
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-green/5">
+      <SEO
+        title="404 Not Found | Page Doesn't Exist"
+        description="Oops! The page you are looking for doesn't exist. It may have been moved, deleted, or the URL may be incorrect."
+        keywords="404 error, Page not found, Broken link, Invalid URL, Missing page, Website error"
+      />
+
       {/* 404 with Emoji */}
       <div className="flex items-center text-6xl md:text-8xl font-bold mb-4">
         <span>4</span>

@@ -1,10 +1,18 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import SEO from "../components/SEO";
 const ThankYou = () => {
   const navigate = useNavigate();
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-white">
+      <SEO
+        title="Email Verified | Secure Account Access"
+        description="Your email has been successfully verified! You can now log in and access all features of your account."
+        keywords="Email verification, Account verification, Secure login, Verified email, Access account, Successful verification"
+        path="/thankyou"
+      />
+
       <div className="bg-black2 p-8 rounded-lg w-full max-w-md text-center">
         <div className="mb-6">
           <div className="mx-auto w-16 h-16 bg-green rounded-full flex items-center justify-center">
