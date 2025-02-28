@@ -1,6 +1,7 @@
 import React from "react";
 import { data } from "../Second-quarter";
 import Chart from "react-apexcharts";
+import SEO from "./SEO";
 
 const Data5SupplySecondQuarter = ({
   desc,
@@ -122,6 +123,13 @@ const Data5SupplySecondQuarter = ({
   return (
     <div className="">
       <div className="bg-zinc-800/4  border-date/20 rounded-lg">
+        <SEO
+          title="US Uranium Production Trends | Domestic Mining and Supply"
+          description="Discover the trends in uranium production in the United States, highlighting changes in output, market demand, and efforts to revitalize domestic mining for energy security."
+          keywords="US uranium production, Uranium mining USA, Domestic uranium reserves, Energy security, Nuclear fuel supply, Uranium extraction trends"
+          path="/supply-uranium-production"
+        />
+
         <div className=" -ml-4">
           <Chart
             options={chartOptions}

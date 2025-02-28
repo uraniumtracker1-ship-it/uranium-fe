@@ -2,10 +2,18 @@ import React from "react";
 import Breadcrumb from "./Breadcrumb";
 import Data5SupplyNuclearGenerationCountry from "../../components/Data5SupplyNuclearGenerationCountry";
 import Footer from "../../components/Footer";
+import SEO from "../../components/SEO";
 
 const Data3NuclearGenByCountryT = () => {
   return (
     <div>
+      <SEO
+        title="Nuclear Power Generation by Country | Global Energy Trends"
+        description="Explore nuclear energy generation across different countries, highlighting top producers like the U.S. and France and their role in meeting electricity demands."
+        keywords="Nuclear generation by country, Global nuclear power, Leading nuclear energy producers, Nuclear electricity output, Country-wise nuclear capacity"
+        path="/table/nuclear-gen-country"
+      />
+
       <Breadcrumb
         link="/table/nuclear-gen-country"
         tabName="Supply"

@@ -2,10 +2,18 @@ import React from "react";
 import Breadcrumb from "./Breadcrumb";
 import CitiBaseTable from "../../components/citiBasetable";
 import Footer from "../../components/Footer";
+import SEO from "../../components/SEO";
 
 const Data3NuclearGenByCountryT = () => {
   return (
     <div>
+      <SEO
+        title="Uranium Supply and Demand Model | Citibank Market Insights"
+        description="Analyze Citibank's Uranium Supply/Demand Model, providing valuable insights into the balance between global uranium production and consumption trends in the nuclear energy sector."
+        keywords="Uranium supply demand, Citibank uranium model, Nuclear fuel market trends, Global uranium demand, Uranium production analysis, Market insights"
+        path="/table/citi-base-table"
+      />
+
       <Breadcrumb
         link="/table/citi-base-table"
         tabName="Supply"

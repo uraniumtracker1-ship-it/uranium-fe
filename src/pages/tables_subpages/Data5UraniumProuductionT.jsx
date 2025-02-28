@@ -2,10 +2,18 @@ import React from "react";
 import Breadcrumb from "./Breadcrumb";
 import Data5SupplyUraniumProduction from "../../components/Data5SupplyUraniumProduction";
 import Footer from "../../components/Footer";
+import SEO from "../../components/SEO";
 
 const Data5UraniumProduction = () => {
   return (
     <div>
+      <SEO
+        title="Global Uranium Production | Leading Suppliers of Nuclear Fuel"
+        description="Discover uranium production trends by country, showcasing key global suppliers that support nuclear energy generation through sustainable mining operations."
+        keywords="Uranium production, Top uranium producers, Global uranium mining, Nuclear fuel supply, Uranium extraction, Country-wise uranium output"
+        path="/table/uranium-production"
+      />
+
       <Breadcrumb
         link="/table/uranium-production"
         tabName="Supply"
