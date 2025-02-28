@@ -95,13 +95,6 @@ const Data2ReactorCountryVoltageData = ({
 
   return (
     <div className="p- bg-green/0 border-date/20 rounded-md">
-      <SEO
-        title="Reactor Net Capacity | Global Nuclear Power Output & Trends"
-        description="Explore global reactor net capacity data, detailing nuclear power output and its role in energy markets. Analyze capacity trends and their impact on uranium demand."
-        keywords="Reactor net capacity, Nuclear power output, Global energy capacity, Uranium demand, Nuclear energy trends, Reactor performance data, Power generation insights"
-        path="/reactor-country-voltage"
-      />
-
       {/* Responsive chart container */}
       <div className="-ml-8 mr-6 border-[#373535] rounded-md mt-">
         <Chart

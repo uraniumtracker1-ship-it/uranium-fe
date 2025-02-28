@@ -3,6 +3,7 @@ import DataBreadcrumb from "../../components/DataBreadcrumb";
 import Data1UraniumSpotPrice from "../../components/Data1UraniumSpotPrice";
 import Loader from "../../components/Loader";
 import { SPOT_PRICE_INNER_CHART } from "../../api/uraniumAPI";
+import SEO from "../../components/SEO";
 
 const Data1USP = () => {
   const [data, setData] = useState(null);
@@ -44,6 +45,13 @@ const Data1USP = () => {
 
   return (
     <>
+      <SEO
+        title="U3O8 3-Year Spot Price Overview | Uranium Market Trends & Analysis"
+        description="Explore the 3-year uranium (U3O8) spot price trends, market fluctuations, and factors driving uranium pricing. Stay informed on long-term uranium market movements."
+        keywords="U3O8 spot price, Uranium 3-year price trends, Uranium market analysis, Long-term uranium pricing, Nuclear energy investment, Uranium market fluctuations"
+        path="/uranium-spot-price"
+      />
+
       <DataBreadcrumb
         link={"/uranium-spot-price"}
         title={"Uranium Spot Price"}

@@ -1,9 +1,17 @@
 import DataBreadcrumb from "../../components/DataBreadcrumb";
 import Data1UraniumSpotPriceAPI from "../../components/Data1UraniumSpotPriceByAPI";
+import SEO from "../../components/SEO";
 
 const Data1UraniumSPAPI = () => {
   return (
     <>
+      <SEO
+        title="Uranium Spot Price Overview | Market Trends & Price Fluctuations"
+        description="Track the latest uranium spot price movements, recent trends, and market fluctuations. Stay updated on uranium price changes and their impact on the energy sector."
+        keywords="Uranium spot price, Uranium price trends, Market fluctuations, Uranium investment, Nuclear energy prices, Uranium market updates, Price analysis"
+        path="/spot-price-uranium"
+      />
+
       <DataBreadcrumb
         link={"/uranium-spot-price"}
         title={"Uranium Spot Price"}

@@ -2,10 +2,17 @@ import React from "react";
 import UraniumLiveSpotPrice from "../../components/UraniumLiveSpotPrice";
 import DataBreadcrumb from "../../components/DataBreadcrumb";
 import Data5SupplyAvailabilityMap from "../../components/Data5SupplyAvailabilityMap";
+import SEO from "../../components/SEO";
 
 const Data5SupplyAvlMap = () => {
   return (
     <>
+      <SEO
+        title="Global Uranium Availability | Resources for Nuclear Energy"
+        description="Explore the worldwide distribution of uranium resources, highlighting key regions that supply this essential element for nuclear power generation."
+        keywords="Global uranium resources, Uranium availability, Uranium mining worldwide, Nuclear energy supply, Uranium deposits, Top uranium-producing regions"
+        path="/supply-availability-map"
+      />
       <DataBreadcrumb
         link={"/supply-availability-map"}
         title={"⁠Availability of Uranium Worldwide"}

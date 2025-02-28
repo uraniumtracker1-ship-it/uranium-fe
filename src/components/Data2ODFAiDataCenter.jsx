@@ -48,13 +48,6 @@ const Data2ODFAiDataCenter = () => {
 
   return (
     <div className="border border-date/20 rounded-lg p-7 px-7">
-      <SEO
-        title="AI & Data Center Energy Demand | Rising Electricity Consumption Trends"
-        description="Discover how artificial intelligence and data centers are driving a surge in global electricity demand. Explore the role of nuclear power in sustaining the digital economy while minimizing environmental impact."
-        keywords="AI energy demand, Data center electricity consumption, Global power usage, Digital economy energy needs, Sustainable energy for AI, Nuclear power and AI, Energy market trends"
-        path="/ai-datacenter-demand"
-      />
-
       <h1 className="font-bold text-black1/90 text-xl">
         ⁠AI and Data Center Demand
       </h1>

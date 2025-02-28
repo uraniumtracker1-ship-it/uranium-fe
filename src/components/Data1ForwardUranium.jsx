@@ -121,13 +121,7 @@ const Data1ForwardUranium = ({
 
   return (
     <div className="bg-green/0 border-date/20 rounded-lg">
-      <SEO
-        title="Uranium Forward Curve | Future Price Projections & Market Trends"
-        description="Explore the uranium forward curve, showcasing projected uranium prices based on market expectations. Gain insights into long-term pricing trends, supply and demand dynamics, and investor sentiment."
-        keywords="Uranium forward curve, Future uranium prices, Uranium market trends, Uranium price projections, Supply and demand analysis, Long-term uranium pricing"
-        path="/forward-uranium"
-      />
-
+     
       <div className="mt- md:-ml-[16px] ml-0 pr-0 md:pr-2">
         <Chart
           options={chartOptions}

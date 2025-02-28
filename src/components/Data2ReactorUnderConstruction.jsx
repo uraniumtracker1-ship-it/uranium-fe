@@ -95,13 +95,6 @@ const Data2ReactorUnderConstruction = ({
 
   return (
     <div className="p- bg-green/0  border-date/20 rounded-md">
-      <SEO
-        title="Reactors Under Construction | Global Nuclear Expansion & Future Energy"
-        description="Explore data on nuclear reactors currently under construction worldwide, highlighting global expansion trends and the future of nuclear energy in meeting rising power demands."
-        keywords="Reactors under construction, New nuclear reactors, Global nuclear expansion, Future nuclear energy, Nuclear power projects, Uranium demand, Sustainable energy growth"
-        path="/reactor-under-construction"
-      />
-
       {/* Responsive chart container */}
       <div className="-ml-8 mr-6 rounded-md mt-">
         <Chart

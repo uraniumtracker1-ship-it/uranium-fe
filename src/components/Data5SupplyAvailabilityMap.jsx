@@ -8,13 +8,6 @@ const Data5SupplyAvailabilityMap = ({
 }) => {
   return (
     <div className="w-full">
-      <SEO
-        title="Global Uranium Availability | Resources for Nuclear Energy"
-        description="Explore the worldwide distribution of uranium resources, highlighting key regions that supply this essential element for nuclear power generation."
-        keywords="Global uranium resources, Uranium availability, Uranium mining worldwide, Nuclear energy supply, Uranium deposits, Top uranium-producing regions"
-        path="/supply-availability-map"
-      />
-
       <div className="w-full mt-5 sm:mt-5 flex justify-center mx-auto">
         <iframe
           title="Uranium Availability Map"

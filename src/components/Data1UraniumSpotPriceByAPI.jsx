@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import Chart from "react-apexcharts";
 import axios from "axios";
 import { URANIUM_PRICE_CHART } from "../api/uraniumAPI";
-import SEO from "./SEO";
 
 const HomeLUraniumSpotPrice = ({
   desc,
@@ -86,13 +85,6 @@ const HomeLUraniumSpotPrice = ({
 
   return (
     <div className="w-full py-3 bg-green/0 border-date/20 rounded-lg">
-      <SEO
-        title="Uranium Spot Price Overview | Market Trends & Price Fluctuations"
-        description="Track the latest uranium spot price movements, recent trends, and market fluctuations. Stay updated on uranium price changes and their impact on the energy sector."
-        keywords="Uranium spot price, Uranium price trends, Market fluctuations, Uranium investment, Nuclear energy prices, Uranium market updates, Price analysis"
-        path="/spot-price-uranium"
-      />
-
       <div className="mt- w-full pr-2 -mt-2.5">
         <Chart options={options} series={series} type="line" height={height} />
       </div>

@@ -3,6 +3,7 @@ import DataBreadcrumb from "../../components/DataBreadcrumb";
 import Loader from "../../components/Loader";
 import Data2ReactorCountryVoltageData from "../../components/Data2ReactorCountryVoltageData";
 import UraniumLiveSpotPrice from "../../components/UraniumLiveSpotPrice";
+import SEO from "../../components/SEO";
 const Data2CountryVoltage = () => {
   const [reactorOperableData, setReactorOperableData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -39,6 +40,12 @@ const Data2CountryVoltage = () => {
 
   return (
     <>
+      <SEO
+        title="Reactor Net Capacity | Global Nuclear Power Output & Trends"
+        description="Explore global reactor net capacity data, detailing nuclear power output and its role in energy markets. Analyze capacity trends and their impact on uranium demand."
+        keywords="Reactor net capacity, Nuclear power output, Global energy capacity, Uranium demand, Nuclear energy trends, Reactor performance data, Power generation insights"
+        path="/reactor-country-voltage"
+      />
       <DataBreadcrumb
         link={"/reactor-country-voltage"}
         title={"⁠Reactor Net Capacity"}

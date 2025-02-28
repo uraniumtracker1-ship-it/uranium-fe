@@ -109,13 +109,6 @@ const Data5SupplyPowerplant = ({
 
   return (
     <div className="px-">
-      <SEO
-        title="Sources of Uranium for US Nuclear Power Plants | Global Supply Chain"
-        description="Explore the key sources of uranium for U.S. nuclear power plants, including imports from Canada, Kazakhstan, and Australia, and the role of domestic production in meeting energy needs."
-        keywords="Uranium sources USA, US nuclear power supply, Uranium imports, Domestic uranium production, US energy security, Global uranium suppliers"
-        path="/supply-sources-of-uranium-us-power-plants"
-      />
-
       <div className="bg-zinc-800/4 border-date/20 rounded-lg">
         <div className=" -ml-4">
           <Chart

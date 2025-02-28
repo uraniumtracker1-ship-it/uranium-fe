@@ -2,10 +2,18 @@ import React from "react";
 import UraniumLiveSpotPrice from "../../components/UraniumLiveSpotPrice";
 import Data2ReactorGlobalNuclearGeneration from "../../components/Data2ReactorGlobalNuclearGeneration";
 import DataBreadcrumb from "../../components/DataBreadcrumb";
+import SEO from "../../components/SEO";
 
 const Data2ReactorGNuclearGen = () => {
   return (
     <>
+      <SEO
+        title="Global Nuclear Generation | Trends, Growth & Energy Contribution"
+        description="Explore global nuclear energy generation trends, highlighting nuclear power's role in the energy mix, technological advancements, policy impacts, and its contribution to clean electricity production."
+        keywords="Global nuclear generation, Nuclear energy trends, Nuclear power contribution, Clean energy, Carbon-free electricity, Nuclear power statistics, Energy mix analysis"
+        path="/reactor-global-nuclear-generation"
+      />
+
       <DataBreadcrumb
         link={"/reactor-global-nuclear-generation"}
         title={"Global Nuclear Generation"}

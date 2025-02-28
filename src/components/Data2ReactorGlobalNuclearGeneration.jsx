@@ -95,13 +95,7 @@ const Data2ReactorGlobalNuclearGeneration = ({
 
   return (
     <div className="p- bg-green/0 border-date/20 rounded-md">
-      <SEO
-        title="Global Nuclear Generation | Trends, Growth & Energy Contribution"
-        description="Explore global nuclear energy generation trends, highlighting nuclear power's role in the energy mix, technological advancements, policy impacts, and its contribution to clean electricity production."
-        keywords="Global nuclear generation, Nuclear energy trends, Nuclear power contribution, Clean energy, Carbon-free electricity, Nuclear power statistics, Energy mix analysis"
-        path="/reactor-global-nuclear-generation"
-      />
-
+     
       {/* Responsive chart container */}
       <div className="-ml-7 mr-2 rounded-md mt-">
         <Chart

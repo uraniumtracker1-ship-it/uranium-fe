@@ -2,10 +2,18 @@ import React from "react";
 import UraniumLiveSpotPrice from "../../components/UraniumLiveSpotPrice";
 import Data5SupplySecondQuarter from "../../components/Data5SupplySecondQuarter";
 import DataBreadcrumb from "../../components/DataBreadcrumb";
+import SEO from "../../components/SEO";
 
 const Data5SupplyUProduction = () => {
   return (
     <>
+      <SEO
+        title="US Uranium Production Trends | Domestic Mining and Supply"
+        description="Discover the trends in uranium production in the United States, highlighting changes in output, market demand, and efforts to revitalize domestic mining for energy security."
+        keywords="US uranium production, Uranium mining USA, Domestic uranium reserves, Energy security, Nuclear fuel supply, Uranium extraction trends"
+        path="/supply-uranium-production"
+      />
+
       <DataBreadcrumb
         link={"/supply-uranium-production"}
         title={"⁠Production of Uranium in US"}

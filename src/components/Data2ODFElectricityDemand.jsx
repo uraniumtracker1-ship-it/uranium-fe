@@ -99,13 +99,6 @@ const Data2ODFElectricityDemand = () => {
 
   return (
     <div className="border border-date/20 rounded-lg p-7 px-7">
-      <SEO
-        title="Projected Electricity Demand Growth | Global Energy Consumption Trends"
-        description="Explore global electricity demand growth trends, with record-breaking projections from the U.S. Energy Information Administration. Discover how nuclear power supports rising energy needs and decarbonization goals."
-        keywords="Electricity demand growth, Global energy consumption, Energy market trends, Power demand forecast, Nuclear energy role, Decarbonization, Energy infrastructure"
-        path="/projected-electricity-demand"
-      />
-
       <h1 className="font-bold text-back1/90 text-lg mt-3">
         ⁠Projected Electricity Demand Growth
       </h1>

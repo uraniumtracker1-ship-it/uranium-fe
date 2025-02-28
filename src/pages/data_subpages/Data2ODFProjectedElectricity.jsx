@@ -3,6 +3,7 @@ import DataBreadcrumb from "../../components/DataBreadcrumb";
 import Loader from "../../components/Loader";
 import Data2ODFElectricityDemand from "../../components/Data2ODFElectricityDemand";
 import UraniumLiveSpotPrice from "../../components/UraniumLiveSpotPrice";
+import SEO from "../../components/SEO";
 const Data2ODFProjectedElectricity = () => {
   const [electricityDemandData, setElectricityDemandData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -39,6 +40,12 @@ const Data2ODFProjectedElectricity = () => {
 
   return (
     <>
+      <SEO
+        title="Projected Electricity Demand Growth | Global Energy Consumption Trends"
+        description="Explore global electricity demand growth trends, with record-breaking projections from the U.S. Energy Information Administration. Discover how nuclear power supports rising energy needs and decarbonization goals."
+        keywords="Electricity demand growth, Global energy consumption, Energy market trends, Power demand forecast, Nuclear energy role, Decarbonization, Energy infrastructure"
+        path="/projected-electricity-demand"
+      />
       <DataBreadcrumb
         link={"/projected-electricity-demand"}
         title={"Projected Electricity Demand Growth"}

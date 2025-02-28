@@ -1,10 +1,18 @@
 import DataBreadcrumb from "../../components/DataBreadcrumb";
 import Data1ForwardUranium from "../../components/Data1ForwardUranium";
 import UraniumLiveSpotPrice from "../../components/UraniumLiveSpotPrice";
+import SEO from "../../components/SEO";
 
 const Data1ForwardUrnm = () => {
   return (
     <>
+      <SEO
+        title="Uranium Forward Curve | Future Price Projections & Market Trends"
+        description="Explore the uranium forward curve, showcasing projected uranium prices based on market expectations. Gain insights into long-term pricing trends, supply and demand dynamics, and investor sentiment."
+        keywords="Uranium forward curve, Future uranium prices, Uranium market trends, Uranium price projections, Supply and demand analysis, Long-term uranium pricing"
+        path="/forward-uranium"
+      />
+
       <DataBreadcrumb
         link={"/forward-uranium"}
         title={"Uranium Forward Curve"}
