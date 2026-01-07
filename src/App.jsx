@@ -53,7 +53,7 @@ import HomeLight from "./pages/HomeLight";
 import ThankYou from "./pages/ThankYou";
 import EmailSent from "./pages/EmailSent";
 import SubstackPage from "./pages/SubstackDetailPage";
-import NewsPageWithAds from "./pages/NewspageWithAds";
+import NewsPageWithAds from "./pages/NewsPageWithAds";
 import StockNewsDetailPageWithAds from "./pages/StockNewsDetailPageWithAds";
 import PressReleaseDetailPageWithAds from "./pages/PressReleaseDetailPageWithAds";
 import StockDetail from "./pages/StockDetail";
