@@ -1,4 +1,4 @@
-import CitiBaseTable from "./citiBasetable";
+import CitiBaseTable from "./CitiBaseTable";
 
 const Data1CitiBaseTable = () => {
   return (

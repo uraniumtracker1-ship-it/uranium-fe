@@ -1,6 +1,6 @@
 import React from "react";
 import Breadcrumb from "./Breadcrumb";
-import CitiBaseTable from "../../components/citiBasetable";
+import CitiBaseTable from "../../components/CitiBaseTable";
 import Footer from "../../components/Footer";
 import SEO from "../../components/SEO";
 
