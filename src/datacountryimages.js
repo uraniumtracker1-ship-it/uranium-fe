@@ -1,4 +1,4 @@
-import Egypt from "./assets/DataCountryFlags/egypt.png";
+import Egypt from "./assets/DataCountryFlags/Egypt.png";
 import Finland from "./assets/DataCountryFlags/Finland.png";
 import France from "./assets/DataCountryFlags/France.png";
 import Germany from "./assets/DataCountryFlags/Germany.png";
