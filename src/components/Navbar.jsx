@@ -179,12 +179,12 @@ const Navbar = () => {
           >
             Data
           </NavLink>
-          <NavLink
+          {/* <NavLink
             to="/calendar"
             className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"
           >
             Calendar
-          </NavLink>
+          </NavLink> */}
           <NavLink
             to="/essentials"
             className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"

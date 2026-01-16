@@ -19,7 +19,7 @@ const Esix = lazy(() => import("./pages/essential_subpages/Esix"));
 const Eseven = lazy(() => import("./pages/essential_subpages/Eseven"));
 const Eeight = lazy(() => import("./pages/essential_subpages/Eeight"));
 const Data = lazy(() => import("./pages/Data"));
-const Calendar = lazy(() => import("./pages/Calendar"));
+// const Calendar = lazy(() => import("./pages/Calendar"));
 const SignUp = lazy(() => import("./pages/SignUp"));
 const LogIn = lazy(() => import("./pages/LogIn"));
 const ForgotPassword = lazy(() => import("./pages/ForgetPassword"));
@@ -102,7 +102,7 @@ const App = () => {
       Eeight.preload();
       Enine.preload();
       Data.preload();
-      Calendar.preload();
+      // Calendar.preload();
       SignUp.preload();
       LogIn.preload();
       ForgotPassword.preload();
@@ -253,7 +253,7 @@ const App = () => {
             />
 
             {/* calendar  */}
-            <Route path="/calendar" element={<Calendar />} />
+            {/* <Route path="/calendar" element={<Calendar />} /> */}
 
             <Route
               path="/stock-details/:stockTicker"
