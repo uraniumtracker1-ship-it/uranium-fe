@@ -163,7 +163,7 @@ const Navbar = () => {
           </NavLink>
           <NavLink
             to="/forum"
-            className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0"
+            className="hover:text-green2 transition-all duration-300 block py-2 px-4 md:p-0 hidden"
           >
             Community
           </NavLink>
