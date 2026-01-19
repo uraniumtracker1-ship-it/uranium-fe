@@ -46,7 +46,7 @@ const Investments = () => {
     // { id: "uraniumTrackerIndexes", label: "UTracker Indexes" },
     { id: "insiderTransactions", label: "Insider Transactions" },
     { id: "etf", label: "ETF/Trust Holdings" },
-    { id: "sput", label: "SPUT Tracker" },
+    // { id: "sput", label: "SPUT Tracker" }, // Hidden from navbar
   ];
 
   // Update URL when tab changes
