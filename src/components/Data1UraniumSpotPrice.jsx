@@ -201,7 +201,7 @@ const HomeLUraniumSpotPrice = ({
   legend = false,
   height = 265,
 }) => {
-  const [selectedRange, setSelectedRange] = useState("1y");
+  const [selectedRange, setSelectedRange] = useState("all");
   const [chartData, setChartData] = useState({
     spotData: [],
     longTermData: [],

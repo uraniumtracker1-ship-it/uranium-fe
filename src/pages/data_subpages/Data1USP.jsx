@@ -108,16 +108,14 @@ const Data1USP = () => {
                           <td className="text-start border-b border-date/10 px-4 py-2 text-[13px] text-lightgray font-normal">
                             {month}
                           </td>
-                          {Object.values(spot_price[month]).map(
-                            (price, index) => (
-                              <td
-                                key={index}
-                                className="text-start border-b border-date/10 px-4 py-2 text-[13px] text-lightgray font-normal"
-                              >
-                                {price || "N/A"}
-                              </td>
-                            )
-                          )}
+                          {[2020, 2021, 2022, 2023, 2024, 2025].map((year) => (
+                            <td
+                              key={year}
+                              className="text-start border-b border-date/10 px-4 py-2 text-[13px] text-lightgray font-normal"
+                            >
+                              {spot_price[month][year] || "N/A"}
+                            </td>
+                          ))}
                         </tr>
                       ))}
                   </tbody>
@@ -154,16 +152,14 @@ const Data1USP = () => {
                           <td className="text-start border-b border-date/10 px-4 py-2 text-[13px] text-date font-light">
                             {month}
                           </td>
-                          {Object.values(long_term_price[month]).map(
-                            (price, index) => (
-                              <td
-                                key={index}
-                                className="text-start border-b border-date/10 px-4 py-2 text-[13px] text-date font-light"
-                              >
-                                {price || "N/A"}
-                              </td>
-                            )
-                          )}
+                          {[2020, 2021, 2022, 2023, 2024, 2025].map((year) => (
+                            <td
+                              key={year}
+                              className="text-start border-b border-date/10 px-4 py-2 text-[13px] text-date font-light"
+                            >
+                              {long_term_price[month][year] || "N/A"}
+                            </td>
+                          ))}
                         </tr>
                       ))}
                   </tbody>
