@@ -74,8 +74,6 @@ export const FORUM_CATEGORIES = `${BASEURL}/api/categories/`;
 
 // DATA Page
 
-export const URANIUM_PRICE_CHART = `${BASEURL}/api/uranium-price-chart/`;
-
 export const SPOT_PRICE_INNER_CHART = `${BASEURL}/api/spot-price-inner-chart/`;
 
 export const URANIUM_MARKET_TABLE = `${BASEURL}/api/uranium-market/`;

@@ -80,7 +80,6 @@ import Data5SupplyAvlMap from "./pages/data_subpages/Data5SupplyAvlMap";
 import Data2AiDataCenter from "./pages/data_subpages/Data2AiDataCenter";
 import { CommunityPostUtilsProvider } from "./context/CommunityPostUtilsContext";
 import NewPassword from "./pages/NewPassword";
-import Data1UraniumSPAPI from "./pages/data_subpages/Data1UraniumSPAPI";
 
 const App = () => {
   useEffect(() => {
@@ -191,7 +190,6 @@ const App = () => {
               }
             />
             <Route path="/uranium-spot-price" element={<Data1USP />} />
-            <Route path="/spot-price-uranium" element={<Data1UraniumSPAPI />} />
             <Route path="/pjm" element={<Data1PJM />} />
             <Route path="/forward-uranium" element={<Data1ForwardUrnm />} />
             <Route
