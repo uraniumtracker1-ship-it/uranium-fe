@@ -462,38 +462,38 @@
     },
     {
       "year": 2020,
-      "West & Central Europe": 2553,
-      "South America": 1770,
-      "North America": 1768,
-      "East Europe & Russia": 848,
-      "Asia": 631,
-      "Africa": 14
+      "West & Central Europe": 765,
+      "South America": 13,
+      "North America": 850,
+      "East Europe & Russia": 215,
+      "Asia": 540,
+      "Africa": 12
     },
     {
       "year": 2021,
-      "West & Central Europe": 2653,
-      "South America": 1819,
-      "North America": 1810,
-      "East Europe & Russia": 914,
-      "Asia": 619,
+      "West & Central Europe": 790,
+      "South America": 13,
+      "North America": 850,
+      "East Europe & Russia": 220,
+      "Asia": 567,
       "Africa": 13
     },
     {
       "year": 2022,
-      "West & Central Europe": 2486,
-      "South America": 1822,
-      "North America": 1812,
-      "East Europe & Russia": 924,
-      "Asia": 695,
-      "Africa": 11
-    },
-    {
-      "year": 2023,
       "West & Central Europe": 850,
       "South America": 14,
       "North America": 850,
       "East Europe & Russia": 230,
-      "Asia": 645,
+      "Asia": 590,
+      "Africa": 10
+    },
+    {
+      "year": 2023,
+      "West & Central Europe": 860,
+      "South America": 14,
+      "North America": 860,
+      "East Europe & Russia": 230,
+      "Asia": 625,
       "Africa": 13
     },
     {
