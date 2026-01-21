@@ -25,7 +25,7 @@ const HomeLMostPopular = () => {
   return (
     <div className="mb-14 md:mb-10">
       <h2 className="text-xl font-bold text-black1/80 border-b border-gray-300 pb-2 mb-4 frank">
-        Most Popular
+        Trending Market Stories
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {news.map((item, index) => (

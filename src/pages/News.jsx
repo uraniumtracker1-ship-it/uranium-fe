@@ -1,4 +1,5 @@
 import SEO from "../components/SEO";
+import PageHeading from "../components/PageHeading";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import HomeLLatestUraniumNews from "../components/HomeLLatestUraniumNews";
@@ -15,6 +16,7 @@ import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 import DownloadReport from "../components/DownloadReport";
 import SkipNavigation from "../components/SkipNavigation";
 import { SITE_URL } from "../api/uraniumAPI";
+import { newsSEO } from "../config/seoConfig";
 
 const News = () => {
   // Enhanced structured data for news page
@@ -108,14 +110,15 @@ const News = () => {
       <SkipNavigation />
       
       <SEO
-        title="Uranium News | Stay ahead with real-time uranium news, price and analysis"
-        description="Get the latest uranium market news, stock updates, press releases, and investment insights on Uranium Tracker. Stay ahead with expert analysis of nuclear energy developments and uranium stock performance."
-        keywords="Uranium news, Uranium stocks, Nuclear energy, Uranium investment, Press releases, Stock news, Latest news, Nuclear energy news, Uranium market analysis, Nuclear power updates, Uranium mining news, Nuclear reactor news"
-        path="/news"
+        title={newsSEO.title}
+        description={newsSEO.description}
+        keywords={newsSEO.keywords}
+        path={newsSEO.path}
+        h1={newsSEO.h1}
+        contentType={newsSEO.contentType}
         structuredData={newsStructuredData}
         ogImage={`${SITE_URL}/assets/og-news-image.jpg`}
         twitterImage={`${SITE_URL}/assets/twitter-news-image.jpg`}
-        contentType="website"
       />
       
       <nav id="navigation" role="navigation" aria-label="Main navigation">
@@ -132,9 +135,11 @@ const News = () => {
           className="flex flex-col lg:flex-row justify-between px-3 md:px-12 my-10"
           aria-labelledby="main-news-heading"
         >
-          <div className="sr-only">
-            <h1 id="main-news-heading">Uranium Market News and Analysis</h1>
-          </div>
+          <PageHeading 
+            text={newsSEO.h1}
+            id="main-news-heading"
+            visuallyHidden={true}
+          />
 
           {/* Primary News Content */}
           <div className="w-full lg:w-[65%]" role="main" aria-label="Primary news content">

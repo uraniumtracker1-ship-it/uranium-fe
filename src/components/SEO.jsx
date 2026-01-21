@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { SITE_URL } from "../api/uraniumAPI";
+import { validateTitle, validateDescription } from "../config/seoConfig";
 
 const SEO = ({ 
   title, 
@@ -13,8 +14,12 @@ const SEO = ({
   publishedTime,
   modifiedTime,
   articleSection,
-  contentType = "website"
+  contentType = "website",
+  h1 = ""
 }) => {
+  // Validate SEO parameters
+  const validatedTitle = validateTitle(title);
+  const validatedDescription = validateDescription(description);
   const url = `${SITE_URL}${path}`;
   const defaultOgImage = `${SITE_URL}/assets/og-image.jpg`;
   const defaultTwitterImage = `${SITE_URL}/assets/twitter-image.jpg`;
@@ -56,8 +61,8 @@ const SEO = ({
   return (
     <Helmet>
       {/* Basic Meta Tags */}
-      <title>{title}</title>
-      <meta name="description" content={description} />
+      <title>{validatedTitle}</title>
+      <meta name="description" content={validatedDescription} />
       <meta name="keywords" content={keywords} />
       <meta name="author" content={author} />
       <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -77,8 +82,8 @@ const SEO = ({
       <meta name="application-name" content="Uranium Tracker" />
       
       {/* Open Graph Enhanced */}
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
+      <meta property="og:title" content={validatedTitle} />
+      <meta property="og:description" content={validatedDescription} />
       <meta property="og:url" content={url} />
       <meta property="og:type" content={contentType} />
       <meta property="og:site_name" content="Uranium Tracker" />
@@ -86,7 +91,7 @@ const SEO = ({
       <meta property="og:image" content={ogImage || defaultOgImage} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content={`${title} - Uranium Tracker`} />
+      <meta property="og:image:alt" content={`${validatedTitle} - Uranium Tracker`} />
       
       {/* Article specific Open Graph */}
       {contentType === "article" && publishedTime && (
@@ -106,10 +111,10 @@ const SEO = ({
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:site" content="@UraniumTracker" />
       <meta name="twitter:creator" content="@UraniumTracker" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:title" content={validatedTitle} />
+      <meta name="twitter:description" content={validatedDescription} />
       <meta name="twitter:image" content={twitterImage || defaultTwitterImage} />
-      <meta name="twitter:image:alt" content={`${title} - Uranium Tracker`} />
+      <meta name="twitter:image:alt" content={`${validatedTitle} - Uranium Tracker`} />
       
       {/* Additional SEO Meta Tags */}
       <meta name="rating" content="general" />

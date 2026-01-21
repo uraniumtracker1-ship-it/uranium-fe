@@ -121,7 +121,7 @@ const HomeLPressRelease = () => {
           id="press-releases-heading"
           className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize"
         >
-          Uranium Company Press Release
+          Insider Press Release Alerts
         </h2>
         <Link
           to="/news/uranium-companies-press-release"

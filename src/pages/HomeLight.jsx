@@ -1,4 +1,5 @@
 import SEO from "../components/SEO";
+import PageHeading from "../components/PageHeading";
 import Navbar from "../components/Navbar";
 import HomeLLatestUraniumNews from "../components/HomeLLatestUraniumNews";
 import HomeLPressRelease from "../components/HomeLPressRelease";
@@ -27,6 +28,7 @@ import HomeLArticleCarousel from "../components/HomeLArticleCarousel";
 import DownloadReport from "../components/DownloadReport";
 import SkipNavigation from "../components/SkipNavigation";
 import { SITE_URL } from "../api/uraniumAPI";
+import { homeSEO } from "../config/seoConfig";
 
 const HomeLight = () => {
   // Enhanced structured data for home page
@@ -121,10 +123,12 @@ const HomeLight = () => {
       <SkipNavigation />
       
       <SEO
-        title="Uranium Tracker | Stay ahead with real-time uranium news, price and analysis"
-        description="Get the latest uranium market news, stock updates, and investment tools on Uranium Tracker. Stay ahead with expert insights into nuclear energy investments and uranium stock analysis."
-        keywords="Uranium news, Uranium stocks, Nuclear energy, Uranium investment, Uranium market analysis, Nuclear stocks, Uranium price tracking, Nuclear energy investment, Uranium mining stocks, Nuclear power stocks"
-        path="/"
+        title={homeSEO.title}
+        description={homeSEO.description}
+        keywords={homeSEO.keywords}
+        path={homeSEO.path}
+        h1={homeSEO.h1}
+        contentType={homeSEO.contentType}
         structuredData={homeStructuredData}
         ogImage={`${SITE_URL}/assets/og-home-image.jpg`}
         twitterImage={`${SITE_URL}/assets/twitter-home-image.jpg`}
@@ -140,6 +144,12 @@ const HomeLight = () => {
       </header>
 
       <main role="main" id="main-content">
+        {/* Main Page Heading - H1 */}
+        <header className="sr-only">
+          <h1>Uranium Market Intelligence | Real-Time News, Prices & Investment Analysis</h1>
+          <p>Professional uranium market platform with live prices, breaking news, stock analysis, and exclusive investment intelligence trusted by serious investors worldwide.</p>
+        </header>
+
         {/* Main Content Section */}
         <section 
           className="flex flex-col lg:flex-row justify-between px-3 lg:px-12 mt-24"
@@ -153,22 +163,37 @@ const HomeLight = () => {
           <div className="w-full lg:w-[65%]" role="main" aria-label="Primary content area">
             <div className="flex flex-col gap-y-24">
               <section aria-labelledby="latest-news-heading" role="region">
+                <header className="sr-only">
+                  <h2 id="latest-news-heading">Breaking Uranium Market News & Analysis</h2>
+                </header>
                 <HomeLLatestUraniumNews />
               </section>
 
               <section aria-labelledby="press-releases-heading" role="region">
+                <header className="sr-only">
+                  <h2 id="press-releases-heading">Exclusive Uranium Company Press Release Intelligence</h2>
+                </header>
                 <HomeLPressRelease />
               </section>
 
               <section aria-labelledby="insider-transactions-heading" role="region">
+                <header className="sr-only">
+                  <h2 id="insider-transactions-heading">Uranium Insider Trading Activity & Smart Money Moves</h2>
+                </header>
                 <HomeLTableInsiderTransaction />
               </section>
 
               <section aria-labelledby="stock-news-heading" role="region">
+                <header className="sr-only">
+                  <h2 id="stock-news-heading">Professional Uranium Stock Market Intelligence</h2>
+                </header>
                 <HomeLStockNews />
               </section>
 
               <section aria-labelledby="most-popular-heading" role="region">
+                <header className="sr-only">
+                  <h2 id="most-popular-heading">Trending Uranium Market Stories & Investment Opportunities</h2>
+                </header>
                 <HomeLMostPopular />
               </section>
             </div>
@@ -182,6 +207,9 @@ const HomeLight = () => {
           >
             <div className="flex flex-col gap-y-[3.8rem]">
               <section aria-labelledby="live-price-heading">
+                <header className="sr-only">
+                  <h2 id="live-price-heading">Live Uranium Spot Prices & Market Data</h2>
+                </header>
                 <HomeLiveUraniumPrice />
               </section>
 
@@ -191,21 +219,30 @@ const HomeLight = () => {
                     id="uranium-futures-heading"
                     className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4"
                   >
-                    UXC Uranium U308 Futures
+                    UXC Uranium U308 Futures Intelligence
                   </h2>
                 </header>
                 <HomeLUraniumChart />
               </section>
 
               <section aria-labelledby="download-report-heading">
+                <header className="sr-only">
+                  <h2 id="download-report-heading">Exclusive Uranium Market Research Reports</h2>
+                </header>
                 <DownloadReport />
               </section>
 
               <section aria-labelledby="popular-intraday-heading">
+                <header className="sr-only">
+                  <h2 id="popular-intraday-heading">Most Watched Uranium Stocks Performance</h2>
+                </header>
                 <HomeLMostPopularIntradayReturn />
               </section>
 
               <section aria-labelledby="popular-tools-heading">
+                <header className="sr-only">
+                  <h2 id="popular-tools-heading">Professional Uranium Investment Tools</h2>
+                </header>
                 <HomeLPopularTools />
               </section>
 
@@ -214,6 +251,9 @@ const HomeLight = () => {
               </section>
 
               <section aria-labelledby="investing-tools-heading">
+                <header className="sr-only">
+                  <h2 id="investing-tools-heading">Advanced Uranium Market Analysis Tools</h2>
+                </header>
                 <HomeLMoreInvestingTools />
               </section>
 
@@ -222,6 +262,9 @@ const HomeLight = () => {
               </section>
 
               <section aria-labelledby="substacks-heading">
+                <header className="sr-only">
+                  <h2 id="substacks-heading">Premium Uranium Market Research & Analysis</h2>
+                </header>
                 <HomeLUraniumSubstacks />
               </section>
             </div>
@@ -235,7 +278,7 @@ const HomeLight = () => {
           role="region"
         >
           <header className="sr-only">
-            <h2 id="stock-performance-heading">Uranium Stock Performance Tables</h2>
+            <h2 id="stock-performance-heading">Elite Uranium Stock Performance & Market Leaders</h2>
           </header>
           
           <div className="w-full flex flex-wrap gap-4 justify-between bg-gradient-to-b from-green/10 to-green/5 p-3 md:p-8">
@@ -248,7 +291,7 @@ const HomeLight = () => {
                   id="most-popular-stocks-heading"
                   className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize frank"
                 >
-                  Most Popular Uranium Stocks Intraday %
+                  Most Watched Uranium Stocks - Live Performance
                 </h3>
                 <div className="my-2 w-10 rounded-md h-1 bg-green/90" aria-hidden="true"></div>
               </header>
@@ -264,7 +307,7 @@ const HomeLight = () => {
                   id="north-american-stocks-heading"
                   className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize frank"
                 >
-                  North American Uranium Stocks Intraday %
+                  North American Uranium Leaders - Market Performance
                 </h3>
                 <div className="my-2 w-10 rounded-md h-1 bg-green/90" aria-hidden="true"></div>
               </header>
@@ -280,7 +323,7 @@ const HomeLight = () => {
                   id="asx-stocks-heading"
                   className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize frank"
                 >
-                  ASX Uranium Stocks Intraday %
+                  ASX Uranium Market Leaders - Live Tracking
                 </h3>
                 <div className="my-2 w-10 rounded-md h-1 bg-green/90" aria-hidden="true"></div>
               </header>
@@ -301,7 +344,7 @@ const HomeLight = () => {
                 id="tracker-recommends-heading"
                 className="text-xl md:text-2xl w-[610px] font-bold text-black1/90 frank"
               >
-                Uranium Tracker Recommends
+                Uranium Tracker Elite Investment Recommendations
               </h2>
               <div className="w-full h-[4px] rounded-lg bg-green/70" aria-hidden="true"></div>
             </header>
@@ -329,7 +372,7 @@ const HomeLight = () => {
                 id="nuclear-revolution-heading"
                 className="text-xl md:text-2xl w-[340px] font-bold text-black1/90 frank"
               >
-                The Nuclear Revolution
+                The Nuclear Energy Revolution - Market Intelligence
               </h2>
               <div className="w-full h-[4px] rounded-lg bg-green/70" aria-hidden="true"></div>
             </header>

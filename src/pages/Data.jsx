@@ -14,8 +14,10 @@ import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 import DataUraniumLibrary from "../components/DataUraniumLibrary";
 import DataReactor from "../components/DataReactor";
 import SEO from "../components/SEO";
+import PageHeading from "../components/PageHeading";
 import SkipNavigation from "../components/SkipNavigation";
 import { SITE_URL } from "../api/uraniumAPI";
+import { dataSEO } from "../config/seoConfig";
 
 const Data = () => {
   const [selectedCategory, setSelectedCategory] = useState("pricepremium");
@@ -183,14 +185,15 @@ const Data = () => {
       <SkipNavigation />
       
       <SEO
-        title={`${currentCategory.title} | Uranium Data & Market Intelligence Hub`}
-        description={`${currentCategory.seoDescription} Get the competitive edge with Uranium Tracker's comprehensive data platform.`}
-        keywords="Uranium prices today, Uranium market data, Nuclear reactor database, Uranium supply analysis, SMR technology, Uranium demand forecast, Nuclear energy statistics, Uranium investment data, Market intelligence, Real-time uranium prices"
-        path="/data"
+        title={dataSEO.title}
+        description={dataSEO.description}
+        keywords={dataSEO.keywords}
+        path={dataSEO.path}
+        h1={dataSEO.h1}
+        contentType={dataSEO.contentType}
         structuredData={dataStructuredData}
         ogImage={`${SITE_URL}/assets/og-data-image.jpg`}
         twitterImage={`${SITE_URL}/assets/twitter-data-image.jpg`}
-        contentType="website"
       />
 
       <nav id="navigation" role="navigation" aria-label="Main navigation">
@@ -207,8 +210,11 @@ const Data = () => {
       </nav>
 
       <main role="main" id="main-content">
+        <PageHeading 
+          text={dataSEO.h1}
+          visuallyHidden={true}
+        />
         <div className="sr-only">
-          <h1>Uranium Market Data & Intelligence Platform</h1>
           <p>Unlock {currentCategory.description.toLowerCase()} - {currentCategory.psychologyTrigger}</p>
         </div>
 

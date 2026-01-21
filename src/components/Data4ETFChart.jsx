@@ -71,7 +71,7 @@ const Data4ETFChart = () => {
             {/* ETF Overview */}
             <h2 className="flex items-center text-[1rem] md:text-[1.6rem] ml-[-7px] frank mb-6 lg:mb-6 font-semibold text-green capitalize">
               <i className="ri-color-filter-fill text-green mr-2 ml-2"></i>
-              {headers["ETF Name"] || "ETF Name Not Available"}
+              {headers["ETF Name"] ? `${headers["ETF Name"]} - Professional Analysis` : "Premium ETF Intelligence"}
             </h2>
 
             {/* Replace static data with Data4ETFChartTickers */}

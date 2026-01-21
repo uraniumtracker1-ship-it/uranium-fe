@@ -4,19 +4,27 @@ import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import UraniumLiveSpotPrice from "../components/UraniumLiveSpotPrice";
 import SEO from "../components/SEO";
+import PageHeading from "../components/PageHeading";
+import { essentialsSEO } from "../config/seoConfig";
 
 const Essentials = () => {
   return (
     <div>
       <SEO
-        title="Uranium 101 | Latest Insights, Market Data, and Key Information on Uranium"
-        description="Learn everything about uranium – its history, occurrence, market trends, and key insights. Explore its role in nuclear energy and global supply dynamics."
-        keywords="What is uranium, Uranium history, Uranium occurrence, Nuclear fuel, Uranium mining, Uranium supply, Uranium market trends, Nuclear energy"
-        path="/essentials"
+        title={essentialsSEO.title}
+        description={essentialsSEO.description}
+        keywords={essentialsSEO.keywords}
+        path={essentialsSEO.path}
+        h1={essentialsSEO.h1}
+        contentType={essentialsSEO.contentType}
       />
 
       <Navbar />
       <UraniumLiveSpotPrice />
+      <PageHeading 
+        text={essentialsSEO.h1}
+        visuallyHidden={true}
+      />
       <EssentialsHero />
       <EssentialsCards />
       <Footer />

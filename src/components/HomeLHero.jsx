@@ -3,6 +3,7 @@ import gsap from "gsap";
 import herovdo from "../assets/heroo.mp4";
 import Button from "./Button";
 import HomeLHeroSpotPrice from "./HomeLHeroSpotPrice";
+import PageHeading from "./PageHeading";
 
 const HomeLHero = () => {
   // Refs for GSAP animations
@@ -89,16 +90,16 @@ const HomeLHero = () => {
 
       {/* Text content */}
       <div className="relative z-10 text-white w-full sm:w-[90%] md:w-[80%] lg:w-[76%]">
-        <h1
+        <PageHeading
+          text="Real-time Uranium Market Analysis Platform"
           id="hero-heading"
-          ref={titleRef}
-          className="text-[30px] sm:text-[37px] md:text-[48px] lg:text-[56px] frank font-extrabold capitalize tracking-[-1px] leading-[36px] sm:leading-[46px] md:leading-[58px] drop-shadow-md"
+          className="text-[30px] sm:text-[37px] md:text-[48px] lg:text-[56px] frank font-extrabold capitalize tracking-[-1px] leading-[36px] sm:leading-[46px] md:leading-[58px] drop-shadow-md text-white mb-4"
         >
-          Stay ahead with real-time{" "}
+          Unlock Uranium Market Secrets with{" "}
           <span className="bg-gradient-to-b from-lime2 to-lime2/90 bg-clip-text text-transparent">
-            uranium news, price and analysis
+            Real-Time Intelligence & Exclusive Analysis
           </span>
-        </h1>
+        </PageHeading>
 
         <div className="" ref={paragraphRef} role="complementary" aria-label="Live uranium spot price information">
           <HomeLHeroSpotPrice />

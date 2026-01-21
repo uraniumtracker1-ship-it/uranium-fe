@@ -222,7 +222,7 @@ const NewsStockNews = () => {
           id="stock-news-heading"
           className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize"
         >
-          Uranium Stock News
+          Exclusive Uranium Stock Intelligence
         </h2>
         <a
           href="/news/uranium-stock-news"

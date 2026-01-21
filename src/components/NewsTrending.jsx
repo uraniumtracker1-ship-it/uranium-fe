@@ -30,7 +30,7 @@ const NewsTrending = ({ newsData }) => {
   return (
     <div className="mt-5 w-full">
       <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/90 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
-        Latest Uranium News
+        Breaking Uranium Market News
       </h2>
 
       <div className="flex flex-col space-y-8">

@@ -151,7 +151,7 @@ const InvestmentsTopPerformers = () => {
       )}
 
       <h2 className="flex items-center text-[1rem] md:text-[1.4rem] frank mb-6 font-semibold text-black1/90 capitalize">
-        Most Followed Stocks
+        Most Watched Uranium Stocks
       </h2>
 
       {error ? (

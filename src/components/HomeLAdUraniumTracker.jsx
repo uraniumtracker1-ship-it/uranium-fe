@@ -30,7 +30,7 @@ const HomeLAdUraniumTracker = () => {
         />
       </div>
       <h1 className="text-center text-xl font-semibold mt-4">
-        Stay ahead with real-time uranium news, price, and analysis
+        Unlock Uranium Market Secrets - Join 10,000+ Smart Investors
       </h1>
 
       {/* Email Subscription Form */}

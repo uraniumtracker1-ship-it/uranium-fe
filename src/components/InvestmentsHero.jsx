@@ -65,15 +65,14 @@ const InvestmentsHero = ({ homeData }) => {
         className="relative  lg:-mt-7 z-10 flex flex-col justify-center items-start h-full px-6 md:px-16 text-white w-full lg:w-[60%] pb-20 "
       >
         <h1 className="text-[24px] sm:text-[34px] md:text-[40px] lg:text-[50px] font-[700] capitalize tracking-[-0.5px] leading-[32px] sm:leading-[40px] md:leading-[50px] lg:leading-[60px] drop-shadow-md text-black1/90">
-          Empower Your Portfolio with{" "}
+          Master Uranium Investments with{" "}
           <span className="bg-gradient-to-b from-green to-green/80 bg-clip-text text-transparent">
-            Uranium Investment Insights
+            Professional-Grade Market Intelligence
           </span>
         </h1>
 
         <p className="w-full md:w-[95%] mt-4 font-normal text-lightgray text-[17px]">
-          Stay informed with real-time data, market trends, and expert analysis
-          to make confident investment decisions in the growing uranium sector.
+          Discover hidden opportunities, track insider moves, and make confident investment decisions with exclusive uranium market data trusted by professionals worldwide.
         </p>
       </div>
     </div>

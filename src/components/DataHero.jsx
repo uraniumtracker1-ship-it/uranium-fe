@@ -75,7 +75,7 @@ const DataHero = () => {
             ref={paragraphRef}
             className="custom-paragraph frank leading-[40px] sm:leading-[57px] md:text-[2rem] text-[1.4rem] sm:text-[1.7rem] lg:text-[45px] text-white font-medium mt-3"
           >
-            Discover the data you need to analyse and research Uranium
+            Unlock Hidden Market Patterns with Professional Uranium Intelligence
           </p>
         </div>
       </div>

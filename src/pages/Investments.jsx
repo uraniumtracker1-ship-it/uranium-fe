@@ -20,8 +20,10 @@ import InvestmentsCanadaInsiderTransactions from "../components/InvestmentsCanad
 import InvestmentsETFIntradayReturnTickers from "../components/InvestmentsETFIntradayReturnTickers";
 import InsiderTransactionsNav from "../components/InsiderTransactionsNav";
 import SEO from "../components/SEO";
+import PageHeading from "../components/PageHeading";
 import SkipNavigation from "../components/SkipNavigation";
 import { SITE_URL } from "../api/uraniumAPI";
+import { investmentsSEO } from "../config/seoConfig";
 
 const Investments = () => {
   const { loading, error } = useContext(InvestmentContext);
@@ -43,35 +45,35 @@ const Investments = () => {
   }, [tabFromUrl]);
 
   const tabs = [
-    { id: "performers", label: "Snapshot" },
-    { id: "investment", label: "Stocks Screener" },
+    { id: "performers", label: "Market Leaders" },
+    { id: "investment", label: "Stock Intelligence" },
     // { id: "uraniumTrackerIndexes", label: "UTracker Indexes" },
-    { id: "insiderTransactions", label: "Insider Transactions" },
-    { id: "etf", label: "ETF/Trust Holdings" },
+    { id: "insiderTransactions", label: "Insider Moves" },
+    { id: "etf", label: "Elite ETF Holdings" },
     // { id: "sput", label: "SPUT Tracker" }, // Hidden from navbar
   ];
 
-  // Tab information for better SEO
+  // Enhanced tab information with psychological triggers for better SEO
   const tabInfo = {
     performers: {
-      title: "Uranium Investment Snapshot",
-      description: "Overview of top performing uranium stocks, market leaders, and investment opportunities"
+      title: "Uranium Market Leaders & Elite Performers",
+      description: "Discover top-performing uranium stocks, market leaders, and exclusive investment opportunities that smart money follows"
     },
     investment: {
-      title: "Uranium Stocks Screener",
-      description: "Advanced screening tool for uranium stocks with filtering and analysis capabilities"
+      title: "Professional Uranium Stock Intelligence",
+      description: "Advanced screening tools with insider-level filtering and analysis capabilities for serious uranium investors"
     },
     insiderTransactions: {
-      title: "Uranium Insider Transactions",
-      description: "Track insider trading activity in uranium companies across US, Canada, and Australia"
+      title: "Uranium Insider Trading Intelligence",
+      description: "Track exclusive insider trading activity and smart money moves in uranium companies across US, Canada, and Australia"
     },
     etf: {
-      title: "Uranium ETF Holdings",
-      description: "Comprehensive analysis of uranium ETFs, trust holdings, and fund performance"
+      title: "Elite Uranium ETF Holdings & Trust Analysis",
+      description: "Professional-grade analysis of uranium ETFs, trust holdings, and fund performance data trusted by institutions"
     },
     sput: {
-      title: "SPUT Tracker",
-      description: "Sprott Physical Uranium Trust tracking and analysis tools"
+      title: "SPUT Tracker - Professional Analysis",
+      description: "Advanced Sprott Physical Uranium Trust tracking and analysis tools for serious uranium investors"
     }
   };
 
@@ -200,14 +202,15 @@ const Investments = () => {
       <SkipNavigation />
       
       <SEO
-        title={`${currentTab.title} | Uranium Investment Tools & Analysis`}
-        description={`${currentTab.description}. Access comprehensive uranium investment tools, stock analysis, and market insights on Uranium Tracker.`}
-        keywords="Uranium investment, Uranium stocks, snapshots, Most followed stocks, ETF, holdings, Stock screener, Transactions, Uranium investment tools, Nuclear energy stocks, Uranium ETF analysis, Insider trading uranium, Uranium stock performance, Nuclear investment platform"
-        path="/investments"
+        title={investmentsSEO.title}
+        description={investmentsSEO.description}
+        keywords={investmentsSEO.keywords}
+        path={investmentsSEO.path}
+        h1={investmentsSEO.h1}
+        contentType={investmentsSEO.contentType}
         structuredData={investmentsStructuredData}
         ogImage={`${SITE_URL}/assets/og-investments-image.jpg`}
         twitterImage={`${SITE_URL}/assets/twitter-investments-image.jpg`}
-        contentType="website"
       />
       
       <nav id="navigation" role="navigation" aria-label="Main navigation">
@@ -221,9 +224,12 @@ const Investments = () => {
 
       <main role="main" id="main-content">
         <div className="w-full mx-auto px-2 md:px-20">
+          <PageHeading 
+            text={investmentsSEO.h1}
+            visuallyHidden={true}
+          />
           <div className="sr-only">
-            <h1>Uranium Investment Tools and Analysis</h1>
-            <p>Comprehensive uranium investment platform with {currentTab.description.toLowerCase()}</p>
+            <p>Professional-grade uranium investment platform with {currentTab.description.toLowerCase()}</p>
           </div>
 
           <nav role="navigation" aria-label="Investment tools navigation">

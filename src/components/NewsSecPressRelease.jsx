@@ -40,7 +40,7 @@ const NewsSecPressRelease = () => {
     return (
       <div className="pb-28 md:mt-5 w-full text-start text-black1">
         <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/90 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
-        Uranium Companies Press Release
+        Exclusive Company Press Intelligence
       </h2>
         <h2 className="text-xl font-normal">Loading...</h2>
       </div>

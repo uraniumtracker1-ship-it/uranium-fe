@@ -91,7 +91,7 @@ const UserDashboard = () => {
 
       <div className="px-3 md:px-10 lg:px-20 pt-10 pb-20 bg-green/10 space-y-12">
         <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-lg md:text-xl font-bold mb-4">Watch List</h2>
+          <h2 className="text-lg md:text-xl font-bold mb-4">Your Elite Watch List</h2>
 
           <WishlistTable
             followedStocks={followedStocks}
@@ -102,7 +102,7 @@ const UserDashboard = () => {
         </div>
         {/* New section for Followed Stocks News */}
         <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-lg md:text-xl font-bold mb-4">Watch List News</h2>
+          <h2 className="text-lg md:text-xl font-bold mb-4">Exclusive Watch List Intelligence</h2>
 
           <DashboardWatchListNews followedStocks={followedStocks} />
         </div>

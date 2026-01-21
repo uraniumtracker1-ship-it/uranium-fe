@@ -42,7 +42,7 @@ const HomeLatestUraniumNews = () => {
           id="latest-news-heading"
           className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize"
         >
-          Latest Uranium News
+          Breaking Uranium Market News
         </h2>
         <a
           href="/news/uranium-latest-news"
