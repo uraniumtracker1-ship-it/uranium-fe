@@ -20,7 +20,62 @@ export default {
       animation: {
         "spin-slow": "spin 8s linear infinite",
       },
+      // Add screen reader only utility
+      screens: {
+        'sr': '0px', // Screen reader only
+      }
     },
   },
-  plugins: [],
+  plugins: [
+    // Add custom utilities for accessibility
+    function({ addUtilities }) {
+      const newUtilities = {
+        '.sr-only': {
+          position: 'absolute',
+          width: '1px',
+          height: '1px',
+          padding: '0',
+          margin: '-1px',
+          overflow: 'hidden',
+          clip: 'rect(0, 0, 0, 0)',
+          whiteSpace: 'nowrap',
+          border: '0',
+        },
+        '.not-sr-only': {
+          position: 'static',
+          width: 'auto',
+          height: 'auto',
+          padding: '0',
+          margin: '0',
+          overflow: 'visible',
+          clip: 'auto',
+          whiteSpace: 'normal',
+        },
+        '.focus\\:not-sr-only:focus': {
+          position: 'static',
+          width: 'auto',
+          height: 'auto',
+          padding: '0',
+          margin: '0',
+          overflow: 'visible',
+          clip: 'auto',
+          whiteSpace: 'normal',
+        },
+        '.skip-link': {
+          position: 'absolute',
+          top: '-40px',
+          left: '6px',
+          background: '#01b98e',
+          color: 'white',
+          padding: '8px',
+          'text-decoration': 'none',
+          'z-index': '100',
+          '&:focus': {
+            top: '6px',
+          }
+        }
+      }
+      addUtilities(newUtilities)
+    }
+  ],
 };

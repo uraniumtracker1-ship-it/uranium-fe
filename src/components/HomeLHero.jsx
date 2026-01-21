@@ -64,12 +64,14 @@ const HomeLHero = () => {
   }, []);
 
   return (
-    <div
+    <section
       ref={heroRef}
-      className="relative overflow-hidden px-5 sm:px-8 md:px-20 lg:px-32 xl:px-40 w-full h-fit py-20 md:h-[65vh] flex items-center justify-start bg-black1 mb-14 "
+      className="relative overflow-hidden px-5 sm:px-8 md:px-20 lg:px-32 xl:px-40 w-full h-fit py-20 md:h-[65vh] flex items-center justify-start bg-black1 mb-14"
+      aria-labelledby="hero-heading"
+      role="banner"
     >
       {/* Background video and gradient overlay */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0" aria-hidden="true">
         <video
           ref={videoRef}
           src={herovdo}
@@ -79,33 +81,40 @@ const HomeLHero = () => {
           playsInline
           preload="metadata"
           className="w-full h-full object-cover md:object-left pl-0 md:pl-0 opacity-80"
-        ></video>
+          aria-label="Background video showing uranium industry footage"
+        />
 
         <div className="absolute inset-0 bg-gradient-to-r from-[#0000002e] via-black1/50 to-black1/10"></div>
       </div>
 
       {/* Text content */}
-      <div className="relative z-10 text-white w-full sm:w-[90%] md:w-[80%] lg:w-[76%] ">
+      <div className="relative z-10 text-white w-full sm:w-[90%] md:w-[80%] lg:w-[76%]">
         <h1
+          id="hero-heading"
           ref={titleRef}
           className="text-[30px] sm:text-[37px] md:text-[48px] lg:text-[56px] frank font-extrabold capitalize tracking-[-1px] leading-[36px] sm:leading-[46px] md:leading-[58px] drop-shadow-md"
         >
           Stay ahead with real-time{" "}
           <span className="bg-gradient-to-b from-lime2 to-lime2/90 bg-clip-text text-transparent">
-            uranium news, price And analysis
+            uranium news, price and analysis
           </span>
         </h1>
 
-        <div className="" ref={paragraphRef}>
+        <div className="" ref={paragraphRef} role="complementary" aria-label="Live uranium spot price information">
           <HomeLHeroSpotPrice />
         </div>
 
         {/* Button Wrapper for Animation */}
         <div ref={buttonWrapperRef}>
-          <Button text="Get Started" href="/investments" className="ml-1" />
+          <Button 
+            text="Get Started" 
+            href="/investments" 
+            className="ml-1"
+            aria-label="Get started with uranium investment tools and analysis"
+          />
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

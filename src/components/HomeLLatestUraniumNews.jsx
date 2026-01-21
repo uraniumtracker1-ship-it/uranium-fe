@@ -29,20 +29,29 @@ const HomeLatestUraniumNews = () => {
     });
   };
 
+  const formatDateISO = (dateString) => {
+    const date = new Date(dateString);
+    return date.toISOString();
+  };
+
   return (
-    <div>
+    <section aria-labelledby="latest-news-heading" role="region">
       {/* Heading section */}
-      <div className="flex justify-between border-b border-black1/20 pb-2 mb-6 lg:mb-4">
-        <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
+      <header className="flex justify-between border-b border-black1/20 pb-2 mb-6 lg:mb-4">
+        <h2 
+          id="latest-news-heading"
+          className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize"
+        >
           Latest Uranium News
         </h2>
         <a
           href="/news/uranium-latest-news"
           className="text-green hover:text-green2 text-sm font-bold"
+          aria-label="View all latest uranium news articles"
         >
           view all &nbsp; &gt;
         </a>
-      </div>
+      </header>
 
       {!newsData ? (
         <Loader />
@@ -51,11 +60,20 @@ const HomeLatestUraniumNews = () => {
           {/* Featured News on the left, spanning 4 columns */}
           <div className="col-span-5 md:col-span-3 lg:col-span-4">
             {newsData[0] && (
-              <div className="overflow-hidden hover:underline">
+              <article 
+                className="overflow-hidden hover:underline"
+                itemScope 
+                itemType="https://schema.org/NewsArticle"
+                data-content-type="uranium-news"
+                data-category="featured"
+                data-publish-date={newsData[0]?.publish_date}
+                data-source={newsData[0]?.publisher}
+              >
                 <a
                   href={newsData[0].news_link}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`Read full article: ${newsData[0].title || "Featured uranium news article"}`}
                 >
                   <img
                     src={
@@ -63,63 +81,96 @@ const HomeLatestUraniumNews = () => {
                         ? newsData[0].image_url
                         : alternatearticleimg
                     }
-                    alt="Article Image"
+                    alt={newsData[0]?.title || "Featured uranium news article image"}
                     className="w-full h-[300px] object-cover rounded-md"
+                    itemProp="image"
                   />
                   <div className="pt-4">
-                    <h3 className="text-[18px] font-medium leading-tight mb-2  hover:underline">
+                    <h3 
+                      className="text-[18px] font-medium leading-tight mb-2 hover:underline"
+                      itemProp="headline"
+                    >
                       {newsData[0].title || "No Title Available"}
                     </h3>
                     <div className="text-[14px] text-date space-x-2">
-                      <span>
-                        {formatDate(newsData[0]?.publish_date) || " No Date"}
+                      <time 
+                        dateTime={formatDateISO(newsData[0]?.publish_date)}
+                        itemProp="datePublished"
+                        aria-label={`Published on ${formatDate(newsData[0]?.publish_date)}`}
+                      >
+                        {formatDate(newsData[0]?.publish_date) || "No Date"}
+                      </time>
+                      <span aria-hidden="true">|</span>
+                      <span itemProp="publisher" itemScope itemType="https://schema.org/Organization">
+                        <span itemProp="name">{newsData[0]?.publisher || "No Publisher"}</span>
                       </span>
-                      <span>|</span>
-                      <span>{newsData[0]?.publisher || "No Publisher"}</span>
                     </div>
                   </div>
                 </a>
-              </div>
+              </article>
             )}
           </div>
 
           {/* Vertical List of Smaller News on the right, spanning 4 columns */}
-          <div className="col-span-5 lg:col-span-4 space-y-6">
-            {newsData.slice(1, 5).map((newsItem) => (
-              <div
+          <div className="col-span-5 lg:col-span-4 space-y-6" role="list" aria-label="Related uranium news articles">
+            {newsData.slice(1, 5).map((newsItem, index) => (
+              <article
                 key={newsItem.id}
                 className="flex items-center overflow-hidden hover:underline"
+                itemScope 
+                itemType="https://schema.org/NewsArticle"
+                data-content-type="uranium-news"
+                data-category="related"
+                data-publish-date={newsItem?.publish_date}
+                data-source={newsItem?.publisher}
+                role="listitem"
               >
                 <a
                   href={newsItem.news_link}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex"
+                  aria-label={`Read article: ${newsItem?.title || `Uranium news article ${index + 2}`}`}
                 >
                   <img
                     src={newsItem?.image_url || alternatearticleimg}
-                    alt={newsItem?.title || "Article Image"}
+                    alt={newsItem?.title || `Uranium news article ${index + 2} image`}
                     className="w-28 h-18 object-cover rounded-md"
+                    itemProp="image"
                   />
                   <div className="pl-5">
                     <div className="">
-                      <h3 className="text-[15px] leading-tight mb-1  font-medium">
+                      <h4 
+                        className="text-[15px] leading-tight mb-1 font-medium"
+                        itemProp="headline"
+                      >
                         {newsItem?.title.length > 90
                           ? `${newsItem?.title.slice(0, 90)}...`
                           : newsItem?.title || "No Title Available"}
-                      </h3>
+                      </h4>
                     </div>
                     <div className="text-[12px] text-date">
-                      {formatDate(newsItem?.publish_date) || "No Date"}
+                      <time 
+                        dateTime={formatDateISO(newsItem?.publish_date)}
+                        itemProp="datePublished"
+                        aria-label={`Published on ${formatDate(newsItem?.publish_date)}`}
+                      >
+                        {formatDate(newsItem?.publish_date) || "No Date"}
+                      </time>
+                      <span className="sr-only">
+                        Published by <span itemProp="publisher" itemScope itemType="https://schema.org/Organization">
+                          <span itemProp="name">{newsItem?.publisher || "Unknown Publisher"}</span>
+                        </span>
+                      </span>
                     </div>
                   </div>
                 </a>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       )}
-    </div>
+    </section>
   );
 };
 

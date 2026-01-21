@@ -14,6 +14,12 @@ const HomeLPressRelease = () => {
     return new Date(dateString).toLocaleDateString("en-US", options);
   };
 
+  const formatDateISO = (dateString) => {
+    if (!dateString) return null;
+    const date = new Date(dateString);
+    return date.toISOString();
+  };
+
   useEffect(() => {
     const fetchPressReleases = async () => {
       try {
@@ -55,64 +61,93 @@ const HomeLPressRelease = () => {
     );
   }
 
-  const PressReleaseItem = ({ release }) => (
-    <div className="flex flex-col h-[115px] justify-between overflow-hidden group border-b border-gray-200  last:border-b-0">
+  const PressReleaseItem = ({ release, index }) => (
+    <article 
+      className="flex flex-col h-[115px] justify-between overflow-hidden group border-b border-gray-200 last:border-b-0"
+      itemScope 
+      itemType="https://schema.org/NewsArticle"
+      data-content-type="press-release"
+      data-category="uranium-company"
+      data-publish-date={release?.date}
+      data-source={release?.publisher}
+      role="listitem"
+    >
       <Link
         to={`/news/press-release/${release.id}`}
         className="flex flex-col h-full"
+        aria-label={`Read press release: ${release?.title || `Press release ${index + 1}`}`}
       >
-        <div className="mb-2">
+        <header className="mb-2">
           <div className="flex gap-x-3">
             {release?.tickers && release?.tickers.length > 0 && (
-              <span className="bg-green text-[11px] rounded-sm text-white px-2 py-1">
+              <span 
+                className="bg-green text-[11px] rounded-sm text-white px-2 py-1"
+                aria-label={`Stock ticker: ${release?.tickers[0].ticker}`}
+              >
                 {release?.tickers[0].ticker || "N/A"}
               </span>
             )}
           </div>
-        </div>
+        </header>
 
-        <h3 className="text-[15px] leading-tight  font-medium group-hover:underline line-clamp-2">
+        <h4 
+          className="text-[15px] leading-tight font-medium group-hover:underline line-clamp-2"
+          itemProp="headline"
+        >
           {release?.title || "Press Release"}
-        </h3>
-        <div className="text-[12px] text-date space-x-2 mt-2">
-          <span>{formatDate(release?.date)}</span>
-          <span>|</span>
-          <span>{release?.publisher || "Unknown Publisher"}</span>
-        </div>
+        </h4>
+        
+        <footer className="text-[12px] text-date space-x-2 mt-2">
+          <time 
+            dateTime={formatDateISO(release?.date)}
+            itemProp="datePublished"
+            aria-label={`Published on ${formatDate(release?.date)}`}
+          >
+            {formatDate(release?.date)}
+          </time>
+          <span aria-hidden="true">|</span>
+          <span itemProp="publisher" itemScope itemType="https://schema.org/Organization">
+            <span itemProp="name">{release?.publisher || "Unknown Publisher"}</span>
+          </span>
+        </footer>
       </Link>
-    </div>
+    </article>
   );
 
   return (
-    <div>
-      <div className="flex justify-between border-b border-black/20 pb-2 mb-6 lg:mb-6">
-        <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
+    <section aria-labelledby="press-releases-heading" role="region">
+      <header className="flex justify-between border-b border-black/20 pb-2 mb-6 lg:mb-6">
+        <h2 
+          id="press-releases-heading"
+          className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize"
+        >
           Uranium Company Press Release
         </h2>
         <Link
           to="/news/uranium-companies-press-release"
-          className="text-green hover:text-green2 text-sm font-bold "
+          className="text-green hover:text-green2 text-sm font-bold"
+          aria-label="View all uranium company press releases"
         >
           view all &nbsp; &gt;
         </Link>
-      </div>
+      </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6" role="list" aria-label="Latest uranium company press releases">
         {/* Left column */}
-        <div className="space-y-3">
-          {pressReleases.slice(0, 4).map((release) => (
-            <PressReleaseItem key={release.id} release={release} />
+        <div className="space-y-3" role="list" aria-label="Press releases column 1">
+          {pressReleases.slice(0, 4).map((release, index) => (
+            <PressReleaseItem key={release.id} release={release} index={index} />
           ))}
         </div>
 
         {/* Right column */}
-        <div className="space-y-3">
-          {pressReleases.slice(4, 8).map((release) => (
-            <PressReleaseItem key={release.id} release={release} />
+        <div className="space-y-3" role="list" aria-label="Press releases column 2">
+          {pressReleases.slice(4, 8).map((release, index) => (
+            <PressReleaseItem key={release.id} release={release} index={index + 4} />
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -20,6 +20,8 @@ import InvestmentsCanadaInsiderTransactions from "../components/InvestmentsCanad
 import InvestmentsETFIntradayReturnTickers from "../components/InvestmentsETFIntradayReturnTickers";
 import InsiderTransactionsNav from "../components/InsiderTransactionsNav";
 import SEO from "../components/SEO";
+import SkipNavigation from "../components/SkipNavigation";
+import { SITE_URL } from "../api/uraniumAPI";
 
 const Investments = () => {
   const { loading, error } = useContext(InvestmentContext);
@@ -49,10 +51,140 @@ const Investments = () => {
     // { id: "sput", label: "SPUT Tracker" }, // Hidden from navbar
   ];
 
+  // Tab information for better SEO
+  const tabInfo = {
+    performers: {
+      title: "Uranium Investment Snapshot",
+      description: "Overview of top performing uranium stocks, market leaders, and investment opportunities"
+    },
+    investment: {
+      title: "Uranium Stocks Screener",
+      description: "Advanced screening tool for uranium stocks with filtering and analysis capabilities"
+    },
+    insiderTransactions: {
+      title: "Uranium Insider Transactions",
+      description: "Track insider trading activity in uranium companies across US, Canada, and Australia"
+    },
+    etf: {
+      title: "Uranium ETF Holdings",
+      description: "Comprehensive analysis of uranium ETFs, trust holdings, and fund performance"
+    },
+    sput: {
+      title: "SPUT Tracker",
+      description: "Sprott Physical Uranium Trust tracking and analysis tools"
+    }
+  };
+
+  const currentTab = tabInfo[activeTab] || tabInfo.performers;
+
   // Update URL when tab changes
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
     navigate(`/investments?tab=${tabId}`, { replace: true });
+  };
+
+  // Enhanced structured data for investments page
+  const investmentsStructuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/investments#webpage`,
+        "url": `${SITE_URL}/investments`,
+        "name": "Uranium Investments | Stock Analysis & Investment Tools",
+        "description": "Comprehensive uranium investment tools including stock screener, ETF analysis, insider transactions, and market snapshots for nuclear energy investments.",
+        "isPartOf": {
+          "@id": `${SITE_URL}/#website`
+        },
+        "about": {
+          "@type": "Thing",
+          "name": "Uranium Investment Tools",
+          "description": "Investment analysis tools for uranium stocks, ETFs, and nuclear energy sector"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": `${SITE_URL}/assets/investments-hero-image.jpg`,
+          "width": 1200,
+          "height": 630
+        },
+        "datePublished": "2023-01-01T00:00:00+00:00",
+        "dateModified": new Date().toISOString(),
+        "inLanguage": "en-US",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": SITE_URL
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Investments",
+              "item": `${SITE_URL}/investments`
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": currentTab.title,
+              "item": `${SITE_URL}/investments?tab=${activeTab}`
+            }
+          ]
+        }
+      },
+      {
+        "@type": "FinancialProduct",
+        "@id": `${SITE_URL}/investments#financial-product`,
+        "name": "Uranium Investment Platform",
+        "description": "Comprehensive platform for uranium stock analysis, ETF tracking, and nuclear energy investment research",
+        "url": `${SITE_URL}/investments`,
+        "provider": {
+          "@id": `${SITE_URL}/#organization`
+        },
+        "category": "Investment Analysis Tools",
+        "feesAndCommissionsSpecification": "Free access to basic tools and data",
+        "interestRate": {
+          "@type": "QuantitativeValue",
+          "value": 0,
+          "unitText": "Percent"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${SITE_URL}/investments#software`,
+        "name": "Uranium Stock Screener",
+        "description": "Advanced stock screening tool for uranium and nuclear energy investments",
+        "url": `${SITE_URL}/investments?tab=investment`,
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Stock filtering and screening",
+          "Performance analysis",
+          "Market cap sorting",
+          "Volume analysis",
+          "Price tracking"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        "name": "Uranium Tracker",
+        "url": SITE_URL,
+        "logo": {
+          "@type": "ImageObject",
+          "url": `${SITE_URL}/assets/logo.png`,
+          "width": 200,
+          "height": 60
+        }
+      }
+    ]
   };
 
   if (loading) {
@@ -65,84 +197,179 @@ const Investments = () => {
 
   return (
     <div>
+      <SkipNavigation />
+      
       <SEO
-        title="Uranium Investments | Stay ahead with real-time uranium news, price And analysis"
-        description="Get the stock updates, and investment tools on Uranium Tracker. Stay ahead with expert insights."
-        keywords="Uranium investment, Uranium stocks, snapshots,Most followed stocks,ETF,holdings,Stock screener,Transactions, Uranium investment"
+        title={`${currentTab.title} | Uranium Investment Tools & Analysis`}
+        description={`${currentTab.description}. Access comprehensive uranium investment tools, stock analysis, and market insights on Uranium Tracker.`}
+        keywords="Uranium investment, Uranium stocks, snapshots, Most followed stocks, ETF, holdings, Stock screener, Transactions, Uranium investment tools, Nuclear energy stocks, Uranium ETF analysis, Insider trading uranium, Uranium stock performance, Nuclear investment platform"
         path="/investments"
+        structuredData={investmentsStructuredData}
+        ogImage={`${SITE_URL}/assets/og-investments-image.jpg`}
+        twitterImage={`${SITE_URL}/assets/twitter-investments-image.jpg`}
+        contentType="website"
       />
-      <Navbar />
-      <UraniumLiveSpotPrice />
-      <InvestmentsHero />
-      <div className="w-full mx-auto px-2 md:px-20">
-        <InvestmentTabs
-          activeTab={activeTab}
-          setActiveTab={handleTabChange}
-          tabs={tabs}
-        />
+      
+      <nav id="navigation" role="navigation" aria-label="Main navigation">
+        <Navbar />
+      </nav>
+      
+      <header role="banner" aria-label="Live uranium market data and investment overview">
+        <UraniumLiveSpotPrice />
+        <InvestmentsHero />
+      </header>
 
-        <div className="w-full overflow-y-auto mt-6">
-          {activeTab === "performers" && (
-            <div className="mb-28">
-              <InvestmentsMostFollowed />
-            </div>
-          )}
+      <main role="main" id="main-content">
+        <div className="w-full mx-auto px-2 md:px-20">
+          <div className="sr-only">
+            <h1>Uranium Investment Tools and Analysis</h1>
+            <p>Comprehensive uranium investment platform with {currentTab.description.toLowerCase()}</p>
+          </div>
 
-          {activeTab === "investment" && (
-            <div className="mb-40">
-              <InvestmentsStocksList />
-            </div>
-          )}
+          <nav role="navigation" aria-label="Investment tools navigation">
+            <InvestmentTabs
+              activeTab={activeTab}
+              setActiveTab={handleTabChange}
+              tabs={tabs}
+            />
+          </nav>
 
-          {/* {activeTab === "uraniumTrackerIndexes" && (
-            <div className="mb-40">
-              <div className="mb-20">
-                <UtrackerIndexesChart />
-              </div>
-              <TableETF />
-            </div>
-          )} */}
+          <div className="w-full overflow-y-auto mt-6">
+            {activeTab === "performers" && (
+              <section 
+                className="mb-28"
+                aria-labelledby="performers-heading"
+                role="region"
+              >
+                <header className="sr-only">
+                  <h2 id="performers-heading">Uranium Investment Snapshot and Top Performers</h2>
+                </header>
+                <InvestmentsMostFollowed />
+              </section>
+            )}
 
-          {activeTab === "insiderTransactions" && (
-            <div>
-              <InsiderTransactionsNav />
-              <div className="mt-8">
-                {" "}
-                {/* Add top margin for spacing */}
-                <div id="us-transactions">
-                  <InvestmentsInsiderTransaction2 />
+            {activeTab === "investment" && (
+              <section 
+                className="mb-40"
+                aria-labelledby="stock-screener-heading"
+                role="region"
+              >
+                <header className="sr-only">
+                  <h2 id="stock-screener-heading">Uranium Stocks Screener and Analysis Tool</h2>
+                </header>
+                <InvestmentsStocksList />
+              </section>
+            )}
+
+            {activeTab === "insiderTransactions" && (
+              <section 
+                aria-labelledby="insider-transactions-heading"
+                role="region"
+              >
+                <header className="sr-only">
+                  <h2 id="insider-transactions-heading">Uranium Company Insider Transactions</h2>
+                </header>
+                <nav role="navigation" aria-label="Insider transactions by region">
+                  <InsiderTransactionsNav />
+                </nav>
+                <div className="mt-8">
+                  <section id="us-transactions" aria-labelledby="us-transactions-heading">
+                    <header className="sr-only">
+                      <h3 id="us-transactions-heading">US Insider Transactions</h3>
+                    </header>
+                    <InvestmentsInsiderTransaction2 />
+                  </section>
+                  
+                  <section id="canada-transactions" aria-labelledby="canada-transactions-heading">
+                    <header className="sr-only">
+                      <h3 id="canada-transactions-heading">Canada Insider Transactions</h3>
+                    </header>
+                    <InvestmentsCanadaInsiderTransactions />
+                  </section>
+                  
+                  <section id="aus-transactions" aria-labelledby="aus-transactions-heading">
+                    <header className="sr-only">
+                      <h3 id="aus-transactions-heading">Australia Insider Transactions</h3>
+                    </header>
+                    <InvestmentsAusInsiderTransactions />
+                  </section>
                 </div>
-                <div id="canada-transactions">
-                  <InvestmentsCanadaInsiderTransactions />
-                </div>
-                <div id="aus-transactions">
-                  <InvestmentsAusInsiderTransactions />
-                </div>
-              </div>
-            </div>
-          )}
+              </section>
+            )}
 
-          {activeTab === "etf" && (
-            <div className="mb-20">
-              <InvestmentsETFIntradayReturnTickers />
-              <div className="mt-14">
-                <ETFEmbeddedChart />
-              </div>
+            {activeTab === "etf" && (
+              <section 
+                className="mb-20"
+                aria-labelledby="etf-holdings-heading"
+                role="region"
+              >
+                <header className="sr-only">
+                  <h2 id="etf-holdings-heading">Uranium ETF Holdings and Trust Analysis</h2>
+                </header>
+                
+                <section aria-labelledby="etf-tickers-heading">
+                  <InvestmentsETFIntradayReturnTickers />
+                </section>
+                
+                <section className="mt-14" aria-labelledby="etf-charts-heading">
+                  <ETFEmbeddedChart />
+                </section>
 
-              <div className=" mt-10 ">
-                <Data4ETFChart />
-              </div>
-            </div>
-          )}
+                <section className="mt-10" aria-labelledby="etf-detailed-charts-heading">
+                  <Data4ETFChart />
+                </section>
+              </section>
+            )}
 
-          {activeTab === "sput" && (
-            <div className="mb-40">
-              <SputTracker />
-            </div>
-          )}
+            {activeTab === "sput" && (
+              <section 
+                className="mb-40"
+                aria-labelledby="sput-tracker-heading"
+                role="region"
+              >
+                <header className="sr-only">
+                  <h2 id="sput-tracker-heading">Sprott Physical Uranium Trust (SPUT) Tracker</h2>
+                </header>
+                <SputTracker />
+              </section>
+            )}
+          </div>
         </div>
-      </div>
-      <Footer />
+      </main>
+
+      {/* Investment Disclaimer Section */}
+      <section 
+        className="bg-gray-50 border-t border-gray-200 py-8 px-4 md:px-20"
+        role="complementary"
+        aria-labelledby="investment-disclaimer-heading"
+      >
+        <div className="max-w-4xl mx-auto">
+          <header className="mb-4">
+            <h2 
+              id="investment-disclaimer-heading"
+              className="text-lg font-semibold text-gray-800 mb-3"
+            >
+              Investment Disclaimer
+            </h2>
+          </header>
+          
+          <div className="text-sm text-gray-600 space-y-3">
+            <p>
+              This information is for educational purposes only and does not constitute financial advice. 
+              Uranium investments carry significant risks. Always conduct your own research and consult 
+              with a qualified financial advisor.
+            </p>
+            
+            <p className="font-medium text-gray-700">
+              Uranium Tracker - Investment research and market intelligence
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer role="contentinfo" aria-label="Site footer">
+        <Footer />
+      </footer>
     </div>
   );
 };

@@ -158,6 +158,13 @@ const NewsStockNews = () => {
     return new Date(dateString).toLocaleDateString("en-US", options);
   };
 
+  // Function to format date to ISO string
+  const formatDateISO = (dateString) => {
+    if (!dateString) return null;
+    const date = new Date(dateString);
+    return date.toISOString();
+  };
+
   // Function to get the appropriate image URL based on publisher
   const getImageUrl = (newsItem) => {
     if (newsItem?.publisher === "CNW Group") {
@@ -208,87 +215,146 @@ const NewsStockNews = () => {
   }
 
   return (
-    <div>
+    <section aria-labelledby="stock-news-heading" role="region">
       {/* Heading */}
-      <div className="flex justify-between border-b border-black/20 pb-2 mb-6 lg:mb-6">
-        <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">
+      <header className="flex justify-between border-b border-black/20 pb-2 mb-6 lg:mb-6">
+        <h2 
+          id="stock-news-heading"
+          className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize"
+        >
           Uranium Stock News
         </h2>
         <a
           href="/news/uranium-stock-news"
           className="text-green hover:text-green2 text-sm font-bold"
+          aria-label="View all uranium stock news articles"
         >
           view all &nbsp; &gt;
         </a>
-      </div>
+      </header>
 
       {/* News Layout */}
       <div className="grid grid-cols-1 md:grid-cols-8 gap-6">
         {/* Featured News on the left, spanning 4 columns */}
         <div className="col-span-4">
           {newsData[0] && (
-            <div className="overflow-hidden group">
+            <article 
+              className="overflow-hidden group"
+              itemScope 
+              itemType="https://schema.org/NewsArticle"
+              data-content-type="stock-news"
+              data-category="featured"
+              data-publish-date={newsData[0]?.publish_date}
+              data-source={newsData[0]?.publisher}
+              data-ticker={newsData[0]?.ticker}
+            >
               <a
                 href={newsData[0]?.news_link}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Read featured stock news: ${newsData[0]?.title || "Featured uranium stock news"}`}
               >
                 <img
                   src={getImageUrl(newsData[0])}
-                  alt={"Uranium Stock News Image"}
+                  alt={newsData[0]?.title || "Featured uranium stock news image"}
                   className="w-full h-[300px] object-cover rounded-md"
+                  itemProp="image"
                 />
                 <div className="pt-4">
-                  <p className="w-fit bg-green text-[11px] rounded-sm text-white px-2 py-1 mb-2">
-                    {newsData[0]?.ticker || ""}
-                  </p>
+                  {newsData[0]?.ticker && (
+                    <span 
+                      className="w-fit bg-green text-[11px] rounded-sm text-white px-2 py-1 mb-2 inline-block"
+                      aria-label={`Stock ticker: ${newsData[0].ticker}`}
+                    >
+                      {newsData[0].ticker}
+                    </span>
+                  )}
 
-                  <h3 className="text-[18px] font-medium leading-tight mb-2 group-hover:underline">
+                  <h3 
+                    className="text-[18px] font-medium leading-tight mb-2 group-hover:underline"
+                    itemProp="headline"
+                  >
                     {newsData[0]?.title || "No Title"}
                   </h3>
                   <div className="text-[14px] text-black1/60 space-x-2">
-                    <span>{formatDate(newsData[0]?.publish_date) || ""}</span>
-                    <span>|</span>
-                    <span>{newsData[0]?.publisher || ""}</span>
+                    <time 
+                      dateTime={formatDateISO(newsData[0]?.publish_date)}
+                      itemProp="datePublished"
+                      aria-label={`Published on ${formatDate(newsData[0]?.publish_date)}`}
+                    >
+                      {formatDate(newsData[0]?.publish_date) || ""}
+                    </time>
+                    <span aria-hidden="true">|</span>
+                    <span itemProp="publisher" itemScope itemType="https://schema.org/Organization">
+                      <span itemProp="name">{newsData[0]?.publisher || ""}</span>
+                    </span>
                   </div>
                 </div>
               </a>
-            </div>
+            </article>
           )}
         </div>
 
         {/* Vertical List of Smaller News on the right, spanning 4 columns */}
-        <div className="col-span-4 space-y-3">
-          {newsData.slice(1, 5).map((newsItem) => (
-            <div
+        <div className="col-span-4 space-y-3" role="list" aria-label="Related uranium stock news">
+          {newsData.slice(1, 5).map((newsItem, index) => (
+            <article
               key={newsItem?.id}
               className="flex items-center overflow-hidden group"
+              itemScope 
+              itemType="https://schema.org/NewsArticle"
+              data-content-type="stock-news"
+              data-category="related"
+              data-publish-date={newsItem?.publish_date}
+              data-source={newsItem?.publisher}
+              data-ticker={newsItem?.ticker}
+              role="listitem"
             >
               <a
                 href={newsItem?.news_link}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Read stock news: ${newsItem?.title || `Stock news article ${index + 2}`}`}
               >
                 <div>
-                  <p className="w-fit bg-green text-[11px] rounded-sm text-white px-2 py-1 mb-2">
-                    {newsItem?.ticker || ""}
-                  </p>
-                  <h3 className="text-[15px] leading-tight mb-1 font-medium group-hover:underline">
-                    {newsItem?.title.length > 90
+                  {newsItem?.ticker && (
+                    <span 
+                      className="w-fit bg-green text-[11px] rounded-sm text-white px-2 py-1 mb-2 inline-block"
+                      aria-label={`Stock ticker: ${newsItem.ticker}`}
+                    >
+                      {newsItem.ticker}
+                    </span>
+                  )}
+                  <h4 
+                    className="text-[15px] leading-tight mb-1 font-medium group-hover:underline"
+                    itemProp="headline"
+                  >
+                    {newsItem?.title && newsItem.title.length > 90
                       ? `${newsItem.title.slice(0, 90)}...`
                       : newsItem?.title || ""}
-                  </h3>
-                  <div className="text-[12px] text-black1/60 ">
-                    {formatDate(newsItem?.publish_date) || ""}
-                    <div className="border-b border-gray-300 pt-4"></div>
+                  </h4>
+                  <div className="text-[12px] text-black1/60">
+                    <time 
+                      dateTime={formatDateISO(newsItem?.publish_date)}
+                      itemProp="datePublished"
+                      aria-label={`Published on ${formatDate(newsItem?.publish_date)}`}
+                    >
+                      {formatDate(newsItem?.publish_date) || ""}
+                    </time>
+                    <span className="sr-only">
+                      Published by <span itemProp="publisher" itemScope itemType="https://schema.org/Organization">
+                        <span itemProp="name">{newsItem?.publisher || "Unknown Publisher"}</span>
+                      </span>
+                    </span>
+                    <div className="border-b border-gray-300 pt-4" aria-hidden="true"></div>
                   </div>
                 </div>
               </a>
-            </div>
+            </article>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

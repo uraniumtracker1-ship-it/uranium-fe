@@ -50,7 +50,12 @@ const StockMarquee = () => {
   // Display loading message
   if (loading) {
     return (
-      <div className="my-0 py-14 sm:py-10 pb-20 lato w-full h-[20px] mt-20 flex justify-center items-center text-black">
+      <div 
+        className="my-0 py-14 sm:py-10 pb-20 lato w-full h-[20px] mt-20 flex justify-center items-center text-black"
+        role="status"
+        aria-live="polite"
+        aria-label="Loading stock market data"
+      >
         Loading data...
       </div>
     );
@@ -59,7 +64,11 @@ const StockMarquee = () => {
   // Display error message if there's an error
   if (error) {
     return (
-      <div className="my-0 py-14 sm:py-10 pb-20 lato w-full h-[35px] mt-20 flex justify-center items-center text-red-600">
+      <div 
+        className="my-0 py-14 sm:py-10 pb-20 lato w-full h-[35px] mt-20 flex justify-center items-center text-red-600"
+        role="alert"
+        aria-live="assertive"
+      >
         Error: {error}
       </div>
     );
@@ -68,7 +77,11 @@ const StockMarquee = () => {
   // Display validation message if no data is available
   if (!homeData || homeData.length === 0) {
     return (
-      <div className="my-0 py-14 sm:py-10 pb-20 lato w-full h-[35px] mt-20 flex justify-center items-center text-white">
+      <div 
+        className="my-0 py-14 sm:py-10 pb-20 lato w-full h-[35px] mt-20 flex justify-center items-center text-white"
+        role="status"
+        aria-live="polite"
+      >
         No data available
       </div>
     );
@@ -76,13 +89,23 @@ const StockMarquee = () => {
 
   // Render Marquee with fetched data
   return (
-    <div className="bg-white text-black1/90 my-0 py-3 lato w-full font-semibold overflow-hidden mt-[5rem]">
+    <section 
+      className="bg-white text-black1/90 my-0 py-3 lato w-full font-semibold overflow-hidden mt-[5rem]"
+      aria-labelledby="stock-ticker-heading"
+      role="region"
+    >
+      <div className="sr-only">
+        <h2 id="stock-ticker-heading">Live Uranium Stock Prices</h2>
+      </div>
+      
       <Marquee
         pauseOnHover={true}
         speed={70}
         gradient={true}
         gradientColor={"#ffffff"}
         gradientWidth={gradientWidth}
+        aria-label="Scrolling ticker of live uranium stock prices"
+        role="marquee"
       >
         {homeData.map((stock, index) => {
           const {
@@ -119,18 +142,43 @@ const StockMarquee = () => {
           const intradayPercentageColor =
             percentage >= 0 ? "text-green2" : "text-red-600";
 
+          const changeDirection = change >= 0 ? "up" : "down";
+          const changeSymbol = change >= 0 ? "▲" : "▼";
+
           return (
-            <span key={index} className="ml-12 font-semibold text-[13px]">
-              {ticker || "N/A"} ${price.toFixed(2)}
+            <span 
+              key={index} 
+              className="ml-12 font-semibold text-[13px]"
+              itemScope
+              itemType="https://schema.org/MonetaryAmount"
+              data-content-type="stock-price"
+              data-ticker={ticker}
+              data-price={price}
+              data-change={change}
+              data-percentage={percentage}
+            >
+              <span 
+                className="font-bold"
+                itemProp="name"
+                aria-label={`Stock ticker ${ticker || "N/A"}`}
+              >
+                {ticker || "N/A"}
+              </span>{" "}
+              <span 
+                itemProp="value"
+                aria-label={`Current price $${price.toFixed(2)}`}
+              >
+                ${price.toFixed(2)}
+              </span>
               <span
                 className={`${intradayChangeColor} ml-2 font-semibold text-[13px]`}
+                aria-label={`Price change ${changeDirection} by $${Math.abs(change).toFixed(2)}`}
               >
-                {change >= 0
-                  ? `▲${Math.abs(change).toFixed(2)}`
-                  : `▼${Math.abs(change).toFixed(2)}`}
+                {changeSymbol}{Math.abs(change).toFixed(2)}
               </span>
               <span
                 className={`${intradayPercentageColor} ml-1 font-semibold text-[13px]`}
+                aria-label={`Percentage change ${percentage.toFixed(2)}%`}
               >
                 ({percentage.toFixed(2)}%)
               </span>
@@ -138,7 +186,7 @@ const StockMarquee = () => {
           );
         })}
       </Marquee>
-    </div>
+    </section>
   );
 };
 

@@ -2,14 +2,64 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/ut.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="/ut.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#01b98e" />
+    <meta name="application-name" content="Uranium Tracker" />
+    
+    <!-- Preconnect to external domains for performance -->
+    <link rel="preconnect" href="https://web-production-d96b.up.railway.app" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="preconnect" href="https://s3.tradingview.com" />
+    
+    <!-- DNS prefetch for external resources -->
+    <link rel="dns-prefetch" href="//numerco.com" />
+    <link rel="dns-prefetch" href="//tradingview.com" />
+    
     <title>Uranium Tracker</title>
+    
+    <!-- Remix Icons -->
     <link
       href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css"
       rel="stylesheet"
+      crossorigin="anonymous"
     />
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Chart.js -->
+    <script 
+      src="https://cdn.jsdelivr.net/npm/chart.js" 
+      crossorigin="anonymous"
+      defer
+    ></script>
+    
+    <!-- Structured Data for Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Uranium Tracker",
+      "alternateName": "Uranium Market Analysis Platform",
+      "url": "https://uranium-light.netlify.app",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://uranium-light.netlify.app/assets/logo.png",
+        "width": 200,
+        "height": 60
+      },
+      "description": "Leading platform for uranium market analysis, real-time stock prices, and nuclear energy investment insights",
+      "foundingDate": "2023",
+      "sameAs": [
+        "https://twitter.com/UraniumTracker",
+        "https://linkedin.com/company/uranium-tracker"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "availableLanguage": "English"
+      }
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>
