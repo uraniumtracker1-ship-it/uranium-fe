@@ -15,7 +15,7 @@ const Data1PJM2Resource = ({
         type: "column",
         data: [
           41, 112, 102, 174, 110, 16, 28, 126, 136, 59, 120, 165, 100, 77, 140,
-          50, 34, 29, 270,
+          50, 34, 29, 270, 240,
         ],
       },
       {
@@ -23,7 +23,7 @@ const Data1PJM2Resource = ({
         type: "line",
         data: [
           230, 120, 105, 150, 120, 110, 90, 90, 90, 55, 57, 60, 55, 77, 100,
-          115, 220, 220, 275,
+          115, 220, 220, 275, 290,
         ],
       },
     ],
@@ -61,6 +61,7 @@ const Data1PJM2Resource = ({
           "2023",
           "2024",
           "2025",
+          "2026",
         ],
         labels: {
           style: { colors: "#494949a1", fontSize: fontSize }, // Dynamic fontSize
