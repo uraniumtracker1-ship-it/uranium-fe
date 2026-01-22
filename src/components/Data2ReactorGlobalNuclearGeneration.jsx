@@ -9,21 +9,46 @@ const Data2ReactorGlobalNuclearGeneration = ({
   legend = false,
   height = 370,
 }) => {
+  // Debug: Check if data is available
+  console.log("Nuclear data:", data);
+  console.log("Global nuclear generation data:", data.global_nuclear_generation_by_year);
+
+  // Check if data exists
+  if (!data || !data.global_nuclear_generation_by_year || data.global_nuclear_generation_by_year.length === 0) {
+    return (
+      <div className="p- bg-green/0 border-date/20 rounded-md">
+        <h1 className="font-medium text-black1/90 text-start text-[15px] md:text-[20px] mb-2">
+          Global Nuclear Generation
+        </h1>
+        <p className="mt-1 font-medium text-date text-sm">
+          Source:{" "}
+          <a
+            target="_blank"
+            className="text-date hover:text-green2 transition-all duration-200"
+            href="https://world-nuclear.org/"
+            rel="noreferrer"
+          >
+            world-nuclear.org
+          </a>
+        </p>
+        <p className="mt-1.5 mb-4 text-black1/70 text-sm">{desc}</p>
+        <div className="p-4 text-center text-gray-500">
+          Data not available - Check console for debugging info
+        </div>
+      </div>
+    );
+  }
+
   // Prepare the generation data
   const generationData = data.global_nuclear_generation_by_year.map(
     (entry) => entry.generation
   );
 
-  // Prepare chart data
-  const chartData = {
-    labels: data.global_nuclear_generation_by_year.map((entry) => entry.year),
-    series: [
-      {
-        name: "Global Nuclear Generation (TWh)",
-        data: generationData,
-      },
-    ],
-  };
+  // Prepare the years for x-axis
+  const years = data.global_nuclear_generation_by_year.map((entry) => entry.year);
+
+  console.log("Generation data:", generationData);
+  console.log("Years:", years);
 
   // Chart options for vertical bar chart
   const chartOptions = {
@@ -44,7 +69,7 @@ const Data2ReactorGlobalNuclearGeneration = ({
       },
     },
     xaxis: {
-      categories: chartData.labels,
+      categories: years, // Use the years array directly
       labels: {
         style: {
           colors: "#494949a1", // X-axis label color
@@ -93,6 +118,17 @@ const Data2ReactorGlobalNuclearGeneration = ({
     },
   };
 
+  // Chart series data
+  const chartSeries = [
+    {
+      name: "Global Nuclear Generation (TWh)",
+      data: generationData,
+    },
+  ];
+
+  console.log("Chart options:", chartOptions);
+  console.log("Chart series:", chartSeries);
+
   return (
     <div className="p- bg-green/0 border-date/20 rounded-md">
       <h1 className="font-medium text-black1/90 text-start text-[15px] md:text-[20px] mb-2">
@@ -114,7 +150,7 @@ const Data2ReactorGlobalNuclearGeneration = ({
       <div className="-ml-7 mr-2 rounded-md mt-">
         <Chart
           options={chartOptions}
-          series={chartData.series}
+          series={chartSeries}
           type="bar"
           height={height} // Adjust height as necessary
         />
