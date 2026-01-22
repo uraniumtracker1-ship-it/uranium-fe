@@ -64,7 +64,8 @@ const Data2ODFElectricityDemand = () => {
         bar: { 
           borderRadius: 4, 
           horizontal: false,
-          columnWidth: "60%"
+          columnWidth: "45%", // Reduced width for better spacing
+          distributed: false
         },
       },
       dataLabels: { enabled: false },
@@ -72,7 +73,7 @@ const Data2ODFElectricityDemand = () => {
         type: "numeric", // Use numeric axis for proper time scaling
         min: 2022,
         max: 2050,
-        tickAmount: 6,
+        tickAmount: 8, // Increased to show more years
         labels: { 
           style: { colors: "#494949a1" },
           formatter: function(val) {
