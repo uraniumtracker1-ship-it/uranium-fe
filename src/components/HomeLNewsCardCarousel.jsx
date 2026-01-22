@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import NYT from "../assets/Article_Logos/NYT.png";
+import Reuters from "../assets/Article_Logos/Reuters.png";
 import Bloomberg from "../assets/Article_Logos/Bloomberg.png";
 import CNBC from "../assets/Article_Logos/CNBC3.png";
 import WSJ from "../assets/Article_Logos/WSJ.png";
@@ -8,20 +8,20 @@ const newsData = [
   {
     id: 1,
     title:
-      "Hungry for Energy, Amazon, Google and Microsoft Turn to Nuclear Power",
-    link: "https://www.nytimes.com/2024/10/16/business/energy-environment/amazon-google-microsoft-nuclear-energy.html",
+      "Nuclear revival puts uranium back in critical spotlight",
+    link: "https://www.reuters.com/markets/commodities/nuclear-revival-puts-uranium-back-critical-spotlight-andy-home-2025-01-30/",
     description:
-      "Large technology companies are investing billions of dollars in nuclear energy as an emissions-free source of electricity for artificial intelligence and other businesses.",
-    publisher: "The New York Times",
-    logo: NYT,
+      "The nuclear energy renaissance is driving renewed interest in uranium as governments worldwide embrace atomic power to meet climate goals and energy security needs.",
+    publisher: "Reuters",
+    logo: Reuters,
     logoHeight: "24px",
   },
   {
     id: 2,
-    title: "Everyone Seems to Want Uranium Right Now",
-    link: "https://www.bloomberg.com/opinion/articles/2024-01-19/personal-wealth-uranium-prices-keep-going-up-but-many-still-want-it?embedded-checkout=true",
+    title: "US looks to boost strategic uranium reserve for nuclear power",
+    link: "https://www.bloomberg.com/news/articles/2025-09-15/us-looks-to-boost-strategic-uranium-reserve-for-nuclear-power",
     description:
-      "Governments have finally grasped the need for nuclear power. But there just isn't enough of the key element that's needed for it.",
+      "The United States is considering expanding its strategic uranium reserve as part of efforts to secure domestic nuclear fuel supply chains and reduce dependence on foreign sources.",
     publisher: "Bloomberg",
     logo: Bloomberg,
     logoHeight: "23px",
@@ -29,10 +29,10 @@ const newsData = [
   {
     id: 3,
     title:
-      "Uranium prices could rally past 16-year highs as the world's largest producer runs short",
-    link: "https://www.cnbc.com/2024/01/25/worlds-largest-uranium-producer-is-running-short.html",
+      "Uranium market heats up on nuclear revival hopes",
+    link: "https://www.cnbc.com/2025/09/10/uranium-market-heats-up-on-nuclear-revival-hopes.html",
     description:
-      "The uranium renaissance has a slight hitch: the world's largest producer of the yellowcake is staring at a production snag over the next two years.",
+      "Uranium prices are surging as investors bet on a nuclear energy comeback driven by climate commitments and growing electricity demand from data centers and AI.",
     publisher: "CNBC",
     logo: CNBC,
     logoHeight: "30px",
@@ -77,7 +77,7 @@ const NewsGrid = () => {
               </div>
               <h3
                 className={`text-[16px] md:text-[19px] font-semibold text-gray-900 frank ${
-                  news.publisher === "The New York Times" ? "italic" : ""
+                  news.publisher === "Reuters" ? "font-normal" : ""
                 }`}
               >
                 {news.title}
