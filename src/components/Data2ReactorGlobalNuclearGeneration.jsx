@@ -119,8 +119,6 @@ const Data2ReactorGlobalNuclearGeneration = ({
           height={height} // Adjust height as necessary
         />
       </div>
-      </p>
-      <p className="mt-1.5 text-black1/70 text-sm">{desc}</p>
     </div>
   );
 };
