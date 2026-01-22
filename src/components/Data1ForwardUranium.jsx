@@ -27,12 +27,18 @@ const Data1ForwardUranium = ({
   height = 333,
   legend = false,
 }) => {
+  // Debug: Check if data is available
+  console.log("Forward uranium data:", data);
+  
   // Filter the dates to show every third month for x-axis labels
   const allDates = data.data.map((item) => formatDate(item.date));
-  const visibleDates = allDates.map((date, index) =>
-    index % 3 === 0 ? date : ""
-  );
   const prices = data.data.map((item) => item.price);
+
+  console.log("All dates:", allDates);
+  console.log("Prices:", prices);
+
+  // Create categories for x-axis - use all dates but style them to show every 3rd
+  const categories = allDates;
 
   const series = [
     {
@@ -40,6 +46,8 @@ const Data1ForwardUranium = ({
       data: prices,
     },
   ];
+
+  console.log("Series:", series);
 
   const chartOptions = {
     chart: {
@@ -61,7 +69,7 @@ const Data1ForwardUranium = ({
       width: 2,
     },
     xaxis: {
-      categories: visibleDates,
+      categories: categories,
       labels: {
         style: {
           colors: "#494949a1",
@@ -70,7 +78,8 @@ const Data1ForwardUranium = ({
         offsetY: 10,
         rotate: -45,
         trim: false,
-        hideOverlappingLabels: false,
+        hideOverlappingLabels: true,
+        maxHeight: 120,
       },
       axisBorder: {
         show: true,
@@ -105,8 +114,8 @@ const Data1ForwardUranium = ({
       theme: "light",
       x: {
         formatter: (val, { dataPointIndex }) => {
-          // Always show the full date in tooltip using allDates
-          return ` ${allDates[dataPointIndex]}`;
+          // Always show the full date in tooltip using categories
+          return ` ${categories[dataPointIndex]}`;
         },
       },
       y: {
