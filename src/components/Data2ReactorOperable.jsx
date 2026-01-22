@@ -37,14 +37,6 @@ const Data2ReactorOperable = () => {
     fetchData();
   }, []);
 
-  if (isLoading) {
-    return <div>Loading...</div>;
-  }
-
-  if (!data) {
-    return <div>No Data Available</div>;
-  }
-
   return (
     <div className="mt- w-full">
       {/* Charts */}
@@ -73,53 +65,64 @@ const Data2ReactorOperable = () => {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-10 gap-y-12">
-          <ScrollToTopLink to="/table/recent-grid-connections">
-            <Data2ReactorMostRecentGridConnection
-              desc="This table highlights recently connected nuclear reactors to the grid,
-          marking significant milestones in global..."
-              data={data}
-              showFullTable={false}
-              visibleRows={3}
-            />
-          </ScrollToTopLink>
-          <ScrollToTopLink to="/table/recent-construction-starts">
-            <Data2ReactorMostRecentConstructionStarts
-              desc="As of December 2024, several countries have initiated construction on
-          new nuclear power plants, reflecting..."
-              data={data}
-              showFullTable={false}
-              visibleRows={3}
-            />
-          </ScrollToTopLink>
-          <ScrollToTopLink to="/table/top-load-factor">
-            <Data2ReactorTopLoadFactor
-              desc="This chart highlights the top-performing nuclear reactors worldwide,
-          showcasing those with the highest load..."
-              data={data}
-              showFullTable={false}
-              visibleRows={3}
-            />
-          </ScrollToTopLink>
-          <ScrollToTopLink to="/table/top-reactor-generation">
-            <Data2ReactorTopGeneration
-              desc="This chart showcases the top nuclear reactors by generation,
-          highlighting their significant contributions..."
-              data={data}
-              showFullTable={false}
-              visibleRows={3}
-            />
-          </ScrollToTopLink>
-          <ScrollToTopLink to="/table/top-lifetime-generation">
-            <Data2ReactorTopLifetimeGeneration
-              desc="The table highlights the top lifetime reactor generators, showcasing
-          significant contributions to global energy production..."
-              data={data}
-              showFullTable={false}
-              visibleRows={3}
-            />
-          </ScrollToTopLink>
-        </div>
+        {/* API-dependent components */}
+        {isLoading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-10 gap-y-12">
+            <div>Loading...</div>
+          </div>
+        ) : !data ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-10 gap-y-12">
+            <div>No API Data Available for Tables</div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-10 gap-y-12">
+            <ScrollToTopLink to="/table/recent-grid-connections">
+              <Data2ReactorMostRecentGridConnection
+                desc="This table highlights recently connected nuclear reactors to the grid,
+            marking significant milestones in global..."
+                data={data}
+                showFullTable={false}
+                visibleRows={3}
+              />
+            </ScrollToTopLink>
+            <ScrollToTopLink to="/table/recent-construction-starts">
+              <Data2ReactorMostRecentConstructionStarts
+                desc="As of December 2024, several countries have initiated construction on
+            new nuclear power plants, reflecting..."
+                data={data}
+                showFullTable={false}
+                visibleRows={3}
+              />
+            </ScrollToTopLink>
+            <ScrollToTopLink to="/table/top-load-factor">
+              <Data2ReactorTopLoadFactor
+                desc="This chart highlights the top-performing nuclear reactors worldwide,
+            showcasing those with the highest load..."
+                data={data}
+                showFullTable={false}
+                visibleRows={3}
+              />
+            </ScrollToTopLink>
+            <ScrollToTopLink to="/table/top-reactor-generation">
+              <Data2ReactorTopGeneration
+                desc="This chart showcases the top nuclear reactors by generation,
+            highlighting their significant contributions..."
+                data={data}
+                showFullTable={false}
+                visibleRows={3}
+              />
+            </ScrollToTopLink>
+            <ScrollToTopLink to="/table/top-lifetime-generation">
+              <Data2ReactorTopLifetimeGeneration
+                desc="The table highlights the top lifetime reactor generators, showcasing
+            significant contributions to global energy production..."
+                data={data}
+                showFullTable={false}
+                visibleRows={3}
+              />
+            </ScrollToTopLink>
+          </div>
+        )}
       </div>
     </div>
   );
