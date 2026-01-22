@@ -121,17 +121,8 @@ const Data1ForwardUranium = ({
 
   return (
     <div className="bg-green/0 border-date/20 rounded-lg">
-     
-      <div className="mt- md:-ml-[16px] ml-0 pr-0 md:pr-2">
-        <Chart
-          options={chartOptions}
-          series={series}
-          type="line"
-          height={height}
-        />
-      </div>
-      <div className="pl-3 mt-4">
-        <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-1">
+      <div className="pl-3 mb-4">
+        <h1 className="font-medium text-black1/90 text-lg lg:text-xl">
           Uranium Forward Curve
         </h1>
         <p className="mt-1 font-medium text-date text-sm">
@@ -144,6 +135,14 @@ const Data1ForwardUranium = ({
           </a>
         </p>
         <p className="mt-1.5 text-black1/70 text-sm">{desc}</p>
+      </div>
+      <div className="mt- md:-ml-[16px] ml-0 pr-0 md:pr-2">
+        <Chart
+          options={chartOptions}
+          series={series}
+          type="line"
+          height={height}
+        />
       </div>
     </div>
   );

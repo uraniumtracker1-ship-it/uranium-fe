@@ -442,6 +442,22 @@ const HomeLUraniumSpotPrice = ({
 
   return (
     <div className="w-full py-3 bg-green/0 border-date/20 rounded-lg">
+      <a href="/uranium-spot-price">
+        <h1 className="font-medium text-black1/90 text-lg lg:text-xl px-4 mb-2">
+          ⁠Uranium Spot Price (Monthly)
+        </h1>
+        <p className="mt-1 font-medium text-date text-sm px-4">
+          Source:{" "}
+          <a
+            target="_blank"
+            className="text-date hover:text-green transition-all duration-200"
+            href="https://www.cameco.com/invest/markets/uranium-price"
+          >
+            cameco.com
+          </a>
+        </p>
+        <p className="mt-1.5 mb-4 text-black1/70 text-sm px-4">{desc}</p>
+      </a>
       <div className="mt-5 text-white flex gap-2 ml-4 md:ml-4">
         {["all", "1y", "2y", "3y", "4y", "5y"].map((range) => (
           <button
@@ -458,22 +474,6 @@ const HomeLUraniumSpotPrice = ({
         ))}
       </div>
       <Chart options={options} series={series} type="line" height={height} />
-      <a href="/uranium-spot-price">
-        <h1 className="font-medium text-black1/90 text-lg lg:text-xl px-4 mt-2">
-          ⁠Uranium Spot Price (Monthly)
-        </h1>
-        <p className="mt-1 font-medium text-date text-sm px-4">
-          Source:{" "}
-          <a
-            target="_blank"
-            className="text-date hover:text-green transition-all duration-200"
-            href="https://www.cameco.com/invest/markets/uranium-price"
-          >
-            cameco.com
-          </a>
-        </p>
-        <p className="mt-1.5 text-black1/70 text-sm px-4">{desc}</p>
-      </a>
     </div>
   );
 };

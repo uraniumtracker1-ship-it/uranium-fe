@@ -109,7 +109,7 @@ const ETFFilters = ({
         >
           <label
             htmlFor={filter.id}
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg whitespace-nowrap "
+            className="text-green text-[0.75rem] font-medium mb-1 block whitespace-nowrap"
           >
             {filter.label}
           </label>

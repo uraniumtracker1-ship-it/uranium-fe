@@ -95,17 +95,7 @@ const Data2ReactorGlobalNuclearGeneration = ({
 
   return (
     <div className="p- bg-green/0 border-date/20 rounded-md">
-     
-      {/* Responsive chart container */}
-      <div className="-ml-7 mr-2 rounded-md mt-">
-        <Chart
-          options={chartOptions}
-          series={chartData.series}
-          type="bar"
-          height={height} // Adjust height as necessary
-        />
-      </div>
-      <h1 className="font-medium text-black1/90 text-start text-[15px] md:text-[20px] -mt-2">
+      <h1 className="font-medium text-black1/90 text-start text-[15px] md:text-[20px] mb-2">
         Global Nuclear Generation
       </h1>
       <p className="mt-1 font-medium text-date text-sm">
@@ -118,6 +108,17 @@ const Data2ReactorGlobalNuclearGeneration = ({
         >
           world-nuclear.org
         </a>
+      </p>
+      <p className="mt-1.5 mb-4 text-black1/70 text-sm">{desc}</p>
+      {/* Responsive chart container */}
+      <div className="-ml-7 mr-2 rounded-md mt-">
+        <Chart
+          options={chartOptions}
+          series={chartData.series}
+          type="bar"
+          height={height} // Adjust height as necessary
+        />
+      </div>
       </p>
       <p className="mt-1.5 text-black1/70 text-sm">{desc}</p>
     </div>

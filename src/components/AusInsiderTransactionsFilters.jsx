@@ -208,7 +208,7 @@ const AusInsiderTransactionsFilters = ({
     <div className="relative flex flex-col mb-6">
       <label
         htmlFor={id}
-        className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg z-10"
+        className="text-green text-[0.75rem] font-medium mb-1 block"
       >
         {label}
       </label>
@@ -265,7 +265,7 @@ const AusInsiderTransactionsFilters = ({
         <div className="relative flex flex-col mb-6">
           <label
             htmlFor="startDate"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg z-10"
+            className="text-green text-[0.75rem] font-medium mb-1 block"
           >
             Start Date
           </label>
@@ -281,7 +281,7 @@ const AusInsiderTransactionsFilters = ({
         <div className="relative flex flex-col mb-6">
           <label
             htmlFor="endDate"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg z-10"
+            className="text-green text-[0.75rem] font-medium mb-1 block"
           >
             End Date
           </label>

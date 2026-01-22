@@ -96,17 +96,8 @@ const Data1PJM2Resource = ({
 
   return (
     <div className=" bg-green/0  border-date/20  rounded-lg p-">
-      
-      <div className="mt- w-full ">
-        <Chart
-          options={chartData.options}
-          series={chartData.series}
-          type="line"
-          height={height}
-        />
-      </div>
-      <div className="pl-6 mt-4">
-        <h1 className="font-medium text-black1/90 text-lg lg:text-xl mt-2">
+      <div className="pl-6 mb-4">
+        <h1 className="font-medium text-black1/90 text-lg lg:text-xl">
           ⁠Clearing Price vs U308
         </h1>
         <p className="mt-1 font-medium text-date text-sm">
@@ -120,6 +111,14 @@ const Data1PJM2Resource = ({
           </a>
         </p>
         <p className="mt-1.5 text-black1/70 text-sm pr-4">{desc}</p>
+      </div>
+      <div className="mt- w-full ">
+        <Chart
+          options={chartData.options}
+          series={chartData.series}
+          type="line"
+          height={height}
+        />
       </div>
     </div>
   );

@@ -440,7 +440,7 @@ const StockFilters = ({
         <div className="relative w-28 flex flex-col mb-6">
           <label
             htmlFor="type"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
+            className="text-green text-[0.75rem] font-medium mb-1 block"
           >
             Stock Type
           </label>
@@ -465,7 +465,7 @@ const StockFilters = ({
         <div className="relative w-34 flex flex-col mb-6">
           <label
             htmlFor="exchange"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
+            className="text-green text-[0.75rem] font-medium mb-1 block"
           >
             Stock Exchange
           </label>
@@ -490,7 +490,7 @@ const StockFilters = ({
         <div className="relative w-28 flex flex-col mb-6">
           <label
             htmlFor="country"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
+            className="text-green text-[0.75rem] font-medium mb-1 block"
           >
             Domiciled
           </label>
@@ -515,7 +515,7 @@ const StockFilters = ({
         <div className="relative w-28 flex flex-col mb-6">
           <label
             htmlFor="mineLocation"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
+            className="text-green text-[0.75rem] font-medium mb-1 block"
           >
             Mine Location
           </label>
@@ -540,7 +540,7 @@ const StockFilters = ({
         <div className="relative w-28 flex flex-col mb-6">
           <label
             htmlFor="marketCap"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
+            className="text-green text-[0.75rem] font-medium mb-1 block"
           >
             Market Cap
           </label>
@@ -564,7 +564,7 @@ const StockFilters = ({
         <div className="relative w-28 flex flex-col mb-6">
           <label
             htmlFor="ytd"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
+            className="text-green text-[0.75rem] font-medium mb-1 block"
           >
             YTD Performance
           </label>
@@ -589,7 +589,7 @@ const StockFilters = ({
         <div className="relative flex flex-col mb-6 w-28">
           <label
             htmlFor="urnm"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
+            className="text-green text-[0.75rem] font-medium mb-1 block"
           >
             URNM
           </label>
@@ -609,7 +609,7 @@ const StockFilters = ({
         <div className="relative flex flex-col mb-6 w-28">
           <label
             htmlFor="urnj"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
+            className="text-green text-[0.75rem] font-medium mb-1 block"
           >
             URNJ
           </label>
@@ -629,7 +629,7 @@ const StockFilters = ({
         <div className="relative flex flex-col mb-6 w-28">
           <label
             htmlFor="ura"
-            className="absolute top-[-8px] left-[8px] px-1 bg-white text-green text-[0.7rem] rounded-lg"
+            className="text-green text-[0.75rem] font-medium mb-1 block"
           >
             URA
           </label>

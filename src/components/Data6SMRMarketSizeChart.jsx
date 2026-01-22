@@ -88,15 +88,7 @@ const Data6SMRMarketSizeChart = ({ desc }) => {
 
   return (
     <div className="w-full mx-auto py-6  rounded-md">
-      <div className="h-[340px]">
-        <ReactApexChart
-          options={options}
-          series={series}
-          type="bar"
-          height="100%"
-        />
-      </div>
-      <div className="mt-4">
+      <div className="mb-4">
         <h1 className="font-medium text-black1/90 text-lg lg:text-xl px-4">
           SMR Market Size
         </h1>
@@ -109,8 +101,16 @@ const Data6SMRMarketSizeChart = ({ desc }) => {
           >
             {source}
           </a>
-          <p className="mt-1.5 text-black1/70 text-sm">{desc}</p>
         </p>
+        <p className="mt-1.5 text-black1/70 text-sm px-4">{desc}</p>
+      </div>
+      <div className="h-[340px]">
+        <ReactApexChart
+          options={options}
+          series={series}
+          type="bar"
+          height="100%"
+        />
       </div>
     </div>
   );
