@@ -177,13 +177,17 @@ export const HalfUraniumMarketsTable = ({
   useEffect(() => {
     const fetchData = async () => {
       try {
+        console.log("HalfUraniumMarketsTable: Fetching data from:", URANIUM_MARKET_TABLE);
         const response = await axios.get(URANIUM_MARKET_TABLE);
+        console.log("HalfUraniumMarketsTable: Response:", response.data);
         if (response.data) {
           setData(response.data);
         } else {
+          console.log("HalfUraniumMarketsTable: No data in response");
           setData([]);
         }
       } catch (err) {
+        console.error("HalfUraniumMarketsTable: Error fetching data:", err);
         setError("Failed to load data.");
       } finally {
         setIsLoading(false);
@@ -202,7 +206,8 @@ export const HalfUraniumMarketsTable = ({
   }
 
   if (!data || !data.data || data.data.length === 0) {
-    return <div>No data available to display.</div>;
+    console.log("HalfUraniumMarketsTable: No data available, hiding component");
+    return null; // Hide the component instead of showing error message
   }
 
   // Determine which rows to display
