@@ -36,8 +36,17 @@ const HomeLHeroSpotPrice = () => {
 
   if (loading) {
     return (
-      <div className="text-start my-3 text-xs ">
-        <p>Loading live uranium price...</p>
+      <div className="text-center my-7 mb-1">
+        <div className="py-1 w-full md:w-[65%]">
+          <div className="flex flex-wrap gap-x-4 gap-y-2">
+            <div className="h-[18px] md:h-[28px] bg-gray-200 animate-pulse rounded w-36" />
+            <div className="flex flex-wrap items-center gap-2 gap-x-4">
+              <div className="h-[12px] bg-gray-200 animate-pulse rounded w-24" />
+              <div className="h-[12px] bg-gray-200 animate-pulse rounded w-24" />
+              <div className="h-[14px] bg-gray-200 animate-pulse rounded w-24" />
+            </div>
+          </div>
+        </div>
       </div>
     );
   }
@@ -51,7 +60,7 @@ const HomeLHeroSpotPrice = () => {
   }
 
   return (
-    <div className="text-center my-7 mb-8">
+    <div className="">
       <div className=" py-1 w-full md:w-[65%] ">
         <div className="flex flex-wrap gap-x-4 gap-y-2">
           <h3 className="text-sm md:text-lg font-bold text-white">

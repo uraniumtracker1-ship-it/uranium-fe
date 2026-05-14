@@ -257,9 +257,7 @@ const AustraliaInsiderTransaction = () => {
     const fetchData = async () => {
       try {
         const response = await fetch(AUS_INSIDER_TRANSACTIONS);
-        if (!response.ok) throw new Error(`Error: ${response.status}`);
         const data = await response.json();
-
         setTransactionsData(data);
         sessionStorage.setItem("australiaTransactions", JSON.stringify(data));
         sessionStorage.setItem("fetchTimestamp", Date.now().toString());
@@ -274,7 +272,7 @@ const AustraliaInsiderTransaction = () => {
       const storedData = sessionStorage.getItem("australiaTransactions");
       const fetchTimestamp = parseInt(
         sessionStorage.getItem("fetchTimestamp"),
-        10
+        10,
       );
       const now = Date.now();
 
@@ -331,13 +329,13 @@ const AustraliaInsiderTransaction = () => {
       const tickerMatch =
         selectedTicker === "" ||
         (transaction.ticker?.toLowerCase().trim() || "").includes(
-          selectedTicker.toLowerCase().trim()
+          selectedTicker.toLowerCase().trim(),
         );
 
       const companyNameMatch =
         selectedCompanyName === "" ||
         (transaction.company_name?.toLowerCase().trim() || "").includes(
-          selectedCompanyName.toLowerCase().trim()
+          selectedCompanyName.toLowerCase().trim(),
         );
 
       const directorMatch =
@@ -394,7 +392,7 @@ const AustraliaInsiderTransaction = () => {
   const totalPages = Math.ceil(processedTransactions.length / itemsPerPage);
   const paginatedData = processedTransactions.slice(
     (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
+    currentPage * itemsPerPage,
   );
 
   const handlePageChange = (pageNumber) => {

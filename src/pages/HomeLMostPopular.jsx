@@ -5,6 +5,7 @@ import { NEW_ARTICLES } from "../api/uraniumAPI";
 
 const HomeLMostPopular = () => {
   const [news, setNews] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     // Fetching news articles from the API
@@ -13,18 +14,44 @@ const HomeLMostPopular = () => {
         const response = await fetch(NEW_ARTICLES);
         const data = await response.json();
         // Slice to get news starting from 6th item and limit to 8 items
-        setNews(data.slice(5, 15));
+        setNews(data.slice(5, 17));
       } catch (error) {
         console.error("Error fetching news:", error);
+      } finally {
+        setLoading(false);
       }
     };
 
     fetchNews();
   }, []);
 
+  if (loading) {
+    return (
+      <div className="mb-14 md:mb-5">
+        <div className="h-[22px] bg-gray-200 animate-pulse rounded w-48 mb-6" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {[...Array(12)].map((_, i) => (
+            <div key={i} className="flex w-full border-b border-gray-300 pb-4">
+              <div className="mr-4">
+                <div className="w-8 h-8 md:w-10 md:h-10 bg-gray-200 animate-pulse rounded" />
+              </div>
+              <div className="flex-1 flex">
+                <div className="flex-1">
+                  <div className="h-[15px] bg-gray-200 animate-pulse rounded w-full mb-1" />
+                  <div className="h-[15px] bg-gray-200 animate-pulse rounded w-4/5" />
+                </div>
+                <div className="w-20 h-16 bg-gray-200 animate-pulse ml-4 shrink-0" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="mb-14 md:mb-10">
-      <h2 className="text-xl font-bold text-black1/80 border-b border-gray-300 pb-2 mb-4 frank">
+    <div className="mb-14 md:mb-4">
+      <h2 className="text-xl font-bold text-black1/80 border-b border-gray-300 pb-2 mb-5 frank">
         Trending Market Stories
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

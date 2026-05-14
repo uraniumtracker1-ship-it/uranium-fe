@@ -308,7 +308,7 @@ const HomeLUraniumSpotPrice = ({
     return {
       spotData: chartData.spotData.filter((item) => item.x >= cutoffDate),
       longTermData: chartData.longTermData.filter(
-        (item) => item.x >= cutoffDate
+        (item) => item.x >= cutoffDate,
       ),
     };
   }, [selectedRange, chartData]);
@@ -441,7 +441,7 @@ const HomeLUraniumSpotPrice = ({
   ];
 
   return (
-    <div className="w-full py-3 bg-green/0 border-date/20 rounded-lg">
+    <div className="w-full py-3 bg-green/0 border pt-1 rounded-lg">
       <a href="/uranium-spot-price">
         <h1 className="font-medium text-black1/90 text-lg lg:text-xl px-4 mb-2">
           ⁠Uranium Spot Price (Monthly)

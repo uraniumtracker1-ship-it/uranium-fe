@@ -1,86 +1,92 @@
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import bg from "../assets/essentials.jpg";
+import * as style from "./styles.js";
 
-const DataHero = () => {
-  const containerRef = useRef(null);
-  const headingRef = useRef(null);
-  const paragraphRef = useRef(null);
-  const bgImageRef = useRef(null); // Reference for the background image
-
-  useEffect(() => {
-    // Animation that plays once on load
-    const tl = gsap.timeline();
-
-    tl.from(headingRef.current, {
-      y: 50,
-      opacity: 0,
-      duration: 1,
-      ease: "power3.out",
-    })
-      .from(
-        paragraphRef.current,
-        {
-          y: 80,
-          opacity: 0,
-          duration: 1.2,
-          ease: "power3.out",
-        },
-        "-=0.5"
-      ) // Overlap the animations slightly
-      .from(
-        bgImageRef.current,
-        {
-          scale: 1.2, // Start slightly scaled up
-          duration: 1,
-          ease: "power3.out",
-        },
-        "-=1"
-      ); // Background image scale animation overlapping with content
-
-    return () => {
-      // Cleanup any active animations
-      tl.kill();
-    };
-  }, []);
-
+export default function DataHero() {
   return (
-    <div
-      ref={containerRef}
-      className="relative w-full h-fit py-10 overflow-hidden mt-4"
-    >
-      {/* Background Image */}
-      <div className="absolute inset-0">
-        <img
-          ref={bgImageRef} // Add the reference here for GSAP to target
-          className="w-full h-full object-cover opacity-90"
-          src={bg}
-          alt="Essentials background"
-          style={{ transition: "none" }}
-        />
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black1/80 via-black1/90 to-black1/45"></div>
-      </div>
+    <div style={style.hero}>
+      <div style={style.heroInner}>
+        <p style={style.heroEyebrow}>
+          <span id="eyebrow-spot">U3O8 Spot — see live strip below</span>
+          &nbsp;&middot;&nbsp; Kazakhstan 43% of world supply
+          &nbsp;&middot;&nbsp;
+          <span id="eyebrow-updated">Updated regularly</span>
+        </p>
 
-      {/* Content */}
-      <div className="relative z-10 flex justify-between flex-wrap h-full lg:p-[5.8rem] md:p-[4rem] sm:p-[2.7rem] p-[2rem]">
-        <div className="lg:w-[70%] md:w-[90%] w-[90%]">
-          <h2
-            ref={headingRef}
-            className="custom-heading frank text-[0.6rem] sm:text-[0.8rem] md:text-[0.9rem] font-semibold bg-lime2 text-black inline-block px-3 py-[2px] uppercase"
-          >
-            Uranium Data
-          </h2>
-          <p
-            ref={paragraphRef}
-            className="custom-paragraph frank leading-[40px] sm:leading-[57px] md:text-[2rem] text-[1.4rem] sm:text-[1.7rem] lg:text-[45px] text-white font-medium mt-3"
-          >
-            Unlock Hidden Market Patterns with Professional Uranium Intelligence
-          </p>
+        <h1 style={style.h1}>
+          Uranium Price Today &mdash;
+          <em style={style.h1Em}>U3O8 Spot &amp; Long-Term Contract</em>
+        </h1>
+
+        <p style={style.heroSub}>
+          Uranium trades in a market unlike any other commodity. Utilities buy
+          fuel years in advance through long-term contracts. The spot market
+          sets the marginal price. Kazakhstan controls 43% of global supply. One
+          company &mdash; Kazatomprom &mdash; sets the tone for the entire
+          market via annual RKAB permit quotas. This page tracks every number
+          that matters.
+        </p>
+
+        <div style={style.heroMeta}>
+          <span style={style.heroMetaSpan}>
+            &#9889; <strong style={style.heroMetaStrong}>227</strong> assets
+            tracked &middot; 10 countries
+          </span>
+
+          <span style={style.heroMetaSpan}>&#128197; Updated daily</span>
+
+          <span style={style.heroMetaSpan}>
+            <a
+              href="/uranium-investing-101/"
+              style={{ color: "rgba(255, 255, 255, 0.5)" }}
+            >
+              Uranium 101 &rarr;
+            </a>
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-4" id="hero-prices">
+          <div style={style.hs}>
+            <p style={style.hsL}>U3O8 Spot</p>
+            <p style={{ ...style.hsV, ...style.urC }} id="h-spot">
+              —
+            </p>
+            <p style={style.hsS} id="h-spot-sub">
+              UxC weekly &middot; USD/lb
+            </p>
+          </div>
+
+          <div style={style.hs}>
+            <p style={style.hsL}>Long-Term Contract</p>
+            <p style={{ ...style.hsV, ...style.purC }} id="h-lt">
+              —
+            </p>
+            <p style={style.hsS}>UxC monthly &middot; USD/lb</p>
+          </div>
+
+          <div style={style.hs}>
+            <p style={style.hsL}>Spot Premium / Disc.</p>
+            <p style={{ ...style.hsV, ...style.ambC }} id="h-spread">
+              —
+            </p>
+            <p style={style.hsS}>Spot minus LT price</p>
+          </div>
+
+          <div style={style.hs}>
+            <p style={style.hsL}>Kazatomprom Output</p>
+            <p style={{ ...style.hsV, ...style.grnC }} id="h-kap">
+              67.18 Mlbs
+            </p>
+            <p style={style.hsS}>FY2025 100% basis &middot; +11%</p>
+          </div>
+
+          <div style={style.hs}>
+            <p style={style.hsL}>Cameco Output</p>
+            <p style={{ ...style.hsV, color: "#93c5fd" }} id="h-cam">
+              21.0 Mlbs
+            </p>
+            <p style={style.hsS}>FY2025 Cameco share</p>
+          </div>
         </div>
       </div>
     </div>
   );
-};
-
-export default DataHero;
+}

@@ -152,7 +152,7 @@ const TableHomeInsiderTransactions = ({
 
   // Filter only Canada transactions, handle null/undefined safely
   const filteredData = homeData.filter(
-    (data) => (data?.country || "").toLowerCase() === "canada"
+    (data) => (data?.country || "").toLowerCase() === "canada",
   );
 
   if (filteredData.length === 0) {
@@ -196,7 +196,7 @@ const TableHomeInsiderTransactions = ({
   const getCountryFlag = (countryName) => {
     const name = countryName || "US";
     const country = flags.countries.find(
-      (flag) => flag.name.toLowerCase() === name.toLowerCase()
+      (flag) => flag.name.toLowerCase() === name.toLowerCase(),
     );
     return country ? country.svg : name;
   };
@@ -221,7 +221,7 @@ const TableHomeInsiderTransactions = ({
               ].map((heading) => (
                 <th
                   key={heading}
-                  className={`px-2 py-2 md:px-4 md:py-[16px] text-left text-[10px] md:text-[11px] font-semibold uppercase tracking-wider ${
+                  className={`px-2 py-2 md:px-5 md:py-[16px] text-left text-[10px] md:text-[11px] font-semibold uppercase tracking-wider ${
                     sortableColumns.includes(heading)
                       ? "cursor-pointer hover:bg-gray-100"
                       : ""
@@ -243,26 +243,34 @@ const TableHomeInsiderTransactions = ({
                 className="hover:bg-green/10 py-2 border-b border-date/10 text-[13px] text-start"
               >
                 <td
-                  className="px-1 py-[4px] scale-90"
+                  className="px-5 py-[4px] scale-90"
                   dangerouslySetInnerHTML={{
                     __html: getCountryFlag(data.country),
                   }}
                 />
-                <td className="px-2 py-[4px]">{data.company_name || "N/A"}</td>
-                <td className="px-2 py-[4px]">{data.ticker || "N/A"}</td>
-                <td className="px-2 py-[4px]">{data.insider_name || "N/A"}</td>
-                <td className="px-2 py-[4px]">{data.title || "N/A"}</td>
-                <td className="px-2 py-[4px]">{data.trade_type || "N/A"}</td>
-                <td className="px-2 py-[4px]">
+                <td className="px-5 py-[4px] max-w-16 truncate">
+                  {data.company_name || "N/A"}
+                </td>
+                <td className="px-5 py-[4px]">{data.ticker || "N/A"}</td>
+                <td className="px-5 py-[4px] max-w-16 truncate">
+                  {data.insider_name || "N/A"}
+                </td>
+                <td className="px-5 py-[4px] max-w-24 truncate ">
+                  {data.title || "N/A"}
+                </td>
+                <td className="px-5 py-[4px] max-w-24 truncate  ">
+                  {data.trade_type || "N/A"}
+                </td>
+                <td className="px-5 py-[4px]">
                   {formatLargeNumber(data.price || "0.00")}
                 </td>
-                <td className={`px-2 py-[4px] ${getColorClass(data.qty)}`}>
+                <td className={`px-5 py-[4px] ${getColorClass(data.qty)}`}>
                   {formatLargeNumber(data.qty || "0.00")}
                 </td>
-                <td className={`px-2 py-[4px] ${getColorClass(data.value)}`}>
+                <td className={`px-5 py-[4px] ${getColorClass(data.value)}`}>
                   {formatLargeNumber(data.value || "0.00")}
                 </td>
-                <td className="px-2 py-[4px]">
+                <td className="px-5 py-[4px]">
                   {data.transaction_date || "N/A"}
                 </td>
               </tr>

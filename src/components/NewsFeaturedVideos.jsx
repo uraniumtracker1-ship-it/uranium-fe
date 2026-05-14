@@ -19,7 +19,7 @@ const FeaturedVideos = () => {
         const filteredVideos = result.filter(
           (video) =>
             video.video_category === "Featured" ||
-            video.video_category === "featured"
+            video.video_category === "featured",
         );
 
         setData(filteredVideos);
@@ -78,7 +78,7 @@ const FeaturedVideos = () => {
   const sideVideos = data.slice(1, 5);
 
   return (
-    <div className="overflow-x-hidden">
+    <div className="overflow-x-hidden border pl-3 pr-3 border-black/10 rounded-lg ">
       <div className=" py-4 lg:py-10 trending-section">
         <div className="flex justify-between border-b border-black/20 pb-2 mb-6 lg:mb-6">
           <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize">

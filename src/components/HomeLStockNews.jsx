@@ -143,11 +143,11 @@
 // export default NewsStockNews;
 
 import { useState, useEffect } from "react";
-import Loader from "./Loader";
+// import Loader from "./Loader";
 import { STOCK_NEWS } from "../api/uraniumAPI";
 import alternatearticleimg from "../assets/alternatearticleimg.jpg";
 
-const NewsStockNews = () => {
+const NewsStockNews = ({ slice }) => {
   const [newsData, setNewsData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -203,7 +203,40 @@ const NewsStockNews = () => {
   }
 
   if (loading) {
-    return <Loader />;
+    return (
+      <section>
+        <header className="flex justify-between border-b border-black/20 pb-3 mb-6 lg:mb-6">
+          <div className="h-[20px] bg-gray-200 animate-pulse rounded w-64" />
+          <div className="h-[18px] bg-gray-200 animate-pulse rounded w-16" />
+        </header>
+
+        <div className="grid grid-cols-1 md:grid-cols-8 gap-6">
+          <div className="col-span-4">
+            <div className="w-full h-[300px] bg-gray-200 animate-pulse rounded-md" />
+            <div className="pt-4">
+              <div className="h-[25px] bg-gray-200 animate-pulse rounded w-12 mb-2" />
+              <div className="h-[18px] bg-gray-200 animate-pulse rounded w-full mb-2" />
+              <div className="h-[18px] bg-gray-200 animate-pulse rounded w-3/4 mb-2" />
+              <div className="flex gap-2">
+                <div className="h-[14px] bg-gray-200 animate-pulse rounded w-24" />
+                <div className="h-[14px] bg-gray-200 animate-pulse rounded w-20" />
+              </div>
+            </div>
+          </div>
+
+          <div className="col-span-4 space-y-9">
+            {[...Array(5)].map((_, i) => (
+              <div key={i}>
+                <div className="h-[25px] bg-gray-200 animate-pulse rounded w-12 mb-2" />
+                <div className="h-[15px] bg-gray-200 animate-pulse rounded w-4/5 mb-1" />
+                <div className="h-[12px] bg-gray-200 animate-pulse rounded w-24" />
+                <div className="border-b border-gray-300 pt-4" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
   }
 
   if (!newsData || newsData.length === 0) {
@@ -215,10 +248,14 @@ const NewsStockNews = () => {
   }
 
   return (
-    <section aria-labelledby="stock-news-heading" role="region">
+    <section
+      aria-labelledby="stock-news-heading"
+      role="region"
+      className="border border-black/10 p-3 rounded-lg"
+    >
       {/* Heading */}
       <header className="flex justify-between border-b border-black/20 pb-2 mb-6 lg:mb-6">
-        <h2 
+        <h2
           id="stock-news-heading"
           className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize"
         >
@@ -238,9 +275,9 @@ const NewsStockNews = () => {
         {/* Featured News on the left, spanning 4 columns */}
         <div className="col-span-4">
           {newsData[0] && (
-            <article 
+            <article
               className="overflow-hidden group"
-              itemScope 
+              itemScope
               itemType="https://schema.org/NewsArticle"
               data-content-type="stock-news"
               data-category="featured"
@@ -256,13 +293,15 @@ const NewsStockNews = () => {
               >
                 <img
                   src={getImageUrl(newsData[0])}
-                  alt={newsData[0]?.title || "Featured uranium stock news image"}
+                  alt={
+                    newsData[0]?.title || "Featured uranium stock news image"
+                  }
                   className="w-full h-[300px] object-cover rounded-md"
                   itemProp="image"
                 />
                 <div className="pt-4">
                   {newsData[0]?.ticker && (
-                    <span 
+                    <span
                       className="w-fit bg-green text-[11px] rounded-sm text-white px-2 py-1 mb-2 inline-block"
                       aria-label={`Stock ticker: ${newsData[0].ticker}`}
                     >
@@ -270,14 +309,14 @@ const NewsStockNews = () => {
                     </span>
                   )}
 
-                  <h3 
+                  <h3
                     className="text-[18px] font-medium leading-tight mb-2 group-hover:underline"
                     itemProp="headline"
                   >
                     {newsData[0]?.title || "No Title"}
                   </h3>
                   <div className="text-[14px] text-black1/60 space-x-2">
-                    <time 
+                    <time
                       dateTime={formatDateISO(newsData[0]?.publish_date)}
                       itemProp="datePublished"
                       aria-label={`Published on ${formatDate(newsData[0]?.publish_date)}`}
@@ -285,8 +324,14 @@ const NewsStockNews = () => {
                       {formatDate(newsData[0]?.publish_date) || ""}
                     </time>
                     <span aria-hidden="true">|</span>
-                    <span itemProp="publisher" itemScope itemType="https://schema.org/Organization">
-                      <span itemProp="name">{newsData[0]?.publisher || ""}</span>
+                    <span
+                      itemProp="publisher"
+                      itemScope
+                      itemType="https://schema.org/Organization"
+                    >
+                      <span itemProp="name">
+                        {newsData[0]?.publisher || ""}
+                      </span>
                     </span>
                   </div>
                 </div>
@@ -296,12 +341,16 @@ const NewsStockNews = () => {
         </div>
 
         {/* Vertical List of Smaller News on the right, spanning 4 columns */}
-        <div className="col-span-4 space-y-3" role="list" aria-label="Related uranium stock news">
-          {newsData.slice(1, 5).map((newsItem, index) => (
+        <div
+          className="col-span-4 space-y-3"
+          role="list"
+          aria-label="Related uranium stock news"
+        >
+          {newsData.slice(1, slice + 1).map((newsItem, index) => (
             <article
               key={newsItem?.id}
               className="flex items-center overflow-hidden group"
-              itemScope 
+              itemScope
               itemType="https://schema.org/NewsArticle"
               data-content-type="stock-news"
               data-category="related"
@@ -318,14 +367,14 @@ const NewsStockNews = () => {
               >
                 <div>
                   {newsItem?.ticker && (
-                    <span 
-                      className="w-fit bg-green text-[11px] rounded-sm text-white px-2 py-1 mb-2 inline-block"
+                    <span
+                      className="w-fit bg-green text-[11px] rounded-sm text-white px-2 py-1.5 mb-2.5 inline-block"
                       aria-label={`Stock ticker: ${newsItem.ticker}`}
                     >
                       {newsItem.ticker}
                     </span>
                   )}
-                  <h4 
+                  <h4
                     className="text-[15px] leading-tight mb-1 font-medium group-hover:underline"
                     itemProp="headline"
                   >
@@ -334,7 +383,7 @@ const NewsStockNews = () => {
                       : newsItem?.title || ""}
                   </h4>
                   <div className="text-[12px] text-black1/60">
-                    <time 
+                    <time
                       dateTime={formatDateISO(newsItem?.publish_date)}
                       itemProp="datePublished"
                       aria-label={`Published on ${formatDate(newsItem?.publish_date)}`}
@@ -342,11 +391,21 @@ const NewsStockNews = () => {
                       {formatDate(newsItem?.publish_date) || ""}
                     </time>
                     <span className="sr-only">
-                      Published by <span itemProp="publisher" itemScope itemType="https://schema.org/Organization">
-                        <span itemProp="name">{newsItem?.publisher || "Unknown Publisher"}</span>
+                      Published by{" "}
+                      <span
+                        itemProp="publisher"
+                        itemScope
+                        itemType="https://schema.org/Organization"
+                      >
+                        <span itemProp="name">
+                          {newsItem?.publisher || "Unknown Publisher"}
+                        </span>
                       </span>
                     </span>
-                    <div className="border-b border-gray-300 pt-4" aria-hidden="true"></div>
+                    <div
+                      className="border-b border-gray-300 pt-4"
+                      aria-hidden="true"
+                    ></div>
                   </div>
                 </div>
               </a>

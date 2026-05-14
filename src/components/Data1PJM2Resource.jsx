@@ -95,7 +95,7 @@ const Data1PJM2Resource = ({
   });
 
   return (
-    <div className=" bg-green/0  border-date/20  rounded-lg p-">
+    <div className=" bg-green/0 border pt-1 rounded-lg ">
       <div className="pl-6 mb-4">
         <h1 className="font-medium text-black1/90 text-lg lg:text-xl">
           ⁠Clearing Price vs U308

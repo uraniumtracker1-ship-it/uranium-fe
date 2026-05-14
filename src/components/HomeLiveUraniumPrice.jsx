@@ -38,7 +38,43 @@ const HomeLiveUraniumPrice = () => {
   if (loading) {
     return (
       <div className="text-center">
-        <p>Loading live uranium price...</p>
+        <h2 className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4">
+          Live Uranium Price
+        </h2>
+
+        <div className="bg-black1/90 p-3 py-5 w-full border border-date/20 rounded-md flex justify-between items-center">
+          <div className="h-11 md:h-11">
+            <div className="w-28 h-full bg-gray-600 animate-pulse rounded" />
+          </div>
+          <div className="w-[60%] pr-1">
+            <ul className="flex items-center gap-x-5 text-xs md:text-sm">
+              <li className="w-[33%] text-white/80 font-medium">Last</li>
+              <li className="w-[33%] text-white/80 font-medium">Change</li>
+              <li className="w-[33%] text-white/80 font-medium">% Change</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-1 bg-black1/90 p-3 py-4 w-full border border-date/20 rounded-md flex justify-between items-center">
+          <div>
+            <div className="h-[14px] bg-gray-600 animate-pulse rounded w-28" />
+          </div>
+          <div className="w-[60%]">
+            <ul className="flex items-center gap-x-5">
+              <li className="w-[33%]">
+                <div className="h-[14px] bg-gray-600 animate-pulse rounded w-12" />
+              </li>
+              <li className="w-[33%]">
+                <div className="h-[14px] bg-gray-600 animate-pulse rounded w-12" />
+              </li>
+              <li className="w-[33%]">
+                <div className="h-[14px] bg-gray-600 animate-pulse rounded w-12" />
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-2 h-[14px] bg-gray-200 animate-pulse rounded w-48" />
       </div>
     );
   }

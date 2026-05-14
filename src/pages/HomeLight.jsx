@@ -38,90 +38,94 @@ const HomeLight = () => {
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
-        "url": SITE_URL,
-        "name": "Uranium Tracker",
-        "alternateName": "Uranium Market Analysis Platform",
-        "description": "Real-time uranium market news, stock prices, and investment analysis platform",
-        "publisher": {
-          "@id": `${SITE_URL}/#organization`
+        url: SITE_URL,
+        name: "Uranium Tracker",
+        alternateName: "Uranium Market Analysis Platform",
+        description:
+          "Real-time uranium market news, stock prices, and investment analysis platform",
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
         },
-        "potentialAction": {
+        potentialAction: {
           "@type": "SearchAction",
-          "target": {
+          target: {
             "@type": "EntryPoint",
-            "urlTemplate": `${SITE_URL}/search?q={search_term_string}`
+            urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
           },
-          "query-input": "required name=search_term_string"
+          "query-input": "required name=search_term_string",
         },
-        "inLanguage": "en-US"
+        inLanguage: "en-US",
       },
       {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
-        "name": "Uranium Tracker",
-        "alternateName": "Uranium Market Analysis Platform",
-        "url": SITE_URL,
-        "logo": {
+        name: "Uranium Tracker",
+        alternateName: "Uranium Market Analysis Platform",
+        url: SITE_URL,
+        logo: {
           "@type": "ImageObject",
-          "url": `${SITE_URL}/assets/logo.png`,
-          "width": 200,
-          "height": 60,
-          "caption": "Uranium Tracker Logo"
+          url: `${SITE_URL}/assets/logo.png`,
+          width: 200,
+          height: 60,
+          caption: "Uranium Tracker Logo",
         },
-        "description": "Leading platform for uranium market analysis, real-time stock prices, and nuclear energy investment insights",
-        "foundingDate": "2023",
-        "sameAs": [
+        description:
+          "Leading platform for uranium market analysis, real-time stock prices, and nuclear energy investment insights",
+        foundingDate: "2023",
+        sameAs: [
           "https://twitter.com/UraniumTracker",
-          "https://linkedin.com/company/uranium-tracker"
+          "https://linkedin.com/company/uranium-tracker",
         ],
-        "contactPoint": {
+        contactPoint: {
           "@type": "ContactPoint",
-          "contactType": "customer service",
-          "availableLanguage": "English"
-        }
+          contactType: "customer service",
+          availableLanguage: "English",
+        },
       },
       {
         "@type": "WebPage",
         "@id": `${SITE_URL}/#webpage`,
-        "url": SITE_URL,
-        "name": "Uranium Tracker | Real-time Uranium Market Analysis",
-        "description": "Stay ahead with real-time uranium news, price analysis, and investment insights. Track uranium stocks, market trends, and nuclear energy developments.",
-        "isPartOf": {
-          "@id": `${SITE_URL}/#website`
+        url: SITE_URL,
+        name: "Uranium Tracker | Real-time Uranium Market Analysis",
+        description:
+          "Stay ahead with real-time uranium news, price analysis, and investment insights. Track uranium stocks, market trends, and nuclear energy developments.",
+        isPartOf: {
+          "@id": `${SITE_URL}/#website`,
         },
-        "about": {
+        about: {
           "@type": "Thing",
-          "name": "Uranium Market Analysis",
-          "description": "Comprehensive uranium market data, stock analysis, and nuclear energy investment insights"
+          name: "Uranium Market Analysis",
+          description:
+            "Comprehensive uranium market data, stock analysis, and nuclear energy investment insights",
         },
-        "primaryImageOfPage": {
+        primaryImageOfPage: {
           "@type": "ImageObject",
-          "url": `${SITE_URL}/assets/hero-image.jpg`,
-          "width": 1200,
-          "height": 630
+          url: `${SITE_URL}/assets/hero-image.jpg`,
+          width: 1200,
+          height: 630,
         },
-        "datePublished": "2023-01-01T00:00:00+00:00",
-        "dateModified": new Date().toISOString(),
-        "inLanguage": "en-US"
+        datePublished: "2023-01-01T00:00:00+00:00",
+        dateModified: new Date().toISOString(),
+        inLanguage: "en-US",
       },
       {
         "@type": "BreadcrumbList",
-        "itemListElement": [
+        itemListElement: [
           {
             "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": SITE_URL
-          }
-        ]
-      }
-    ]
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+        ],
+      },
+    ],
   };
 
   return (
     <div className="bg-white text-black1">
       <SkipNavigation />
-      
+
       <SEO
         title={homeSEO.title}
         description={homeSEO.description}
@@ -133,11 +137,11 @@ const HomeLight = () => {
         ogImage={`${SITE_URL}/assets/og-home-image.jpg`}
         twitterImage={`${SITE_URL}/assets/twitter-home-image.jpg`}
       />
-      
+
       <nav id="navigation" role="navigation" aria-label="Main navigation">
         <Navbar />
       </nav>
-      
+
       <header role="banner" aria-label="Site header with live market data">
         <Marquee />
         <HomeLHero />
@@ -146,243 +150,339 @@ const HomeLight = () => {
       <main role="main" id="main-content">
         {/* Main Page Heading - H1 */}
         <header className="sr-only">
-          <h1>Uranium Market Intelligence | Real-Time News, Prices & Investment Analysis</h1>
-          <p>Professional uranium market platform with live prices, breaking news, stock analysis, and exclusive investment intelligence trusted by serious investors worldwide.</p>
+          <h1>
+            Uranium Market Intelligence | Real-Time News, Prices & Investment
+            Analysis
+          </h1>
+          <p>
+            Professional uranium market platform with live prices, breaking
+            news, stock analysis, and exclusive investment intelligence trusted
+            by serious investors worldwide.
+          </p>
         </header>
 
         {/* Main Content Section */}
-        <section 
+        <section
           className="flex flex-col lg:flex-row justify-between px-3 lg:px-12 mt-24"
           aria-labelledby="main-content-heading"
         >
           <div className="sr-only">
             <h2 id="main-content-heading">Main Content and Market Data</h2>
           </div>
-          
-          {/* Primary Content Area */}
-          <div className="w-full lg:w-[65%]" role="main" aria-label="Primary content area">
-            <div className="flex flex-col gap-y-24">
+
+          {/* content part1 */}
+          <div className="w-full grid grid-cols-1 md:grid-cols-10 gap-8 gap-x-14">
+            {/* right side  */}
+            <div className="md:col-span-7 flex flex-col gap-y-10">
               <section aria-labelledby="latest-news-heading" role="region">
                 <header className="sr-only">
-                  <h2 id="latest-news-heading">Breaking Uranium Market News & Analysis</h2>
+                  <h2 id="latest-news-heading">
+                    Breaking Uranium Market News & Analysis
+                  </h2>
                 </header>
-                <HomeLLatestUraniumNews />
+                <div className="border border-black/10 p-3 rounded-lg">
+                  <HomeLLatestUraniumNews />
+                </div>
               </section>
 
-              <section aria-labelledby="press-releases-heading" role="region">
+              <section
+                aria-labelledby="press-releases-heading"
+                role="region"
+                className="border border-black/10 p-3 rounded-lg"
+              >
                 <header className="sr-only">
-                  <h2 id="press-releases-heading">Exclusive Uranium Company Press Release Intelligence</h2>
+                  <h2 id="press-releases-heading">
+                    Exclusive Uranium Company Press Release Intelligence
+                  </h2>
                 </header>
                 <HomeLPressRelease />
               </section>
 
-              <section aria-labelledby="insider-transactions-heading" role="region">
+              <section
+                aria-labelledby="insider-transactions-heading"
+                role="region"
+                className="border border-black/10 p-3 rounded-lg"
+              >
                 <header className="sr-only">
-                  <h2 id="insider-transactions-heading">Uranium Insider Trading Activity & Smart Money Moves</h2>
+                  <h2 id="insider-transactions-heading">
+                    Uranium Insider Trading Activity & Smart Money Moves
+                  </h2>
                 </header>
                 <HomeLTableInsiderTransaction />
               </section>
 
-              <section aria-labelledby="stock-news-heading" role="region">
+              <section
+                aria-labelledby="stock-news-heading"
+                role="region"
+                className="border border-black/10 p-3 rounded-lg"
+              >
                 <header className="sr-only">
-                  <h2 id="stock-news-heading">Professional Uranium Stock Market Intelligence</h2>
+                  <h2 id="stock-news-heading">
+                    Professional Uranium Stock Market Intelligence
+                  </h2>
                 </header>
-                <HomeLStockNews />
+                <HomeLStockNews slice={5} />
               </section>
 
-              <section aria-labelledby="most-popular-heading" role="region">
+              <section
+                aria-labelledby="most-popular-heading"
+                role="region"
+                className="border border-black/10 p-3 rounded-lg"
+              >
                 <header className="sr-only">
-                  <h2 id="most-popular-heading">Trending Uranium Market Stories & Investment Opportunities</h2>
+                  <h2 id="most-popular-heading">
+                    Trending Uranium Market Stories & Investment Opportunities
+                  </h2>
                 </header>
                 <HomeLMostPopular />
               </section>
             </div>
-          </div>
 
-          {/* Sidebar - Complementary Content */}
-          <aside 
-            className="w-full lg:w-[28%]" 
-            role="complementary" 
-            aria-label="Market data, tools, and supplementary information"
-          >
-            <div className="flex flex-col gap-y-[3.8rem]">
-              <section aria-labelledby="live-price-heading">
-                <header className="sr-only">
-                  <h2 id="live-price-heading">Live Uranium Spot Prices & Market Data</h2>
-                </header>
-                <HomeLiveUraniumPrice />
-              </section>
+            {/* left side */}
+            <div className="md:col-span-3">
+              <aside
+                className=""
+                role="complementary"
+                aria-label="Market data, tools, and supplementary information"
+              >
+                <div className="flex flex-col gap-y-6">
+                  <section aria-labelledby="live-price-heading">
+                    <header className="sr-only">
+                      <h2 id="live-price-heading">
+                        Live Uranium Spot Prices & Market Data
+                      </h2>
+                    </header>
+                    <div className="border border-black/10 p-3 rounded-lg">
+                      <HomeLiveUraniumPrice />
+                    </div>
+                  </section>
 
-              <section aria-labelledby="uranium-futures-heading">
-                <header>
-                  <h2 
-                    id="uranium-futures-heading"
-                    className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4"
+                  <section
+                    aria-labelledby="uranium-futures-heading"
+                    className="border border-black/10 p-3 rounded-lg"
                   >
-                    UXC Uranium U308 Futures Intelligence
-                  </h2>
-                </header>
-                <HomeLUraniumChart />
-              </section>
+                    <header>
+                      <h2
+                        id="uranium-futures-heading"
+                        className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize border-b border-black1/20 pb-2 mb-6 lg:mb-4"
+                      >
+                        UXC Uranium U308 Futures Intelligence
+                      </h2>
+                    </header>
+                    <HomeLUraniumChart />
+                  </section>
 
-              <section aria-labelledby="download-report-heading">
-                <header className="sr-only">
-                  <h2 id="download-report-heading">Exclusive Uranium Market Research Reports</h2>
-                </header>
-                <DownloadReport />
-              </section>
+                  <section aria-labelledby="download-report-heading">
+                    <header className="sr-only">
+                      <h2 id="download-report-heading">
+                        Exclusive Uranium Market Research Reports
+                      </h2>
+                    </header>
+                    <DownloadReport />
+                  </section>
 
-              <section aria-labelledby="popular-intraday-heading">
-                <header className="sr-only">
-                  <h2 id="popular-intraday-heading">Most Watched Uranium Stocks Performance</h2>
-                </header>
-                <HomeLMostPopularIntradayReturn />
-              </section>
+                  <section
+                    aria-labelledby="popular-intraday-heading"
+                    className="border border-black/10 p-3 rounded-lg"
+                  >
+                    <header className="sr-only">
+                      <h2 id="popular-intraday-heading">
+                        Most Watched Uranium Stocks Performance
+                      </h2>
+                    </header>
+                    <HomeLMostPopularIntradayReturn />
+                  </section>
 
-              <section aria-labelledby="popular-tools-heading">
-                <header className="sr-only">
-                  <h2 id="popular-tools-heading">Professional Uranium Investment Tools</h2>
-                </header>
-                <HomeLPopularTools />
-              </section>
+                  <section aria-labelledby="popular-tools-heading">
+                    <header className="sr-only">
+                      <h2 id="popular-tools-heading">
+                        Professional Uranium Investment Tools
+                      </h2>
+                    </header>
+                    <HomeLPopularTools />
+                  </section>
 
-              <section aria-labelledby="ad-section-1" aria-label="Advertisement">
-                <HomeLAdBSD1 />
-              </section>
+                  <section
+                    aria-labelledby="ad-section-1"
+                    aria-label="Advertisement"
+                  >
+                    <HomeLAdBSD1 />
+                  </section>
 
-              <section aria-labelledby="investing-tools-heading">
-                <header className="sr-only">
-                  <h2 id="investing-tools-heading">Advanced Uranium Market Analysis Tools</h2>
-                </header>
-                <HomeLMoreInvestingTools />
-              </section>
+                  <section aria-labelledby="investing-tools-heading">
+                    <header className="sr-only">
+                      <h2 id="investing-tools-heading">
+                        Advanced Uranium Market Analysis Tools
+                      </h2>
+                    </header>
+                    <HomeLMoreInvestingTools />
+                  </section>
 
-              <section aria-labelledby="ad-section-2" aria-label="Advertisement">
-                <HomeLAdvertis />
-              </section>
+                  <section
+                    aria-labelledby="ad-section-2"
+                    aria-label="Advertisement"
+                  >
+                    <HomeLAdvertis />
+                  </section>
 
-              <section aria-labelledby="substacks-heading">
-                <header className="sr-only">
-                  <h2 id="substacks-heading">Premium Uranium Market Research & Analysis</h2>
-                </header>
-                <HomeLUraniumSubstacks />
-              </section>
+                  <section
+                    aria-labelledby="substacks-heading"
+                    className="border border-black/10 p-3 rounded-lg"
+                  >
+                    <header className="sr-only">
+                      <h2 id="substacks-heading">
+                        Premium Uranium Market Research & Analysis
+                      </h2>
+                    </header>
+                    <HomeLUraniumSubstacks />
+                  </section>
+                </div>
+              </aside>
             </div>
-          </aside>
+          </div>
         </section>
 
-        {/* Stock Performance Tables Section */}
-        <section 
-          className="w-full px-3 lg:px-12 mt-24"
+        {/* Stock Performance Tables Section part2 */}
+        <section
+          className="w-full px-3 lg:px-12 mt-16"
           aria-labelledby="stock-performance-heading"
           role="region"
         >
           <header className="sr-only">
-            <h2 id="stock-performance-heading">Elite Uranium Stock Performance & Market Leaders</h2>
+            <h2 id="stock-performance-heading">
+              Elite Uranium Stock Performance & Market Leaders
+            </h2>
           </header>
-          
+
           <div className="w-full flex flex-wrap gap-4 justify-between bg-gradient-to-b from-green/10 to-green/5 p-3 md:p-8">
-            <article 
+            <article
               className="w-full lg:w-[32%] py-8 p-5 rounded-lg bg-white"
               aria-labelledby="most-popular-stocks-heading"
             >
               <header className="pb-2 mb-4">
-                <h3 
+                <h3
                   id="most-popular-stocks-heading"
                   className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize frank"
                 >
                   Most Watched Uranium Stocks - Live Performance
                 </h3>
-                <div className="my-2 w-10 rounded-md h-1 bg-green/90" aria-hidden="true"></div>
+                <div
+                  className="my-2 w-10 rounded-md h-1 bg-green/90"
+                  aria-hidden="true"
+                ></div>
               </header>
               <HomeLMostPopularIntradayReturn />
             </article>
 
-            <article 
+            <article
               className="w-full lg:w-[32%] py-8 p-5 rounded-lg bg-white"
               aria-labelledby="north-american-stocks-heading"
             >
               <header className="pb-2 mb-4">
-                <h3 
+                <h3
                   id="north-american-stocks-heading"
                   className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize frank"
                 >
                   North American Uranium Leaders - Market Performance
                 </h3>
-                <div className="my-2 w-10 rounded-md h-1 bg-green/90" aria-hidden="true"></div>
+                <div
+                  className="my-2 w-10 rounded-md h-1 bg-green/90"
+                  aria-hidden="true"
+                ></div>
               </header>
               <HomeLNorthAmericanIntradayReturn />
             </article>
 
-            <article 
+            <article
               className="w-full lg:w-[32%] py-8 p-5 rounded-lg bg-white"
               aria-labelledby="asx-stocks-heading"
             >
               <header className="pb-2 mb-4">
-                <h3 
+                <h3
                   id="asx-stocks-heading"
                   className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize frank"
                 >
                   ASX Uranium Market Leaders - Live Tracking
                 </h3>
-                <div className="my-2 w-10 rounded-md h-1 bg-green/90" aria-hidden="true"></div>
+                <div
+                  className="my-2 w-10 rounded-md h-1 bg-green/90"
+                  aria-hidden="true"
+                ></div>
               </header>
               <HomeLASXIntradayReturn />
             </article>
           </div>
         </section>
 
-        {/* Recommendations and Analysis Section */}
-        <section 
-          className="flex flex-col lg:flex-row justify-between px-3 md:px-12 mt-24 md:gap-y-5"
+        {/* Recommendations and Analysis Section part3 */}
+        <section
+          className="flex flex-col lg:flex-row justify-between px-3 md:px-12 mt-16 md:gap-y-5"
           aria-labelledby="recommendations-heading"
           role="region"
         >
-          <article className="w-full lg:w-[63%]" aria-labelledby="tracker-recommends-heading">
-            <header className="flex items-center space-x-4 mb-5 md:mb-0">
-              <h2 
-                id="tracker-recommends-heading"
-                className="text-xl md:text-2xl w-[610px] font-bold text-black1/90 frank"
-              >
-                Uranium Tracker Elite Investment Recommendations
-              </h2>
-              <div className="w-full h-[4px] rounded-lg bg-green/70" aria-hidden="true"></div>
-            </header>
-            <HomeLUraniumTrackerRecommends />
-          </article>
+          <div className="grid grid-cols-1 md:grid-cols-9 gap-10">
+            <article
+              className="md:col-span-6 w-full border border-black/10 p-3 rounded-lg"
+              aria-labelledby="tracker-recommends-heading"
+            >
+              <header className="flex items-center space-x-4 mb-5 md:mb-0">
+                <h2
+                  id="tracker-recommends-heading"
+                  className="text-xl md:text-2xl font-bold text-black1/90 frank"
+                >
+                  Uranium Tracker Elite Investment Recommendations
+                </h2>
+                <div
+                  className="w-full h-[4px] rounded-lg bg-green/70 "
+                  aria-hidden="true"
+                ></div>
+              </header>
+              <HomeLUraniumTrackerRecommends />
+            </article>
 
-          <aside className="w-full lg:w-[28%]" role="complementary" aria-label="Additional market data">
-            <div className="flex flex-col gap-y-10 mt-7">
-              <section aria-label="Advertisement">
-                <HomeLAdBSD2 />
-              </section>
-              
-              <section aria-labelledby="most-active-heading">
-                <HomeLMostActiveByDollarVolume />
-              </section>
-            </div>
-          </aside>
+            <aside
+              className="md:col-span-3 w-full border border-black/10 p-3 rounded-lg"
+              role="complementary"
+              aria-label="Additional market data"
+            >
+              <div className="flex flex-col gap-y-10 mt-7">
+                <section aria-label="Advertisement" className="pt-3">
+                  <HomeLAdBSD2 />
+                </section>
+
+                <section aria-labelledby="most-active-heading">
+                  <HomeLMostActiveByDollarVolume />
+                </section>
+              </div>
+            </aside>
+          </div>
         </section>
 
         {/* Nuclear Revolution and Dashboard Section */}
         <section className="px-3 md:px-12 mt-20" role="region">
-          <article className="mb-28" aria-labelledby="nuclear-revolution-heading">
+          <article
+            className="mb-28"
+            aria-labelledby="nuclear-revolution-heading"
+          >
             <header className="flex items-center space-x-4">
-              <h2 
+              <h2
                 id="nuclear-revolution-heading"
                 className="text-xl md:text-2xl w-[340px] font-bold text-black1/90 frank"
               >
                 The Nuclear Energy Revolution - Market Intelligence
               </h2>
-              <div className="w-full h-[4px] rounded-lg bg-green/70" aria-hidden="true"></div>
+              <div
+                className="w-full h-[4px] rounded-lg bg-green/70"
+                aria-hidden="true"
+              ></div>
             </header>
             <HomeLNewsCardCarousel />
           </article>
-          
+
           <section aria-labelledby="dashboard-heading">
             <HomeLUraniumTrackerDashboard />
           </section>
-          
+
           <section className="mt-24" aria-labelledby="article-carousel-heading">
             <HomeLArticleCarousel />
           </section>

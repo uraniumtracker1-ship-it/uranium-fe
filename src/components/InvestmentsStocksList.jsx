@@ -57,12 +57,12 @@ const InvestmentsStocksList = () => {
     setLoading(true);
     try {
       const response = await axios.get(INVESTMENT_URANIUM_STOCKS);
-      setStocksInvestmentsTable(response.data);
+      setStocksInvestmentsTable(response.data); 
     } catch (err) {
       setError(err);
       console.error(
         "Error fetching stock data: ",
-        err.response ? err.response.data : err.message
+        err.response ? err.response.data : err.message,
       );
     } finally {
       setLoading(false);
@@ -145,11 +145,11 @@ const InvestmentsStocksList = () => {
       if (followedStocks.some((stock) => stock.stock_ticker === stockTicker)) {
         // Unfollow
         const stockToUnfollow = followedStocks.find(
-          (stock) => stock.stock_ticker === stockTicker
+          (stock) => stock.stock_ticker === stockTicker,
         );
         await axiosPrivate.delete(`${followApiUrl}${stockToUnfollow.id}/`);
         setFollowedStocks((prev) =>
-          prev.filter((stock) => stock.stock_ticker !== stockTicker)
+          prev.filter((stock) => stock.stock_ticker !== stockTicker),
         );
       } else {
         // Follow

@@ -33,14 +33,24 @@ const HomeLUraniumSubstacks = () => {
   }, []);
 
   return (
-    <div className="">
+    <div className="border border-black/10 rounded-lg p-3">
       <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold text-gray-800 capitalize border-b border-gray-300 pb-2 mb-4 frank">
         Uranium Substacks
       </h2>
       {loading ? (
-        <div className="flex justify-center items-center h-32">
-          <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-gray-800"></div>
-          <span className="ml-3 text-gray-800 font-semibold">Loading...</span>
+        <div className="space-y-4">
+          {[...Array(3)].map((_, i) => (
+            <div
+              key={i}
+              className="flex items-start justify-between space-x-4 pb-4 border-b"
+            >
+              <div className="flex flex-col flex-grow gap-2">
+                <div className="h-[16px] bg-gray-200 animate-pulse rounded w-full mt-1" />
+                <div className="h-[14px] bg-gray-200 animate-pulse rounded w-24 mt-1" />
+              </div>
+              <div className="w-[80px] h-[75px] bg-gray-200 animate-pulse rounded-md shrink-0" />
+            </div>
+          ))}
         </div>
       ) : (
         <div className="space-y-4">
@@ -49,7 +59,7 @@ const HomeLUraniumSubstacks = () => {
               target="_blank"
               key={post?.id}
               to={post?.url}
-              className="flex items-start justify-between space-x-4 pb-4 cursor-pointer"
+              className="flex items-start justify-between space-x-4 pb-4 cursor-pointer border-b"
             >
               <div className="flex flex-col flex-grow">
                 {post.category && (
@@ -81,7 +91,7 @@ const HomeLUraniumSubstacks = () => {
                     {post?.date || "Unknown"}
                   </span>
                 )} */}
-                <div className="w-[80px] h-[75px] overflow-hidden rounded-md">
+                <div className="w-[80px] h-[75px] overflow-hidden rounded-md ">
                   <img
                     src={post?.image || noimg}
                     alt={post?.title || "No image"}

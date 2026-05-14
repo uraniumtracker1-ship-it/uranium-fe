@@ -42,7 +42,39 @@ const HomeLPressRelease = () => {
   }, []);
 
   if (loading) {
-    return <Loader />;
+    return (
+      <section>
+        <header className="flex justify-between border-b border-black/20 pb-2 mb-6 lg:mb-6">
+          <div className="h-[18px] bg-gray-200 animate-pulse rounded w-52" />
+          <div className="h-[18px] bg-gray-200 animate-pulse rounded w-16" />
+        </header>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {[0, 1].map((col) => (
+            <div key={col} className="space-y-3">
+              {[...Array(4)].map((_, i) => (
+                <div
+                  key={i}
+                  className="flex flex-col h-[115px] justify-between border-b border-gray-200 last:border-b-0"
+                >
+                  <div className="mb-2">
+                    <div className="h-[22px] bg-gray-200 animate-pulse rounded w-12" />
+                  </div>
+                  <div>
+                    <div className="h-[15px] bg-gray-200 animate-pulse rounded w-full mb-1" />
+                    <div className="h-[15px] bg-gray-200 animate-pulse rounded w-3/4" />
+                  </div>
+                  <div className="flex gap-2 mt-2">
+                    <div className="h-[12px] bg-gray-200 animate-pulse rounded w-24" />
+                    <div className="h-[12px] bg-gray-200 animate-pulse rounded w-20" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+    );
   }
 
   if (error) {
@@ -62,9 +94,9 @@ const HomeLPressRelease = () => {
   }
 
   const PressReleaseItem = ({ release, index }) => (
-    <article 
+    <article
       className="flex flex-col h-[115px] justify-between overflow-hidden group border-b border-gray-200 last:border-b-0"
-      itemScope 
+      itemScope
       itemType="https://schema.org/NewsArticle"
       data-content-type="press-release"
       data-category="uranium-company"
@@ -80,7 +112,7 @@ const HomeLPressRelease = () => {
         <header className="mb-2">
           <div className="flex gap-x-3">
             {release?.tickers && release?.tickers.length > 0 && (
-              <span 
+              <span
                 className="bg-green text-[11px] rounded-sm text-white px-2 py-1"
                 aria-label={`Stock ticker: ${release?.tickers[0].ticker}`}
               >
@@ -90,15 +122,15 @@ const HomeLPressRelease = () => {
           </div>
         </header>
 
-        <h4 
+        <h4
           className="text-[15px] leading-tight font-medium group-hover:underline line-clamp-2"
           itemProp="headline"
         >
           {release?.title || "Press Release"}
         </h4>
-        
+
         <footer className="text-[12px] text-date space-x-2 mt-2">
-          <time 
+          <time
             dateTime={formatDateISO(release?.date)}
             itemProp="datePublished"
             aria-label={`Published on ${formatDate(release?.date)}`}
@@ -106,8 +138,14 @@ const HomeLPressRelease = () => {
             {formatDate(release?.date)}
           </time>
           <span aria-hidden="true">|</span>
-          <span itemProp="publisher" itemScope itemType="https://schema.org/Organization">
-            <span itemProp="name">{release?.publisher || "Unknown Publisher"}</span>
+          <span
+            itemProp="publisher"
+            itemScope
+            itemType="https://schema.org/Organization"
+          >
+            <span itemProp="name">
+              {release?.publisher || "Unknown Publisher"}
+            </span>
           </span>
         </footer>
       </Link>
@@ -115,9 +153,13 @@ const HomeLPressRelease = () => {
   );
 
   return (
-    <section aria-labelledby="press-releases-heading" role="region">
+    <section
+      aria-labelledby="press-releases-heading"
+      role="region"
+      className="border border-black/10 p-3 rounded-lg"
+    >
       <header className="flex justify-between border-b border-black/20 pb-2 mb-6 lg:mb-6">
-        <h2 
+        <h2
           id="press-releases-heading"
           className="flex frank items-center text-[1rem] md:text-[1.1rem] font-bold text-black1/80 capitalize"
         >
@@ -132,18 +174,38 @@ const HomeLPressRelease = () => {
         </Link>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6" role="list" aria-label="Latest uranium company press releases">
+      <div
+        className="grid grid-cols-1 md:grid-cols-2 gap-6"
+        role="list"
+        aria-label="Latest uranium company press releases"
+      >
         {/* Left column */}
-        <div className="space-y-3" role="list" aria-label="Press releases column 1">
+        <div
+          className="space-y-3"
+          role="list"
+          aria-label="Press releases column 1"
+        >
           {pressReleases.slice(0, 4).map((release, index) => (
-            <PressReleaseItem key={release.id} release={release} index={index} />
+            <PressReleaseItem
+              key={release.id}
+              release={release}
+              index={index}
+            />
           ))}
         </div>
 
         {/* Right column */}
-        <div className="space-y-3" role="list" aria-label="Press releases column 2">
+        <div
+          className="space-y-3"
+          role="list"
+          aria-label="Press releases column 2"
+        >
           {pressReleases.slice(4, 8).map((release, index) => (
-            <PressReleaseItem key={release.id} release={release} index={index + 4} />
+            <PressReleaseItem
+              key={release.id}
+              release={release}
+              index={index + 4}
+            />
           ))}
         </div>
       </div>

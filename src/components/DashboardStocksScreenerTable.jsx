@@ -115,7 +115,7 @@ const DashboardStocksScreenerTable = ({
         (stock) =>
           stock.symbols?.toLowerCase().includes(searchTermLower) ||
           stock.name?.toLowerCase().includes(searchTermLower) ||
-          stock.country_name?.toLowerCase().includes(searchTermLower)
+          stock.country_name?.toLowerCase().includes(searchTermLower),
       );
     }
 
@@ -140,7 +140,7 @@ const DashboardStocksScreenerTable = ({
     if (selectedCountry) {
       filtered = filtered.filter(
         (stock) =>
-          stock.country_name?.toLowerCase() === selectedCountry.toLowerCase()
+          stock.country_name?.toLowerCase() === selectedCountry.toLowerCase(),
       );
     }
 
@@ -250,14 +250,14 @@ const DashboardStocksScreenerTable = ({
                   </td>
                   <td
                     className={`px-4 py-[18px]  ${getChangeColor(
-                      stock.change_1d
+                      stock.change_1d,
                     )}`}
                   >
                     {stock.change_1d || "0.00"}
                   </td>
                   <td
                     className={`px-4 py-[18px]  ${getChangeColor(
-                      stock.change_1y
+                      stock.change_1y,
                     )}`}
                   >
                     {stock.change_1y || "0.00"}%
@@ -270,7 +270,7 @@ const DashboardStocksScreenerTable = ({
                       }}
                       className={`px-3 py-1 rounded-md text-sm font-medium ${
                         followedStocks.some(
-                          (s) => s.stock_ticker === stock.symbols
+                          (s) => s.stock_ticker === stock.symbols,
                         )
                           ? "bg-green hover:bg-green2"
                           : "bg-gray-200 hover:bg-gray-300"
@@ -279,14 +279,14 @@ const DashboardStocksScreenerTable = ({
                       <span
                         className={
                           followedStocks.some(
-                            (s) => s.stock_ticker === stock.symbols
+                            (s) => s.stock_ticker === stock.symbols,
                           )
                             ? "text-white"
                             : "text-gray-700"
                         }
                       >
                         {followedStocks.some(
-                          (s) => s.stock_ticker === stock.symbols
+                          (s) => s.stock_ticker === stock.symbols,
                         )
                           ? "Following"
                           : "Follow"}

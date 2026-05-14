@@ -12,10 +12,11 @@ const InvestmentsStocksTable = ({
   sortDirection,
   onSort,
 }) => {
+  // console.log("displayed data", displayedData);
   const navigate = useNavigate();
   const axiosPrivate = useAxiosPrivate();
   const [localFollowedStocks, setLocalFollowedStocks] = useState(
-    initialFollowedStocks || []
+    initialFollowedStocks || [],
   );
 
   useEffect(() => {
@@ -72,24 +73,24 @@ const InvestmentsStocksTable = ({
       const response = await axiosPrivate.get(FOLLOWED_STOCKS);
 
       if (!response.data) {
-        navigate("/login");
+        // navigate("/login");
         return;
       }
 
       const isCurrentlyFollowed = response.data.some(
-        (stock) => stock.stock_ticker === ticker
+        (stock) => stock.stock_ticker === ticker,
       );
       const followedStock = response.data.find(
-        (stock) => stock.stock_ticker === ticker
+        (stock) => stock.stock_ticker === ticker,
       );
 
       if (isCurrentlyFollowed) {
         await axiosPrivate.delete(
           // `https://web-production-d96b.up.railway.app/api/followed-stocks/${followedStock.id}/`
-          `${FOLLOWED_STOCKS}${followedStock.id}/`
+          `${FOLLOWED_STOCKS}${followedStock.id}/`,
         );
         setLocalFollowedStocks((prev) =>
-          prev.filter((stock) => stock.stock_ticker !== ticker)
+          prev.filter((stock) => stock.stock_ticker !== ticker),
         );
       } else {
         const followResponse = await axiosPrivate.post(FOLLOWED_STOCKS, {
@@ -181,10 +182,10 @@ const InvestmentsStocksTable = ({
                   {stock.stock_type === "Junior/Exploration Companies"
                     ? "Jr Explo"
                     : stock.stock_type === "Uranium Supply Chain"
-                    ? "U Supply Chain"
-                    : stock.stock_type === "Uranium Royalty Company"
-                    ? "U Royalty Company"
-                    : stock.stock_type}
+                      ? "U Supply Chain"
+                      : stock.stock_type === "Uranium Royalty Company"
+                        ? "U Royalty Company"
+                        : stock.stock_type}
                 </td>
 
                 <td className="px-4 py-[10px] whitespace-nowrap truncate">
@@ -211,7 +212,7 @@ const InvestmentsStocksTable = ({
 
                 <td
                   className={`px-4 py-[10px] ${getColorClass(
-                    stock.intraday_percentage
+                    stock.intraday_percentage,
                   )}`}
                 >
                   {stock.intraday_percentage != null &&
@@ -248,14 +249,14 @@ const InvestmentsStocksTable = ({
                     onClick={(e) => handleFollowClick(e, stock.ticker)}
                     className={`px-3 py-1 rounded-md text-sm font-medium ${
                       localFollowedStocks?.some(
-                        (s) => s.stock_ticker === stock.ticker
+                        (s) => s.stock_ticker === stock.ticker,
                       )
                         ? "bg-green hover:bg-green2 text-white"
                         : "bg-gray-200 hover:bg-gray-300 text-gray-700"
                     }`}
                   >
                     {localFollowedStocks?.some(
-                      (s) => s.stock_ticker === stock.ticker
+                      (s) => s.stock_ticker === stock.ticker,
                     )
                       ? "Following"
                       : "Follow"}

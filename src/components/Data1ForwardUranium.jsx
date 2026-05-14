@@ -29,7 +29,7 @@ const Data1ForwardUranium = ({
 }) => {
   // Debug: Check if data is available
   console.log("Forward uranium data:", data);
-  
+
   // Filter the dates to show every third month for x-axis labels
   const allDates = data.data.map((item) => formatDate(item.date));
   const prices = data.data.map((item) => item.price);
@@ -129,7 +129,7 @@ const Data1ForwardUranium = ({
   };
 
   return (
-    <div className="bg-green/0 border-date/20 rounded-lg">
+    <div className="bg-green/0 border pt-1 rounded-lg ">
       <div className="pl-3 mb-4">
         <h1 className="font-medium text-black1/90 text-lg lg:text-xl">
           Uranium Forward Curve

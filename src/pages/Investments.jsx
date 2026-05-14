@@ -24,6 +24,7 @@ import PageHeading from "../components/PageHeading";
 import SkipNavigation from "../components/SkipNavigation";
 import { SITE_URL } from "../api/uraniumAPI";
 import { investmentsSEO } from "../config/seoConfig";
+import UraniumAssets from "../components/UraniumAssets";
 
 const Investments = () => {
   const { loading, error } = useContext(InvestmentContext);
@@ -50,6 +51,8 @@ const Investments = () => {
     // { id: "uraniumTrackerIndexes", label: "UTracker Indexes" },
     { id: "insiderTransactions", label: "Insider Moves" },
     { id: "etf", label: "Elite ETF Holdings" },
+    { id: "uraniumAssets", label: "Uranium Assets" },
+
     // { id: "sput", label: "SPUT Tracker" }, // Hidden from navbar
   ];
 
@@ -57,24 +60,34 @@ const Investments = () => {
   const tabInfo = {
     performers: {
       title: "Uranium Market Leaders & Elite Performers",
-      description: "Discover top-performing uranium stocks, market leaders, and exclusive investment opportunities that smart money follows"
+      description:
+        "Discover top-performing uranium stocks, market leaders, and exclusive investment opportunities that smart money follows",
     },
     investment: {
       title: "Professional Uranium Stock Intelligence",
-      description: "Advanced screening tools with insider-level filtering and analysis capabilities for serious uranium investors"
+      description:
+        "Advanced screening tools with insider-level filtering and analysis capabilities for serious uranium investors",
     },
     insiderTransactions: {
       title: "Uranium Insider Trading Intelligence",
-      description: "Track exclusive insider trading activity and smart money moves in uranium companies across US, Canada, and Australia"
+      description:
+        "Track exclusive insider trading activity and smart money moves in uranium companies across US, Canada, and Australia",
     },
     etf: {
       title: "Elite Uranium ETF Holdings & Trust Analysis",
-      description: "Professional-grade analysis of uranium ETFs, trust holdings, and fund performance data trusted by institutions"
+      description:
+        "Professional-grade analysis of uranium ETFs, trust holdings, and fund performance data trusted by institutions",
+    },
+    uraniumAssets: {
+      title: "Elite Uranium ETF Holdings & Trust Analysis",
+      description:
+        "Professional-grade analysis of uranium ETFs, trust holdings, and fund performance data trusted by institutions",
     },
     sput: {
       title: "SPUT Tracker - Professional Analysis",
-      description: "Advanced Sprott Physical Uranium Trust tracking and analysis tools for serious uranium investors"
-    }
+      description:
+        "Advanced Sprott Physical Uranium Trust tracking and analysis tools for serious uranium investors",
+    },
   };
 
   const currentTab = tabInfo[activeTab] || tabInfo.performers;
@@ -92,101 +105,105 @@ const Investments = () => {
       {
         "@type": "WebPage",
         "@id": `${SITE_URL}/investments#webpage`,
-        "url": `${SITE_URL}/investments`,
-        "name": "Uranium Investments | Stock Analysis & Investment Tools",
-        "description": "Comprehensive uranium investment tools including stock screener, ETF analysis, insider transactions, and market snapshots for nuclear energy investments.",
-        "isPartOf": {
-          "@id": `${SITE_URL}/#website`
+        url: `${SITE_URL}/investments`,
+        name: "Uranium Investments | Stock Analysis & Investment Tools",
+        description:
+          "Comprehensive uranium investment tools including stock screener, ETF analysis, insider transactions, and market snapshots for nuclear energy investments.",
+        isPartOf: {
+          "@id": `${SITE_URL}/#website`,
         },
-        "about": {
+        about: {
           "@type": "Thing",
-          "name": "Uranium Investment Tools",
-          "description": "Investment analysis tools for uranium stocks, ETFs, and nuclear energy sector"
+          name: "Uranium Investment Tools",
+          description:
+            "Investment analysis tools for uranium stocks, ETFs, and nuclear energy sector",
         },
-        "primaryImageOfPage": {
+        primaryImageOfPage: {
           "@type": "ImageObject",
-          "url": `${SITE_URL}/assets/investments-hero-image.jpg`,
-          "width": 1200,
-          "height": 630
+          url: `${SITE_URL}/assets/investments-hero-image.jpg`,
+          width: 1200,
+          height: 630,
         },
-        "datePublished": "2023-01-01T00:00:00+00:00",
-        "dateModified": new Date().toISOString(),
-        "inLanguage": "en-US",
-        "breadcrumb": {
+        datePublished: "2023-01-01T00:00:00+00:00",
+        dateModified: new Date().toISOString(),
+        inLanguage: "en-US",
+        breadcrumb: {
           "@type": "BreadcrumbList",
-          "itemListElement": [
+          itemListElement: [
             {
               "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": SITE_URL
+              position: 1,
+              name: "Home",
+              item: SITE_URL,
             },
             {
               "@type": "ListItem",
-              "position": 2,
-              "name": "Investments",
-              "item": `${SITE_URL}/investments`
+              position: 2,
+              name: "Investments",
+              item: `${SITE_URL}/investments`,
             },
             {
               "@type": "ListItem",
-              "position": 3,
-              "name": currentTab.title,
-              "item": `${SITE_URL}/investments?tab=${activeTab}`
-            }
-          ]
-        }
+              position: 3,
+              name: currentTab.title,
+              item: `${SITE_URL}/investments?tab=${activeTab}`,
+            },
+          ],
+        },
       },
       {
         "@type": "FinancialProduct",
         "@id": `${SITE_URL}/investments#financial-product`,
-        "name": "Uranium Investment Platform",
-        "description": "Comprehensive platform for uranium stock analysis, ETF tracking, and nuclear energy investment research",
-        "url": `${SITE_URL}/investments`,
-        "provider": {
-          "@id": `${SITE_URL}/#organization`
+        name: "Uranium Investment Platform",
+        description:
+          "Comprehensive platform for uranium stock analysis, ETF tracking, and nuclear energy investment research",
+        url: `${SITE_URL}/investments`,
+        provider: {
+          "@id": `${SITE_URL}/#organization`,
         },
-        "category": "Investment Analysis Tools",
-        "feesAndCommissionsSpecification": "Free access to basic tools and data",
-        "interestRate": {
+        category: "Investment Analysis Tools",
+        feesAndCommissionsSpecification: "Free access to basic tools and data",
+        interestRate: {
           "@type": "QuantitativeValue",
-          "value": 0,
-          "unitText": "Percent"
-        }
+          value: 0,
+          unitText: "Percent",
+        },
       },
       {
         "@type": "SoftwareApplication",
         "@id": `${SITE_URL}/investments#software`,
-        "name": "Uranium Stock Screener",
-        "description": "Advanced stock screening tool for uranium and nuclear energy investments",
-        "url": `${SITE_URL}/investments?tab=investment`,
-        "applicationCategory": "FinanceApplication",
-        "operatingSystem": "Web Browser",
-        "offers": {
+        name: "Uranium Stock Screener",
+        description:
+          "Advanced stock screening tool for uranium and nuclear energy investments",
+        url: `${SITE_URL}/investments?tab=investment`,
+        applicationCategory: "FinanceApplication",
+        operatingSystem: "Web Browser",
+        offers: {
           "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
+          price: "0",
+          priceCurrency: "USD",
         },
-        "featureList": [
+        featureList: [
           "Stock filtering and screening",
           "Performance analysis",
           "Market cap sorting",
           "Volume analysis",
-          "Price tracking"
-        ]
+          "Price tracking",
+        ],
       },
       {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
-        "name": "Uranium Tracker",
-        "url": SITE_URL,
-        "logo": {
+        name: "Uranium Tracker",
+        url: SITE_URL,
+        logo: {
           "@type": "ImageObject",
-          "url": `${SITE_URL}/assets/logo.png`,
-          "width": 200,
-          "height": 60
-        }
-      }
-    ]
+          url: `${SITE_URL}/assets/logo.png`,
+          width: 200,
+          height: 60,
+        },
+      },
+    ],
   };
 
   if (loading) {
@@ -200,7 +217,7 @@ const Investments = () => {
   return (
     <div>
       <SkipNavigation />
-      
+
       <SEO
         title={investmentsSEO.title}
         description={investmentsSEO.description}
@@ -212,24 +229,27 @@ const Investments = () => {
         ogImage={`${SITE_URL}/assets/og-investments-image.jpg`}
         twitterImage={`${SITE_URL}/assets/twitter-investments-image.jpg`}
       />
-      
+
       <nav id="navigation" role="navigation" aria-label="Main navigation">
         <Navbar />
       </nav>
-      
-      <header role="banner" aria-label="Live uranium market data and investment overview">
+
+      <header
+        role="banner"
+        aria-label="Live uranium market data and investment overview"
+      >
         <UraniumLiveSpotPrice />
         <InvestmentsHero />
       </header>
 
       <main role="main" id="main-content">
         <div className="w-full mx-auto px-2 md:px-20">
-          <PageHeading 
-            text={investmentsSEO.h1}
-            visuallyHidden={true}
-          />
+          <PageHeading text={investmentsSEO.h1} visuallyHidden={true} />
           <div className="sr-only">
-            <p>Professional-grade uranium investment platform with {currentTab.description.toLowerCase()}</p>
+            <p>
+              Professional-grade uranium investment platform with{" "}
+              {currentTab.description.toLowerCase()}
+            </p>
           </div>
 
           <nav role="navigation" aria-label="Investment tools navigation">
@@ -242,60 +262,84 @@ const Investments = () => {
 
           <div className="w-full overflow-y-auto mt-6">
             {activeTab === "performers" && (
-              <section 
+              <section
                 className="mb-28"
                 aria-labelledby="performers-heading"
                 role="region"
               >
                 <header className="sr-only">
-                  <h2 id="performers-heading">Uranium Investment Snapshot and Top Performers</h2>
+                  <h2 id="performers-heading">
+                    Uranium Investment Snapshot and Top Performers
+                  </h2>
                 </header>
                 <InvestmentsMostFollowed />
               </section>
             )}
 
             {activeTab === "investment" && (
-              <section 
+              <section
                 className="mb-40"
                 aria-labelledby="stock-screener-heading"
                 role="region"
               >
                 <header className="sr-only">
-                  <h2 id="stock-screener-heading">Uranium Stocks Screener and Analysis Tool</h2>
+                  <h2 id="stock-screener-heading">
+                    Uranium Stocks Screener and Analysis Tool
+                  </h2>
                 </header>
                 <InvestmentsStocksList />
               </section>
             )}
 
             {activeTab === "insiderTransactions" && (
-              <section 
+              <section
                 aria-labelledby="insider-transactions-heading"
                 role="region"
               >
                 <header className="sr-only">
-                  <h2 id="insider-transactions-heading">Uranium Company Insider Transactions</h2>
+                  <h2 id="insider-transactions-heading">
+                    Uranium Company Insider Transactions
+                  </h2>
                 </header>
-                <nav role="navigation" aria-label="Insider transactions by region">
+                <nav
+                  role="navigation"
+                  aria-label="Insider transactions by region"
+                >
                   <InsiderTransactionsNav />
                 </nav>
                 <div className="mt-8">
-                  <section id="us-transactions" aria-labelledby="us-transactions-heading">
+                  <section
+                    id="us-transactions"
+                    aria-labelledby="us-transactions-heading"
+                  >
                     <header className="sr-only">
-                      <h3 id="us-transactions-heading">US Insider Transactions</h3>
+                      <h3 id="us-transactions-heading">
+                        US Insider Transactions
+                      </h3>
                     </header>
                     <InvestmentsInsiderTransaction2 />
                   </section>
-                  
-                  <section id="canada-transactions" aria-labelledby="canada-transactions-heading">
+
+                  <section
+                    id="canada-transactions"
+                    aria-labelledby="canada-transactions-heading"
+                  >
                     <header className="sr-only">
-                      <h3 id="canada-transactions-heading">Canada Insider Transactions</h3>
+                      <h3 id="canada-transactions-heading">
+                        Canada Insider Transactions
+                      </h3>
                     </header>
                     <InvestmentsCanadaInsiderTransactions />
                   </section>
-                  
-                  <section id="aus-transactions" aria-labelledby="aus-transactions-heading">
+
+                  <section
+                    id="aus-transactions"
+                    aria-labelledby="aus-transactions-heading"
+                  >
                     <header className="sr-only">
-                      <h3 id="aus-transactions-heading">Australia Insider Transactions</h3>
+                      <h3 id="aus-transactions-heading">
+                        Australia Insider Transactions
+                      </h3>
                     </header>
                     <InvestmentsAusInsiderTransactions />
                   </section>
@@ -304,39 +348,61 @@ const Investments = () => {
             )}
 
             {activeTab === "etf" && (
-              <section 
+              <section
                 className="mb-20"
                 aria-labelledby="etf-holdings-heading"
                 role="region"
               >
                 <header className="sr-only">
-                  <h2 id="etf-holdings-heading">Uranium ETF Holdings and Trust Analysis</h2>
+                  <h2 id="etf-holdings-heading">
+                    Uranium ETF Holdings and Trust Analysis
+                  </h2>
                 </header>
-                
+
                 <section aria-labelledby="etf-tickers-heading">
                   <InvestmentsETFIntradayReturnTickers />
                 </section>
-                
+
                 <section className="mt-14" aria-labelledby="etf-charts-heading">
                   <ETFEmbeddedChart />
                 </section>
 
-                <section className="mt-10" aria-labelledby="etf-detailed-charts-heading">
+                <section
+                  className="mt-10"
+                  aria-labelledby="etf-detailed-charts-heading"
+                >
                   <Data4ETFChart />
                 </section>
               </section>
             )}
 
             {activeTab === "sput" && (
-              <section 
+              <section
                 className="mb-40"
                 aria-labelledby="sput-tracker-heading"
                 role="region"
               >
                 <header className="sr-only">
-                  <h2 id="sput-tracker-heading">Sprott Physical Uranium Trust (SPUT) Tracker</h2>
+                  <h2 id="sput-tracker-heading">
+                    Sprott Physical Uranium Trust (SPUT) Tracker
+                  </h2>
                 </header>
                 <SputTracker />
+              </section>
+            )}
+
+            {activeTab === "uraniumAssets" && (
+              <section
+                className="mb-28"
+                aria-labelledby="uranium assets"
+                role="region"
+              >
+                <header className="sr-only">
+                  <h2 id="uraniumAssets-heading" className="text-black">
+                    Uranium Assets Database
+                  </h2>
+                </header>
+                <UraniumAssets />
               </section>
             )}
           </div>
@@ -344,28 +410,29 @@ const Investments = () => {
       </main>
 
       {/* Investment Disclaimer Section */}
-      <section 
+      <section
         className="bg-gray-50 border-t border-gray-200 py-8 px-4 md:px-20"
         role="complementary"
         aria-labelledby="investment-disclaimer-heading"
       >
         <div className="max-w-4xl mx-auto">
           <header className="mb-4">
-            <h2 
+            <h2
               id="investment-disclaimer-heading"
               className="text-lg font-semibold text-gray-800 mb-3"
             >
               Investment Disclaimer
             </h2>
           </header>
-          
+
           <div className="text-sm text-gray-600 space-y-3">
             <p>
-              This information is for educational purposes only and does not constitute financial advice. 
-              Uranium investments carry significant risks. Always conduct your own research and consult 
-              with a qualified financial advisor.
+              This information is for educational purposes only and does not
+              constitute financial advice. Uranium investments carry significant
+              risks. Always conduct your own research and consult with a
+              qualified financial advisor.
             </p>
-            
+
             <p className="font-medium text-gray-700">
               Uranium Tracker - Investment research and market intelligence
             </p>

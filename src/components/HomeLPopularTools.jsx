@@ -3,7 +3,7 @@ import { BsArrowUpRight } from "react-icons/bs";
 
 const HomeLPopularTools = () => {
   return (
-    <div>
+    <div className="border border-black/10 p-3 rounded-lg">
       {/* heading  */}
       <div className="flex justify-between border-b border-black1/20 pb-2 mb-4">
         <h2 className="flex items-center text-[1rem] md:text-[1.1rem] font-bold  text-black1/80 capitalize frank ">

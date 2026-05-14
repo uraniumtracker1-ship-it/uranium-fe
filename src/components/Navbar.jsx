@@ -5,7 +5,7 @@ import { useAuth } from "../hooks/useAuth";
 import { FaUserCircle } from "react-icons/fa";
 import logo from "../assets/logo.png";
 import { jwtDecode } from "jwt-decode";
-import Button from "./Button";
+// import Button from "./Button";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -48,7 +48,7 @@ const Navbar = () => {
         gsap.fromTo(
           menu,
           { height: 0 },
-          { height: "100vh", duration: 0.5, ease: "power2.out" }
+          { height: "100vh", duration: 0.5, ease: "power2.out" },
         );
       } else {
         gsap.fromTo(
@@ -59,7 +59,7 @@ const Navbar = () => {
             duration: 0.5,
             ease: "power2.in",
             onComplete: () => menu.classList.add("hidden"),
-          }
+          },
         );
       }
       return !prevIsMenuOpen;
@@ -204,12 +204,12 @@ const Navbar = () => {
           </div>
         ) : (
           <div className="flex items-center gap-x-1 ml-14 md:ml-0">
-            <NavLink to="/login">
+            {/* <NavLink to="/login">
               <Button
                 text="Log in"
                 className="lato text-[15px]" // Customize additional styling here if needed
               />
-            </NavLink>
+            </NavLink> */}
           </div>
         )}
       </div>
